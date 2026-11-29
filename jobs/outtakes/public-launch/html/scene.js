@@ -405,7 +405,8 @@
   }
 
   // ------------------------------------------------------------------ match day (f598-775) and the end (f775-900)
-  const GRID = [['ajHeader', 'rugby', 'huddle'], ['volley', 'celeb', 'basket'], ['collage', 'padel', 'footballNight'], ['kid', 'red10', 'sepak']];
+  const GRID = [['blur', 'rugby', 'huddle'],   // AJ shotzs' international shots stay inside AJ's card
+                ['volley', 'celeb', 'basket'], ['collage', 'padel', 'footballNight'], ['kid', 'red10', 'sepak']];
   const TW = 320, TH = 420, GAP = 20, GX = 40, GY = 90;
   function drawMatch(ctx, f) {
     if (f < T.match) return;

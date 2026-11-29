@@ -34,7 +34,7 @@
    "onscreen_text": "Sat 12 Dec · Match day · Your photos are in · Photos by Sukishotz", "vo": "", "sound": "a big whoosh on the whip; stadium air under the match shot; a soft hit as the photo lands",
    "transition": "the card shrinks into a grid tile"},
   {"id": "s7", "start": 24.53, "end": 27.13, "frame": "frames/s7.png",
-   "picture": "The celebration card shrinks into a 3 x 4 grid of everyone's sports from the four photographers and more: football (AJ shotzs, Shutterfiq), rugby, floorball (char), volleyball (char), basketball (Sukishotz, char), padel, sepak takraw; no two neighbours share a sport. The grid drifts, then folds toward the centre.",
+   "picture": "The celebration card shrinks into a 3 x 4 grid of everyone's sports from the four photographers and more: football (Sukishotz, Shutterfiq), rugby, floorball (char), volleyball (char), basketball (Sukishotz, char), padel, sepak takraw; no two neighbours share a sport. The grid drifts, then folds toward the centre.",
    "motion": "Tiles fly in from outside on SETTLE_SOFT, staggered by distance from the centre; slow upward drift; collapse easeInCubic, outer tiles first.",
    "onscreen_text": "", "vo": "", "sound": "a rising shimmer of soft shutter clicks as tiles land (every second tile), then a suck-in",
    "transition": "the collapsing grid becomes the wordmark"},
