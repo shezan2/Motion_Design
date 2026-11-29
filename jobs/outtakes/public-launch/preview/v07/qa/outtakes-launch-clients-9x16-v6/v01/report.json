@@ -115,8 +115,8 @@
   {
    "group": "sound",
    "item": "integrated loudness",
-   "status": "WARN",
-   "value": "-15.2 LUFS",
+   "status": "PASS",
+   "value": "-14.4 LUFS",
    "target": "-14 ±1 LUFS",
    "basis": "measured",
    "negative": "",
@@ -126,7 +126,7 @@
    "group": "sound",
    "item": "true peak",
    "status": "PASS",
-   "value": "-1.6 dBTP",
+   "value": "-1.8 dBTP",
    "target": "<= -1.0 dBTP",
    "basis": "measured",
    "negative": "",
@@ -136,7 +136,7 @@
    "group": "sound",
    "item": "loudness range",
    "status": "INFO",
-   "value": "6.5 LU",
+   "value": "6.6 LU",
    "target": "short-form usually 4-9 LU",
    "basis": "measured",
    "negative": "",
@@ -156,7 +156,7 @@
    "group": "sound",
    "item": "ending fades out",
    "status": "PASS",
-   "value": "last 50 ms -180.0 dBFS (1 s before -16.5)",
+   "value": "last 50 ms -180.0 dBFS (1 s before -37.5)",
    "target": "fade to < -35 dBFS",
    "basis": "measured",
    "negative": "musik-bricht-am-ende-ab",
@@ -187,10 +187,6 @@
    "item": "frozen picture >= 0.5 s",
    "status": "WARN",
    "value": [
-    [
-     7.67,
-     8.17
-    ],
     [
      19.27,
      19.77
@@ -239,7 +235,7 @@
    "group": "motion",
    "item": "smoothness on the render",
    "status": "WARN",
-   "value": "end-snap x2 @ 8.733, 20.767; start-jump x4 @ 8.8, 18.233, 20.9, 32.867; camera-overshoot x3 @ 18.2, 29.467, 29.633; velocity-jump x2 @ 23.133, 32.633",
+   "value": "start-jump x5 @ 8.433, 8.8, 18.233, 20.9, 32.867; velocity-jump x3 @ 8.7, 23.133, 32.6; end-snap x2 @ 8.733, 20.767; camera-overshoot x1 @ 18.2",
    "target": "0 findings",
    "basis": "measured",
    "negative": "geschwindigkeitssprung-an-rampen-naht / stillstand-und-luecken-an-der-naht",
@@ -327,5 +323,5 @@
   }
  ],
  "gaps": [],
- "seconds": 83.6
+ "seconds": 81.8
 }

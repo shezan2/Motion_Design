@@ -1,6 +1,6 @@
 # QA v01: outtakes-launch-clients-9x16-v6.mp4
 
-**0 FAIL · 4 WARN · 19 PASS** — platform `reels`, 1080x1920 @ 30.000 fps, 35.40 s; checked in 83.6 s.
+**0 FAIL · 3 WARN · 20 PASS** — platform `reels`, 1080x1920 @ 30.000 fps, 35.40 s; checked in 81.8 s.
 
 A FAIL blocks "done" until the user accepts it. *measured* = number from the file, *estimated* = heuristic (confirm on the picture), *needs-human* = cannot be measured.
 
@@ -17,18 +17,18 @@ A FAIL blocks "done" until the user accepts it. *measured* = number from the fil
 | specs | A/V length delta | PASS | 0.000 s | <= 0.05 s | measured |  |  |
 | specs | length within reels limit | PASS | 35.40 s | <= 180 s | estimated |  | platform limits change; check the current rule |
 | specs | duration vs plan | skip | 35.400 s | no plan given (--plan-duration, beats duration_s or brief) | measured |  |  |
-| sound | integrated loudness | **WARN** | -15.2 LUFS | -14 ±1 LUFS | measured |  |  |
-| sound | true peak | PASS | -1.6 dBTP | <= -1.0 dBTP | measured |  |  |
-| sound | loudness range | info | 6.5 LU | short-form usually 4-9 LU | measured |  |  |
+| sound | integrated loudness | PASS | -14.4 LUFS | -14 ±1 LUFS | measured |  |  |
+| sound | true peak | PASS | -1.8 dBTP | <= -1.0 dBTP | measured |  |  |
+| sound | loudness range | info | 6.6 LU | short-form usually 4-9 LU | measured |  |  |
 | sound | dead silence >= 0.6 s (inside) | PASS | none | none unless intended | measured | `musik-bricht-am-ende-ab` |  |
-| sound | ending fades out | PASS | last 50 ms -180.0 dBFS (1 s before -16.5) | fade to < -35 dBFS | measured | `musik-bricht-am-ende-ab` |  |
+| sound | ending fades out | PASS | last 50 ms -180.0 dBFS (1 s before -37.5) | fade to < -35 dBFS | measured | `musik-bricht-am-ende-ab` |  |
 | picture | black at the start | PASS | none | first frame has content | measured |  |  |
 | picture | black frames inside | PASS | none | none unless a dip is intended | measured |  |  |
-| picture | frozen picture >= 0.5 s | **WARN** | (7.67, 8.17), (19.27, 19.77), (34.73, 35.3) | none unless a deliberate hold | measured | `stillstand-und-luecken-an-der-naht` |  |
+| picture | frozen picture >= 0.5 s | **WARN** | (19.27, 19.77), (34.73, 35.3) | none unless a deliberate hold | measured | `stillstand-und-luecken-an-der-naht` |  |
 | picture | single-frame flashes/glitches | PASS | none | none | measured |  |  |
 | picture | white flashes | PASS | none | accent flashes stay under ~60 % opacity | measured | `weissblitz-zu-hart` |  |
 | edit | hard cuts | info | 2 (3.4/min) |  | measured |  | 18.033, 18.2 |
-| motion | smoothness on the render | **WARN** | end-snap x2 @ 8.733, 20.767; start-jump x4 @ 8.8, 18.233, 20.9, 32.867; camera-overshoot x3 @ 18.2, 29.467, 29.633; velocity-jump x2 @ 23.133, 32.633 | 0 findings | measured | `geschwindigkeitssprung-an-rampen-naht / stillstand-und-luecken-an-der-naht` |  |
+| motion | smoothness on the render | **WARN** | start-jump x5 @ 8.433, 8.8, 18.233, 20.9, 32.867; velocity-jump x3 @ 8.7, 23.133, 32.6; end-snap x2 @ 8.733, 20.767; camera-overshoot x1 @ 18.2 | 0 findings | measured | `geschwindigkeitssprung-an-rampen-naht / stillstand-und-luecken-an-der-naht` |  |
 | hook | visual change in the first 1.5 s | PASS | first change at 0.03 s | <= 0.5 s (the first frames decide the scroll) | measured |  |  |
 | hook | share of the first 1.5 s with visible change | PASS | 100% | >= 60 % | measured |  |  |
 | hook | hook content (words, promise, first image) | info |  |  | needs-human |  |  |
