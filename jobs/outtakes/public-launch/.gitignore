@@ -9,3 +9,7 @@ edit/storyboard_v1/check/
 *.mp4
 html/node_modules/
 html/out/
+edit/sfx/epidemic/
+*.wav
+*.mp3
+look/

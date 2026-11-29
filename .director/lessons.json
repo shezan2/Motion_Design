@@ -254,12 +254,16 @@
    "sources": [
     {
      "date": "2026-11-29"
+    },
+    {
+     "date": "2026-11-29",
+     "project": "public-launch"
     }
    ],
-   "seen": 1,
+   "seen": 2,
    "status": "active",
    "created": "2026-11-29T03:25:35+00:00",
-   "updated": "2026-11-29T03:25:35+00:00"
+   "updated": "2026-11-29T06:04:18+00:00"
   },
   {
    "id": "L0014",
@@ -283,6 +287,29 @@
    "status": "active",
    "created": "2026-11-29T05:17:31+00:00",
    "updated": "2026-11-29T05:17:31+00:00"
+  },
+  {
+   "id": "L0015",
+   "type": "preference",
+   "rule": "Outtakes films use sound effects only, no music bed; a voiceover may be added later as its own version, so keep the SFX mix sparse enough to sit under a voice.",
+   "why": "no music needed just sound effects and a voicover to add later on if needed",
+   "check": "no music track in the mix; an SFX-only stem is delivered; SFX at least 6 dB under the loudest moments in the VO windows",
+   "scope": {
+    "kinds": [],
+    "channels": [
+     "outtakes"
+    ]
+   },
+   "sources": [
+    {
+     "date": "2026-11-29",
+     "project": "public-launch"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T06:04:18+00:00",
+   "updated": "2026-11-29T06:04:18+00:00"
   }
  ]
 }

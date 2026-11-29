@@ -1,0 +1,374 @@
+{
+ "fps": 30,
+ "latency_frames": 0,
+ "cues": [
+  {
+   "id": "c02",
+   "t_s": 0.133,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel seam 0"
+  },
+  {
+   "id": "c03",
+   "t_s": 0.733,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel seam 1"
+  },
+  {
+   "id": "c04",
+   "t_s": 1.467,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel seam 2"
+  },
+  {
+   "id": "c05",
+   "t_s": 2.2,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel seam 3"
+  },
+  {
+   "id": "c06",
+   "t_s": 2.933,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel seam 4"
+  },
+  {
+   "id": "c07",
+   "t_s": 3.8,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel flick"
+  },
+  {
+   "id": "c08",
+   "t_s": 4.0,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel flick"
+  },
+  {
+   "id": "c09",
+   "t_s": 4.2,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel flick"
+  },
+  {
+   "id": "c10",
+   "t_s": 4.567,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "reel lands on WHATEVER YOU PLAY"
+  },
+  {
+   "id": "c11",
+   "t_s": 4.7,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "statement settles"
+  },
+  {
+   "id": "c12",
+   "t_s": 6.667,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "header shrinks, search bar rises"
+  },
+  {
+   "id": "c13",
+   "t_s": 7.487,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c14",
+   "t_s": 7.573,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c15",
+   "t_s": 7.66,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c16",
+   "t_s": 7.747,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c17",
+   "t_s": 7.833,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c18",
+   "t_s": 7.92,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c19",
+   "t_s": 8.007,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c20",
+   "t_s": 8.093,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "what": "typing"
+  },
+  {
+   "id": "c21",
+   "t_s": 8.133,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "search button appears"
+  },
+  {
+   "id": "c22",
+   "t_s": 8.4,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "search pressed"
+  },
+  {
+   "id": "c23",
+   "t_s": 8.733,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "results rise"
+  },
+  {
+   "id": "c24",
+   "t_s": 10.2,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "list scroll"
+  },
+  {
+   "id": "c25",
+   "t_s": 11.267,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "card carousel slide"
+  },
+  {
+   "id": "c26",
+   "t_s": 11.6,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "tap AJ shotzs"
+  },
+  {
+   "id": "c27",
+   "t_s": 12.033,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "card morphs into the profile"
+  },
+  {
+   "id": "c28",
+   "t_s": 13.667,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "profile carousel slide"
+  },
+  {
+   "id": "c29",
+   "t_s": 14.867,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "tap See packages"
+  },
+  {
+   "id": "c30",
+   "t_s": 15.4,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "booking sheet rises"
+  },
+  {
+   "id": "c31",
+   "t_s": 16.667,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "tap Sat 12"
+  },
+  {
+   "id": "c32",
+   "t_s": 17.4,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "tap Book"
+  },
+  {
+   "id": "c33",
+   "t_s": 17.5,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "request sent"
+  },
+  {
+   "id": "c34",
+   "t_s": 18.333,
+   "kind": "ui",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/chime.wav",
+   "what": "AJ shotzs accepted"
+  },
+  {
+   "id": "c35",
+   "t_s": 19.0,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "what": "tap Pay"
+  },
+  {
+   "id": "c36",
+   "t_s": 19.1,
+   "kind": "ui",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/chime.wav",
+   "what": "booked"
+  },
+  {
+   "id": "c38",
+   "t_s": 20.667,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_big.wav",
+   "what": "push up into match day"
+  },
+  {
+   "id": "c39",
+   "t_s": 22.433,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_big.wav",
+   "what": "push left to the delivered photo"
+  },
+  {
+   "id": "c40",
+   "t_s": 22.867,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "what": "the photo lands: Your photos are in"
+  },
+  {
+   "id": "c41",
+   "t_s": 25.3,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "the photo zooms out into the grid"
+  },
+  {
+   "id": "c42",
+   "t_s": 25.4,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "what": "grid tile"
+  },
+  {
+   "id": "c43",
+   "t_s": 25.5,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "what": "grid tile"
+  },
+  {
+   "id": "c44",
+   "t_s": 25.6,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "what": "grid tile"
+  },
+  {
+   "id": "c45",
+   "t_s": 25.7,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "what": "grid tile"
+  },
+  {
+   "id": "c46",
+   "t_s": 25.8,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "what": "grid tile"
+  },
+  {
+   "id": "c47",
+   "t_s": 26.733,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "what": "grid folds into the wordmark"
+  },
+  {
+   "id": "c48",
+   "t_s": 27.133,
+   "kind": "impact",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/boom.wav",
+   "what": "BEAT DROP on the OUTTAKES lock"
+  }
+ ]
+}

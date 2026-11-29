@@ -5,8 +5,8 @@
  *   f0-140    the reel: FOOTBALL FLOORBALL BASKETBALL VOLLEYBALL RUGBY, padel / sepak takraw / silat flick by,
  *             the reel stops on "WHATEVER YOU PLAY,"
  *   f175-340  the line becomes a header, the search bar rises, "Football" is typed, three real photographer cards
- *             rise, the list scrolls, Sukishotz's carousel turns to the football shot, tap
- *   f342-446  the card grows into Sukishotz's profile; tap "See packages"
+ *             rise, the list scrolls to AJ shotzs, AJ's carousel turns, tap
+ *   f342-446  the card grows into AJ shotzs' profile (the case we follow, user 29 Nov); tap "See packages"
  *   f446-598  booking sheet: tap Sat 12 Dec, Book, request sent ("PAY ONCE THEY ACCEPT."), accepted, pay, booked
  *   f598-775  match day: whip into the motion-blur shot, then the celebration lands as the delivered photo;
  *             it shrinks into a grid of everyone's sports
@@ -22,7 +22,7 @@
     huddle: 'assets/char-floorball-huddle.jpg', collage: 'assets/char-floorball-collage.jpg',
     kid: 'assets/char-basketball-kid.jpg', volley: 'assets/char-cover.jpg', basket: 'assets/sukishotz-cover.jpg',
     blur: 'assets/sukishotz-football-blur.jpg', celeb: 'assets/sukishotz-football-celebration.jpg',
-    ajHeader: 'assets/ajshotzs-football-header.jpg', rugby: 'assets/teaser-more-3.jpg', padel: 'assets/teaser-more-14.jpg',
+    ajHeader: 'assets/ajshotzs-football-header.jpg', ajBrazil6: 'assets/ajshotzs-football-brazil6.jpg', ajPortrait: 'assets/ajshotzs-football-portrait.jpg', rugby: 'assets/teaser-more-3.jpg', padel: 'assets/teaser-more-14.jpg',
     sepak: 'assets/teaser-more-15.jpg', silat: 'assets/teaser-more-2.jpg',
     avSuki: 'assets/sukishotz-avatar.png', avShut: 'assets/shutterfiq-avatar.png', avChar: 'assets/char-avatar.png',
     avAJ: 'assets/ajshotzs-avatar.png',
@@ -30,13 +30,14 @@
   // focus points (source px) and grading per photo
   const FOCUS = { footballNight: [1150, 760], red10: [1130, 800], huddle: [870, 1140], collage: [900, 1200],
                   kid: [480, 650], volley: [360, 150], basket: [330, 230], blur: [430, 600], celeb: [450, 620],
-                  ajHeader: [520, 330], rugby: [1000, 650], padel: [900, 1000], sepak: [600, 700], silat: [560, 290] };
+                  ajHeader: [470, 330], ajBrazil6: [612, 400], ajPortrait: [900, 520], rugby: [1000, 650], padel: [900, 1000], sepak: [600, 700], silat: [560, 290] };
   const IMG = {};
+  const DATE = 'Sat 12 Dec';                      // the example booking date, defined once
   let E = null;                                   // env
   // the timeline (frames @30). Holds follow the reading rule: 0.3 s per word + 0.6 s.
   const T = { header: 186, bar: 196, type: 222, go: 244, press: 252, results: 256, scroll: 300, carousel: 332, tapCard: 348,
               morph: 352, profIn: 366, profSwipe: 404, tapPkg: 446, sheet: 456, tapDay: 500, tapBook: 522, payLine: 530,
-              accepted: 550, tapPay: 570, whip: 606, match: 634, cardIn: 660, chip: 684, grid: 736, collapse: 784, mark: 796,
+              accepted: 550, tapPay: 570, whip: 606, match: 634, cardIn: 660, chip: 684, grid: 742, collapse: 786, mark: 796,
               lock: 814, cta: 820, url: 830 };
   const F = (t) => t * FPS;
   const prog = (f, a, d) => C.clamp((f - a) / d);
@@ -177,10 +178,13 @@
 
   // ------------------------------------------------------------------ cards
   const CARDS = [
-    { name: 'AJ shotzs', sports: 'Football · Basketball · Rugby', pl: 'Football from', price: 'S$65', av: 'avAJ', cover: ['ajHeader'] },
-    { name: 'Sukishotz', sports: 'Football · Basketball · Rugby', pl: 'From', price: 'S$90', av: 'avSuki', cover: ['basket', 'celeb'] },
+    { name: 'Sukishotz', sports: 'Football · Basketball · Rugby', pl: 'From', price: 'S$90', av: 'avSuki', cover: ['basket'] },
     { name: 'Shutterfiq', sports: 'Football · Basketball · Events and …', pl: 'From', price: 'S$80', av: 'avShut', cover: ['footballNight'] },
+    { name: 'AJ shotzs', sports: 'Football · Basketball · Rugby', pl: 'Football from', price: 'S$65', av: 'avAJ', cover: ['ajHeader', 'ajBrazil6'] },
   ];
+  const CASE = 2;                                 // AJ shotzs: the photographer we follow end to end (user, 29 Nov)
+  const PRO = { name: 'AJ shotzs', av: 'avAJ', pl: 'Football from', price: 'S$65', carousel: ['ajHeader', 'ajBrazil6', 'ajPortrait'],
+                strip: ['ajHeader', 'ajBrazil6', 'ajPortrait'], match: 'ajHeader', delivered: 'ajBrazil6' };
   // the real site card, rebuilt from the screenshots (741 px reference width)
   function drawCard(ctx, card, x, y, w, carousel = 0, alpha = 1) {
     const k = w / 741, h = 656 * k;
@@ -219,10 +223,10 @@
   }
 
   // ------------------------------------------------------------------ search, results, profile (f175-446)
-  const BAR = { x: 90, w: 900, h: 124 };
-  const LIST_X = 90, LIST_W = 900, LIST_Y0 = 690, LIST_GAP = 30;
+  const BAR = { x: 110, w: 820, h: 124 };          // Instagram safe zone: right edge <= 930
+  const LIST_X = 150, LIST_W = 780, LIST_Y0 = 680, LIST_GAP = 28;
   function scrollY(f) {
-    const amt = LIST_Y0 + (656 * LIST_W / 741 + LIST_GAP) + 656 * LIST_W / 741 / 2 - 980;
+    const amt = LIST_Y0 + CASE * (656 * LIST_W / 741 + LIST_GAP) + 656 * LIST_W / 741 / 2 - 980;
     const drift = 0.7 * C.clamp(f - (T.results + 26), 0, T.morph + 22 - (T.results + 26));   // the list is already moving before the flick
     return -drift - amt * SCR(prog(f, T.scroll, 30));
   }
@@ -241,14 +245,14 @@
       ctx.save(); ctx.translate(540, by); ctx.scale(bs, bs); ctx.translate(-540, -by);
       shadow(ctx, 40, 16, 0.12); ctx.fillStyle = COL.white; rr(ctx, BAR.x, by - BAR.h / 2, BAR.w, BAR.h, 62); ctx.fill(); noShadow(ctx);
       // magnifier
-      ctx.strokeStyle = COL.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(160, by - 5, 18, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(173, by + 8); ctx.lineTo(188, by + 23); ctx.stroke();
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(180, by - 5, 18, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(193, by + 8); ctx.lineTo(208, by + 23); ctx.stroke();
       const typed = 'Football', nT = Math.floor(C.clamp((f - T.type) / 2.6, 0, typed.length));
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-      if (nT === 0) { ctx.fillStyle = '#9aa0a6'; ctx.font = font('OT Body', 38); ctx.fillText('Find a photographer', 215, by + 2); }
-      else { ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 40); ctx.fillText(typed.slice(0, nT), 215, by + 2); }
+      if (nT === 0) { ctx.fillStyle = '#9aa0a6'; ctx.font = font('OT Body', 38); ctx.fillText('Find a photographer', 235, by + 2); }
+      else { ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 40); ctx.fillText(typed.slice(0, nT), 235, by + 2); }
       const tw = nT ? ctx.measureText(typed.slice(0, nT)).width : 0;
-      if (f > T.bar + 14 && f < T.go + 4 && (nT < typed.length || Math.floor(f / 8) % 2 === 0)) { ctx.fillStyle = COL.greenText; ctx.fillRect(218 + tw, by - 26, 4, 54); }
+      if (f > T.bar + 14 && f < T.go + 4 && (nT < typed.length || Math.floor(f / 8) % 2 === 0)) { ctx.fillStyle = COL.greenText; ctx.fillRect(238 + tw, by - 26, 4, 54); }
       // green search button on the right
       const gb = C.SETTLE(prog(f, T.go, 12));
       ctx.fillStyle = COL.green; ctx.beginPath(); ctx.arc(BAR.x + BAR.w - 62, by, 44 * gb, 0, Math.PI * 2); ctx.fill();
@@ -264,24 +268,24 @@
       const cardH = 656 * LIST_W / 741;
       let y = LIST_Y0 + i * (cardH + LIST_GAP) + sy + (1 - SET15(ru)) * 1250;
       let a = C.clamp(ru * 3);
-      if (i === 1) continue;                         // Sukishotz is drawn by the profile morph
-      if (f >= T.morph) { y += (i === 0 ? -1 : 1) * 620 * C.easeInCubic(prog(f, T.morph, 18)); a *= 1 - prog(f, T.morph + 8, 10); }
+      if (i === CASE) continue;                      // the case's card is drawn by the profile morph
+      if (f >= T.morph) { y += (i < CASE ? -1 : 1) * 620 * C.easeInCubic(prog(f, T.morph, 18)); a *= 1 - prog(f, T.morph + 8, 10); }
       if (a > 0.01) drawCard(ctx, CARDS[i], LIST_X, y, LIST_W, 0, a);
     }
   }
 
-  // Sukishotz: the card in the list that grows into the profile
+  // the case's card in the list, which grows into the profile
   function drawSuki(ctx, f) {
-    if (f < T.results + 4 || f > T.match) return;
+    if (f < T.results + CASE * 4 || f > T.match) return;
     const cardH = 656 * LIST_W / 741, sy = scrollY(f);
-    const ru = prog(f, T.results + 4, 26);
-    const y = LIST_Y0 + (cardH + LIST_GAP) + sy + (1 - SET15(ru)) * 1250;
+    const ru = prog(f, T.results + CASE * 4, 26);
+    const y = LIST_Y0 + CASE * (cardH + LIST_GAP) + sy + (1 - SET15(ru)) * 1250;
     const car = C.MORPH(prog(f, T.carousel, 13));   // the carousel turns to the football shot
     const m = C.MORPH(prog(f, T.morph, 22));
     if (m <= 0) {
       const ps = pressScale(f, T.tapCard);
       ctx.save(); ctx.translate(540, y + cardH / 2); ctx.scale(ps, ps); ctx.translate(-540, -(y + cardH / 2));
-      drawCard(ctx, CARDS[1], LIST_X, y, LIST_W, car, C.clamp(ru * 3)); ctx.restore();
+      drawCard(ctx, CARDS[CASE], LIST_X, y, LIST_W, car, C.clamp(ru * 3)); ctx.restore();
       return;
     }
     drawProfile(ctx, f, m, y);
@@ -289,16 +293,16 @@
   function drawProfile(ctx, f, m, y0) {
     const k0 = LIST_W / 741;
     // container morph: card rect -> profile rect
-    const X = mix(LIST_X, 40, m), Y = mix(y0, 236, m), Wd = mix(LIST_W, 1000, m), Ht = mix(656 * k0, 1460, m);
+    const X = mix(LIST_X, 110, m), Y = mix(y0, 250, m), Wd = mix(LIST_W, 820, m), Ht = mix(656 * k0, 1270, m);   // inside the safe zone
     const exitU = C.easeInCubic(prog(f, T.sheet, 20));  // when the sheet rises the profile recedes
     const dim = 0.35 * C.easeOutCubic(prog(f, T.sheet, 18));
     const sc = 1 - 0.06 * C.easeOutCubic(prog(f, T.sheet, 22));
     ctx.save(); ctx.translate(540, 960); ctx.scale(sc, sc); ctx.translate(-540, -960);
     shadow(ctx, 50, 22, 0.12); ctx.fillStyle = COL.card; rr(ctx, X, Y, Wd, Ht, mix(30 * k0, 40, m)); ctx.fill(); noShadow(ctx);
-    const px = X + mix(20 * k0, 24, m), py = Y + mix(25 * k0, 24, m), pw = Wd - 2 * mix(20 * k0, 24, m), ph = mix(462 * k0, 660, m);
+    const px = X + mix(20 * k0, 24, m), py = Y + mix(25 * k0, 24, m), pw = Wd - 2 * mix(20 * k0, 24, m), ph = mix(462 * k0, 520, m);
     ctx.save(); rr(ctx, px, py, pw, ph, mix(24 * k0, 30, m)); ctx.clip();
-    const car = 1 + C.MORPH(prog(f, T.profSwipe, 14)); // profile carousel: celebration -> motion blur
-    const keys = ['basket', 'celeb', 'blur'];
+    const car = 1 + C.MORPH(prog(f, T.profSwipe, 14)); // profile carousel continues from the card's photo
+    const keys = PRO.carousel;
     for (let i = 0; i < 3; i++) { const ox = (i - car) * pw; if (Math.abs(ox) < pw) photo(ctx, keys[i], px + ox, py, pw, ph, 1.0 + 0.03 * prog(f, T.profIn, 90)); }
     ctx.restore();
     for (let i = 0; i < 5; i++) {
@@ -310,14 +314,14 @@
     const lift = (d) => (1 - in_(d)) * 40;
     ctx.save(); ctx.globalAlpha = in_(0);
     const ay = py + ph;
-    ctx.fillStyle = COL.card; ctx.beginPath(); ctx.arc(X + 120, ay, 82, 0, Math.PI * 2); ctx.fill();
-    ctx.save(); ctx.beginPath(); ctx.arc(X + 120, ay + lift(0) * 0.3, 72, 0, Math.PI * 2); ctx.clip();
-    ctx.drawImage(IMG.avSuki, X + 48, ay - 72 + lift(0) * 0.3, 144, 144); ctx.restore();
+    ctx.fillStyle = COL.card; ctx.beginPath(); ctx.arc(X + 104, ay, 74, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(X + 104, ay + lift(0) * 0.3, 64, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(IMG[PRO.av], X + 40, ay - 64 + lift(0) * 0.3, 128, 128); ctx.restore();
     ctx.restore();
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    ctx.globalAlpha = in_(3); ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 64); ctx.fillText('Sukishotz', X + 228, ay + 64 + lift(3));
-    ctx.globalAlpha = in_(5); ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 30); ctx.fillText('Sports photographer · Singapore', X + 230, ay + 108 + lift(5));
-    let cx = X + 40; const chipsY = ay + 160 + lift(8);
+    ctx.globalAlpha = in_(3); ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 58); ctx.fillText(PRO.name, X + 196, ay + 58 + lift(3));
+    ctx.globalAlpha = in_(5); ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 30); ctx.fillText('Sports photographer · Singapore', X + 198, ay + 98 + lift(5));
+    let cx = X + 36; const chipsY = ay + 138 + lift(8);
     ctx.globalAlpha = in_(8);
     [['Football', true], ['Basketball', false], ['Rugby', false]].forEach(([t, on]) => {
       ctx.font = font('OT Body Medium', 32); const tw = ctx.measureText(t).width + 56;
@@ -327,23 +331,23 @@
       cx += tw + 16;
     });
     ctx.globalAlpha = in_(11);
-    const pY = ay + 330 + lift(11);
-    ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 30); ctx.fillText('From', X + 40, pY - 70);
-    ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 92); ctx.fillText('S$90', X + 40, pY + 14);
+    const pY = ay + 318 + lift(11);
+    ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 30); ctx.fillText(PRO.pl, X + 36, pY - 66);
+    ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 84); ctx.fillText(PRO.price, X + 36, pY + 10);
     // portfolio strip: three of their shots
     ctx.globalAlpha = in_(13);
-    const thY = ay + 372 + lift(13), thW = (Wd - 80 - 2 * 18) / 3, thH = 190;
-    ['celeb', 'blur', 'basket'].forEach((key, i) => {
-      ctx.save(); rr(ctx, X + 40 + i * (thW + 18), thY, thW, thH, 20); ctx.clip();
-      photo(ctx, key, X + 40 + i * (thW + 18), thY, thW, thH, 1.0); ctx.restore();
+    const thY = ay + 352 + lift(13), thW = (Wd - 72 - 2 * 16) / 3, thH = 170;
+    PRO.strip.forEach((key, i) => {
+      ctx.save(); rr(ctx, X + 36 + i * (thW + 16), thY, thW, thH, 18); ctx.clip();
+      photo(ctx, key, X + 36 + i * (thW + 16), thY, thW, thH, 1.0); ctx.restore();
     });
     // See packages
-    const bY = Y + Ht - 150, bp = pressScale(f, T.tapPkg);
+    const bY = Y + Ht - 136, bp = pressScale(f, T.tapPkg);
     ctx.globalAlpha = in_(14);
-    ctx.save(); ctx.translate(540, bY + 55); ctx.scale(bp, bp); ctx.translate(-540, -(bY + 55));
-    ctx.fillStyle = COL.green; rr(ctx, X + 40, bY, Wd - 80, 112, 56); ctx.fill();
+    ctx.save(); ctx.translate(X + Wd / 2, bY + 52); ctx.scale(bp, bp); ctx.translate(-(X + Wd / 2), -(bY + 52));
+    ctx.fillStyle = COL.green; rr(ctx, X + 36, bY, Wd - 72, 104, 52); ctx.fill();
     ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('See packages', 540, bY + 58); ctx.restore();
+    ctx.fillText('See packages', X + Wd / 2, bY + 54); ctx.restore();
     ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     if (dim > 0) { ctx.fillStyle = `rgba(15,15,17,${dim})`; ctx.fillRect(-100, -100, W + 200, H + 200); }
     ctx.restore();
@@ -354,59 +358,59 @@
   function drawSheet(ctx, f) {
     if (f < T.sheet || f > T.match) return;
     const su = prog(f, T.sheet, 32);
-    const top = mix(2600, 640, SET15(su));
+    const top = mix(2600, 520, SET15(su));
     ctx.save();
     shadow(ctx, 60, -10, 0.18); ctx.fillStyle = COL.white; rr(ctx, 0, top, W, 1500, 54); ctx.fill(); noShadow(ctx);
     ctx.fillStyle = COL.line; rr(ctx, 480, top + 22, 120, 10, 5); ctx.fill();
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 56); ctx.fillText('Book Sukishotz', 70, top + 120);
-    ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 32); ctx.fillText('Football · from S$90', 70, top + 172);
+    ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 56); ctx.fillText('Book ' + PRO.name, 140, top + 100);
+    ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 32); ctx.fillText('Football · from ' + PRO.price, 140, top + 148);
     // calendar
-    ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 38); ctx.fillText('December 2026', 70, top + 268);
-    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], cw = 134, ch = 98, gx = 70, gy = top + 330;
+    ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 38); ctx.fillText('December 2026', 140, top + 222);
+    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], cw = 110, ch = 82, gx = 140, gy = top + 276;
     ctx.font = font('OT Body Medium', 28); ctx.fillStyle = COL.grey; ctx.textAlign = 'center';
     days.forEach((d, i) => ctx.fillText(d, gx + i * cw + cw / 2, gy));
     const sel = C.SETTLE(prog(f, T.tapDay, 12));
     for (let d = 1; d <= 31; d++) {
       const idx = d + 0, col = idx % 7, row = Math.floor(idx / 7);       // 1 Dec 2026 is a Tuesday (col 1)
-      const cx = gx + col * cw + cw / 2, cy = gy + 70 + row * ch;
-      if (d === 12 && sel > 0) { ctx.fillStyle = COL.green; ctx.beginPath(); ctx.arc(cx, cy - 11, 42 * sel, 0, Math.PI * 2); ctx.fill(); }
+      const cx = gx + col * cw + cw / 2, cy = gy + 56 + row * ch;
+      if (d === 12 && sel > 0) { ctx.fillStyle = COL.green; ctx.beginPath(); ctx.arc(cx, cy - 11, 38 * sel, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = COL.ink; ctx.font = font(d === 12 && sel > 0.5 ? 'OT Body Medium' : 'OT Body', 34); ctx.fillText(String(d), cx, cy);
     }
     ctx.textAlign = 'left';
     // status row (accepted)
     const acc = C.easeOutCubic(prog(f, T.accepted, 12));
     if (acc > 0) {
-      ctx.globalAlpha = acc; const ry = top + 890 + (1 - acc) * 20;
-      ctx.fillStyle = '#eefbea'; rr(ctx, 70, ry, 940, 108, 30); ctx.fill();
-      ctx.save(); ctx.beginPath(); ctx.arc(130, ry + 54, 32, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(IMG.avSuki, 98, ry + 22, 64, 64); ctx.restore();
-      ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 34); ctx.fillText('Sukishotz accepted', 186, ry + 50);
-      ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 28); ctx.fillText('Sat 12 Dec · Football', 186, ry + 88);
-      ctx.strokeStyle = COL.greenText; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(930, ry + 56); ctx.lineTo(950, ry + 74); ctx.lineTo(984, ry + 36); ctx.stroke();
+      ctx.globalAlpha = acc; const ry = top + 694 + (1 - acc) * 20;
+      ctx.fillStyle = '#eefbea'; rr(ctx, 140, ry, 790, 100, 28); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(196, ry + 50, 30, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(IMG[PRO.av], 166, ry + 20, 60, 60); ctx.restore();
+      ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 34); ctx.fillText(PRO.name + ' accepted', 246, ry + 46);
+      ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 28); ctx.fillText(DATE + ' · Football', 246, ry + 82);
+      ctx.strokeStyle = COL.greenText; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(860, ry + 52); ctx.lineTo(878, ry + 68); ctx.lineTo(908, ry + 34); ctx.stroke();
       ctx.globalAlpha = 1;
     }
     // the button and its states
-    const by = top + 1060;
+    const by = top + 808;
     let label = 'Choose a date', bg = COL.bar, fg = COL.grey;
-    if (f >= T.tapDay + 4) { label = 'Book · Sat 12 Dec'; bg = COL.green; fg = COL.ink; }
+    if (f >= T.tapDay + 4) { label = 'Book · ' + DATE; bg = COL.green; fg = COL.ink; }
     if (f >= T.tapBook + 2) { label = 'Request sent'; bg = COL.bar; fg = COL.ink; }
-    if (f >= T.accepted + 4) { label = 'Pay S$90'; bg = COL.green; fg = COL.ink; }
-    if (f >= T.tapPay + 2) { label = 'Booked · Sat 12 Dec'; bg = COL.ink; fg = COL.green; }
+    if (f >= T.accepted + 4) { label = 'Pay ' + PRO.price; bg = COL.green; fg = COL.ink; }
+    if (f >= T.tapPay + 2) { label = 'Booked · ' + DATE; bg = COL.ink; fg = COL.green; }
     const bp = Math.min(pressScale(f, T.tapBook), pressScale(f, T.tapPay));
-    ctx.save(); ctx.translate(540, by + 60); ctx.scale(bp, bp); ctx.translate(-540, -(by + 60));
-    ctx.fillStyle = bg; rr(ctx, 70, by, 940, 120, 60); ctx.fill();
+    ctx.save(); ctx.translate(535, by + 56); ctx.scale(bp, bp); ctx.translate(-535, -(by + 56));
+    ctx.fillStyle = bg; rr(ctx, 140, by, 790, 112, 56); ctx.fill();
     ctx.fillStyle = fg; ctx.font = font('OT Body Medium', 42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(label, 540, by + 62); ctx.restore();
+    ctx.fillText(label, 535, by + 58); ctx.restore();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.restore();
     // the site's own promise, on the dimmed profile
-    const st = C.easeOutCubic(prog(f, T.payLine, 12)) * (1 - prog(f, T.whip - 8, 8));
-    if (st > 0) smear(ctx, E.cache.payLine, 540, 470 - (1 - st) * 30, 1, 0, 0, st);
+    const st = C.smoothstep(prog(f, T.payLine, 14)) * (1 - C.smoothstep(prog(f, T.whip - 8, 10)));
+    if (st > 0) smear(ctx, E.cache.payLine, 540, 400 - (1 - st) * 30, 1, 0, 0, st);
   }
 
   // ------------------------------------------------------------------ match day (f598-775) and the end (f775-900)
-  const GRID = [['blur', 'rugby', 'huddle'],   // AJ shotzs' international shots stay inside AJ's card
-                ['volley', 'celeb', 'basket'], ['collage', 'padel', 'footballNight'], ['kid', 'red10', 'sepak']];
+  const GRID = [['celeb', 'rugby', 'huddle'],   // no two neighbours share a sport; the delivered photo sits in the middle
+                ['volley', 'ajBrazil6', 'basket'], ['collage', 'padel', 'footballNight'], ['kid', 'red10', 'sepak']];
   const TW = 320, TH = 420, GAP = 20, GX = 40, GY = 90;
   function drawMatch(ctx, f) {
     if (f < T.match) return;
@@ -419,35 +423,39 @@
     if (f >= T.cardIn) {
       const xIn = 1300 * (1 - C.easeInOutCubic(prog(f, T.cardIn, 26)));
       const g = C.easeInOutCubic(prog(f, T.grid, 34));
-      const cw = mix(960, TW, g), chh = mix(1280, TH, g), cx = mix(540, GX + TW + GAP + TW / 2, g) + xIn, cy = mix(905, GY + TH + GAP + TH / 2, g);
+      const cw = mix(900, TW, g), chh = mix(1200, TH, g), cx = mix(540, GX + TW + GAP + TW / 2, g) + xIn, cy = mix(905, GY + TH + GAP + TH / 2, g);
       // the other tiles fly in around it
       if (g > 0) drawGrid(ctx, f, g, true);
       ctx.save(); shadow(ctx, 60, 30, 0.45); ctx.fillStyle = '#000'; rr(ctx, cx - cw / 2, cy - chh / 2, cw, chh, mix(36, 22, g)); ctx.fill(); noShadow(ctx);
       rr(ctx, cx - cw / 2, cy - chh / 2, cw, chh, mix(36, 22, g)); ctx.clip();
-      photo(ctx, 'celeb', cx - cw / 2, cy - chh / 2, cw, chh, 1.0 + 0.04 * prog(f, T.cardIn + 14, 60));
+      photo(ctx, PRO.delivered, cx - cw / 2, cy - chh / 2, cw, chh, 1.0 + 0.05 * prog(f, T.cardIn + 14, 110));   // keeps pushing in until the grid takes over
       ctx.restore();
       const ch_ = C.easeOutCubic(prog(f, T.chip, 12)) * (1 - prog(f, T.grid, 8));
       if (ch_ > 0) {
         ctx.save(); ctx.globalAlpha = ch_;
-        ctx.fillStyle = 'rgba(255,255,255,0.95)'; rr(ctx, cx - cw / 2 + 34, cy - chh / 2 + 34, 360, 76, 38); ctx.fill();
-        ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 32); ctx.textBaseline = 'middle'; ctx.fillText('Your photos are in', cx - cw / 2 + 64, cy - chh / 2 + 73);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)'; rr(ctx, cx + cw / 2 - 74 - 360, cy - chh / 2 + 34, 360, 76, 38); ctx.fill();   // top right: the ball is top left
+        ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 32); ctx.textBaseline = 'middle'; ctx.fillText('Your photos are in', cx + cw / 2 - 74 - 330, cy - chh / 2 + 73);
         ctx.fillStyle = 'rgba(15,15,17,0.78)'; rr(ctx, cx - cw / 2 + 34, cy + chh / 2 - 110, 340, 72, 36); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = font('OT Body', 28); ctx.fillText('Photos by Sukishotz', cx - cw / 2 + 64, cy + chh / 2 - 73);
+        ctx.fillStyle = '#fff'; ctx.font = font('OT Body', 28); ctx.fillText('Photos by ' + PRO.name, cx - cw / 2 + 64, cy + chh / 2 - 73);
         ctx.restore();
       }
     }
   }
-  function blurShot(ctx, f, x, y) {               // Sukishotz's match shot, full screen, slow push-in from the whip on
+  function blurShot(ctx, f, x, y) {               // match day: the case's shot as a wide frame on the dark page, slow push-in
     ctx.save(); ctx.translate(x, y);
-    photo(ctx, 'blur', 0, 0, W, H, 1.03 + 0.06 * prog(f, T.whip, 80), 0, 0);
-    ctx.fillStyle = 'rgba(255,255,255,0.94)'; rr(ctx, 70, 300, 410, 74, 37); ctx.fill();
-    ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 32); ctx.textBaseline = 'middle'; ctx.fillText('Sat 12 Dec · Match day', 100, 338);
+    ctx.fillStyle = COL.dark; ctx.fillRect(0, 0, W, H);
+    glow(ctx, 540, 2050, 1100, 620, '75,255,44', 0.22);
+    ctx.save(); rr(ctx, 0, 600, W, 720, 0); ctx.clip();
+    photo(ctx, PRO.match, 0, 600, W, 720, 1.02 + 0.07 * prog(f, T.whip, 80), 0, 0);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.94)'; rr(ctx, 70, 470, 410, 74, 37); ctx.fill();
+    ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 32); ctx.textBaseline = 'middle'; ctx.fillText(DATE + ' · Match day', 100, 508);
     ctx.restore();
   }
   function drawGrid(ctx, f, g, skipCeleb) {
     const drift = -18 * prog(f, T.grid + 4, 80);
     for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
-      const key = GRID[r][c]; if (skipCeleb && key === 'celeb') continue;
+      const key = GRID[r][c]; if (skipCeleb && key === PRO.delivered) continue;
       const d = Math.hypot(r - 1, c - 1), u = SET15(prog(f, T.grid + 2 + d * 4, 26));
       const tx = GX + c * (TW + GAP), ty = GY + r * (TH + GAP) + drift;
       const fx = (c - 1) * 700, fy = (r - 1.5) * 900;
@@ -469,10 +477,10 @@
     if (f < T.collapse) return;
     // the celebration tile collapses too (drawn by drawMatch until here): redraw the whole grid incl. it
     ctx.fillStyle = COL.dark; ctx.fillRect(0, 0, W, H);
-    glow(ctx, 540, 2050, 1100, 640, '75,255,44', 0.30 + 0.06 * Math.exp(-Math.max(0, f - T.lock) / 10));
+    glow(ctx, 540, 2050 - 60 * prog(f, T.lock, 86), 1100, 640, '75,255,44', 0.30 + 0.06 * Math.exp(-Math.max(0, f - T.lock) / 10) + 0.03 * prog(f, T.lock + 10, 70));
     if (f < T.lock) drawGrid(ctx, f, 1, false);
     const wu = prog(f, T.mark, 18), lock = f >= T.lock;
-    const sc = lock ? 1 + 0.02 * Math.exp(-(f - T.lock) / 6) * Math.cos((f - T.lock) / 2.2) + 0.035 * prog(f, T.lock + 4, 86) : mix(1.25, 1.0, C.easeOutCubic(wu));
+    const sc = lock ? 1 + 0.02 * Math.exp(-(f - T.lock) / 6) * Math.cos((f - T.lock) / 2.2) + 0.05 * prog(f, T.lock + 4, 86) : mix(1.25, 1.0, C.easeOutCubic(wu));
     const blur = lock ? 0 : 20 * (1 - C.easeOutCubic(wu));
     const a = C.easeOutCubic(prog(f, T.mark, 10));
     if (a > 0) {
@@ -484,7 +492,16 @@
       ctx.save(); ctx.globalAlpha = C.clamp(cta * 2); const y = 1080 + (1 - cta) * 60;
       ctx.fillStyle = COL.green; rr(ctx, 540 - 270, y - 56, 540, 112, 56); ctx.fill();
       ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('Find a Photographer', 540, y + 3); ctx.restore();
+      ctx.fillText('Find a Photographer', 540, y + 3);
+      const sh = prog(f, T.url + 14, 22);                       // one sheen across the pill, then it rests
+      if (sh > 0 && sh < 1) {
+        ctx.save(); rr(ctx, 540 - 270, y - 56, 540, 112, 56); ctx.clip();
+        const gx0 = 540 - 270 - 160 + 700 * C.easeInOutCubic(sh);
+        const gr = ctx.createLinearGradient(gx0 - 80, 0, gx0 + 80, 0);
+        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gr; ctx.fillRect(gx0 - 80, y - 56, 160, 112); ctx.restore();
+      }
+      ctx.restore();
     }
     const url = C.easeOutCubic(prog(f, T.url, 16));
     if (url > 0) {
@@ -497,7 +514,7 @@
   function ground(ctx, f) {
     ctx.fillStyle = COL.ground; ctx.fillRect(0, 0, W, H);
     glow(ctx, 540, 2000, 1000, 560, '255,255,255', 0.6);
-    if (f > T.bar) glow(ctx, 540, 1150, 620, 700, '75,255,44', 0.10 * prog(f, T.results, 40) * (1 - prog(f, T.sheet, 30)));
+    if (f > T.bar) glow(ctx, 540, 1150 - 120 * prog(f, T.bar, 160), 620, 700, '75,255,44', 0.10 * prog(f, T.bar, 50) * (1 - prog(f, T.sheet, 30)));
   }
 
   Director.scene({
@@ -508,7 +525,7 @@
       buildReel();
       E.cache.reel = REEL.map(([t, k], i) => photoWord(t, k, 880, i < 5 ? 370 : 320));
       E.cache.reel.push(textSprite([[['WHATEVER', COL.ink]], [['YOU ', COL.ink], ['PLAY,', COL.greenText]]], 236, 'OT Wordmark', COL.ink, 30, 0.9));
-      E.cache.payLine = textSprite([[['PAY ONCE ', '#ffffff'], ['THEY ACCEPT.', COL.green]]], 96, 'OT Wordmark', '#fff', 20);
+      E.cache.payLine = textSprite([[['PAY ONCE ', '#ffffff'], ['THEY ACCEPT.', COL.green]]], 86, 'OT Wordmark', '#fff', 20);
       E.cache.wordmark = textSprite([[['OUTTAKES', '#ffffff']]], 250, 'OT Wordmark', '#fff', 30);
       const [g, gx] = canvasOf(256 / E.scale, 256 / E.scale);
       const gd = gx.getImageData(0, 0, g.width, g.height);
@@ -521,7 +538,7 @@
       if (f < T.match) {
         // the push into match day: the whole booking page goes up and the match shot comes up right behind it
         const pu = C.easeInOutCubic(prog(f, T.whip, T.match - T.whip));
-        const cam = 1 + 0.012 * prog(f, T.morph, 120) + 0.015 * prog(f, T.sheet, 150);   // slow creep, never a dead hold
+        const cam = 1 + 0.028 * prog(f, T.header, 170) + 0.024 * prog(f, T.morph, 104) + 0.03 * prog(f, T.sheet, 150) + 0.012 * prog(f, T.sheet + 150, 60);   // slow creep, never a dead hold
         ctx.save(); ctx.translate(0, -H * pu); ctx.translate(540, 960); ctx.scale(cam, cam); ctx.translate(-540, -960);
         ground(ctx, f);
         if (f < T.header + 30) drawReel(ctx, f);
@@ -529,10 +546,10 @@
         drawSuki(ctx, f);
         drawSheet(ctx, f);
         touch(ctx, f, [T.tapCard - 18, T.tapCard - 3, 1000, 1700, 660, 1040], T.tapCard);
-        touch(ctx, f, [T.tapPkg - 18, T.tapPkg - 3, 980, 1800, 560, 1600], T.tapPkg);
-        touch(ctx, f, [T.tapDay - 16, T.tapDay - 2, 1000, 1800, 807, 1130], T.tapDay);
-        touch(ctx, f, [T.tapBook - 14, T.tapBook - 2, 820, 1300, 560, 1760], T.tapBook);
-        touch(ctx, f, [T.tapPay - 12, T.tapPay - 2, 900, 1840, 600, 1760], T.tapPay);
+        touch(ctx, f, [T.tapPkg - 18, T.tapPkg - 3, 960, 1800, 560, 1434], T.tapPkg);
+        touch(ctx, f, [T.tapDay - 16, T.tapDay - 2, 980, 1700, 745, 916], T.tapDay);
+        touch(ctx, f, [T.tapBook - 14, T.tapBook - 2, 800, 1100, 540, 1384], T.tapBook);
+        touch(ctx, f, [T.tapPay - 12, T.tapPay - 2, 880, 1700, 600, 1384], T.tapPay);
         ctx.restore();
         if (pu > 0) blurShot(ctx, f, 0, H * (1 - pu));
       }

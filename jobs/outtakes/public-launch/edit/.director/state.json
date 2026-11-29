@@ -5,12 +5,12 @@
  "created": "2026-11-29T03:35:45+00:00",
  "gates": {
   "brief": {
-   "at": "2026-11-29T05:17:21+00:00",
-   "note": "user picked direction A after reading the brief; sports list changed in the same reply",
+   "at": "2026-11-29T06:04:44+00:00",
+   "note": "updated with the user's replies: photographers incl. AJ shotzs, AJ as the case, SFX only (Epidemic Sound), VO later",
    "status": "approved",
    "by": "root",
    "file": "edit/brief.md",
-   "sha256": "6d11f0f9c6c646b9bef8e35c8275d3030d852c9d953f83ae9030d574717c72d6",
+   "sha256": "f32a169d3557b13336487ad2124ce83005c334bc8d17e8ab0e575aed408ac1a0",
    "history": [
     {
      "at": "2026-11-29T05:17:21+00:00",
@@ -19,6 +19,14 @@
      "by": "root",
      "file": "edit/brief.md",
      "sha256": "6d11f0f9c6c646b9bef8e35c8275d3030d852c9d953f83ae9030d574717c72d6"
+    },
+    {
+     "at": "2026-11-29T06:04:44+00:00",
+     "note": "updated with the user's replies: photographers incl. AJ shotzs, AJ as the case, SFX only (Epidemic Sound), VO later",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/brief.md",
+     "sha256": "f32a169d3557b13336487ad2124ce83005c334bc8d17e8ab0e575aed408ac1a0"
     }
    ]
   },
@@ -41,24 +49,76 @@
    ]
   },
   "script": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T06:04:35+00:00",
+   "note": "no voiceover in this cut (user: VO later if needed); on-screen copy is in the storyboard",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-11-29T06:04:35+00:00",
+     "note": "no voiceover in this cut (user: VO later if needed); on-screen copy is in the storyboard",
+     "status": "skipped"
+    }
+   ]
   },
   "design": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T06:04:35+00:00",
+   "note": "fast track agreed by the user: the look was shown with each direction (concept page with real frames)",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-11-29T06:04:35+00:00",
+     "note": "fast track agreed by the user: the look was shown with each direction (concept page with real frames)",
+     "status": "skipped"
+    }
+   ]
   },
   "storyboard": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T06:04:28+00:00",
+   "note": "user: 'give me a final and preview asap' with the case switched to AJ shotzs",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/storyboard_v1/storyboard.json",
+   "sha256": "941ca4a0f9393844fae3dcd45d8dd6abba93bfd8e94b2329bb8a039cdd4ba842",
+   "history": [
+    {
+     "at": "2026-11-29T06:04:28+00:00",
+     "note": "user: 'give me a final and preview asap' with the case switched to AJ shotzs",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/storyboard_v1/storyboard.json",
+     "sha256": "941ca4a0f9393844fae3dcd45d8dd6abba93bfd8e94b2329bb8a039cdd4ba842"
+    }
+   ]
   },
   "animatic": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T06:04:28+00:00",
+   "note": "approved with the storyboard (fast track), same reply",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/storyboard_v1/animatic.mp4",
+   "sha256": "73d5cb5a5489750045d70af9cb1f49debaf1ae3b715e5bb1404dc786f7b94ef5",
+   "history": [
+    {
+     "at": "2026-11-29T06:04:28+00:00",
+     "note": "approved with the storyboard (fast track), same reply",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/storyboard_v1/animatic.mp4",
+     "sha256": "73d5cb5a5489750045d70af9cb1f49debaf1ae3b715e5bb1404dc786f7b94ef5"
+    }
+   ]
   },
   "rough": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T06:04:36+00:00",
+   "note": "fast track: the animatic was the real motion; the next render is the preview",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-11-29T06:04:36+00:00",
+     "note": "fast track: the animatic was the real motion; the next render is the preview",
+     "status": "skipped"
+    }
+   ]
   },
   "preview": {
    "status": "pending",
@@ -71,7 +131,7 @@
  },
  "todo": [],
  "next": null,
- "updated": "2026-11-29T05:17:31+00:00",
+ "updated": "2026-11-29T06:04:44+00:00",
  "feedback": [
   {
    "id": "F01",
@@ -84,6 +144,19 @@
    ],
    "one_off": null,
    "done_at": "2026-11-29T05:17:31+00:00"
+  },
+  {
+   "id": "F02",
+   "at": "2026-11-29T06:04:07+00:00",
+   "said": "we follow aj shots for the case give me a final and preview asap no music needed just sound effects and a voicover to add later on if needed",
+   "on": "storyboard",
+   "status": "done",
+   "lessons": [
+    "L0015",
+    "L0013"
+   ],
+   "one_off": null,
+   "done_at": "2026-11-29T06:04:18+00:00"
   }
  ]
 }
