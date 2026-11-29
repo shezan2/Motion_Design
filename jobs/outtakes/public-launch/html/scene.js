@@ -46,7 +46,7 @@
     [445, [['CLEAR PRICES ', 0], ['UPFRONT.', 1]], 'light'],
     [545, [["SEE WHO'S ", 0], ['FREE.', 1]], 'dim'],
     [618, [['PAY ONCE ', 0], ['THEY ACCEPT.', 1]], 'dim'],
-    [686, [['SECURE ', 1], ['PAYMENTS.', 0]], 'dim'],
+    [686, [['SECURE ', 1], ['PAYMENTS.', 0]], 'dim', T.whip],     // leaves with the booking page: match day runs clean ("Then just play.")
     [808, [['PHOTOS ', 0], ['DELIVERED.', 1]], 'dark'],
     [895, [['GET ', 0], ['FEATURED.', 1]], 'dark'],
   ];
@@ -629,7 +629,7 @@
     const draw = (k, dy, vy, a, sc) => { const spr = E.cache.band[k]; smear(ctx, spr, 525, BAND_Y + dy, sc, 0, vy, a); };
     const breathe = (k) => 1 + 0.025 * prog(f, BAND[k][0], 120);            // each line keeps growing a little while it holds
     for (let k = 0; k < BAND.length; k++) {
-      const t0 = BAND[k][0], next = k + 1 < BAND.length ? BAND[k + 1][0] : BAND_OUT;
+      const t0 = BAND[k][0], next = BAND[k][3] !== undefined ? BAND[k][3] : (k + 1 < BAND.length ? BAND[k + 1][0] : BAND_OUT);
       if (f < t0 || f > next + roll) continue;
       // one reel motion: the outgoing and the incoming line ride the same curve, always exactly one slot apart,
       // so they never overlap; the speed peaks at the seam (mid-move), like the opening reel

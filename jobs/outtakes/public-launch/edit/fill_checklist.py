@@ -20,7 +20,7 @@ V = {
  "L0005": "PASS — storyboard names the carrier (search bar -> chips -> card -> profile -> sheet -> delivered photo) and every seam; the selling-point slot carries the copy across scenes 3-7",
  "L0006": "PASS — borrowed from the site: the photographer card's photo carousel with dots, the search, and the booking flow (Request sent -> accepted -> Pay)",
  "L0007": "PASS — composed for 9:16; delivered photo keeps ball and player in frame; no subject cut at an edge on the 1 f/s sheet",
- "L0008": "PASS — WHATEVER YOU PLAY, 1.5 s (needs 1.5); the 8 selling points hold 3.3 / 4.8 / 3.3 / 2.4 / 2.3 / 4.1 / 2.9 / 1.8 s (each needs 1.2-1.8 s); end card 2.5 s" + (" (3.9 s in the VO cut)" if VO else ""),
+ "L0008": "PASS — WHATEVER YOU PLAY, 1.5 s (needs 1.5); the 8 selling points hold 3.3 / 4.8 / 3.3 / 2.4 / 2.3 / 1.8 / 2.9 / 1.8 s (each needs 1.2-1.8 s); the slot is empty over the push into match day; end card 2.5 s" + (" (3.9 s in the VO cut)" if VO else ""),
  "L0009": "PASS — end card: OUTTAKES + one CTA (Find a Photographer) + outtakes.sg",
  "L0010": "PASS — no live dot or badge anywhere",
  "L0011": ("PASS — the user's own take; 9 phrases level-matched (spread 8.3 dB -> 0 dB); no bed under speech (room tone removed, SFX ducked 12 dB with 60 ms look-ahead, voice +13.5 to +80 dB above them)"
@@ -31,7 +31,7 @@ V = {
  "L0015": "PASS — SFX only, no music; SFX stem delivered next to the film",
  "L0016": ("PASS — 8 bold lines, each on the beat that proves it: EVERY SPORT. ONE PLACE. (sport chips filter down to Football), REAL PORTFOLIOS. (the real photographer cards), "
            "CLEAR PRICES UPFRONT. (Football from S$65), SEE WHO'S FREE. (the free days light up), PAY ONCE THEY ACCEPT. (Request sent -> AJ shotzs accepted), "
-           "SECURE PAYMENTS. (Pay + Secure payment), PHOTOS DELIVERED. (the delivered photo lands), GET FEATURED. (the Photos of the week grid)"),
+           "SECURE PAYMENTS. (Pay + Secure payment; it leaves with the booking page), PHOTOS DELIVERED. (the delivered photo lands), GET FEATURED. (the Photos of the week grid)"),
 }
 WF = {1: "PASS — brand (Outtakes), English and style come from this request (brief.md)",
       2: "PASS — contact sheets of both references (edit/ref/*/shots.jpg) and of every own render",
