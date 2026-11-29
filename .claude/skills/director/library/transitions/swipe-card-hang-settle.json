@@ -1,0 +1,125 @@
+{
+ "id": "swipe-card-hang-settle",
+ "name": "Swipe mit angehaengter Karte, die nachfedert",
+ "family": "swipe",
+ "summary": "Das Terminal schiebt per Swipe links raus, die naechste Karte haengt rechts daran und kommt mit; in der Bildmitte schwingt sie einmal nach und setzt sich.",
+ "use_when": "Wechsel von einer UI-Flaeche zum Ergebnis (Output, Vorschau), wenn das Neue als Objekt landen soll.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.7667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "terminal",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "SWIPE"
+   },
+   "props": {
+    "x": [
+     0,
+     -1620.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "SWIPE"
+   },
+   "props": {
+    "x": [
+     1620.0,
+     0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "card",
+   "start_s": 0.2667,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "wobble",
+    "params": [
+     1,
+     25.073,
+     0.342
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -19.1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.4,
+ "handoff": "Karte = Terminal-Versatz + 1,5 Bildbreiten, also exakt dieselbe Geschwindigkeit; das Nachfedern setzt bei 16/60 s ein, wenn der SWIPE schon bremst.",
+ "overshoot": {
+  "pct": 1.77,
+  "applies_to": "object",
+  "note": "Feder als Versatz -34 px (1920) mit tau 7, Periode 16 (60stel); Kamera bleibt glatt"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 27.0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1333,
+   "anchor": "start",
+   "gain_db": -17
+  },
+  {
+   "kind": "impact",
+   "offset_s": 0.3,
+   "anchor": "start",
+   "gain_db": -22
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "SW2=298 (Hook-g); termX = -1.5W*run(q,298,24,SWIPE); cardX = 1.5W + termX + wobble(q-314, -34, 7, 16); wobble -> omega 25.07 rad/s, zeta 0.342; SFX whoosh_swipe hook 306 (Ton-Spitze), thud 'Karte setzt sich' hook 316"
+ },
+ "rules": [
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie.",
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht.",
+  "Kraeftigen Blur nur bei Zoom-Uebergaengen; bei Swipes traegt die Verschiebung, Blur halbieren, sonst wird es matschig."
+ ],
+ "pitfalls": [
+  "Ersetzt in Runde 13 den Morph Terminal -> Karte (siehe terminal-recede-chip-grows-card).",
+  "Terminal ist durch die Kamera breiter als das Bild, deshalb 1,5 statt 1,0 Bildbreiten Weg."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "termX / cardX / SW2",
+   "lines": "347-352, 410-418"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

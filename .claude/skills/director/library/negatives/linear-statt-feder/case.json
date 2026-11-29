@@ -1,0 +1,24 @@
+{
+ "id": "linear-statt-feder",
+ "date": "2026-08-09",
+ "project": "own project",
+ "category": "curve",
+ "quote": "",
+ "symptom": "Reveals, Zooms und Seitenwechsel wirken mechanisch, wie ein Computer.",
+ "diagnosis": "interpolate() mit linearem oder einfachem Ease ohne Clamp; keine Federphysik. Überdämpfte Federn (damping 200, stiffness 90-120, mass 0,5-0,8) starten zügig und setzen sich ohne Snap.",
+ "measurable": [
+  {
+   "metric": "easing_type für Reveal/Zoom/Seitenwechsel",
+   "bad": "linear oder unclamped interpolate",
+   "good": "spring (überdämpft) oder Bezier mit weichen Enden"
+  },
+  {
+   "metric": "extrapolate_clamp",
+   "bad": "fehlt",
+   "good": "gesetzt"
+  }
+ ],
+ "fix": "spring() mit überdämpfter Konfiguration + durationInFrames für Reveals, Zooms, Seitenwechsel, Dropdowns; jedes interpolate geklemmt.",
+ "rule": "UI- und Grafikbewegungen nie linear. Ausnahme: bewusst lineare langsame Kamera-Pulls (siehe zoom-out-mit-ease-parkt).",
+ "shareable": true
+}

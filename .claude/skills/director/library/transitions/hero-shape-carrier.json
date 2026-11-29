@@ -1,0 +1,140 @@
+{
+ "id": "hero-shape-carrier",
+ "name": "Ein Hero-Shape traegt den ganzen Film",
+ "family": "carrier",
+ "summary": "Eine einzige abgerundete Form sitzt immer am Blickpunkt (540,900) und morpht per Keyframes zwischen Punkt, Suchfeld, Karte, Balken, Toggle und wieder Punkt; Inhalte erscheinen in/um sie herum.",
+ "use_when": "Apple-Style-Showreel, bei dem das Auge nie suchen soll.",
+ "styles": [
+  "keynote-ui",
+  "apple-minimal"
+ ],
+ "duration_s": 0.45,
+ "phases": [
+  {
+   "role": "carrier",
+   "target": "hero-shape",
+   "start_s": 0,
+   "dur_s": 0.45,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0625,
+      0.0012
+     ],
+     [
+      0.125,
+      0.0028
+     ],
+     [
+      0.1875,
+      0.0066
+     ],
+     [
+      0.25,
+      0.0156
+     ],
+     [
+      0.3125,
+      0.0372
+     ],
+     [
+      0.375,
+      0.0884
+     ],
+     [
+      0.4375,
+      0.2102
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5625,
+      0.7898
+     ],
+     [
+      0.625,
+      0.9116
+     ],
+     [
+      0.6875,
+      0.9628
+     ],
+     [
+      0.75,
+      0.9844
+     ],
+     [
+      0.8125,
+      0.9934
+     ],
+     [
+      0.875,
+      0.9972
+     ],
+     [
+      0.9375,
+      0.9988
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "width": [
+     40,
+     780
+    ],
+    "height": [
+     40,
+     128
+    ],
+    "radius": [
+     20,
+     64
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Beispiel Punkt -> Suchfeld (1.00-1.45 s, 'expo'); Farbe INK -> WHITE laeuft auf derselben Kurve (geclamped).",
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "HK-Keys (t,w,h,r,Farbe,Ease): 0.42 40x40 back(2.2); 1.45 780x128 r64 expo; 4.05 820x300 r56 spring; 6.00 40x40 expo; 6.55 760x150 r75 expo; 10.45 300x164 spring; 11.90 GREEN expo; 12.75 40x40 expo; 16.55 560x780 r54 spring; 22.20 720x6 r3 expo; 26.40 40x40 expo. EASE: back=eob(x,2.2), expo=eioe (2^(20x-10), k=20), spring=1-exp(-6*1.25x)cos(9*1.25x), None=eioc; press(t)=1-.04 sin(pi*prog(at,at+.16))"
+ },
+ "rules": [
+  "Fokuspunkt fest (540,900), Label-Zeile y=600, Unterzeile y=1230"
+ ],
+ "pitfalls": [
+  "eioe k=20: Spitzentempo = 6,9x Durchschnitt; 17-Punkt-pchip unterschaetzt die Spitze - fuer exakte Werte eioe() aus dem Code nehmen"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:apple.py",
+   "symbol": "HK / EASE / hero / draw_hero",
+   "lines": "66-114"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel/apple (Apple-Style-Showreel 30 s)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

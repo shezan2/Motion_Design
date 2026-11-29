@@ -1,0 +1,154 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "frame-scale-in-2-6x",
+ "name": "Rahmen-Grafik faellt aus 2,6x auf das Bild zusammen",
+ "family": "land",
+ "summary": "Eine Ziegelmauer-Rahmengrafik startet 2,62x gross und schrumpft in ~20 Frames auf 1,0 (fast konstante Abnahme am Anfang, langer Auslauf), mit Motion-Blur-Shutter 0,5 f / 14 Samples.",
+ "use_when": "Rahmen/Loch-Grafik, die sich um ein Keyword baut ('behind a wall').",
+ "duration_s": 0.85,
+ "phases": [
+  {
+   "role": "in",
+   "target": "frame",
+   "start_s": 0,
+   "dur_s": 0.85,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0196,
+      0.0741
+     ],
+     [
+      0.0686,
+      0.216
+     ],
+     [
+      0.1176,
+      0.3617
+     ],
+     [
+      0.1667,
+      0.4815
+     ],
+     [
+      0.2157,
+      0.5895
+     ],
+     [
+      0.2647,
+      0.6778
+     ],
+     [
+      0.3137,
+      0.75
+     ],
+     [
+      0.3627,
+      0.8006
+     ],
+     [
+      0.4118,
+      0.8483
+     ],
+     [
+      0.4608,
+      0.8841
+     ],
+     [
+      0.5098,
+      0.9131
+     ],
+     [
+      0.5588,
+      0.9352
+     ],
+     [
+      0.6078,
+      0.9525
+     ],
+     [
+      0.6569,
+      0.9655
+     ],
+     [
+      0.7059,
+      0.9756
+     ],
+     [
+      0.7549,
+      0.983
+     ],
+     [
+      0.8039,
+      0.9888
+     ],
+     [
+      0.8529,
+      0.9935
+     ],
+     [
+      0.902,
+      0.997
+     ],
+     [
+      0.951,
+      0.9998
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     2.62,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Scale pro Frame um (541,961)",
+  "raw": "WALL_S f153.6:2.62, f154:2.5, f155:2.27, f156:2.034, f157:1.84, f158:1.665, f159:1.522, f160:1.405, f161:1.323, f162:1.2458, f163:1.1877, f164:1.1408, f165:1.1049, f166:1.077, f167:1.0559, f168:1.0395, f169:1.0275, f170:1.0182, f171:1.0105, f172:1.0048, f173:1.0003, f174:1; Shutter .5 f, 14 Samples. Report: 3D-Ziegel fliegen f155-170 (16 f) von den Raendern."
+ },
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "WALL_S / WALL_T0 / draw_wall",
+   "lines": "115-186"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "director-showcase-synth-sfx",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "und was mir gar nicht gefällt sind die sfx passt finde ich null",
+  "symptom": "Pop auf jedem Wort, Ticks, Power-On, Impacts klingen billig.",
+  "diagnosis": "Selbst synthetisierte SFX (sfx_gen/synth: crane, impact, pop, power, tick, zoom).",
+  "measurable": [
+    {
+      "metric": "sfx_source",
+      "bad": "synthetisiert (edit/sfx/synth)",
+      "good": "echte Library-/ElevenLabs-Sounds, vorher als Auswahl vorgespielt"
+    }
+  ],
+  "fix": "Sound-Palette aus echten Packs (50 SFX pack, ES, ask ai), Varianten als Vergleichsclips; Synth-SFX nicht mehr verwendet.",
+  "rule": "Sound-Design nicht mit synthetischen SFX bestuecken; wenige echte, zum Look passende Sounds aus einer Library/ElevenLabs, vorher als Auswahl vorspielen (L0052).",
+  "related_transitions": [],
+  "shareable": true,
+  "memory": "(interne Notiz)"
+}

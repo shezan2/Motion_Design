@@ -1,0 +1,22 @@
+{
+ "id": "director-showvideo-2-text-ohne-blur",
+ "date": "2026-11-15",
+ "category": "smoothness",
+ "quote": "bei der transition muss aber motion blur auch auf den Text \"then renderd into Motion\"",
+ "symptom": "Im Swipe ist das Bild verwischt, die 2D-Schrift steht scharf darueber.",
+ "diagnosis": "Unterbild-Blur lief nur fuer die 3D-Szene; die Schrift wurde einmal pro Frame gezeichnet.",
+ "measurable": [
+  {
+   "metric": "schrift_unterbilder_im_swipe",
+   "bad": "1",
+   "good": "wie das Bild (Swipe: 24 Unterbilder bzw. 12 Kopien)"
+  }
+ ],
+ "fix": "Schrift zu denselben Unterbild-Zeiten zeichnen und mitteln (smearLayer, 12 Kopien).",
+ "rule": "Bewegungsunschaerfe gilt fuer alles im Bild, auch fuer 2D-Schrift (L0090).",
+ "related_transitions": [
+  "director-showvideo-2-swipe-exp-brake-arrival"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

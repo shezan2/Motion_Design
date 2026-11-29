@@ -1,0 +1,141 @@
+{
+  "id": "what-if-swipe-rechts-3d-zu-text",
+  "name": "Swipe nach rechts: 3D-Kamera reißt weg, Textszene schiebt sich von rechts rein",
+  "family": "swipe",
+  "summary": "Die Kamera beschleunigt 0,22 s kubisch nach rechts (seitlich + 5,6° Gier), Schnitt 2 Bilder vor dem Sonnenfleck, die neue Szene startet 506 px rechts (1080-Breite) und läuft mit zwei Exponentialtermen ein (Halbwertszeit 0,05 s / 0,2 s), horizontaler Blur aus der Geschwindigkeit.",
+  "use_when": "Wechsel von einer realen 3D-Einstellung in eine flache Typo-Szene in Leserichtung.",
+  "duration_s": 1.22,
+  "phases": [
+    {
+      "role": "out",
+      "target": "camera",
+      "start_s": 0,
+      "dur_s": 0.22,
+      "curve": {
+        "type": "named",
+        "name": "easeInCubic"
+      },
+      "props": {
+        "x": [
+          0,
+          516.8
+        ],
+        "yaw": [
+          0,
+          5.56
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "scene",
+      "start_s": 0.22,
+      "dur_s": 1.0,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0,
+            0.0
+          ],
+          [
+            0.03,
+            0.2345
+          ],
+          [
+            0.07,
+            0.4413
+          ],
+          [
+            0.12,
+            0.5993
+          ],
+          [
+            0.2,
+            0.7374
+          ],
+          [
+            0.3,
+            0.8269
+          ],
+          [
+            0.45,
+            0.8987
+          ],
+          [
+            0.6,
+            0.939
+          ],
+          [
+            0.8,
+            0.9687
+          ],
+          [
+            1.0,
+            0.9839
+          ]
+        ]
+      },
+      "props": {
+        "x": [
+          506.2,
+          0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "handoff": "Schnitt bei voller Geschwindigkeit: Ausgang endet steil (ease-in), Eingang startet mit 8421 px/s (bei 1920) und fällt exponentiell.",
+  "motion_blur": {
+    "type": "directional",
+    "max_px": 78.8,
+    "follows_velocity": true
+  },
+  "sfx": [
+    {
+      "kind": "whoosh",
+      "offset_s": 0.26,
+      "anchor": "peak-velocity",
+      "gain_db": -14
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (mac.js pageCam + whip_B.py), Ausgang wegen CUT 102 nach 0,22 von 0,28 s abgeschnitten (pw = 0,485)",
+    "raw": "Ausgang: pw = P(t, cut-0.28, 0.28), cut 3.46; fx += 1400*PU*pw^3, yaw += 0.2*pw^3, PU = 1964/900*0.62; Schnitt CUT = 102/30 = 3.40 (Nutzer 26.11.: 2 Bilder früher wegen Sonnenfleck b_0103/0104). Eingang: off = 900*(0.55*exp(-u/0.07) + 0.45*exp(-u/0.3)); Blur uniform_filter1d L = int(vx*0.5/30); links Randspalte. SFX-Peak 3,44 (Auswahl offen, F88)"
+  },
+  "rules": [
+    "Vor dem Swipe die letzten 4 Bilder auf Lichtflecken am Rand prüfen, Schnitt lieber 1–3 Bilder früher (L0226).",
+    "Der erste Text der neuen Szene kommt aus Swipe-Richtung (L0223).",
+    "Nur das ändern, was Nutzer nennt (L0224)."
+  ],
+  "pitfalls": [
+    "Linker Rand der neuen Szene wird mit der Randspalte gefüllt – funktioniert nur auf ruhigem Hintergrund (Pastell).",
+    "Swipe-Sound ist noch nicht entschieden (F88: „passt nicht so gut“)."
+  ],
+  "verdict": "approved",
+  "negative_ids": [
+    "what-if-sonnenfleck-am-swipe-rand",
+    "what-if-nur-x-aendern"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/swipe_entry.py",
+      "symbol": "off / vx / uniform_filter1d"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer 26.11.: v30 „ja das passt“ (Swipe CUT 102)"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

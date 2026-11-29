@@ -1,0 +1,22 @@
+{
+ "id": "director-showvideo-2-harte-bodenkante",
+ "date": "2026-11-16",
+ "category": "transition",
+ "quote": "die stelle bei written out sieht sehr komisch aus da wenn dein 2 hälfte unten in einer anderen farbe kommt der cut oder übergang sehr hart wirkt weil nichts nachfedert",
+ "symptom": "Die untere Bildhaelfte in neuer Farbe schiebt sich als harte Kante mit der Kamerafahrt herein.",
+ "diagnosis": "Die Flaeche hatte keine eigene Bewegung, nur die Kamera brachte sie ins Bild.",
+ "measurable": [
+  {
+   "metric": "eigene_federkurve_der_flaeche",
+   "bad": "keine",
+   "good": "Feder z 0,45, omega 8 (ca. 20 % Ueberschwinger, berechnet)"
+  }
+ ],
+ "fix": "Boden federt als Objekt von unten (Start 10,6 s, von -1,6).",
+ "rule": "Neue Flaeche/Farbe kommt als Objekt mit Feder herein, nie als harte Kante (L0097).",
+ "related_transitions": [
+  "director-showvideo-2-floor-spring-up"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

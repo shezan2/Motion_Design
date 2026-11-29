@@ -1,0 +1,31 @@
+{
+ "id": "motion-showvideo-harter-schnitt-auf-weiss",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "transition",
+ "quote": "das dock sieht gut aus aber die transititon zum handy danach finde ich nicht gut",
+ "symptom": "v28: vom Dock wurde hart auf das weisse Handy-Bild geschnitten.",
+ "diagnosis": "Kein Traeger zwischen Dock und Follow-Szene; neuer Hintergrund sofort sichtbar.",
+ "measurable": [
+  {
+   "metric": "Weissblitz/harter Bildwechsel am Szenenwechsel (Luminanzsprung pro Frame)",
+   "bad": "Sprung auf Weiss in 1 f",
+   "good": "Ringe decken das Bild, dann erst Weiss"
+  }
+ ],
+ "fix": "Kamera faehrt ease-in (kubisch, 10,5 f, x2,8) in das geklickte Claude-Icon, die Ringe brechen aus dem Icon auf (90 -> 5700 px) und ziehen sich ums Handy zusammen.",
+ "rule": "Uebergang aus einer App/einem Icon: Kamera faehrt ease-in in das geklickte Element, die neue Welt bricht daraus auf; Hintergrund der neuen Szene erst zeigen, wenn er gedeckt ist.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S9DockB (Stand v28, harter Schnitt) | Stand v28"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "iconDiveZoom / ringsOpenD"
+ },
+ "related_transitions": [
+  "motion-showvideo-icon-dive-rings"
+ ],
+ "memory": "director L0137",
+ "shareable": true
+}

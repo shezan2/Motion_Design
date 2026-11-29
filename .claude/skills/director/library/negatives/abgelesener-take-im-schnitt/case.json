@@ -1,0 +1,24 @@
+{
+ "id": "abgelesener-take-im-schnitt",
+ "date": "2026-09-02",
+ "project": "own project",
+ "category": "gaze",
+ "quote": "",
+ "symptom": "Sprecher schaut über Sekunden am Objektiv vorbei, Augen wandern zeilenweise.",
+ "diagnosis": "Takes wurden nach Transkript/Hüllkurve gewählt; die Blickrichtung steht dort nicht. Im Schreibtisch-Setup ist meist der erste Anlauf jedes Beats abgelesen (7/7, 9/9), teils auch auf dem Sofa (8/8). Einmal war der Opener 5 s komplett off-camera.",
+ "measurable": [
+  {
+   "metric": "off_camera_continuous_s mit Lesemuster",
+   "bad": ">2",
+   "good": "0"
+  },
+  {
+   "metric": "gaze_check_before_spine",
+   "bad": "nein",
+   "good": "Kontaktbogen Gesichtsausschnitt alle ~0,35 s, ein Blatt pro Segment"
+  }
+ ],
+ "fix": "Vor dem Spine-Bau Gesichtsausschnitt-Kontaktbogen pro Segment; abgelesene Takes ersetzen, Ersatz-Takes ebenso prüfen.",
+ "rule": "Blickrichtung ist ein eigener Prüfschritt vor dem Schnitt; abgelesene Takes raus.",
+ "shareable": true
+}

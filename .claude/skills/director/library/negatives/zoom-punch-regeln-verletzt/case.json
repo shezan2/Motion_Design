@@ -1,0 +1,34 @@
+{
+ "id": "zoom-punch-regeln-verletzt",
+ "date": "2026-09-30",
+ "project": "own project",
+ "category": "zoom",
+ "quote": "",
+ "symptom": "Zu wenige Zooms; als Punches umgesetzt entstehen Zucken, Doppelschnitte und Sprünge mitten im Wort.",
+ "diagnosis": "Kamerafahrt-Modell (rein 0,3 s, halten, 2,6 s raus) belegt ~4 s pro Zoom -> zu selten. Im Punch-Modell traten drei Fehler auf: Rücksprung 0,09 s neben einer Bildnaht (4,840 gegen 4,933 = Doppelschnitt), Haltedauern <0,30 s (Zucken), Sprung nicht auf Wortanfang; bei Folge-Punches Rücksprung auf 1,00 statt Treppe (Flackern).",
+ "measurable": [
+  {
+   "metric": "punch_hold_s",
+   "bad": "<0,30",
+   "good": ">=0,30"
+  },
+  {
+   "metric": "zoom_reset_offset_to_seam_s",
+   "bad": "0 < x < 0,15 (Doppelschnitt)",
+   "good": "0 (genau auf der Naht) oder >0,15"
+  },
+  {
+   "metric": "punch_onset_vs_word_start_ms",
+   "bad": ">70",
+   "good": "<=70"
+  },
+  {
+   "metric": "consecutive_punch_gap_s",
+   "bad": "<0,30 oder Reset auf 1,00 zwischen gestaffelten Punches",
+   "good": "Treppe 1,05 -> 1,08 -> 1,11"
+  }
+ ],
+ "fix": "Punch-Liste (t, Spitze, Haltedauer), Einfahrt 0,22 s, Rücksprung = harter Schnitt auf 1,00; überlappende Punches fahren von der aktuellen Spitze weiter; Prüfer misst die Regeln am Render per Frame-Differenz.",
+ "rule": "Zoom als Schnitt: oft reinspringen, nie rausfahren; jeder Sprung auf einem Wortanfang, Haltedauer >=0,30 s, Rücksprung exakt auf einer Naht oder deutlich daneben.",
+ "shareable": true
+}

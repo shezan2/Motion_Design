@@ -1,0 +1,71 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [],
+ "rules": [
+  "Neue Flaeche federt als Objekt herein (L0097)."
+ ],
+ "pitfalls": [
+  "Harte Kante ohne Nachfedern (F41)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-harte-bodenkante"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-floor-spring-up",
+ "name": "Boden federt als Objekt herein",
+ "family": "land",
+ "summary": "Eine neue Flaeche (Boden in anderer Farbe) kommt mit eigener Feder (z 0,45, omega 8) von unten statt als harte Kante, die nur die Kamera ins Bild schiebt.",
+ "use_when": "Eine zweite Bildhaelfte/Flaeche in neuer Farbe erscheint.",
+ "duration_s": 0.9,
+ "phases": [
+  {
+   "role": "in",
+   "target": "floor",
+   "start_s": 0,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "spring",
+    "params": [
+     8,
+     0.45
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 20.5,
+  "applies_to": "object",
+  "note": "aus Feder z 0,45 berechnet: e^(-z*pi/sqrt(1-z^2))"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Konstanten scene3.js; 2D-Variante floorY in scene13 (z 0,5, omega 9)",
+  "raw": "z 0.45 om 8 start 10.6 from -1.6 | floor.from=-1.6; floor.start_s=10.6"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/scenes/scene3.js",
+   "symbol": "Boden-Feder"
+  },
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/fx/reveals_2d.js",
+   "symbol": "floorY"
+  }
+ ]
+}

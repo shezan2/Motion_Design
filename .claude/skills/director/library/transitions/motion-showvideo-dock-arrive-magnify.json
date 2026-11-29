@@ -1,0 +1,324 @@
+{
+ "id": "motion-showvideo-dock-arrive-magnify",
+ "name": "macOS-Dock kommt mit Tempo von rechts, bremst, Vergroesserung folgt dem Zeiger",
+ "family": "push",
+ "summary": "Nach dem Swipe faehrt das echte macOS-Dock (Rauchglas, echte Icons) mit ~240 px/f von rechts ein und bremst nach dem gemessenen bd11-Track in 22 f (Messages-x 1293 -> 218), danach weich weiter (-14 px, tau 7 f, plus 0,25 px/f Kriechen). Der Zeiger gleitet nach Track ueber Messages -> Maps -> Mail -> After Effects; die Icon-Breiten folgen einem Gauss um den Zeiger (188 -> 256 px, sigma 410), der dunkle Tooltip wandert mit.",
+ "use_when": "Dock-/Toolbar-Szenen, in denen ein Programm gezeigt, entfernt oder gestartet wird.",
+ "styles": [
+  "macos-real-ui",
+  "ref-seamless-11"
+ ],
+ "duration_s": 1.7333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "dock",
+   "start_s": 0.0,
+   "dur_s": 0.7333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0455,
+      0.2237
+     ],
+     [
+      0.0909,
+      0.3488
+     ],
+     [
+      0.1364,
+      0.4521
+     ],
+     [
+      0.1818,
+      0.5284
+     ],
+     [
+      0.2273,
+      0.5953
+     ],
+     [
+      0.2727,
+      0.653
+     ],
+     [
+      0.3182,
+      0.7023
+     ],
+     [
+      0.3636,
+      0.746
+     ],
+     [
+      0.4091,
+      0.7833
+     ],
+     [
+      0.4545,
+      0.8167
+     ],
+     [
+      0.5,
+      0.8474
+     ],
+     [
+      0.5455,
+      0.8726
+     ],
+     [
+      0.5909,
+      0.8958
+     ],
+     [
+      0.6364,
+      0.9153
+     ],
+     [
+      0.6818,
+      0.934
+     ],
+     [
+      0.7273,
+      0.9488
+     ],
+     [
+      0.7727,
+      0.9619
+     ],
+     [
+      0.8182,
+      0.973
+     ],
+     [
+      0.8636,
+      0.9823
+     ],
+     [
+      0.9091,
+      0.9898
+     ],
+     [
+      0.9545,
+      0.9953
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     727.31,
+     122.62
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "dock",
+   "start_s": 0.7333,
+   "dur_s": 1.0,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0333,
+      0.0992
+     ],
+     [
+      0.0667,
+      0.1868
+     ],
+     [
+      0.1,
+      0.2642
+     ],
+     [
+      0.1333,
+      0.3329
+     ],
+     [
+      0.1667,
+      0.3941
+     ],
+     [
+      0.2,
+      0.4486
+     ],
+     [
+      0.2333,
+      0.4975
+     ],
+     [
+      0.2667,
+      0.5414
+     ],
+     [
+      0.3,
+      0.581
+     ],
+     [
+      0.3333,
+      0.6169
+     ],
+     [
+      0.3667,
+      0.6496
+     ],
+     [
+      0.4,
+      0.6795
+     ],
+     [
+      0.4333,
+      0.707
+     ],
+     [
+      0.4667,
+      0.7324
+     ],
+     [
+      0.5,
+      0.756
+     ],
+     [
+      0.5333,
+      0.778
+     ],
+     [
+      0.5667,
+      0.7986
+     ],
+     [
+      0.6,
+      0.818
+     ],
+     [
+      0.6333,
+      0.8364
+     ],
+     [
+      0.6667,
+      0.854
+     ],
+     [
+      0.7,
+      0.8707
+     ],
+     [
+      0.7333,
+      0.8868
+     ],
+     [
+      0.7667,
+      0.9023
+     ],
+     [
+      0.8,
+      0.9173
+     ],
+     [
+      0.8333,
+      0.9319
+     ],
+     [
+      0.8667,
+      0.9461
+     ],
+     [
+      0.9,
+      0.96
+     ],
+     [
+      0.9333,
+      0.9735
+     ],
+     [
+      0.9667,
+      0.9869
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     122.62,
+     110.64
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Dock-Zeit dF(t) = 383 + (t - CUT9): der Track beginnt exakt am Swipe-Schnitt; der Track ist ueber 405 hinaus stetig fortgesetzt.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "glass_t1",
+   "offset_s": 0.108,
+   "anchor": "start",
+   "gain_db": -23
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "ref-seamless-11 Szene D, Track tracks_D.json (ic.mes, cur, f383-426), im abgenommenen Nachbau gemessen",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). Messages-x f383..405: 1293, 1052, 918, 807, 725, 653, 591, 538, 491, 451, 415, 382, 355, 330, 309, 289, 273, 259, 247, 237, 229, 223, 218. Danach 218 - 14·(1-e^(-(f-405)/7)) - 0,25·(f-405). Breiten w = 188 + 68·clamp((cur_y-300)/160)·exp(-((cx-cur_x)/410)²), Abstand 25 px, 3 Iterationen. Band: Rauchglas rgba(58,58,66,.62)->(40,40,48,.66), blur 30, r 68 bei 282 px Hoehe (24 %), Trennstrich vor Papierkorb. Unter-Frames 8 an Schnitt/Release/Follow, sonst 4."
+ },
+ "rules": [
+  "Echte App-Icons (aus /Applications exportiert), echtes Rauchglas-Dock, keine Fantasie-UI",
+  "Vergroesserung an die Zeiger-Position koppeln, nicht animieren"
+ ],
+ "pitfalls": [
+  "Timeline-Fenster als AE-Ersatz 'sieht gar nicht gut aus'",
+  "bd11-Liquid-Glass-Band statt echtem dunklem Dock zu wenig echt"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-ui-nicht-echt"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "dockWidths, dockAnchorAfter"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "dAnchor / dockModel / S9DockB",
+   "lines": "1929-2033"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen. Bewegungsdaten (tracks_D.json) sind eigene Messungen an einer Referenz (ref-seamless); App-Icons sind Marken und nie Teil der Weitergabe."
+}

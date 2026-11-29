@@ -1,0 +1,52 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [],
+ "rules": [],
+ "pitfalls": [],
+ "negative_ids": [],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-pixel-block-dissolve",
+ "name": "Pixel-Block-Aufloesung in die laufende Folgeszene",
+ "family": "pixel-iris",
+ "summary": "96-px-Bloecke loesen sich in 0,32 s auf; Schwelle 0,15*(1-|y-ny/2|/ny) + r*0,85 (Mitte zuerst, zufaellig gestreut).",
+ "use_when": "Aus einer Pixel-/LCD-Welt in eine Folgeszene, die schon laeuft.",
+ "duration_s": 0.32,
+ "phases": [
+  {
+   "role": "in",
+   "target": "blocks",
+   "start_s": 0,
+   "dur_s": 0.32,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "scene8.js / reveals_2d.js",
+  "raw": "96 px, TX 0.32 s | blocks.block_px=96; blocks.threshold=0.15*(1-|y-ny/2|/ny)+r*0.85"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/fx/reveals_2d.js",
+   "symbol": "pixelDissolve"
+  }
+ ]
+}

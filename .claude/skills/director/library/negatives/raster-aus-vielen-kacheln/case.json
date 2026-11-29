@@ -1,0 +1,35 @@
+{
+ "id": "raster-aus-vielen-kacheln",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "3x3-Raster aus Mini-Screens des Reels bzw. abstraktes 3D-Kachelraster mit Punkten.",
+ "diagnosis": "Zwei Mal dieselbe Figur: viele gleichwertige kleine Kacheln ohne Hauptobjekt (Part 2 v1: 3x3-Raster; Part 3 v2: three.js-Raster aus Kacheln/Punkten). Kein Blickpunkt, nichts Lesbares, kein Maßstab. Belege: Skill Showreel/cache/montage_v1.jpg (Raster), cache/Part3_v2_raster.tsx.",
+ "measurable": [
+  {
+   "metric": "equal_weight_tiles_on_screen",
+   "bad": ">=6",
+   "good": "<=1 Hero + Nebenelemente"
+  },
+  {
+   "metric": "largest_element_area_pct",
+   "bad": "<10",
+   "good": ">25"
+  }
+ ],
+ "fix": "Part 2: ein Objekt, das sich verwandelt; Part 3: Figur im gefüllten Raum (Voxel-Figur, Schreibtisch, Monitor) mit 2D-Typo.",
+ "rule": "Raster/Kachelteppiche sind kein Motiv. Ein Hauptobjekt mit Handlung schlägt jede Übersicht aus vielen kleinen Teilen.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Part3_v2_raster.tsx",
+  "frames": [
+   "before.jpg"
+  ]
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Part3.tsx"
+ },
+ "shareable": true
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Boring History For Sleep | Why it Sucked to Be a Medieval Blacksmith and more",
+  "url": "https://www.youtube.com/watch?v=85KpGaIL5yI",
+  "platform": "youtube",
+  "channel": "Sleepless Historian",
+  "why": "Sleepless Historian (631K, 2:10 h): 'Boring History For Sleep' – Leit-Kanal des Formats.",
+  "structure_notes": "2:10:50. Mehrere Themen 'and more', ruhige VO, langsame Bildwechsel. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Boring History For Sleep | What BEAUTY STANDARDS Were Like in Medieval Times and more",
+  "url": "https://www.youtube.com/watch?v=JCaQcYTj_v4",
+  "platform": "youtube",
+  "channel": "Sleepless Historian",
+  "why": "Zweites Sleepless-Historian-Beispiel (897K, 2:16 h) fuer Serienvergleich.",
+  "structure_notes": "8209 s laut Seitendaten. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "The ENTIRE Story of Greek Mythology",
+  "url": "https://www.youtube.com/watch?v=_fxCKCcBVQs",
+  "platform": "youtube",
+  "channel": "Dreamoria",
+  "why": "Dreamoria 'Entire Story of Greek Mythology' (6,4 Mio, 2:49 h): Mythologie-Variante.",
+  "structure_notes": "2:49:38. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Master Greek Mythology in 6 Hours | Human Voiced, No Ads",
+  "url": "https://www.youtube.com/watch?v=5xhZHEu8ROQ",
+  "platform": "youtube",
+  "channel": "ASMR Historian",
+  "why": "ASMR Historian: 'Human Voiced, No Ads' als Abgrenzung gegen TTS-Kanaele.",
+  "structure_notes": "5:59:44. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

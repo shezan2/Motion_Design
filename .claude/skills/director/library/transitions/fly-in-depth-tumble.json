@@ -1,0 +1,144 @@
+{
+ "id": "fly-in-depth-tumble",
+ "name": "Einflug aus der Tiefe mit Taumeln",
+ "family": "land",
+ "summary": "Das Produkt kommt aus dem Fluchtpunkt, dreht ~1,5 Umdrehungen, die stark abbremsen, und schwingt nach der Landung in der Rotation nach; ein Zoom-Blur-Tunnel verkauft die Tiefe.",
+ "use_when": "Auftritt eines Hero-Produkts/Objekts; Szenenwechsel durch Austausch des Objekts.",
+ "styles": [
+  "3d-product",
+  "device-ui-3d"
+ ],
+ "duration_s": 1.24,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.64,
+   "curve": {
+    "type": "named",
+    "name": "easeOutQuint"
+   },
+   "props": {
+    "z": [
+     -60,
+     0
+    ],
+    "rotate_x": [
+     -540,
+     8
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.64,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "rotate_z": [
+     56,
+     -14
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0.56,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "wobble",
+    "params": [
+     1,
+     10,
+     0.38
+    ]
+   },
+   "props": {
+    "rotate_x": [
+     0,
+     26
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "zoom-blur",
+   "start_s": 0,
+   "dur_s": 0.76,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "zoom_blur": [
+     0.22,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.08,
+ "handoff": "Nachschwingen startet 2 f vor der Landung, damit die Rotation nicht stehen bleibt; Licht-Burst und Satelliten im Ankunftsframe. Variante aesaket: z -28 -> 0 ueber 24 f @30, 2 Umdrehungen um Y, Nachschwingen 0,25 rad (omega 11, zeta 0,4).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Rotations-Nachschwingen 26 Grad, keine Positions-Feder"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "heroAt: e = easeOutQuint(prog(f,36,16)); z lerp(-60,0,e); rx lerp(-540,8,e)+wobble(f,50,25,26,10,0.38); rz -14+70*(1-easeOutCubic(t)); zoomBlur 0.22*(1-easeOutCubic(prog(f,36,19))); aesaket phoneAt f<24: easeOutQuint, ry 4pi*(1-e), wobble 0.25 omega 11 zeta 0.4; Audio-Onsets aesaket 0,41/0,53 s (Einflug-Swoosh)"
+ },
+ "rules": [
+  "Ankunft ist ein Ereignis (Einflug + Nachschwingen + Belohnung).",
+  "Bewegung hat einen Traeger: hier bewegt sich das Objekt, die Kamera ruht."
+ ],
+ "pitfalls": [
+  "PostFX.focus muss beim Einflug mitgefuehrt werden, sonst ist das ferne Objekt unscharf."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "heroAt",
+   "lines": "39-49"
+  },
+  {
+   "lang": "r3f",
+   "path": "external:Aesaket.tsx",
+   "symbol": "phoneAt",
+   "lines": "63-82"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:curves.ts",
+   "symbol": "wobble",
+   "lines": "64-69"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d + aesaket",
+  "docs": [
+   "external:stunn3d.md",
+   "external:aesaket.md",
+   "external:3d-product-motion.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

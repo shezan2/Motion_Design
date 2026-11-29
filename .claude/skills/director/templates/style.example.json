@@ -1,0 +1,24 @@
+{
+  "title": "Example — product teaser style board",
+  "concept": "Dark editorial frames, one object carries every seam, objects land with a small settle, the camera never overshoots.",
+  "format": {"width": 1080, "height": 1920, "fps": 60, "platform": "reels"},
+  "palette": [
+    {"name": "Ink", "hex": "#111317", "role": "background"},
+    {"name": "Paper", "hex": "#f4f1ea", "role": "background"},
+    {"name": "White", "hex": "#ffffff", "role": "text"},
+    {"name": "Graphite", "hex": "#3a3d44", "role": "text"},
+    {"name": "Signal", "hex": "#ff4d2e", "role": "accent"}
+  ],
+  "fonts": [
+    {"role": "display", "family": "Display", "file": "fonts/Display.woff2", "weight": 800},
+    {"role": "caption", "family": "system-ui", "weight": 700, "sample": "Captions sit just below the eyes"}
+  ],
+  "script_line": "Three seconds decide whether anyone keeps watching",
+  "transitions": ["swipe-pair-directional-blur", "land-settle-object", "word-rise-blur"],
+  "beats": "beats.json",
+  "sound": [
+    {"t_s": 0.0, "cue": "hook hit", "kind": "impact", "gain_db": -12, "offset_s": -0.02},
+    {"t_s": 1.4, "cue": "swipe", "kind": "whoosh", "gain_db": -17, "offset_s": 0.2}
+  ],
+  "negatives": {"categories": ["smoothness"], "ids": ["markenschrift-faellt-still-zurueck"]}
+}

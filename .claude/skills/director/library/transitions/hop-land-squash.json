@@ -1,0 +1,103 @@
+{
+ "id": "hop-land-squash",
+ "name": "Figur springt ein und staucht bei der Landung",
+ "family": "land",
+ "summary": "Die Figur faellt aus 320 px Hoehe neben das Objekt, federt 8 % nach und staucht im Landemoment kurz zusammen.",
+ "use_when": "Charakter/Maskottchen betritt die Szene auf seinem Namen.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.6667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "figure",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "y": [
+     -180.0,
+     0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "figure",
+   "start_s": 0.2667,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "wobble",
+    "params": [
+     1,
+     43.065,
+     0.232
+    ]
+   },
+   "props": {
+    "squash": [
+     0,
+     0.14
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1333,
+ "handoff": "Stauchung setzt auf dem Wort ein (16/60 s nach Sprungbeginn), waehrend die Feder noch ueber dem Ziel ist.",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.0667,
+   "anchor": "start",
+   "gain_db": -21
+  },
+  {
+   "kind": "pop",
+   "offset_s": 0.2,
+   "anchor": "start",
+   "gain_db": -21
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "hop = run(g, CLAUDE-16, 24, SETTLE): translateY -320*(1-hop), opacity hop*3; sq = wobble(g-CLAUDE, 0.14, 6, 9) -> omega 43.07, zeta 0.232; SFX whoosh_soft 'Claude'-12 (Spitze), bloop 'Claude'-4"
+ },
+ "rules": [
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Sprung bei der Stauchung (Frame 17): die Wobble-Feder setzt mit voller Geschwindigkeit auf dem Wort ein - gewollter Aufprall."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Montage.tsx",
+   "symbol": "hop / sq",
+   "lines": "142-143"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

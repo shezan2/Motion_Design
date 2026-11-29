@@ -1,0 +1,241 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "widget-morph-to-large",
+ "name": "Kachel morpht zum großen Widget",
+ "family": "morph",
+ "summary": "Eine graue Karte zieht sich in 6,5 Frames schmal und hoch (812x377 -> 537x562), färbt sich dabei von Grau zu Orange, Inhalt blurrt kurz (7 px) und wird überblendet; das Buchcover bleibt ein Objekt und wächst an seinen neuen Platz.",
+ "use_when": "Widget-Größe wechseln (klein -> groß, Liste -> Detail), wenn ein Element (Bild/Cover) beide Zustände verbindet.",
+ "styles": [
+  "widget-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "widget",
+   "start_s": 0.0,
+   "dur_s": 0.2167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      0.0182
+     ],
+     [
+      0.2308,
+      0.2618
+     ],
+     [
+      0.3846,
+      0.52
+     ],
+     [
+      0.5385,
+      0.7164
+     ],
+     [
+      0.6923,
+      0.8691
+     ],
+     [
+      0.8462,
+      0.9527
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "width": [
+     812.0,
+     537.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "widget",
+   "start_s": 0.0,
+   "dur_s": 0.2167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      0.0
+     ],
+     [
+      0.2308,
+      0.1784
+     ],
+     [
+      0.3846,
+      0.427
+     ],
+     [
+      0.5385,
+      0.6
+     ],
+     [
+      0.6923,
+      0.7351
+     ],
+     [
+      0.8462,
+      0.8811
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "height": [
+     377.0,
+     562.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "widget",
+   "start_s": 0.0,
+   "dur_s": 0.2167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      0.1
+     ],
+     [
+      0.3846,
+      0.45
+     ],
+     [
+      0.6923,
+      0.85
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "colour_mix": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "cover",
+   "start_s": 0.0333,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "width": [
+     152,
+     185
+    ],
+    "height": [
+     230,
+     279
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "old-content",
+   "start_s": 0,
+   "dur_s": 0.16,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "new-content",
+   "start_s": 0.04,
+   "dur_s": 0.16,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.12,
+ "handoff": "Alter und neuer Inhalt überlappen (alt raus 0-80 % von 6 f, neu rein ab 20 %), Cover als durchgehendes Objekt verbindet",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 8,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Rechteck pro Frame aus dem Original",
+  "raw": "DM_W 287.5:812 -> 294:537 px; DM_H 377 -> 562; DM_O Farbmix 0 -> 1; Inhalt-Blur {287.5:0,288:7,289:8,290:6,291:4,292:2.5,293:1,294:0} (x, y*0.6); Cover k=ss((t-288.5)/4): x 40->38, y 36->24, w 152->185, h 230->279; Inhalt u=(t-287.5)/6, alt aus bis u=.8, neu ab u=.2; Radius konstant 44"
+ },
+ "rules": [
+  "Ein Objekt (Cover) muss beide Zustände verbinden",
+  "Radius konstant halten"
+ ],
+ "pitfalls": [
+  "Ohne den kurzen Inhalt-Blur sieht die Überblendung wie zwei Bilder aus"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "DM_W / DM_H / DM_O / sceneD_morph",
+   "lines": "631-686"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vitalyframes",
+  "docs": []
+ },
+ "license_note": "eigener Code; Buchcover (cover_img) ist Fremdbild aus dem Original — durch eigenes Bild ersetzen",
+ "duration_s": 0.2167
+}

@@ -1,0 +1,24 @@
+{
+ "id": "director-showvideo-2-ki-standbilder-statt-motion",
+ "date": "2026-11-15",
+ "category": "graphic-choice",
+ "quote": "das ist das schlechteste video was ich gesehen habe es hat nichts motion graphics oder 3D animationen zu tun... außerdem ist nirgends text",
+ "symptom": "v01 (Director_Showvideo2_v01.mp4): KI-Standbilder mit Kamerafahrt und UI-Overlays, keine Schrift im Bild.",
+ "diagnosis": "Kein Objekt bewegt sich selbst, die einzige Bewegung ist Ken-Burns auf Standbildern; Schlagwoerter fehlen komplett.",
+ "measurable": [
+  {
+   "metric": "szenen_mit_eigenbewegtem_3d_oder_motion_objekt",
+   "bad": "0 von allen",
+   "good": "jede Szene"
+  },
+  {
+   "metric": "szenen_mit_schrift_im_bild",
+   "bad": "0",
+   "good": "jede Szene"
+  }
+ ],
+ "fix": "Neuaufbau: echte 3D-Szenen (Blender/three.js) und 2D-Motion, kinetische Typo auf den Schluesselwoertern.",
+ "rule": "Ein Showcase nie aus KI-Standbildern mit Kamerafahrt bauen; jede Szene hat ein selbst bewegtes Objekt und Schrift im Bild (L0070).",
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

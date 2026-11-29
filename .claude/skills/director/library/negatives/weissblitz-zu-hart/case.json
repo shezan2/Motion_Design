@@ -1,0 +1,19 @@
+{
+ "id": "weissblitz-zu-hart",
+ "date": "2026-08-13",
+ "project": "own project",
+ "category": "color",
+ "quote": "",
+ "symptom": "Weißer Blitz bei jeder Einblendung blendet.",
+ "diagnosis": "Blitz-Spitze 0,9 Deckkraft.",
+ "measurable": [
+  {
+   "metric": "flash_peak_opacity",
+   "bad": ">0,6",
+   "good": "~0,42 -> 0,12 -> 0 über 4 Frames"
+  }
+ ],
+ "fix": "Blitz 0,42 -> 0,12 -> 0 in 4 Frames + Scale-Overshoot 1,08 -> 1,00.",
+ "rule": "Akzent-Blitze zurückhaltend (Spitze unter ~0,5 Deckkraft, wenige Frames); voller Weißblitz nur an Satzenden.",
+ "shareable": true
+}

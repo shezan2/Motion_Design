@@ -1,0 +1,22 @@
+{
+ "id": "director-showvideo-2-wortbild-statt-bedeutung",
+ "date": "2026-11-15",
+ "category": "graphic-choice",
+ "quote": "okay die szene let that sink in gefällt mir gar nicht",
+ "symptom": "\"Let that sink in\" war woertlich bebildert (Versinken im Wasser).",
+ "diagnosis": "Bild aus dem Wortbild statt aus der Bedeutung des Satzes; zudem Blend statt Weiterfuehrung derselben Welt.",
+ "measurable": [
+  {
+   "metric": "bildidee",
+   "bad": "woertliche Illustration",
+   "good": "Bedeutung (Zeit steht still)"
+  }
+ ],
+ "fix": "Bullet-Time: Objekt platzt, Zeit friert ein, Kamera umkreist; Farbe laeuft in die naechste Szene aus. Nutzer: \"ja das ist besser\".",
+ "rule": "Faellt eine Szene durch, neue Idee aus der Bedeutung des Satzes; in derselben Welt bleiben (L0091).",
+ "related_transitions": [
+  "director-showvideo-2-bullet-time-freeze"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

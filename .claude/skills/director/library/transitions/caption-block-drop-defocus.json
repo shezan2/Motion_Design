@@ -1,0 +1,204 @@
+{
+ "id": "caption-block-drop-defocus",
+ "name": "Caption-Block faellt und wird Hintergrund",
+ "family": "land",
+ "summary": "Nach dem Match-Cut TH -> Seite faellt der Caption-Block 332 px per Ease-out, schwingt 9 % ueber, setzt sich bei 304 px und defokussiert auf blur 5 - er wird zum Hintergrund fuer das Hero-Objekt.",
+ "use_when": "Talking-Head-Caption bleibt beim Wechsel auf die Seite pixelgleich stehen und macht Platz fuer ein Hero-Objekt.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.7,
+ "phases": [
+  {
+   "role": "in",
+   "target": "caption-block",
+   "start_s": 0,
+   "dur_s": 0.7,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0476,
+      0.0
+     ],
+     [
+      0.0952,
+      0.0296
+     ],
+     [
+      0.1429,
+      0.1875
+     ],
+     [
+      0.1905,
+      0.3257
+     ],
+     [
+      0.2381,
+      0.4507
+     ],
+     [
+      0.2857,
+      0.5658
+     ],
+     [
+      0.3333,
+      0.6678
+     ],
+     [
+      0.381,
+      0.7566
+     ],
+     [
+      0.4286,
+      0.8355
+     ],
+     [
+      0.4762,
+      0.9046
+     ],
+     [
+      0.5238,
+      0.9638
+     ],
+     [
+      0.5714,
+      1.0099
+     ],
+     [
+      0.619,
+      1.0461
+     ],
+     [
+      0.6667,
+      1.0724
+     ],
+     [
+      0.7143,
+      1.0888
+     ],
+     [
+      0.7619,
+      1.0921
+     ],
+     [
+      0.8095,
+      1.0855
+     ],
+     [
+      0.8571,
+      1.0658
+     ],
+     [
+      0.9048,
+      1.0329
+     ],
+     [
+      0.9524,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     304
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "caption-block",
+   "start_s": 0.0,
+   "dur_s": 0.6333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1053,
+      0.06
+     ],
+     [
+      0.4737,
+      0.2
+     ],
+     [
+      0.6316,
+      0.3
+     ],
+     [
+      0.7368,
+      0.52
+     ],
+     [
+      0.8421,
+      0.8
+     ],
+     [
+      0.8947,
+      0.92
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     0.0,
+     5.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 9,
+  "applies_to": "object",
+  "note": "Spitze 332 px bei f357, Ruhe 304 px"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill ben B (f341-362)",
+  "raw": "BLOCK_DY 341:0, 342:0, 343:9, 344:57, 345:99, 346:137, 347:172, 348:203, 349:230, 350:254, 351:275, 352:293, 353:307, 354:318, 355:326, 356:331, 357:332, 358:330, 359:324, 360:314, 361:304, 362:304; BLOCK_BLUR 341:0,343:.3,350:1,353:1.5,355:2.6,357:4,358:4.6,360:5; report: '+332px ease-out w/ 9% overshoot + defocus sigma5'"
+ },
+ "rules": [
+  "Block behaelt beim Match-Cut exakt seine Pixel, Weiss -> Schwarz, Akzentwort wird gruen",
+  "Defokus erst waehrend des Falls aufbauen"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "page_block / BLOCK_DY / BLOCK_BLUR / page1",
+   "lines": "131-144,183-191"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

@@ -1,0 +1,18 @@
+{
+ "id": "size-data-comparison",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Kein Bar-Chart-Race-Baustein",
+  "Kein 3D-Massstabs-Template (Objekte nebeneinander, Kamera faehrt hoch)",
+  "Keine Datenquellen-Konvention (Quelle im Bild)",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Daten-Lizenzen (OWID/Weltbank CC BY = Attribution Pflicht)",
+  "3D-Modelle aus Sketchfab o. ae. je nach Lizenz (CC BY/NC)",
+  "Fiktive Figuren (Monster, Filmgebaeude): Markenrecht/Urheberrecht der Figur"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

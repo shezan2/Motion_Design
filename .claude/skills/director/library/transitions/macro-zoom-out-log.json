@@ -1,0 +1,111 @@
+{
+ "id": "macro-zoom-out-log",
+ "name": "Makro-Zoom-out zurueck zur Kamera",
+ "family": "camera-move",
+ "summary": "Harter Schnitt auf ein 5-faches Makro, das sich logarithmisch in ~18 Frames auf 100 % zurueckzieht; ein Zoom-Blur faellt mit, die Caption kommt in den letzten 4 Frames auf der zoomenden Ebene.",
+ "use_when": "Kleber zurueck zum Talking-Head nach einer Karten-/B-Roll-Strecke; als Signatur 3x im selben Video.",
+ "styles": [
+  "talking-head",
+  "swiss-card"
+ ],
+ "duration_s": 0.6,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.5667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0588,
+      0.6805
+     ],
+     [
+      0.1176,
+      0.4732
+     ],
+     [
+      0.1765,
+      0.3341
+     ],
+     [
+      0.2353,
+      0.2439
+     ],
+     [
+      0.2941,
+      0.178
+     ],
+     [
+      0.3529,
+      0.1268
+     ],
+     [
+      0.4118,
+      0.0915
+     ],
+     [
+      0.4706,
+      0.0659
+     ],
+     [
+      0.5294,
+      0.0463
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     5.1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Zoom-Blur-Staerke = ln(s_max/s_min), faellt in 12 f auf 0; Caption startet 4 f vor Ende.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "5.1 -> 3.79 -> 2.94 -> 2.37 -> 2.0 -> 1.73 -> 1.52 -> 1.375 -> 1.27 -> 1.19 -> ... -> 1.0 in 12-18 f [theeditroomx, 24 fps im Original]; Werte ab f10 nicht notiert, Ende f17 = 1,0 angesetzt"
+ },
+ "rules": [
+  "Signatur-Uebergang mindestens 3x wiederholen, dann wird er Stil."
+ ],
+ "pitfalls": [
+  "Props laufen hier von 1,0 nach 5,1 mit fallender Kurve (Wert = 1 + 4,1 x Kurve), weil die Messwerte so vorliegen."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:technique-catalog.md",
+   "external:motion-library.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

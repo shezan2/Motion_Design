@@ -1,0 +1,31 @@
+{
+ "id": "motion-showvideo-handy-wackelt",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "smoothness",
+ "quote": "okay sieht besser aus aber warum schuettelt das handy sich nochmal ?",
+ "symptom": "v29: das Handy zitterte nach der Landung.",
+ "diagnosis": "Die gemessenen PnP-Posen (phone3d.json) enthalten ab u147 Messrauschen und den Lande-Wackler des Originals.",
+ "measurable": [
+  {
+   "metric": "2. Ableitung der Objektposition nach der Landung",
+   "bad": ">= 0,5 px/f²",
+   "good": "< 0,5 px/f²"
+  }
+ ],
+ "fix": "PoseK: ab u138 Gauss sigma 4 (Fenster +-12, Rand gespiegelt fest, ueber 4 f eingeblendet).",
+ "rule": "Gemessene Kamera-/Objekt-Posen aus Referenzen vor dem Wiederverwenden glaetten (Gauss sigma ~4 f) und das Wackeln auf dem Render messen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "phonePose ohne PoseK | Stand v29"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "smoothPoses"
+ },
+ "related_transitions": [
+  "motion-showvideo-phone-pnp-flyin"
+ ],
+ "memory": "director L0138",
+ "shareable": true
+}

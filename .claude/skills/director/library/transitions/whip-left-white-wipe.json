@@ -1,0 +1,272 @@
+{
+ "id": "whip-left-white-wipe",
+ "name": "Whip links in weisse Seite (TH -> Seite)",
+ "family": "whip",
+ "summary": "Talking Head schiebt nach links und wird horizontal bis 260 px verwischt, Caption kollabiert zu einem Streifen; gleichzeitig zieht eine weiche weisse Kante (Profil ~450 px) von rechts ueber das Bild, der Parallax-Pan der neuen Seite startet sofort.",
+ "use_when": "Talking Head -> weisse Grafik-Seite mit Seitwaerts-Bewegung.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.3667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "th-plate",
+   "start_s": 0.0,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.0209
+     ],
+     [
+      0.2,
+      0.0417
+     ],
+     [
+      0.3,
+      0.0583
+     ],
+     [
+      0.4,
+      0.0991
+     ],
+     [
+      0.5,
+      0.2609
+     ],
+     [
+      0.6,
+      0.4139
+     ],
+     [
+      0.7,
+      0.5652
+     ],
+     [
+      0.8,
+      0.713
+     ],
+     [
+      0.9,
+      0.8609
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -1150.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "th-plate",
+   "start_s": 0.0,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.1846
+     ],
+     [
+      0.2,
+      0.3846
+     ],
+     [
+      0.3,
+      0.5385
+     ],
+     [
+      0.4,
+      0.6154
+     ],
+     [
+      0.5,
+      0.6346
+     ],
+     [
+      0.6,
+      0.6923
+     ],
+     [
+      0.7,
+      0.7692
+     ],
+     [
+      0.8,
+      0.8462
+     ],
+     [
+      0.9,
+      0.9231
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     0.0,
+     260.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "caption",
+   "start_s": 0.0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.125,
+      0.7778
+     ],
+     [
+      0.25,
+      0.9778
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scaleY": [
+     1.0,
+     0.1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "white-edge",
+   "start_s": 0.0333,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.1235
+     ],
+     [
+      0.2,
+      0.2453
+     ],
+     [
+      0.3,
+      0.3682
+     ],
+     [
+      0.4,
+      0.4753
+     ],
+     [
+      0.5,
+      0.5882
+     ],
+     [
+      0.6,
+      0.6982
+     ],
+     [
+      0.7,
+      0.7994
+     ],
+     [
+      0.8,
+      0.8853
+     ],
+     [
+      0.9,
+      0.9447
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     1470.0,
+     -230.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.3333,
+ "handoff": "Plate-Inhalt bleibt statisch, nur Maske + Verschiebung bewegen sich; Parallax der neuen Seite startet im selben Frame (L1 ab f1018,0).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 260,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill ben D (f1016-1027)",
+  "raw": "TH_DX 1016:0.0, 1017:-24, 1018:-48, 1019:-67, 1020:-114, 1021:-300, 1022:-476, 1023:-650, 1024:-820, 1025:-990, 1026:-1150; TH_BL 1016:0.0, 1017:48, 1018:100, 1019:140, 1020:160, 1021:165, 1022:180, 1023:200, 1024:220, 1025:240, 1026:260; WIPE_E 1017:1470.0, 1018:1260, 1019:1053, 1020:844, 1021:662, 1022:470, 1023:283, 1024:111, 1025:-35, 1026:-136, 1027:-230; WIPE_PROF (x-E: weiss) -250:0,-100:.23,0:.5,105:.83,155:.96,200:1; CAP_SY 1016:1,1017:.3,1018:.12,1024:.1; CAP_HB 0->300 px; report: 'whip-left + feathered (200px) white wipe ~9f, blur 31->250px'; lessons D: 'blur 48->260px + feathered white wipe ~400px'"
+ },
+ "rules": [
+  "Blur waechst nicht mit der Geschwindigkeit, sondern monoton weiter (Box-Blur horizontal)",
+  "Caption nicht mitblurren sondern vertikal zusammenstauchen + horizontal schmieren"
+ ],
+ "pitfalls": [
+  "Feder-Breite: Report 200 px, lessons ~400 px, Code-Profil 450 px"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "th_whip / TH_DX / TH_BL / WIPE_E / WIPE_PROF",
+   "lines": "243-273,383-398"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

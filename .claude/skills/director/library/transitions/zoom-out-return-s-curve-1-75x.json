@@ -1,0 +1,187 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "zoom-out-return-s-curve-1-75x",
+ "name": "Rueckkehr zum Sprecher: Zoom-out 1,75x -> 1 mit S-Kurve",
+ "family": "camera-move",
+ "summary": "Der Schnitt zurueck auf den Talking Head landet bei ~1,75x und zoomt mit einer S-Kurve (4 f langsamer Anlauf, Spitze in der Mitte, langer Auslauf) in ~28 Frames auf 1,0 zurueck; die Caption liegt auf dem gezoomten Layer.",
+ "use_when": "Jede Rueckkehr von B-Roll/Grafik zum Sprecher (im Referenzreel 4x).",
+ "duration_s": 0.9333,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "th",
+   "start_s": 0,
+   "dur_s": 0.9333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0357,
+      0.0027
+     ],
+     [
+      0.0714,
+      0.0107
+     ],
+     [
+      0.1071,
+      0.0267
+     ],
+     [
+      0.1429,
+      0.0507
+     ],
+     [
+      0.1786,
+      0.0947
+     ],
+     [
+      0.2143,
+      0.1633
+     ],
+     [
+      0.25,
+      0.268
+     ],
+     [
+      0.2857,
+      0.412
+     ],
+     [
+      0.3214,
+      0.544
+     ],
+     [
+      0.3571,
+      0.6573
+     ],
+     [
+      0.3929,
+      0.7387
+     ],
+     [
+      0.4286,
+      0.8
+     ],
+     [
+      0.4643,
+      0.842
+     ],
+     [
+      0.5,
+      0.872
+     ],
+     [
+      0.5357,
+      0.8987
+     ],
+     [
+      0.5714,
+      0.9187
+     ],
+     [
+      0.6071,
+      0.9367
+     ],
+     [
+      0.6429,
+      0.95
+     ],
+     [
+      0.6786,
+      0.9613
+     ],
+     [
+      0.7143,
+      0.9699
+     ],
+     [
+      0.75,
+      0.9769
+     ],
+     [
+      0.7857,
+      0.984
+     ],
+     [
+      0.8214,
+      0.9879
+     ],
+     [
+      0.8571,
+      0.9916
+     ],
+     [
+      0.8929,
+      0.9951
+     ],
+     [
+      0.9286,
+      0.9979
+     ],
+     [
+      0.9643,
+      0.9993
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.75,
+     1.0
+    ]
+   }
+  }
+ ],
+ "handoff": "Caption startet 1 Frame VOR dem Schnitt und gleitet von links ueber die ausgehende B-Roll; der Zoom selbst ist der Eingang.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Scale pro Frame (Original interpoliert log-Scale), Anker (540,968)",
+  "raw": "THS f350:1.75, f351:1.748, f352:1.742, f353:1.73, f354:1.712, f355:1.679, f356:1.6275, f357:1.549, f358:1.441, f359:1.342, f360:1.257, f361:1.196, f362:1.15, f363:1.1185, f364:1.096, f365:1.076, f366:1.061, f367:1.0475, f368:1.0375, f369:1.029, f370:1.0226, f371:1.0173, f372:1.012, f373:1.0091, f374:1.0063, f375:1.0037, f376:1.0016, f377:1.0005, f378:1. Report (pro 2 f, f1): 1.79, 1.77, 1.72, 1.61, 1.41, 1.26, 1.15, 1.10, 1.08, 1.06, 1.04, 1.04, 1.02 – ~4 f langsamer Start, Spitze -0.1/f bei f7-11, 10 f Auslauf, steht nach ~25 f. Caption-Hoehe waehrend des Zooms 72->61->54->51->47->43->40->38->37->36->35->34 px (720p x2.6)."
+ },
+ "rules": [
+  "S-Kurve, nicht Expo-out: der Rueckzoom beginnt weich",
+  "Kamera ohne Ueberschwinger",
+  "Caption auf dem gezoomten Layer, damit sie mitschrumpft"
+ ],
+ "pitfalls": [
+  "Report 1.79 (f1) vs Code 1.75 (f350) – unterschiedliche Instanzen; der Preset wird mehrfach verwendet"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "THS / th_s / th_cam",
+   "lines": "243-251"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

@@ -1,0 +1,334 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "avatar-pop-bubble-drop",
+ "name": "Avatar-Pop + Sprechblase fällt ein",
+ "family": "pop-in",
+ "summary": "Avatar skaliert linear von 0 auf 1 in 8 Frames, schießt auf 1,255 über, fällt auf 0,944 zurück und setzt sich über ~1 s; gleichzeitig fällt die Chat-Blase 62 px ein, schwingt 16 px über (≈26 %) und setzt sich. Deckkraft 1 nach 0,1 s, Blur 7 -> 0 in 0,1 s.",
+ "use_when": "Chat/DM-Mockups, Profil- oder Kommentar-Einblendung mit Charakter (bewusst federnd).",
+ "styles": [
+  "keynote-ui",
+  "chat-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "avatar",
+   "start_s": 0.0167,
+   "dur_s": 1.0167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.5017
+     ],
+     [
+      0.1333,
+      1.0117
+     ],
+     [
+      0.2,
+      1.2259
+     ],
+     [
+      0.2295,
+      1.255
+     ],
+     [
+      0.2667,
+      1.2336
+     ],
+     [
+      0.3333,
+      1.1203
+     ],
+     [
+      0.4,
+      1.0076
+     ],
+     [
+      0.4667,
+      0.9493
+     ],
+     [
+      0.5333,
+      0.9446
+     ],
+     [
+      0.6,
+      0.966
+     ],
+     [
+      0.6667,
+      0.9937
+     ],
+     [
+      0.7333,
+      1.0087
+     ],
+     [
+      0.8,
+      1.0099
+     ],
+     [
+      0.8667,
+      1.0069
+     ],
+     [
+      0.9333,
+      1.0037
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "bubble",
+   "start_s": 0.0,
+   "dur_s": 1.0833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.4248
+     ],
+     [
+      0.1333,
+      0.9642
+     ],
+     [
+      0.2,
+      1.2258
+     ],
+     [
+      0.2308,
+      1.2581
+     ],
+     [
+      0.2667,
+      1.2316
+     ],
+     [
+      0.3333,
+      1.1189
+     ],
+     [
+      0.4,
+      1.0
+     ],
+     [
+      0.4667,
+      0.9466
+     ],
+     [
+      0.5333,
+      0.9521
+     ],
+     [
+      0.6,
+      0.9839
+     ],
+     [
+      0.6667,
+      1.0106
+     ],
+     [
+      0.7333,
+      1.0161
+     ],
+     [
+      0.8,
+      1.014
+     ],
+     [
+      0.8667,
+      1.0103
+     ],
+     [
+      0.9333,
+      1.0059
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     62.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "bubble",
+   "start_s": 0.0167,
+   "dur_s": 0.1167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1429,
+      0.03
+     ],
+     [
+      0.2857,
+      0.13
+     ],
+     [
+      0.4286,
+      0.38
+     ],
+     [
+      0.5714,
+      0.75
+     ],
+     [
+      0.7143,
+      0.93
+     ],
+     [
+      0.8571,
+      0.97
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "bubble",
+   "start_s": 0.0167,
+   "dur_s": 0.1167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1429,
+      0.1429
+     ],
+     [
+      0.2857,
+      0.2857
+     ],
+     [
+      0.4286,
+      0.4571
+     ],
+     [
+      0.5714,
+      0.6571
+     ],
+     [
+      0.7143,
+      0.8286
+     ],
+     [
+      0.8571,
+      0.9286
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     7.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Avatar und Blase starten im selben Frame; Wörter in der Blase rollen 60 px geclippt ein (Stagger 10 Frames @60fps)",
+ "overshoot": {
+  "pct": 25.5,
+  "applies_to": "object",
+  "note": "Avatar 1,255 / Undershoot 0,944 / +1 %; Blase 16 px auf 62 px Weg ≈ 26 %"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 7,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "anchor": "start",
+   "offset_s": 0.13
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "Kreis-/Bbox-Fit pro Frame aus full/NNNN.jpg (60 fps)",
+  "raw": "SAV_S 194:0 .. 202:1.0 .. 208:1.255 .. 224-226:.944 .. 242:1.01 .. 255:1.0; B1_DY 193:62 -> 202:0 -> 208:-16 -> 224:3.4 -> 240:-1 -> 258:0; B1_A, B1_BLUR 7->0 f194-201; lessons: 'Bubble drop-in 50px overshoot 32% then +3px, settle .67s; opacity 1 in .1s, blur 6->0 in .1s'; 'avatar ->1.26 ->.94 ->1 (.67s)'. Code-Werte weichen leicht von lessons ab (Code hat Vorrang: 62 px, Settle bis f255 = 1,02 s)"
+ },
+ "rules": [
+  "Anstieg der Skalierung fast linear (kein Ease-out), die Feder macht den Charakter",
+  "Opacity und Blur in 0,1 s fertig, Bewegung läuft weiter"
+ ],
+ "pitfalls": [
+  "Widerspruch lessons (0,67 s, 32 %) vs. Code (1,02 s, 25,5 %): Code ist frame-gemessen",
+  "Linearer Anstieg erzeugt im Smooth-Check ggf. einen Knick am Start, ist gemessen"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "avatar / B1_DY / B1_A / B1_BLUR / SAV_S / seg_b",
+   "lines": "96-131, 180-190, 222-314"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "motionthekx",
+  "docs": [
+   "external:lessons.md"
+  ]
+ },
+ "license_note": "eigener Code; Avatar im Original = Vektor, kein Foto nötig",
+ "duration_s": 1.0833
+}

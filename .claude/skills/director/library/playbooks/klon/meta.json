@@ -1,0 +1,20 @@
+{
+ "id": "klon",
+ "formats": [
+  "klon"
+ ],
+ "shareable": true,
+ "license_note": "Code eigens fuer diese Bibliothek geschrieben (abgeleitet aus eigenen Projekt-Skripten, parametrisiert, ohne Kundenpfade, -texte oder -material). Abhaengigkeiten: ffmpeg (LGPL/GPL je nach Build), numpy/scipy (BSD), Pillow (MIT-CMU), optional rembg (MIT) mit u2net_human_seg-Modell (Apache-2.0). Testmaterial wird synthetisch erzeugt. klon.example.json enthaelt nur Zeitwerte/Geometrie, keine Inhalte. Keine Formulierungen aus der video-director-Skill-Doku uebernommen.",
+ "sources": [
+  "eigenes Projekt-Backup (lokal geloescht; Skripte build_bands*.py, build_base_v3.py, build_audio.py, plan*.py, gaze.py, strip.py, project.md gelesen)",
+  "external:own-project (Remotion-Kopie, nur Overlays)",
+  "external:fixseam2.py)"
+ ],
+ "test": {
+  "command": "python3 code/selftest.py <leerer-ordner>",
+  "date": "2026-10-28",
+  "material": "synthetisch",
+  "result": "alle Checks gruen"
+ },
+ "verdict": "untested"
+}

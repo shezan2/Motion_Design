@@ -1,0 +1,202 @@
+{
+ "id": "caption-bold-script-lockup",
+ "name": "Caption-System C: fette Zeile Glyphen-Fade + Script Write-on",
+ "family": "text-reveal",
+ "summary": "Fette Zeile (Inter Display Bold 116) blendet Glyphe fuer Glyphe in ~1.7 Frames ein (0.29 f versetzt), Kernwort lila mit Glow; die Script-Zeile (Great Vibes 124) gleitet 110 px von rechts rein und schreibt sich Buchstabe fuer Buchstabe.",
+ "use_when": "Captions im the client-Reel-Stil (Stein, Werkzeug, Diplom, Challenge), max. 3 Woerter pro Gruppe.",
+ "styles": [
+  "the client-reel"
+ ],
+ "duration_s": 0.7,
+ "phases": [
+  {
+   "role": "in",
+   "target": "bold-glyph",
+   "start_s": 0,
+   "dur_s": 0.0567,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1471,
+      0.26
+     ],
+     [
+      0.3235,
+      0.5
+     ],
+     [
+      0.5588,
+      0.77
+     ],
+     [
+      0.7647,
+      0.93
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "script-line",
+   "start_s": 0,
+   "dur_s": 0.7,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.3263
+     ],
+     [
+      0.1667,
+      0.5471
+     ],
+     [
+      0.25,
+      0.6965
+     ],
+     [
+      0.3333,
+      0.7976
+     ],
+     [
+      0.4167,
+      0.8661
+     ],
+     [
+      0.5,
+      0.9124
+     ],
+     [
+      0.5833,
+      0.9437
+     ],
+     [
+      0.6667,
+      0.9649
+     ],
+     [
+      0.75,
+      0.9793
+     ],
+     [
+      0.8333,
+      0.989
+     ],
+     [
+      0.9167,
+      0.9956
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     110,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "script-glyph",
+   "start_s": 0,
+   "dur_s": 0.0833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.4,
+      0.6
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Gruppen-Onset = Wortbeginn - 2 Frames; Wechsel zur naechsten Gruppe: alte Gruppe 1 Frame vorher in 2.5 Frames raus (Alpha -> 0, Blur 0 -> 9).",
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Code-Werte (Nutzer-Vorgabe)",
+  "raw": "BOLD_FADE={-0.55:0,-0.3:.26,0:.5,.4:.77,.75:.93,1.15:1} Frames, Stagger j*.29 f; Schatten .5*sa blur 12 (sa ab Frame 1 in 3 f); Kernwort LIL + VIO-Glow .35 blur 14; Tracking -0.035*116; Script dx=110*.8^k (k Frames, ~21 f bis <1 px), Write-on {0:0,1:.6,2.5:1} Stagger .9 f/Glyphe, Schatten .55 blur 10; BBASE 1440, SBASE 1500, MAXW 880; Exit ke=(t-(t1-1FR))*FPS, xa=1-ke/2.5, xb=9*ke/2.5"
+ },
+ "rules": [
+  "Max. 3 Woerter pro Gruppe, immer gleiche Groesse (Nutzer-Vorgabe)",
+  "Fette Zeile = Anfang bis inkl. Kernwort, Script = Rest; Lesereihenfolge bleibt",
+  "Schatten erst nach dem Einblenden (1 Frame Verzug)"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:edit_v5.py",
+   "symbol": "captions (Caption-System C)",
+   "lines": "156-225"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "captions",
+   "lines": "155-198"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "captions",
+   "lines": "152-195"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "captions",
+   "lines": "151-189"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "the client Stein (22.10.), wiederverwendet in Werkzeug/Diplom/Challenge",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Code eigen; Fonts Inter Display + Great Vibes sind OFL",
+ "negative_ids": []
+}

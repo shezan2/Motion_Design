@@ -1,0 +1,167 @@
+{
+ "id": "pill-collapse-to-dot",
+ "name": "Eingabe-Pille schrumpft zum Punkt, Liste steigt aus ihm",
+ "family": "morph",
+ "summary": "Text und Tag verschwinden, die breite Eingabe-Pille zieht sich in Breite und Hoehe zu einem Punkt zusammen, die Kamera zieht leicht auf; aus dem Punkt startet die naechste Liste.",
+ "use_when": "Abschluss eines UI-Beats, der in eine neue Aufzaehlung muendet - ein Element traegt die Naht.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 1.1333008,
+ "phases": [
+  {
+   "role": "out",
+   "target": "text",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "EXIT"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0333,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.82
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "pill",
+   "start_s": 0.0667,
+   "dur_s": 0.5667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "width": [
+     697.5,
+     42.8
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "pill",
+   "start_s": 0.0667,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "height": [
+     84.4,
+     42.8
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "dot",
+   "start_s": 0.6333,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "chip",
+   "start_s": 0.6333,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     0,
+     0
+    ],
+    "clip_pct": [
+     50,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1667,
+ "handoff": "Hoehe schliesst 6/60 s vor der Breite (Kreis entsteht am Ende), Radius = Hoehe/2 ohne Ueberschwinger; der erste Chip beginnt im selben Frame, in dem der Punkt ausblendet.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.3,
+   "anchor": "start",
+   "gain_db": -21
+  },
+  {
+   "kind": "pop",
+   "offset_s": 0.6,
+   "anchor": "start",
+   "gain_db": -25
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "textO 1-run(gp,662,10,EXIT); zoom *(1-0.18*run(gp,664,36,INOUT)); pw lerp(1240,76,run(gp,666,34,INOUT)), ph lerp(150,76,run(gp,666,28,INOUT)); opacity 1-prog(gp,700,710); CrewList ab gp 700; SFX whoosh_soft gp 680 (Spitze), pop gp 698"
+ },
+ "rules": [
+  "Nur Lage und Groesse federn lassen; Form-Parameter (Radius, Farbe) laufen ohne Ueberschwinger, Inhalt skaliert mit, sonst blitzt der Rand.",
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet 2 stehende Frames am Ende: der Chip hat hier nur Clip/Deckkraft notiert; im Original laeuft darunter Kriechen und der Listen-Zoom 1,05 -> 1 weiter."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "Abschnitt E collapse",
+   "lines": "497-540"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

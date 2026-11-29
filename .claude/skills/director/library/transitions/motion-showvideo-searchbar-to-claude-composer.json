@@ -1,0 +1,218 @@
+{
+ "id": "motion-showvideo-searchbar-to-claude-composer",
+ "name": "Suchleiste waechst zum Claude-Composer, Fenster zieht um ihn auf, Senden -> Chat",
+ "family": "morph",
+ "summary": "Die Glas-Suchleiste aus S07 morpht in 14 f (eInOut) zum dunklen Claude-Eingabefeld (1180x184, #2f2f2e, r 18·1,36, 1,5 px heller Rand); 2 f spaeter zieht das Fenster (#1a1a19, 1620x900) um das Feld auf. Der Prompt tippt mit 1,9 Zeichen/f; bei 'in' wird gesendet: der Text fliegt 50 px hoch und blendet in 4 f aus, das Feld rutscht in 11 f nach unten ('Reply...'), die Nachricht steigt als Bubble (eOutCubic 10 f), 'Pondering' mit orangen Punkten, Antwort streamt (3,4 Zeichen/f), eine Video-Karte federt (omega 11, zeta 0,76) rein. Kamera: +3 % Kriechen und +6 % / -40 px Schwenk mit nach oben (eInOut 18 f).",
+ "use_when": "Wenn die Stimme ein Werkzeug nennt: dessen echte Oberflaeche zeigen (nur das Element 1:1, nicht das ganze Programm).",
+ "styles": [
+  "claude-dark-ui"
+ ],
+ "duration_s": 2.34,
+ "phases": [
+  {
+   "role": "carrier",
+   "target": "composer",
+   "start_s": 0.0,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "w": [
+     596.25,
+     663.75
+    ],
+    "h": [
+     69.75,
+     103.5
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "window",
+   "start_s": 0.0667,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "w": [
+     663.75,
+     911.25
+    ],
+    "h": [
+     103.5,
+     506.25
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "composer",
+   "start_s": 0.8067,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "y": [
+     337.5,
+     503.44
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.74,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "y": [
+     0,
+     -22.5
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "prompt-chars",
+   "start_s": 0.2667,
+   "dur_s": 0.5965,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "chars": [
+     0,
+     34
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "bubble",
+   "start_s": 0.8067,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "y": [
+     315.0,
+     106.88
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "video-card",
+   "start_s": 1.34,
+   "dur_s": 1.0,
+   "curve": {
+    "type": "spring",
+    "params": [
+     11,
+     0.76
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.4,
+ "handoff": "Die Suchleiste ist der Traeger: ihre Bildposition (inkl. S07-Kamerazoom z7) ist der Startwert des Composers; die grossen Buchstaben aus S07 fliegen gleichzeitig versetzt nach oben raus.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "slide_woosh",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -21
+  },
+  {
+   "kind": "whoosh3",
+   "offset_s": 0.2,
+   "anchor": "peak-velocity",
+   "gain_db": -23
+  },
+  {
+   "kind": "tick50 (Tippen, 9x)",
+   "offset_s": 0.27,
+   "anchor": "start",
+   "gain_db": -29
+  },
+  {
+   "kind": "glass_t2 (Senden)",
+   "offset_s": 0.807,
+   "anchor": "start",
+   "gain_db": -19
+  },
+  {
+   "kind": "whoosh2 (Bubble)",
+   "offset_s": 0.907,
+   "anchor": "peak-velocity",
+   "gain_db": -25
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus S8Cr berechnet; Composer-Masse aus Nutzer-Screenshot der Claude-App (866x135 x1,3626)",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). W8.out 381,95, W8.in 404,15; m = eInOut(p01(t,out-2,out+12)), wk = eInOut(p01(t,out,out+14)); typedN = floor((t-(out+6))·1,9); sk = eInOut(p01(t,in,in+11)); card spring(t,in+16,11,0,76). Farben RBG #1a1a19, RCOMP #2f2f2e, RTXT #e9e7e2, RDIM #9b9a96, RORG #d97757. Video: slide_woosh 12,233 s, whoosh3 12,433 s, Ticks ab 12,5 s, glass_t2 13,04 s, whoosh2 13,14 s, glass_t1 13,473 s. Unter-Frames 8 um out und in."
+ },
+ "rules": [
+  "Claude-UI immer Dark Theme",
+  "Nur das Element 1:1 (Composer), keine Sidebar/ganzes Programm",
+  "Private Namen im UI ersetzen"
+ ],
+ "pitfalls": [
+  "iMessage-Blase + Dock-Uhr fuer 'out of Claude': 'sieht scheisse aus'",
+  "helles Theme",
+  "ganzes Programm mit Sidebar: zu viel, Uebergang wurde schlechter"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-metapher-statt-werkzeug",
+  "motion-showvideo-claude-hell",
+  "motion-showvideo-ganzes-programm-statt-element"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "S8Cr",
+   "lines": "1553-1648"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen. Claude-Oberflaeche ist nachgebaut (Marke, ohne Logo); Begruessung enthaelt Nutzer-Vornamen - ersetzen."
+}

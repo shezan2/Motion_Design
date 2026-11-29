@@ -1,0 +1,29 @@
+{
+  "id": "director-showcase-sound-laenger-als-aktion",
+  "date": "2026-11-15",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "zu lang",
+  "symptom": "Tastatur-Sound laeuft ueber das Tippen hinaus; Papier-Sounds im Zoom-out, wo keine Zettel mehr kommen.",
+  "diagnosis": "Keyboard 19,5-20,45 s, getippt wird nur 19,75-20,3 s; Paper-Tiles bei 10,67/10,87 s ohne Ereignis im Bild.",
+  "measurable": [
+    {
+      "metric": "sound_overhang_s",
+      "bad": "~0,15-0,25 (Keyboard)",
+      "good": "0: Sound nur solange die Aktion sichtbar ist"
+    },
+    {
+      "metric": "cue_without_visual_event",
+      "bad": "ja (10,67/10,87)",
+      "good": "nein"
+    }
+  ],
+  "fix": "Keyboard Writing 02 19,72 s, ss 0,3, cut 0,62, fo 0,12; Papier-Sounds im Zoom-out entfernt, stattdessen Cinematic Whoosh lp 3 kHz.",
+  "rule": "Jeder Sound braucht ein sichtbares Ereignis und endet mit ihm (Tipp-Sound = Tippdauer).",
+  "related_transitions": [],
+  "shareable": true,
+  "after": {
+    "path": "<projekte>/Director Showcase/edit_v2/build_cues_v2.py",
+    "symbol": "Keyboard 19.72 / NOTE_T"
+  }
+}

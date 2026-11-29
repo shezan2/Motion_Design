@@ -1,0 +1,27 @@
+{
+  "id": "what-if-kurze-fahrt-easeinout",
+  "date": "2026-11-25",
+  "category": "curve",
+  "quote": "der zoom nach unten ist auch nicht smooth",
+  "symptom": "Die Kippfahrt zum Einstieg stottert beim Anfahren.",
+  "diagnosis": "easeInOut über nur 0,28 s und 1256 px: zu wenige Bilder für Anlauf und Auslauf, Spitze 280 px/Bild innerhalb von 8 Bildern.",
+  "measurable": [
+    {
+      "metric": "Fahrtdauer / Weg",
+      "bad": "0,28 s easeInOut, 1256 px",
+      "good": "<0,5 s nur mit easeOutQuint, ~800 px, 12 Unterbilder 360°; später ersetzt durch den abgenommenen Director-Code (1,28 s)"
+    },
+    {
+      "metric": "px/Bild-Verhältnis Folgebild/Vorbild",
+      "bad": "Sprünge",
+      "good": "~0,6–0,8 je Bild"
+    }
+  ],
+  "fix": "Abgenommene Kamerakurve aus Director-Video 1 1:1 portiert (L0212): settle(0,035) über 1,2825 s.",
+  "rule": "Kurze Fahrten (<0,5 s) nie easeInOut; besser abgenommenen Code portieren (L0211, L0212).",
+  "related_transitions": [
+    "what-if-titel-kippfahrt-stillstand"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

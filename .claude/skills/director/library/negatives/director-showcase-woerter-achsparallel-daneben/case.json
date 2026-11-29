@@ -1,0 +1,27 @@
+{
+  "id": "director-showcase-woerter-achsparallel-daneben",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "layout",
+  "quote": "was ich nur gerne hätte ist das es nicht zum rechten winkel steht und die schrift auch teilweise über dem monitor liegt also nicht direkt daneben",
+  "symptom": "Woerter 'Claude / could / make / this' stehen gerade und sauber neben dem Monitor.",
+  "diagnosis": "Achsparallele Platzierung ohne Ueberlappung wirkt wie Overlay, nicht wie Teil des Sets.",
+  "measurable": [
+    {
+      "metric": "word_rotation_deg",
+      "bad": "0",
+      "good": "3-8 Grad, jedes Wort anderer Winkel/Vorzeichen (umgesetzt -6/+4/+3/-8)"
+    },
+    {
+      "metric": "overlap_with_object",
+      "bad": "0 px",
+      "good": "Wort ragt teilweise ueber Rahmen/Bild"
+    }
+  ],
+  "fix": "Winkel pro Wort und Anker so gesetzt, dass jedes Wort ueber den Rahmen reicht (scene.js drawSet).",
+  "rule": "Woerter um ein Objekt nie achsparallel und nie sauber daneben: jedes leicht schraeg (3-8 Grad, unterschiedlich) und teilweise UEBER dem Objekt (L0050).",
+  "related_transitions": [
+    "director-showcase-words-around-object"
+  ],
+  "shareable": true
+}

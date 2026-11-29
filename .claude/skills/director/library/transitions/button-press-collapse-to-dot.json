@@ -1,0 +1,283 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "button-press-collapse-to-dot",
+ "name": "Button: Hover, Press, Kollaps zum Punkt",
+ "family": "morph",
+ "summary": "Cursor fliegt von unten ein, der Button springt beim Hover hoch und wird grau, sinkt zurück, wächst beim Drücken um ~20 % und kollabiert dann in 5 Frames (~40 % Größe pro Frame) zu einem kleinen Punkt, der von Grau über Oliv zu Lime umfärbt.",
+ "use_when": "Klick auf einen CTA, der in einen Lade-/Status-Zustand übergeht; der Punkt wird zum Träger des nächsten Elements.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "button",
+   "start_s": 0.0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2,
+      0.5
+     ],
+     [
+      0.4,
+      0.97
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "hover": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "button",
+   "start_s": 0.1667,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      0.03
+     ],
+     [
+      0.1538,
+      0.11
+     ],
+     [
+      0.2308,
+      0.22
+     ],
+     [
+      0.3846,
+      0.33
+     ],
+     [
+      0.4615,
+      0.44
+     ],
+     [
+      0.5385,
+      0.55
+     ],
+     [
+      0.6154,
+      0.64
+     ],
+     [
+      0.6923,
+      0.76
+     ],
+     [
+      0.7692,
+      0.81
+     ],
+     [
+      0.8462,
+      0.91
+     ],
+     [
+      0.9231,
+      0.95
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "hover": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "button",
+   "start_s": 0.4333,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2,
+      0.2145
+     ],
+     [
+      0.6,
+      0.4884
+     ],
+     [
+      0.8,
+      0.769
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "diameter": [
+     150.61,
+     176.18
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "button",
+   "start_s": 0.6,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      0.0042
+     ],
+     [
+      0.5,
+      0.1261
+     ],
+     [
+      0.6667,
+      0.416
+     ],
+     [
+      0.8333,
+      0.9832
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "diameter": [
+     176.18,
+     156.09
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "button",
+   "start_s": 0.8,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2,
+      0.4691
+     ],
+     [
+      0.4,
+      0.684
+     ],
+     [
+      0.6,
+      0.8404
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "diameter": [
+     156.09,
+     26.58
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Press-Peak 208.8 f571, Release auf 185 bis f577, dann sofort Kollaps; Punkt bleibt als Träger stehen (Loader).",
+ "overshoot": {
+  "pct": 24,
+  "applies_to": "object",
+  "note": "Press-Durchmesser 168 -> 209 flat px = 1,24x, ohne Nachschwingen zurück auf 185"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "click",
+   "anchor": "land",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Kreis-Fit pro Frame",
+  "raw": "_BD 566:178.5 .. 571:208.8 .. 577:185 -> 578:113, 579:80, 580:56, 582:31.5 flat px; _HOVER 553:0 -> 555:.97 -> 558:1 -> 571:0 (Farbmix zu HOVER_COL #767479); _BYc Hover-Lift 366->326 flat px f553-556 (39 px in 3f, harter Stopp); Kollaps-Farbe 576 (61,59,65) -> 580 (116,132,100) -> 583 (75,205,10) -> LIME; Cursor-Flug _CUR_K .4 -> 1.05 (f559) -> 1.0, _CUR_R 24°->0; lessons_c: 'Hover 39px lift in 3f hard stop, greys in 2f, holds 3f, settles 9f. Press +20% over 6f, hold 2, release 5. Collapse ~40% size per frame + colour grey->olive->lime 6f'"
+ },
+ "rules": [
+  "Hover-Lift mit hartem Stopp (kein Ease-in-out)",
+  "Kollaps per Ease-in in wenigen Frames, Farbe wechselt erst im Kollaps"
+ ],
+ "pitfalls": [
+  "Zwischen Release (f577) und Kollaps ist die Kurve ein Knick (185 -> 113 in 1 Frame); Smooth-Check meldet jump an button.diameter, das ist gemessen und gewollt"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "_BD / _HOVER / _CUR_* / draw_send / draw_cursor_t",
+   "lines": "73-77, 273-292, 321-357"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 0.9667
+}

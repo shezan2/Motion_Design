@@ -1,0 +1,38 @@
+{
+  "slug": "3d-product-reel-handheld",
+  "title": "3D-Produkt-Reel (Handheld + Modul)",
+  "tags": [
+    "16x9",
+    "3d",
+    "blender",
+    "product"
+  ],
+  "meta": {
+    "fps": 25.0,
+    "width": 1916,
+    "height": 1078,
+    "rotation": 0,
+    "duration_s": 10.0,
+    "frames_est": 250,
+    "has_audio": true,
+    "codec": "vp9",
+    "made_with": {
+      "tags": {
+        "major_brand": "isom",
+        "encoder": "VPC Coding",
+        "handler_name": "VideoHandler"
+      },
+      "tool_guess": null
+    }
+  },
+  "stats": {
+    "cuts_per_min": 6.0,
+    "mean_shot_s": 5.0,
+    "median_shot_s": 5.0,
+    "cuts_on_onset_pct": 100.0,
+    "median_cut_to_onset_s": -0.007
+  },
+  "saved": "2026-11-02",
+  "rebuild_notes": [],
+  "shareable": true
+}

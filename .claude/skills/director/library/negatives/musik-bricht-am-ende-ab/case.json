@@ -1,0 +1,33 @@
+{
+ "id": "musik-bricht-am-ende-ab",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "music",
+ "quote": "",
+ "symptom": "Musik reißt auf der Endkarte hart ab; an einer Stelle 1,3 s Stille im Bett.",
+ "diagnosis": "(1) Ausschnitt mit -ss/-t gelesen und durch loudnorm geschickt: Ausgabe 2,8 s kürzer (48,8 statt 51,6 s), afade griff nie. (2) Gewählter Songabschnitt enthielt eine 1,3-s-Pause.",
+ "measurable": [
+  {
+   "metric": "music_output_duration - requested_s",
+   "bad": "< -0,1",
+   "good": "0 (+- 1 Frame)"
+  },
+  {
+   "metric": "music_bed_silence_gap_s",
+   "bad": ">0,3",
+   "good": "<=0,15"
+  },
+  {
+   "metric": "fade_out_present_at_end",
+   "bad": "nein",
+   "good": "ja"
+  }
+ ],
+ "fix": "5 s mehr lesen, nach loudnorm auf Länge kürzen; durchgehender Songabschnitt ohne Stopp; langsames Ducking (Attack 180 ms, Release 1,2 s, Ratio 2,2).",
+ "rule": "Musikbett am Ergebnis prüfen: Länge exakt, keine Stillen, Ausblende vorhanden. Nach Loudness-Filtern immer die Dauer nachmessen.",
+ "after": {
+  "path": "after.py",
+  "symbol": "external:music.py"
+ },
+ "shareable": true
+}

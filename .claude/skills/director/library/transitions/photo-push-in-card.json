@@ -1,0 +1,78 @@
+{
+ "id": "photo-push-in-card",
+ "name": "Foto-Push innerhalb einer Karte (mit Container-Bump)",
+ "family": "push",
+ "summary": "In einer festen Themen-Karte schiebt das neue Foto das alte in 9 Frames Ease-in-out nach oben raus, mit vertikalem Motion Blur bis 22 px; der Container wackelt dabei 3.5 % in Breite/Hoehe, das Label-Chip kommt 6 Frames spaeter.",
+ "use_when": "Mehrere Beispiele nacheinander im selben Rahmen (Themen-/Beleg-Karte).",
+ "styles": [
+  "the client-reel",
+  "editorial-light"
+ ],
+ "duration_s": 0.3,
+ "phases": [
+  {
+   "role": "out",
+   "target": "photo",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutSine"
+   },
+   "props": {
+    "y": [
+     0,
+     -360
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "photo",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutSine"
+   },
+   "props": {
+    "y": [
+     360,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.3,
+ "handoff": "Container-Bump .035*sin(pk/14*1.5pi)*exp(-pk/10): Breite +0.6*bump, Hoehe -0.4*bump; Label-Chip 6 Frames nach Wechsel mit 18*.6^k Rise.",
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 22,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Code-Werte",
+  "raw": "u=eio(prog(t,T_SW,T_SW+9FR)) (Sinus in-out); ph(alt,-h*u), ph(neu,h*(1-u)); Blur .5 x sin(pi u)*22; Karte 580x360 r38; Eingang der Karte: sc=1+.16*.78^k, rot=-4*.8^k, alpha k/3, blur 14*(1-k/6); Abgang sc*=1-.08 eo(ke/7), alpha 1-ke/6, blur +10"
+ },
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "topic_card",
+   "lines": "190-241"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "own project (year comparison)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Code eigen; im Edit mit Fremdfotos befuellt (nicht mitliefern)",
+ "negative_ids": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "kamera-faehrt-mit-ease-in-an",
+ "date": "2026-08-09",
+ "project": "own project",
+ "category": "camera",
+ "quote": "",
+ "symptom": "Ein Kamera-Pullback liest sich am Anfang wie eine Pause.",
+ "diagnosis": "Ease-in (langsamer Start) auf einer Kamerafahrt: in den ersten Frames bewegt sich fast nichts.",
+ "measurable": [
+  {
+   "metric": "camera_progress_after_6_frames",
+   "bad": "<3 % des Weges",
+   "good": ">=10 %"
+  }
+ ],
+ "fix": "Kamerafahrten mit Feder/ease-out starten, die sofort losgeht, aber ruhig bleibt.",
+ "rule": "Kamerabewegungen beginnen sofort (ease-out oder überdämpfte Feder), nie mit ausgeprägtem ease-in.",
+ "shareable": true
+}

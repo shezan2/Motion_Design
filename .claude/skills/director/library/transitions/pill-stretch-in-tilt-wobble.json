@@ -1,0 +1,294 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "pill-stretch-in-tilt-wobble",
+ "name": "Pill streckt sich von links rein, kippt und pendelt aus",
+ "family": "pop-in",
+ "summary": "Eine farbige Pill waechst von der linken Kante in ~4 Frames auf volle Breite, kippt dabei auf -13 deg und pendelt gedaempft (+6.5/-2.9/+1.3 deg) aus; Icon und Text werden danach mit weicher L->R-Maske aufgedeckt.",
+ "use_when": "Gestapelte Listen-Punkte unter einem Anker (Avatar-Karte), jeder Punkt auf sein Wort.",
+ "duration_s": 0.8483,
+ "phases": [
+  {
+   "role": "in",
+   "target": "pill-width",
+   "start_s": 0,
+   "dur_s": 0.215,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0698,
+      0.1709
+     ],
+     [
+      0.2248,
+      0.4317
+     ],
+     [
+      0.3798,
+      0.7284
+     ],
+     [
+      0.5349,
+      0.9263
+     ],
+     [
+      0.6899,
+      0.9946
+     ],
+     [
+      0.845,
+      0.9982
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "width": [
+     0,
+     556
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "pill-tilt",
+   "start_s": 0,
+   "dur_s": 0.0817,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.1837,
+      0.0746
+     ],
+     [
+      0.5918,
+      0.8433
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rot": [
+     0,
+     -13.4
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "pill-tilt-wobble",
+   "start_s": 0.0817,
+   "dur_s": 0.7667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0435,
+      0.1119
+     ],
+     [
+      0.087,
+      0.4888
+     ],
+     [
+      0.1304,
+      1.0
+     ],
+     [
+      0.1739,
+      1.3567
+     ],
+     [
+      0.2174,
+      1.4888
+     ],
+     [
+      0.2609,
+      1.4201
+     ],
+     [
+      0.3043,
+      1.2216
+     ],
+     [
+      0.3478,
+      1.0022
+     ],
+     [
+      0.3913,
+      0.8455
+     ],
+     [
+      0.4348,
+      0.7866
+     ],
+     [
+      0.4783,
+      0.8164
+     ],
+     [
+      0.5217,
+      0.903
+     ],
+     [
+      0.5652,
+      1.0
+     ],
+     [
+      0.6087,
+      1.0672
+     ],
+     [
+      0.6522,
+      1.094
+     ],
+     [
+      0.6957,
+      1.0836
+     ],
+     [
+      0.7391,
+      1.0455
+     ],
+     [
+      0.7826,
+      1.0112
+     ],
+     [
+      0.8696,
+      0.9851
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rot": [
+     -13.4,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "text-mask",
+   "start_s": 0.0817,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.125,
+      0.1848
+     ],
+     [
+      0.25,
+      0.4095
+     ],
+     [
+      0.375,
+      0.5524
+     ],
+     [
+      0.5,
+      0.7048
+     ],
+     [
+      0.625,
+      0.781
+     ],
+     [
+      0.75,
+      0.8667
+     ],
+     [
+      0.875,
+      0.9467
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     -235,
+     290
+    ]
+   }
+  }
+ ],
+ "handoff": "Breite und Kippen starten gleichzeitig; die Textmaske beginnt erst, wenn die Pill fast voll ist (tau 2).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Breite ohne Ueberschwinger (553->556), dafuer Rotations-Pendel"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Fit pro Frame auf dem Original",
+  "raw": "W_K f-0.45:0, f0:95, f1:240, f2:405, f3:515, f4:553, f5:555, f6:556 | ANG_K f-0.45:0, f0:-1, f1:-11.3, f2:-13.4, f3:-11.9, f4:-6.85, f5:0, f6:4.78, f7:6.55, f8:5.63, f9:2.97, f10:0.03, f11:-2.07, f12:-2.86, f13:-2.46, f14:-1.3, f15:0, f16:0.9, f17:1.26, f18:1.12, f19:0.61, f20:0.15, f22:-0.2, f25:0 | MASK_K f2:-235, f3:-138, f4:-20, f5:55, f6:135, f7:175, f8:220, f9:262, f10:290 | Opacity -0.45:0, 0:.65, .6:1 | Icon 1:0 2:.45 3:1 | Rand .15/.6/1. Pill 556x105 r30. Zusatz-Shutter 0.5 f (6 Samples) in tau -1..8. Landungen LATE PAYMENTS f102, COLLECTIONS f116, BANKRUPTCY f137."
+ },
+ "pitfalls": [
+  "Smooth-Check meldet jump in pill-tilt (Frames 1,3 @60fps): die gemessene Kippung springt im Original von -1 auf -11.3 deg in 1 Frame – Referenzverhalten, durch 0.5-f-Zusatzshutter kaschiert"
+ ],
+ "rules": [
+  "Text nie mitkippen ohne Maske: Text erst NACH der Breite aufdecken",
+  "Motion Blur nur waehrend der Streckung (tau -1..8)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "W_K / ANG_K / MASK_K / _pill_sample / draw_pill",
+   "lines": "99-191"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

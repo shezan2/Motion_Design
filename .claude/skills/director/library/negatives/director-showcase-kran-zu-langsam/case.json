@@ -1,0 +1,27 @@
+{
+  "id": "director-showcase-kran-zu-langsam",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "timing",
+  "quote": "ich meine die bewegung runter zu claude could make this ist mir zu langsam außerdem könnte man direkt wenn man den bildschirm sieht schon anfangen langsam in die szene rein zu zoomen damit es flüssiger aussieht",
+  "symptom": "Kranfahrt zum Monitor zieht sich, danach Plateau bis zum Zoom.",
+  "diagnosis": "Kran 1,35 s; Push erst nach der Landung -> Halt vor dem Zoom-through.",
+  "measurable": [
+    {
+      "metric": "crane_duration_s",
+      "bad": "1,35",
+      "good": "<= 1,05 (Code-Stand; Log F13 nennt 0,85)"
+    },
+    {
+      "metric": "plateau_before_zoom_s",
+      "bad": "> 0",
+      "good": "0: Push beginnt, sobald der Monitor sichtbar ist"
+    }
+  ],
+  "fix": "Kran verkuerzt, Push ab B.claude-0,15 (exp(0,10u+0,05u^2)), laeuft direkt in die Zoom-Rampe.",
+  "rule": "Sobald das Ziel im Bild ist, schon langsam hineinschieben; zwischen Fahrt und Zoom kein Plateau.",
+  "related_transitions": [
+    "director-showcase-sky-tilt-crane"
+  ],
+  "shareable": true
+}

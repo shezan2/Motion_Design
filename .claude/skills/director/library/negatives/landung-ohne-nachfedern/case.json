@@ -1,0 +1,46 @@
+{
+ "id": "landung-ohne-nachfedern",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "overshoot",
+ "quote": "",
+ "symptom": "Morphs und Landungen enden mit glattem Ease-out und wirken steif/'nicht clean'.",
+ "diagnosis": "Objekte landeten ohne Überschwinger. Gemessen bei ref-keynote-ui: Landungen +67 px Feder ~8 f, Blasen-Morph +3 % Breite, Pfeil 21 %, Knopf 1,24x - immer an UI-Objekten, nie an der Kamera. Original: Skill Showreel/cache/Hook_before_settle.tsx -> cache/Hook_before_rebuildUI.tsx (erster Stand mit SETTLE), Kurve in remotion/src/motion.ts settle().",
+ "measurable": [
+  {
+   "metric": "overshoot_pct object (Lage/Größe)",
+   "bad": "0",
+   "good": "3-8 % (ZIP/Karte 8 %, weich 3,5 %)"
+  },
+  {
+   "metric": "overshoot_pct camera",
+   "bad": ">0",
+   "good": "0"
+  },
+  {
+   "metric": "overshoot on shape params (Radius, Farbe)",
+   "bad": ">0",
+   "good": "0"
+  }
+ ],
+ "fix": "Gedämpfte Feder aus der Ruhe settle(os) (Spitze bei ~45 % der Dauer, Dauer ~1,5x eines Ease-out) auf Morph-Lage, Karten, Chips, Ordner, Figuren; Inhalte mitskalieren.",
+ "rule": "Objekte federn nach Morph/Landung einmal 3-8 % über und setzen sich; die Kamera und Formparameter (Radius, Farbe) schwingen nie über.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Hook_before_settle.tsx",
+  "frames": [
+   "before.jpg"
+  ]
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Hook_before_rebuildUI.tsx",
+  "frames": [
+   "after.jpg"
+  ]
+ },
+ "related_transitions": [
+  "land-settle-object"
+ ],
+ "shareable": true
+}

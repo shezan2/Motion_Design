@@ -1,0 +1,153 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "glitch-six-frame-looks",
+ "name": "Glitch-Übergang aus 6 Einzelframe-Looks",
+ "family": "glitch",
+ "summary": "Übergang dunkel -> hell in exakt 6 Frames: 2x invertiertes Objekt mit Versatz (10 px, 6 px), 2x Sinus-verzerrt (Amplitude 34/26 px, Wellenlänge 560/700 px, Drehung -4°/+2°), 1 flaches helles Frame der neuen Szene, 1 luminanz-invertiertes Graubild der neuen Szene.",
+ "use_when": "Harter Stilwechsel (Dark -> Light), Tech/Glitch-Look, max. 1x pro Video.",
+ "styles": [
+  "dark-stage",
+  "kinetic-type"
+ ],
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "frame",
+   "start_s": 0.0,
+   "dur_s": 0.0338,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "look": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "frame",
+   "start_s": 0.0333,
+   "dur_s": 0.0338,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "look": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "frame",
+   "start_s": 0.0667,
+   "dur_s": 0.0338,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "look": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "frame",
+   "start_s": 0.1,
+   "dur_s": 0.0338,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "look": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "frame",
+   "start_s": 0.1333,
+   "dur_s": 0.0338,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "look": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "frame",
+   "start_s": 0.1667,
+   "dur_s": 0.0338,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "look": [
+     6,
+     6
+    ]
+   }
+  }
+ ],
+ "duration_s": 0.2,
+ "overlap_s": 0,
+ "handoff": "Frame 5 zeigt schon den Hintergrund der neuen Szene, Frame 6 deren Inhalt invertiert; danach normal weiter",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "glitch",
+   "anchor": "start",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame für Frame aus dem Original (f121-126)",
+  "raw": "f121: invertiert, translate(10,2); f122: invertiert, translate(6,2); f123: sine-warp amp 34, lam 560, ph 1.2, dx -30, dy 5, rot -4, invertiert, Hintergrund Verlauf schwarz->#181818; f124: amp 26, lam 700, ph 2.4, dx -8, dy 15, rot 2, Verlauf schwarz->#323232 + grauer Glow; f125: light_bg flach; f126: 255-Luminanz der neuen Szene (grau). lessons: 'Glitch transition = 6 one-frame looks (invert x2, sine warp, flat light frame, inverted next scene)'. Werte in 1080x1080-Frame"
+ },
+ "rules": [
+  "Jeder Look exakt 1 Frame, keine Interpolation",
+  "Letzte 2 Frames gehören schon zur neuen Szene"
+ ],
+ "pitfalls": [
+  "Bei 60 fps-Export Frames verdoppeln statt neue Zwischen-Looks erfinden",
+  "Phasen hier als hold-Kurven mit Look-Nummer; das Schema hat keinen Typ für Einzelframe-Effekte"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "draw_C / pill_only / INV",
+   "lines": "452-512"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "kreatively",
+  "docs": [
+   "external:lessons.md"
+  ]
+ },
+ "license_note": "eigener Code; im Original sitzt eine Marken-Pill im Glitch, beliebiges Objekt einsetzbar"
+}

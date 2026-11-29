@@ -1,0 +1,165 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "punch-in-exposure-flash",
+ "name": "Punch-in 1,25x mit Belichtungs-Flash",
+ "family": "punch-zoom",
+ "summary": "Harter Schnitt auf exakt 1,25x, gleichzeitig Belichtungs-Gain 2,05 der in 5 Frames auf 1 abklingt, dazu leichter Blur auf den ersten Frames.",
+ "use_when": "Betonung auf einem Kernsatz ('HELP YOU', 'Send me a message') im selben Shot.",
+ "duration_s": 0.1833,
+ "phases": [
+  {
+   "role": "in",
+   "target": "scene-scale",
+   "start_s": 0,
+   "dur_s": 0,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "scale": [
+     1.25,
+     1.25
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "exposure-gain",
+   "start_s": 0,
+   "dur_s": 0.1833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0909,
+      0.0762
+     ],
+     [
+      0.2727,
+      0.2476
+     ],
+     [
+      0.4545,
+      0.4381
+     ],
+     [
+      0.6364,
+      0.6381
+     ],
+     [
+      0.8182,
+      0.819
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "gain": [
+     2.05,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "blur",
+   "start_s": 0.0167,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      0.3
+     ],
+     [
+      0.4,
+      0.4333
+     ],
+     [
+      0.6,
+      0.45
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     6,
+     0
+    ]
+   }
+  }
+ ],
+ "handoff": "Punch ist ein Schnitt (kein Zoom-Fahrt); der Flash verdeckt den Sprung.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 6,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Gain pro Kanal vs saubere f247/248",
+  "raw": "FLASH_GAIN f241.5:2.05, f242:1.97, f243:1.79, f244:1.59, f245:1.38, f246:1.19, f247:1; FLASH_BLUR f242:6, f243:4.2, f244:3.4, f245:3.3, f246:3.3, f247:0 (Blur faellt auf f247 hart von 3.3 auf 0). Zweite Instanz sc_e: Gain 427.5:2.05, 428:1.95, 429:1.78, 430:1.58, 431:1.37, 432:1.18, 433:1; Blur 4.5/3.5/3.2/3.4/3.0/0. Report: Luma-Offset +57->+47->+36->+24->+11->0 ueber 5 f; danach langsamer Pan ty -180->-128 (pre-crop) ueber 13 f."
+ },
+ "rules": [
+  "Scale exakt 1,25x, nicht faehrt",
+  "Flash multiplikativ (Gain), nicht weiss ueberblenden"
+ ],
+ "pitfalls": [
+  "Blur springt im Original im letzten Frame von 3.3 auf 0 (end-snap) – Referenzverhalten"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "FLASH_GAIN / FLASH_BLUR / draw_plate",
+   "lines": "185-222"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:sc_e.py",
+   "symbol": "FLASH_GAIN / FLASH_BLUR",
+   "lines": "161-163"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

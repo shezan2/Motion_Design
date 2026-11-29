@@ -1,0 +1,24 @@
+{
+ "id": "beat-zerschnitten-wegen-kurzem-blick",
+ "date": "2026-09-26",
+ "project": "own project",
+ "category": "gaze",
+ "quote": "",
+ "symptom": "Mitten im Satz fehlen Worte; Grafik muss Lücken auffangen.",
+ "diagnosis": "Überkorrektur der Blickregel: Abwendungen von 0,5-0,9 s wurden herausgeschnitten, dabei gingen gesprochene Worte verloren. Ein kurzer Blick nach unten ist oft der ehrlichste Moment.",
+ "measurable": [
+  {
+   "metric": "cut_inside_beat_for_glance_s",
+   "bad": "Schnitt für Blick <1 s",
+   "good": "kein Schnitt"
+  },
+  {
+   "metric": "words_lost_by_gaze_cut",
+   "bad": ">0",
+   "good": "0"
+  }
+ ],
+ "fix": "Nur echtes Ablesen und durchgehendes Profil entfernen; kurze Abwendungen und Nachdenken bleiben.",
+ "rule": "Die Grenze ist die ART des Wegschauens (Ablesen vs. Nachdenken), nicht die Dauer. Einen Beat nie zerschneiden, um eine kurze Abwendung zu entfernen.",
+ "shareable": true
+}

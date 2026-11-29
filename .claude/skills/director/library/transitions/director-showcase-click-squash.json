@@ -1,0 +1,198 @@
+{
+ "id": "director-showcase-click-squash",
+ "name": "Geraet federt beim Einrasten (Squash von unten 8 %)",
+ "family": "land",
+ "summary": "Modul faellt mit Schwerkraft (easeInCubic) ins Geraet; beim Klick wird das Geraet von unten 8 % gestaucht (Volumen erhalten), leicht runtergedrueckt und gekippt, federt einmal nach und setzt sich in ~0,5 s.",
+ "use_when": "Einrasten/Einstecken eines Objekts in ein anderes (Cartridge, Karte, Stecker).",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 1.36,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0.0,
+   "dur_s": 0.76,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "y": [
+     0.95,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0.76,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0417,
+      0.5415
+     ],
+     [
+      0.0833,
+      0.3856
+     ],
+     [
+      0.125,
+      0.4787
+     ],
+     [
+      0.1667,
+      0.7064
+     ],
+     [
+      0.2083,
+      0.9502
+     ],
+     [
+      0.25,
+      1.1268
+     ],
+     [
+      0.2917,
+      1.2027
+     ],
+     [
+      0.3333,
+      1.1882
+     ],
+     [
+      0.375,
+      1.1185
+     ],
+     [
+      0.4167,
+      1.0348
+     ],
+     [
+      0.4583,
+      0.9685
+     ],
+     [
+      0.5,
+      0.9349
+     ],
+     [
+      0.5417,
+      0.9334
+     ],
+     [
+      0.5833,
+      0.9538
+     ],
+     [
+      0.625,
+      0.9819
+     ],
+     [
+      0.6667,
+      1.0062
+     ],
+     [
+      0.7083,
+      1.0203
+     ],
+     [
+      0.75,
+      1.0231
+     ],
+     [
+      0.7917,
+      1.0176
+     ],
+     [
+      0.8333,
+      1.0083
+     ],
+     [
+      0.875,
+      0.9996
+     ],
+     [
+      0.9167,
+      0.9939
+     ],
+     [
+      0.9583,
+      0.9922
+     ],
+     [
+      1.0,
+      0.9935
+     ]
+    ]
+   },
+   "props": {
+    "scale_y": [
+     0.92,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "Feder am Objekt, nie an der Kamera"
+ },
+ "motion_blur": {
+  "type": "none",
+  "max_px": 0,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "click2 rate 0,7 + deepdry (cut 0,5)",
+   "offset_s": 0.76,
+   "anchor": "land",
+   "gain_db": -11
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene4.js (pose3); Fall ab 'down'+0,04 = 25,30 s bis 'skill' 26,06 s",
+  "raw": "sq = 0.08*exp(-u/0.12)*sin(24u), sy = 1-sq, sxz = 1/sqrt(sy); dip -0.05*exp(-u/0.14)*sin(19u); tilt 0.035*exp(-u/0.15)*sin(17u); RAISE 0.95 (Modul-Hoehe ueber dem Slot, Modell-Einheiten); LED an ab Klick"
+ },
+ "rules": [
+  "Squash mit Volumenerhalt (sxz = 1/sqrt(sy))",
+  "Aufprall-Feder startet hart (Impuls), klingt in ~0,5 s ab"
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet 'jump' am ersten Frame der Feder: der Impuls ist beabsichtigt (Aufprall, so abgenommen)",
+  "scale_y startet und endet bei 1,0 (Kurve = 1 - 0,08-normierte Feder), Minimum 0,92"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene4.js",
+   "symbol": "pose3 (sq/dip/tilt)"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

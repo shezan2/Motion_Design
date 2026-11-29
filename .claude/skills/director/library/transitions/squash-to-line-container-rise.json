@@ -1,0 +1,125 @@
+{
+ "id": "squash-to-line-container-rise",
+ "name": "Liste staucht zur Linie, Ordner geht aus ihr auf",
+ "family": "morph",
+ "summary": "Die ganze vorige Szene staucht sich vertikal auf 2 % zu einer Linie und verschwimmt; aus genau dieser Linie springt der Ordner federnd auf.",
+ "use_when": "Von 'viele Einzelteile' zu 'ein Behaelter' (Liste -> Ordner, Team -> Werkzeug).",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 1.5517,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0,
+   "dur_s": 0.985,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "scale_x": [
+     1,
+     0.8
+    ],
+    "scale_y": [
+     1,
+     0.02
+    ],
+    "blur": [
+     0,
+     5.6
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "folder",
+   "start_s": 0.885,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale_y": [
+     0.08,
+     1
+    ],
+    "scale_x": [
+     0.6,
+     1
+    ],
+    "blur": [
+     5.6,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1,
+ "handoff": "Ordner startet 6/60 s bevor die Linie fertig ist, aus derselben Hoehe (scaleY 0,08 ~ Linienrest); Kamera kriecht ab 'same' mit 0,13 %/60stel.",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 5.6,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.3667,
+   "anchor": "start",
+   "gain_db": -20
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.985,
+   "anchor": "start",
+   "gain_db": -21
+  },
+  {
+   "kind": "impact",
+   "offset_s": 1.085,
+   "anchor": "start",
+   "gain_db": -18
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "squash = run(g, EVERY+12, SAME1-8-EVERY-12, INOUT) = 815.4..874.5 (0.985 s); Deckkraft blendet zwischen 55 und 95 % des Stauchens aus; land = run(g, SAME1-14, 40, SETTLE) ab 868.5; scaleY lerp(0.08,1), scaleX lerp(0.6,1), blur 10*(1-land); SFX whip 'Everything'+34, whoosh_soft 'same'-8, thud 'same'-2"
+ },
+ "rules": [
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht.",
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie.",
+  "Zeiten haengen an Wortzeiten (Ordner springt auf 'same'), nicht an festen Frames."
+ ],
+ "pitfalls": [
+  "Part 2 wurde zweimal verworfen (3x3-Raster, Gleichung mit Pillen + Kachel): Blick sprang zwischen zwei Zonen, 70 % leeres Grau, 2,5 s Stillstand - deshalb EIN Objekt mittig, das sich verwandelt."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Montage.tsx",
+   "symbol": "Montage (squash / land)",
+   "lines": "133-165"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

@@ -1,0 +1,152 @@
+{
+  "id": "what-if-karte-von-rechts-mit-blatt",
+  "name": "Bild-Karte gleitet von rechts rein, Blatt darauf dreht sich auf",
+  "family": "push",
+  "summary": "Eine abgerundete Karte mit Bild startet 477 px rechts (1080-Breite) und läuft exponentiell ein (tau 0,10 s); das Blatt darauf dreht sich von 65° auf 10° Gier (tau 0,11 s, Rollen −2,5°); Auswahlrahmen „SKILL.md“ auf dem Wort „skill“.",
+  "use_when": "„just this.“ / Produkt-Enthüllung neben einer Textzeile (a 3D-world creator-Stil).",
+  "duration_s": 0.6,
+  "phases": [
+    {
+      "role": "in",
+      "target": "card",
+      "start_s": 0,
+      "dur_s": 0.6,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.05,
+            0.2592
+          ],
+          [
+            0.1,
+            0.4512
+          ],
+          [
+            0.167,
+            0.6321
+          ],
+          [
+            0.25,
+            0.7769
+          ],
+          [
+            0.333,
+            0.8647
+          ],
+          [
+            0.5,
+            0.9502
+          ],
+          [
+            0.667,
+            0.9817
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "props": {
+        "x": [
+          477.0,
+          0
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "paper",
+      "start_s": 0,
+      "dur_s": 0.6,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.05,
+            0.2387
+          ],
+          [
+            0.1,
+            0.4204
+          ],
+          [
+            0.183,
+            0.6321
+          ],
+          [
+            0.333,
+            0.8377
+          ],
+          [
+            0.5,
+            0.9346
+          ],
+          [
+            0.75,
+            0.9833
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "props": {
+        "yaw": [
+          65,
+          10
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.6,
+  "sfx": [
+    {
+      "kind": "pop",
+      "offset_s": 0.05,
+      "anchor": "start",
+      "gain_db": -17
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (scene2.py card), Referenz a 3D-world creator 848 px gemessen; pchip = 1-e^(-u/tau) abgetastet",
+    "raw": "uc = t - (just - 0.10 + 2/FPS); off = 848/ZM*exp(-uc/0.10), ZM = 1.1326 (Kriech-Ausgleich); yaw = 10 + 55*exp(-u/0.11); roll -2.5°; f = 1500; Schatten gaussian 26 * 0.22; Szene kriecht +3 %/s"
+  },
+  "rules": [
+    "„just this.“ kommt ebenfalls von rechts, die Karte rechts daneben (F43).",
+    "Die alte Zeile ist dann schon nach oben raus (L0225)."
+  ],
+  "verdict": "approved",
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/card_grow.py",
+      "symbol": "card_offset_x / paper_quad"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer 26.11.: v30 „ja das passt“ (just this. von rechts + Wolkenkarte SKILL.md)"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu. Das Wolkenbild ist eigenes 3D-Material.",
+  "negative_ids": [],
+  "styles": [
+    "what-if-showcase"
+  ]
+}

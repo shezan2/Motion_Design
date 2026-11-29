@@ -1,0 +1,24 @@
+{
+ "id": "vo-pausen-zu-lang-bild-in-der-pause",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "timing",
+ "quote": "",
+ "symptom": "Lange Stillen zwischen VO-Abschnitten; Grafik-Ereignisse passieren in der Sprechpause statt auf dem Wort.",
+ "diagnosis": "VO-Abschnitte mit Pausen bis 3 s; Part 2 wurde in die Pause gebaut. Pause nach 'skill' 1,4 s.",
+ "measurable": [
+  {
+   "metric": "section_pause_s",
+   "bad": ">0,6",
+   "good": "~0,45-0,5"
+  },
+  {
+   "metric": "graphic_event_offset_to_word_s",
+   "bad": ">0,15 bzw. Ereignis ohne Wort",
+   "good": "<=0,07 (Ereignis auf Wortzeit)"
+  }
+ ],
+ "fix": "cues.py kürzt jede Abschnittspause auf 0,45 s und schreibt Wortzeiten; jedes Bildereignis hängt an einer Wortzeit.",
+ "rule": "Bild hängt am gesprochenen Wort. Lange VO-Pausen kürzen, statt sie mit Grafik zu füllen.",
+ "shareable": true
+}

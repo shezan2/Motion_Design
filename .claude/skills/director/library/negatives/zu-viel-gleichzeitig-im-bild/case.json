@@ -1,0 +1,38 @@
+{
+ "id": "zu-viel-gleichzeitig-im-bild",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "layout",
+ "quote": "",
+ "symptom": "Banner, Startseiten-Schwenk, Download-Toast und Cursorweg konkurrieren; der Blick wandert.",
+ "diagnosis": "Mehrere Elemente gleichzeitig animiert, dazu Nebenhandlungen (Toast, Banner). Kamera folgte dem Cursor statt den Cursor in der Mitte zu halten. Original: Skill Showreel/cache/Hook_before_r4.tsx -> cache/Hook_before_r8.tsx (Stand nach Runden 4-7).",
+ "measurable": [
+  {
+   "metric": "simultaneously_animating_elements",
+   "bad": ">2",
+   "good": "1 (höchstens 1 Nebenelement)"
+  },
+  {
+   "metric": "cursor_screen_position_spread_px",
+   "bad": ">300 (Cursor wandert durchs Bild)",
+   "good": "<100 (Kamera führt, Cursor bleibt mittig)"
+  }
+ ],
+ "fix": "Start direkt auf der Aktion, kein Banner/Toast; Kamera führt, Cursor bleibt in der Bildmitte.",
+ "rule": "Eine Idee pro Moment: nur ein Objekt animiert zur Zeit, die Kamera führt den Blick statt ihn wandern zu lassen.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Hook_before_r4.tsx",
+  "frames": [
+   "before.jpg"
+  ]
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Hook_before_r8.tsx",
+  "frames": [
+   "after.jpg"
+  ]
+ },
+ "shareable": true
+}

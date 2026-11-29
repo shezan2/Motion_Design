@@ -1,0 +1,114 @@
+{
+ "id": "strike-through-draw",
+ "name": "Lila Durchstreichen (auch = wird ungleich)",
+ "family": "other",
+ "summary": "Ein lila Strich mit Glow zeichnet sich in 7 Frames Expo-out leicht schraeg (-4 Grad) durch die Headline; bei 1-2 Zeichen (=) wird es ein schraeger Strich und macht daraus ein Ungleich.",
+ "use_when": "Behauptung widerlegen ('ALLE TUEREN', 'STUDIUM = GELD').",
+ "styles": [
+  "the client-reel"
+ ],
+ "duration_s": 0.233,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "strike-line",
+   "start_s": 0,
+   "dur_s": 0.233,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.3431
+     ],
+     [
+      0.1667,
+      0.5692
+     ],
+     [
+      0.25,
+      0.7183
+     ],
+     [
+      0.3333,
+      0.8166
+     ],
+     [
+      0.4167,
+      0.8814
+     ],
+     [
+      0.5,
+      0.9241
+     ],
+     [
+      0.5833,
+      0.9523
+     ],
+     [
+      0.6667,
+      0.9709
+     ],
+     [
+      0.75,
+      0.9831
+     ],
+     [
+      0.8333,
+      0.9912
+     ],
+     [
+      0.9167,
+      0.9965
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "draw": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Code-Werte",
+  "raw": "u=eo(clamp(ks/7),5), eo=(1-e^-5u)/(1-e^-5); Strich x0-30..x1+30, rotate -4 um (W/2,y), LIL stroke 18 + VIO .6 blur 10 stroke 26 + Schatten .35 blur 10 stroke 20 (+6 px); kurz: Laenge L=.42*Fontsize, von (cx+.45L, y-L) nach (cx-.45L, y+L), stroke 17/26; Onset Wort-2 Frames (wz: +3 Frames fuer Fernseher)"
+ },
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "headline (strike)",
+   "lines": "236-249"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "headline (strike)",
+   "lines": "211-219"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "the client Diplom / Werkzeug",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Code eigen",
+ "negative_ids": []
+}

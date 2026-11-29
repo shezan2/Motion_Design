@@ -1,0 +1,103 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "th-keyword-rise-255",
+ "name": "Grosses Keyword auf dem Sprecher steigt 255 px auf",
+ "family": "text-reveal",
+ "summary": "Grosses Keyword hinter den Haenden des Sprechers steigt aus 255 px in 7 Frames auf (Restfaktor ~0,37-0,42), Opazitaet springt zwischen Frame 1 und 2 von 0,3 auf 0,78.",
+ "use_when": "Keyword im Talking Head ('said,', 'Insider'), Text hinter den Haenden per Roto.",
+ "duration_s": 0.3167,
+ "phases": [
+  {
+   "role": "in",
+   "target": "keyword",
+   "start_s": 0.025,
+   "dur_s": 0.2917,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.1429,
+      0.6275
+     ],
+     [
+      0.2857,
+      0.8431
+     ],
+     [
+      0.4286,
+      0.9412
+     ],
+     [
+      0.5714,
+      0.9725
+     ],
+     [
+      0.7143,
+      0.9922
+     ],
+     [
+      0.8571,
+      0.9976
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     255,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Offset pro Frame",
+  "raw": "SAID_DY f5:255, f6:95, f7:40, f8:15, f9:7, f10:2, f11:0.6, f12:0; SAID_A 4.4:0, 5:.14, 6:.30, 7:.78, 8:.93, 9:1; INS_DY = identisch +90 f. textsys TH_KW_DY 0:255 … 7:0. Lead 'As I' ASI_DY 1:77, 2:28.3, 3:12, 4:4.7, 5:1.8, 6:.6, 7:0."
+ },
+ "rules": [
+  "Wort liegt HINTER den Haenden (Roto)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "SAID_DY / SAID_A / INS_DY / th_items",
+   "lines": "60-65,151-173"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:textsys.py",
+   "symbol": "TH_KW_DY / TH_KW_A",
+   "lines": "226-228"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "stickman-explainer",
+  "title": "Stickman explainer: painted 2D cartoon, one key light, moving camera, 1–3-word captions (style bible from 11 references + rules)",
+  "tags": ["stickman", "explainer", "faceless", "cartoon", "2.5d", "captions", "9x16"],
+  "files": {
+    "design.md": "style bible: numbers, story, camera, transitions, light, look, characters, captions, sound, checklist, top tier 3D world",
+    "rules.md": "the repeat mistakes (light direction, limb outlines, arm/leg direction) + check routine before every preview",
+    "tools/": "measurement scripts for your own reference"
+  },
+  "template": "templates/stickman-starter",
+  "playbook": "formats/faceless/stickman-explainer/playbook.md",
+  "saved": "2026-11-27",
+  "shareable": true
+}

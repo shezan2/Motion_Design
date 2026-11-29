@@ -1,0 +1,160 @@
+{
+ "_about": "Third-party skills director can install for the user. Nothing here is bundled or owned by director: each one is fetched from its author's repository at the pinned commit (the version that was checked), keeps its own LICENSE, and is used under the author's terms. Update a pin only after reading the diff.",
+ "companions": [
+  {
+   "name": "gbro-collage-broll",
+   "what": "Editorial halftone paper-collage B-roll from one ~5 s sentence: metaphor -> still -> Gemini first/last-frame assembly animation",
+   "author": "狗哥笔记 (github.com/pyang5166)",
+   "repo": "https://github.com/pyang5166/gbro-collage-broll.git",
+   "commit": "a1a4ee2e2abf7d44e460026b706d0c72c2cf8a91",
+   "skill_path": ".",
+   "exclude": [
+    "assets"
+   ],
+   "licence": "MIT",
+   "commercial": true,
+   "route": "collage / paper-cut / halftone B-roll for a spoken line",
+   "needs": [
+    "GEMINI_API_KEY (paid per video)",
+    "Python >= 3.10 with google-genai >= 2.10 (its check_setup.sh says how)",
+    "an image generator for the still (it expects Codex image_gen; in Claude Code use Higgsfield/Gemini or a supplied still)"
+   ],
+   "notes": "Every Gemini call costs money: user's yes first, like every paid call in director."
+  },
+  {
+   "name": "claude-animation-base",
+   "what": "Hand-painted 2D cartoon shorts in p5.js + p5.brush: watercolour, boiling ink, flat 2D, brush-wipe transitions, headless renderer with contact sheets",
+   "author": "John Heibel (github.com/JohnHeibel)",
+   "repo": "https://github.com/JohnHeibel/ClaudeAnimationBase.git",
+   "commit": "0ac8bf2b31942376cb6b8c4074715595d512acd2",
+   "skill_path": ".",
+   "exclude": [],
+   "wrapper": "templates/companions/claude-animation-base/SKILL.md",
+   "licence": "MIT",
+   "commercial": true,
+   "route": "painted / watercolour / cartoon character animation",
+   "needs": [
+    "Node.js",
+    "Google Chrome",
+    "ffmpeg",
+    "npm install inside the project copy (ask first)",
+    "a dedicated GPU for fast watercolour fills"
+   ],
+   "notes": "The sample character Clawd is Anthropic's mascot (trademark): private tests only, never in client work, paid products or published brand videos. Use an own character."
+  },
+  {
+   "name": "lemo-opuscar",
+   "what": "Library of 66 code-rendered film styles (oil painting, ukiyo-e, satellite briefing, exploded teardown, newsreel ...) with a director workflow, renderer, Kokoro voice and synthesized music",
+   "author": "LemoLab (github.com/lemomo-ai)",
+   "repo": "https://github.com/lemomo-ai/lemo-opuscar.git",
+   "commit": "f17136060781a0068a7951245a3aa7835a7230de",
+   "skill_path": "plugin/skills/lemo-opuscar",
+   "exclude": [],
+   "licence": "MIT (code); demo films CC BY 4.0 (credit LemoLab + link); three demo voice tracks excluded",
+   "commercial": true,
+   "route": "a film in a named art/print/documentary style, or 'which film styles are there'",
+   "needs": [
+    "git",
+    "Node 20+",
+    "Python 3.11+",
+    "its own 'setup.sh deps' (npm packages, headless Chromium, Python venv; ask first)"
+   ],
+   "notes": "On first use its setup.sh downloads the style library to ~/lemo-opuscar (or $LEMO_OPUSCAR_HOME) from the author's main branch. Reusing a demo film or still needs the CC BY credit."
+  },
+  {
+   "name": "onetake",
+   "what": "Short product/launch motion films as one HTML composition with a measured move library, shutter motion blur and a slideshow detector",
+   "author": "Patrick (github.com/feitangyuan)",
+   "repo": "https://github.com/feitangyuan/onetake.git",
+   "commit": "013a61ac8d98883c73733f59c06e49e9ba444f14",
+   "skill_path": ".",
+   "exclude": [
+    "assets/cases"
+   ],
+   "licence": "PolyForm Noncommercial 1.0.0",
+   "commercial": false,
+   "route": "product / launch motion film (noncommercial work only)",
+   "needs": [
+    "Python playwright + Chromium",
+    "ffmpeg"
+   ],
+   "notes": "NONCOMMERCIAL ONLY. Client work, ads, monetised channels or anything sold needs the author's commercial licence (onetake Pro, onetakemotion.com). Install only with --accept-noncommercial."
+  },
+  {
+   "name": "anatomy",
+   "what": "Detailed interactive isometric SVG figures that explain an idea as a real physical machine (gauges, rigs, engines), optional WebGL shaders, 3D mode, A4 PDF",
+   "author": "Ryan (github.com/wheresryan22)",
+   "repo": "https://github.com/wheresryan22/anatomy.git",
+   "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+   "skill_path": ".",
+   "exclude": [
+    ".github",
+    "tests",
+    "evals"
+   ],
+   "licence": "MIT",
+   "commercial": true,
+   "route": "isometric technical illustration / explainer object / 'how it works' machine figure",
+   "needs": [
+    "Node.js >= 20.10 (no npm dependencies)",
+    "Chrome or Chromium for its checks and captures"
+   ],
+   "notes": "scripts/publish.mjs shares a figure to the author's community gallery via the user's own gh account: only when the user asks."
+  },
+  {
+   "name": "vox-director",
+   "what": "Vox-style paper-collage explainer / ad from one topic: script, AI collage poster per beat that comes alive, voice-over, music, captions (16:9 or vertical)",
+   "author": "Alisa Qian (github.com/Alisa0808)",
+   "repo": "https://github.com/Alisa0808/vox-director.git",
+   "commit": "6a85a7c341610442a6a5b1885e6e0217ab82a11f",
+   "skill_path": ".",
+   "exclude": [
+    "examples"
+   ],
+   "licence": "MIT",
+   "commercial": true,
+   "route": "Vox-style paper-collage explainer or ad, generated end to end from a topic",
+   "needs": [
+    "ATLASCLOUD_API_KEY (paid per video: images, motion, voice)",
+    "ffmpeg"
+   ],
+   "notes": "Every Atlas Cloud call costs money: dry run, cost, user's yes first, like every paid call in director."
+  },
+  {
+   "name": "vox-editorial",
+   "what": "Vertical editorial explainer films in cut-paper collage: researched script, narration, artwork animated across depth planes (multiplane), burned captions, music bed, assembled locally with ffmpeg",
+   "author": "Jared Cassoutt (github.com/jaredcassoutt), portions Kingsley (vox-explainer-skill)",
+   "repo": "https://github.com/jaredcassoutt/vox-editorial.git",
+   "commit": "3db411b2bd7b24f875710b89ef9bfced4477aa04",
+   "skill_path": ".",
+   "exclude": [],
+   "licence": "MIT",
+   "commercial": true,
+   "route": "Vox-style vertical video essay / documentary short with depth (multiplane collage), kinetic editorial typography, animated statistics",
+   "needs": [
+    "ffmpeg",
+    "Higgsfield for the artwork elements (credits)",
+    "voice: local Kokoro (free) or ElevenLabs/Higgsfield (credits)"
+   ],
+   "notes": "Keep its NOTICE with the copy (MIT, fork of vox-explainer-skill). Paid image/voice calls: user's yes first."
+  },
+  {
+   "name": "vox-explainer",
+   "what": "60-90 s collage explainer about an everyday thing hiding in plain sight (or mined from the user's documents/links), HyperFrames build with numeric seam checks",
+   "author": "HeyGen HyperFrames community (github.com/heygen-com)",
+   "repo": "https://github.com/heygen-com/hyperframes-community-skills.git",
+   "commit": "cddf0e6c922f8f7e093176718fd713f4cc981333",
+   "skill_path": "skills/vox-explainer",
+   "exclude": [],
+   "licence": "Apache-2.0",
+   "commercial": true,
+   "route": "Vox-style 'why is X everywhere' / plain-sight explainer in HyperFrames (HTML), research-driven",
+   "needs": [
+    "Node.js >= 22",
+    "HyperFrames (npx hyperframes; npx may download the pinned version - ask first)",
+    "voice: npx hyperframes tts / local Kokoro, or a TTS API after the user's yes"
+   ],
+   "notes": "Apache-2.0: keep LICENSE and any NOTICE; state changes if modified."
+  }
+ ]
+}

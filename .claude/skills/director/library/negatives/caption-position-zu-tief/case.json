@@ -1,0 +1,24 @@
+{
+ "id": "caption-position-zu-tief",
+ "date": "2026-08-27",
+ "project": "own project",
+ "category": "layout",
+ "quote": "",
+ "symptom": "Captions sitzen zu tief (y 1400-1440 von 1920) und weit weg vom Blickpunkt.",
+ "diagnosis": "Captions am unteren Rand statt knapp unter der Bildmitte; das Auge ruht beim Scrollen leicht oberhalb der Mitte (Augen ~45 %).",
+ "measurable": [
+  {
+   "metric": "caption_center_y_pct",
+   "bad": ">72",
+   "good": "~58-65 (knapp unter der Mitte), nie in der unteren Deadzone"
+  },
+  {
+   "metric": "presenter_eye_line_y_pct",
+   "bad": "<35 oder >55",
+   "good": "~45"
+  }
+ ],
+ "fix": "Captions auf y=1180.",
+ "rule": "Augen des Sprechers knapp über der Mitte, Captions knapp darunter; Lesbares dort, wo der Blick ohnehin ist.",
+ "shareable": true
+}

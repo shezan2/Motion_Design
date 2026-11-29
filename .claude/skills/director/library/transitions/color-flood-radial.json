@@ -1,0 +1,75 @@
+{
+ "id": "color-flood-radial",
+ "name": "Farbflut von unten ueber das ganze Bild",
+ "family": "mask-reveal",
+ "summary": "Ein warmer Farbkreis waechst von unterhalb des Bildes auf und flutet die ganze Flaeche; spaeter wischt der Hintergrund linear von unten zurueck.",
+ "use_when": "Ein Gefuehl/eine Stimmung als Vollflaeche zeigen ('a feeling'); einmal pro Video.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.4333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "flood",
+   "start_s": 0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "radius": [
+     33.8,
+     877.5
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Rueckweg separat: Hintergrund-Maske von unten, INOUT 16/60 s auf 'Then' (130 % Maskenweg, 30 % weiche Kante).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "swoosh-riser",
+   "offset_s": 0.2,
+   "anchor": "start",
+   "gain_db": -16
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "flood = run(g, FEEL-8, 26, LAND), r = 60+1500*flood, Mitte (CX, H+120); Verlauf #FFB36B/#F98A5C/#F6C08E; wash = run(g, THEN-2, 16, INOUT) als linear-gradient-Maske (-30+130*wash %); SFX swell 1971.4 (Spitze)"
+ },
+ "rules": [
+  "Volle Akzentflaeche nur einmal pro Video, am Kernsatz."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Part4.tsx",
+   "symbol": "flood / wash",
+   "lines": "141-155"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

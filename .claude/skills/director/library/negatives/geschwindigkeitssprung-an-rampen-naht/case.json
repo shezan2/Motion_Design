@@ -1,0 +1,27 @@
+{
+ "id": "geschwindigkeitssprung-an-rampen-naht",
+ "date": "2026-08-13",
+ "project": "own project",
+ "category": "smoothness",
+ "quote": "",
+ "symptom": "Eine Bewegung stockt oder knickt an einer Stelle, obwohl Start- und Endwerte stimmen.",
+ "diagnosis": "Eine Bewegung wurde aus zwei hintereinandergelegten Rampen gebaut (Auftritt + Weiterbewegung, oder 'schnell bis X %, dann langsam'). An der Naht springt die Geschwindigkeit. Belege: 3 Plattformen (Auftritt + Kriechen), 5-Nischen-Start-Zoom (in zwei Segmente geteilt), Skill Showreel v1 (Kamera sprang an Phasengrenzen).",
+ "measurable": [
+  {
+   "metric": "velocity_jump_at_seam (|v[i]-v[i-1]| / Spitzengeschwindigkeit)",
+   "bad": ">0,6",
+   "good": "<0,2"
+  },
+  {
+   "metric": "segments_per_continuous_move",
+   "bad": ">=2 aneinandergehängte Rampen",
+   "good": "1 Formel (z. B. ZIEL - SPRUNG*e^(-t/TAU) + KRIECH*t)"
+  }
+ ],
+ "fix": "EINE Formel mit abklingendem und konstantem Anteil (Ableitung überall stetig) bzw. EINE Kurve Easing.out(Easing.exp) über die ganze Dauer statt zweier Segmente; eine Kamera pro Welt.",
+ "rule": "Eine sichtbar zusammenhängende Bewegung ist eine Kurve. Nie zwei Rampen aneinanderhängen; wenn eine Rampe in ein Kriechen übergeht, beide in einer stetigen Formel ausdrücken.",
+ "related_transitions": [
+  "land-settle-object"
+ ],
+ "shareable": true
+}

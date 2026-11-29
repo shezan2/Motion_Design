@@ -1,0 +1,56 @@
+[
+ {
+  "title": "family guy subway surfers",
+  "url": "https://www.youtube.com/watch?v=msl2261rOew",
+  "platform": "youtube",
+  "channel": "Anon Man",
+  "why": "Family Guy oben / Subway Surfers unten: Urform des Split-Screens (hohes Rechte-Risiko).",
+  "structure_notes": "0:47, 60K. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "(Read desc/pinned) brain stimulation asmr family guy subway surfers",
+  "url": "https://www.youtube.com/watch?v=7IvXa9T_Qq0",
+  "platform": "youtube",
+  "channel": "Rusherz 2",
+  "why": "'brain stimulation asmr': Mehrfach-Split (Cartoon + Gameplay + ASMR).",
+  "structure_notes": "1:18. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Content in 2030 be like#slime#familyguy #simpsons #southpark #subwaysurfers",
+  "url": "https://www.youtube.com/watch?v=RUbn3shQnYU",
+  "platform": "youtube",
+  "channel": "bitroof",
+  "why": "Parodie 'Content in 2030 be like': zeigt Endstufe (4+ Kacheln) und dass das Format als Meme gilt.",
+  "structure_notes": "0:16. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "ULTIMATE Stim Station - 2 Hours",
+  "url": "https://www.youtube.com/watch?v=3xWJ0FSgJVE",
+  "platform": "youtube",
+  "channel": "Sid",
+  "why": "'ULTIMATE Stim Station' (2 h, 362K): Longform-Mosaik aus Satisfying-Kacheln.",
+  "structure_notes": "1:59:01. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Ultimate Attention Span Keeper",
+  "url": "https://www.youtube.com/watch?v=Yf3Sw07xT4A",
+  "platform": "youtube",
+  "channel": "Gran",
+  "why": "'Ultimate Attention Span Keeper' (58 min): Longform-Variante.",
+  "structure_notes": "58:12. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Minecraft Parkour Gameplay - NO COPYRIGHT (4K QUALITY)",
+  "url": "https://www.youtube.com/shorts/LofyMQts7hY",
+  "platform": "youtube-shorts",
+  "channel": "BlockVista - No Copyright Gameplay",
+  "why": "Quelle des unteren Bildes: 'No Copyright' Minecraft-Parkour (523K) – zeigt, woher der Markt die Hintergruende nimmt (Lizenz selbst pruefen!).",
+  "structure_notes": "Short. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

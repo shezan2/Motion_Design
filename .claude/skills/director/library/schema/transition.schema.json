@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "transition.schema.json",
+  "title": "Transition",
+  "description": "Eine Transition oder Einblendung als Daten. Zeiten in SEKUNDEN (fps-unabhaengig). Kurven verweisen auf runtime/curves.ts bzw. runtime/curves.py.",
+  "type": "object",
+  "required": ["id", "name", "family", "duration_s", "phases", "source", "verdict", "shareable"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "eindeutig, z. B. push-settle-card"},
+    "name": {"type": "string"},
+    "family": {
+      "enum": ["cut", "push", "whip", "zoom-through", "punch-zoom", "morph", "wipe", "mask-reveal", "match-cut",
+               "blur-dissolve", "swipe", "carrier", "camera-move", "pop-in", "land", "exit", "text-reveal",
+               "light-burst", "pixel-iris", "burn", "glitch", "3d-turn", "other"]
+    },
+    "summary": {"type": "string", "description": "1-2 Saetze: was passiert im Bild"},
+    "use_when": {"type": "string", "description": "wofuer/wann einsetzen (Beat-Typ, Stil)"},
+    "styles": {"type": "array", "items": {"type": "string"}, "description": "Stil-Familien, z. B. keynote-ui, dark-stage, editorial, 3d-product"},
+    "duration_s": {"type": "number", "description": "Gesamtdauer der Transition"},
+    "phases": {
+      "type": "array",
+      "description": "Einzelbewegungen. start_s relativ zum Transition-Start. Ausgang und Eingang getrennt, damit Ueberlappung sichtbar ist.",
+      "items": {
+        "type": "object",
+        "required": ["role", "start_s", "dur_s", "curve"],
+        "properties": {
+          "role": {"enum": ["out", "in", "camera", "carrier", "overlay", "settle"]},
+          "target": {"type": "string", "description": "was sich bewegt: scene, card, text, camera, object …"},
+          "start_s": {"type": "number"},
+          "dur_s": {"type": "number"},
+          "curve": {"$ref": "#/$defs/curve"},
+          "props": {
+            "type": "object",
+            "description": "Eigenschaft -> [von, bis]. Einheiten: px bei 1080 Breite, scale Faktor, deg, opacity 0-1, blur px",
+            "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+          }
+        }
+      }
+    },
+    "overlap_s": {"type": "number", "description": "Ueberlappung Ausgang/Eingang. >0 = Nachfolger startet vor Ende des Ausgangs, 0 = Uebergabe, <0 = Luecke (meist Fehler)"},
+    "handoff": {"type": "string", "description": "wie die Geschwindigkeit an der Naht uebergeben wird (z. B. 'Eingang uebernimmt Peak-Velocity des Ausgangs')"},
+    "overshoot": {
+      "type": "object",
+      "properties": {"pct": {"type": "number"}, "applies_to": {"enum": ["object", "camera", "none"]}, "note": {"type": "string"}}
+    },
+    "motion_blur": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["none", "directional", "zoom", "gaussian", "frame-blend"]},
+        "max_px": {"type": "number"},
+        "follows_velocity": {"type": "boolean"}
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {"type": "string", "description": "whoosh, pop, click, swoosh-riser, impact, tick …"},
+          "offset_s": {"type": "number"},
+          "anchor": {"enum": ["start", "peak-velocity", "land", "end"]},
+          "gain_db": {"type": "number"}
+        }
+      }
+    },
+    "measured": {
+      "type": "object",
+      "description": "Herkunft der Zahlen",
+      "properties": {
+        "is_measured": {"type": "boolean", "description": "true = aus Referenz gemessen, false = geschaetzt/gesetzt"},
+        "fps_source": {"type": "number"},
+        "method": {"type": "string"},
+        "raw": {"type": "string", "description": "Rohwerte wie im Original notiert, z. B. '+67 px Feder ~8 f @24fps'"}
+      }
+    },
+    "rules": {"type": "array", "items": {"type": "string"}, "description": "harte Regeln, damit es smooth bleibt"},
+    "pitfalls": {"type": "array", "items": {"type": "string"}},
+    "verdict": {"enum": ["approved", "rebuilt", "rejected", "untested"], "description": "approved = the user signed it off; rebuilt = a rebuild matched the reference (ref_compare + frame pairs), not yet seen by the user; rejected -> see negatives/"},
+    "negative_ids": {"type": "array", "items": {"type": "string"}},
+    "implementation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lang", "path"],
+        "properties": {
+          "lang": {"enum": ["remotion", "r3f", "python-skia", "ffmpeg", "blender", "html"]},
+          "path": {"type": "string", "description": "absoluter Pfad oder library-relativ"},
+          "symbol": {"type": "string", "description": "Funktion/Komponente/Szene"},
+          "lines": {"type": "string"}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["reference-replica", "own-project", "derived-rule"]},
+        "ref": {"type": "string", "description": "Referenz-Slug oder Projektname"},
+        "docs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "shareable": {"type": "boolean", "description": "darf in die Verkaufsversion (eigener Code, keine Fremd-Assets/Marken)"},
+    "license_note": {"type": "string"}
+  },
+  "$defs": {
+    "curve": {
+      "type": "object",
+      "required": ["type"],
+      "description": "Name einer Kurve aus runtime/curves.* oder parametrisiert",
+      "properties": {
+        "type": {"enum": ["named", "bezier", "settle", "spring", "wobble", "linear", "expo-out", "pchip", "hold"]},
+        "name": {"type": "string", "description": "bei type=named: LAND, INOUT, EXIT, WHIP, DIVE, MORPH, SWIPE, SETTLE, SETTLE_SOFT, easeOutCubic, easeOutQuint, easeOutExpo …"},
+        "params": {"type": "array", "items": {"type": "number"}, "description": "bezier: x1,y1,x2,y2 · settle: os · spring: omega,zeta · wobble: amp,omega,zeta"},
+        "points": {"type": "array", "description": "pchip: [[t,v],…] normiert 0-1", "items": {"type": "array", "items": {"type": "number"}}}
+      }
+    }
+  }
+}

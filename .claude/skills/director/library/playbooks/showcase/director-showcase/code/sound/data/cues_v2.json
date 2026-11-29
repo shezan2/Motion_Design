@@ -1,0 +1,2249 @@
+[
+[
+"tick50",
+0.2,
+"onset",
+-19.0,
+{}
+],
+[
+"v_es_bass_rolling",
+0.27,
+"peak",
+-10,
+{
+"cut": 1.4,
+"ss": 3.46,
+"fo": 0.45
+}
+],
+[
+"tick50",
+0.45,
+"onset",
+-19.0,
+{}
+],
+[
+"click1",
+0.8,
+"onset",
+-24.0,
+{
+"cut": 0.2
+}
+],
+[
+"click1",
+0.98,
+"onset",
+-23.0,
+{
+"cut": 0.2,
+"rate": 1.08
+}
+],
+[
+"click1",
+1.12,
+"onset",
+-22.0,
+{
+"cut": 0.2,
+"rate": 1.16
+}
+],
+[
+"whoosh4",
+1.75,
+"peak",
+-10,
+{
+"cut": 1.4,
+"lp": 1500,
+"ss": 0.46,
+"fo": 0.45
+}
+],
+[
+"v_popup_digital_popup_01",
+1.92,
+"onset",
+-24,
+{
+"cut": 0.6
+}
+],
+[
+"tick50",
+2.0,
+"onset",
+-17,
+{
+"cut": 0.12
+}
+],
+[
+"tick50",
+2.4,
+"onset",
+-17,
+{
+"cut": 0.12
+}
+],
+[
+"tick50",
+2.55,
+"onset",
+-17,
+{
+"cut": 0.12
+}
+],
+[
+"tick50",
+2.7,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick50",
+2.77,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick50",
+2.88,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick50",
+2.95,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"airy_slice",
+3.58,
+"peak",
+-13,
+{
+"ss": 1.3,
+"cut": 0.8,
+"fo": 0.25,
+"lp": 1500
+}
+],
+[
+"whoosh4",
+3.6,
+"peak",
+-11,
+{
+"cut": 1.8,
+"lp": 1500
+}
+],
+[
+"washed",
+3.62,
+"onset",
+-16,
+{
+"cut": 1.4,
+"lp": 1500
+}
+],
+[
+"tick_top",
+3.8,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick_top",
+4.0,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick_top",
+4.2,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick_top",
+4.4,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"v_whoosh_light_whoosh_03",
+5.2,
+"peak",
+-26,
+{
+"cut": 0.8,
+"rate": 1.2
+}
+],
+[
+"tick_top",
+5.5,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"tick_top",
+5.65,
+"onset",
+-15,
+{
+"cut": 0.12
+}
+],
+[
+"v_whoosh_fast_whoosh",
+5.77,
+"peak",
+-21,
+{}
+],
+[
+"knf_1",
+5.8,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_2",
+5.87,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_3",
+5.93,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_4",
+6.0,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_5",
+6.07,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_6",
+6.13,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_7",
+6.2,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"knf_1",
+6.27,
+"onset",
+-14,
+{
+"cut": 0.1
+}
+],
+[
+"el_megaphone_cut",
+6.63,
+"peak",
+-21,
+{
+"cut": 1.2,
+"fo": 0.6
+}
+],
+[
+"v_whoosh_slide_appear",
+6.8,
+"peak",
+-16,
+{}
+],
+[
+"impact_dark",
+6.87,
+"onset",
+-12.0,
+{
+"cut": 2.4,
+"fo": 0.6
+}
+],
+[
+"v_whoosh_slide_appear",
+7.053,
+"peak",
+-12,
+{
+"cut": 0.6,
+"fo": 0.25,
+"rate": 1.0,
+"pan": -0.3
+}
+],
+[
+"v_whoosh_slide_appear",
+7.321,
+"peak",
+-12,
+{
+"cut": 0.6,
+"fo": 0.25,
+"rate": 1.06,
+"pan": 0.25
+}
+],
+[
+"v_whoosh_slide_appear",
+7.59,
+"peak",
+-12,
+{
+"cut": 0.6,
+"fo": 0.25,
+"rate": 0.95,
+"pan": -0.15
+}
+],
+[
+"v_es_hollow_low",
+7.85,
+"peak",
+-20,
+{
+"ss": 5.97,
+"cut": 1.9,
+"fi": 0.5,
+"fo": 0.6,
+"rate": 0.85,
+"lp": 3000
+}
+],
+[
+"v_whoosh_slide_appear",
+7.859,
+"peak",
+-12,
+{
+"cut": 0.6,
+"fo": 0.25,
+"rate": 1.1,
+"pan": 0.35
+}
+],
+[
+"v_whoosh_slide_appear",
+8.127,
+"peak",
+-12,
+{
+"cut": 0.6,
+"fo": 0.25,
+"rate": 0.98,
+"pan": -0.35
+}
+],
+[
+"v_whoosh_slide_appear",
+8.396,
+"peak",
+-12,
+{
+"cut": 0.6,
+"fo": 0.25,
+"rate": 1.04,
+"pan": 0.1
+}
+],
+[
+"v_popup_drum_flam_low",
+8.7,
+"onset",
+-25,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+8.78,
+"peak",
+-20,
+{
+"rate": 1.15
+}
+],
+[
+"v_hover_simple_hover_01",
+8.8,
+"onset",
+-24,
+{
+"cut": 0.5
+}
+],
+[
+"tick_metal",
+9.6,
+"onset",
+-16.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_transition_granular_transition_02",
+9.6,
+"onset",
+-23,
+{
+"cut": 0.35,
+"fo": 0.1
+}
+],
+[
+"v_whoosh_airy_tonal_whoosh_02",
+9.72,
+"peak",
+-19,
+{}
+],
+[
+"v_whoosh_fast_whoosh_granular",
+9.86,
+"peak",
+-22,
+{
+"cut": 0.8
+}
+],
+[
+"impact_dark",
+10.0,
+"peak",
+-7.0,
+{
+"cut": 2.0,
+"fo": 0.8
+}
+],
+[
+"tick50",
+10.0,
+"onset",
+-19.0,
+{}
+],
+[
+"v_cinematic_whoosh",
+11.1,
+"peak",
+-13,
+{
+"ss": 0.69,
+"fo": 0.45,
+"cut": 1.6,
+"lp": 3000
+}
+],
+[
+"v_transition_airy_transition_fast",
+11.52,
+"peak",
+-17,
+{
+"cut": 0.8,
+"fo": 0.25
+}
+],
+[
+"tick_metal",
+11.54,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+11.8,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+12.12,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+12.32,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+12.62,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_bleep_digital_bleep_01",
+12.92,
+"onset",
+-20,
+{
+"cut": 0.15,
+"fo": 0.05
+}
+],
+[
+"v_whoosh_slide_transition_whoosh_01",
+13.3,
+"peak",
+-14,
+{
+"ss": 0,
+"fo": 0.45,
+"cut": 1.0,
+"lp": 2500
+}
+],
+[
+"v_text_keyboard_writing_02",
+13.5,
+"onset",
+-14,
+{
+"cut": 1.45,
+"fo": 0.15
+}
+],
+[
+"v_transition_flangy_whoosh_fast",
+15.17,
+"peak",
+-16,
+{
+"cut": 0.8,
+"fo": 0.2
+}
+],
+[
+"error50",
+16.1,
+"onset",
+-18,
+{}
+],
+[
+"v_whoosh_fast_whoosh",
+16.2,
+"peak",
+-21,
+{}
+],
+[
+"v_popup_liquid_popup_02",
+16.83,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_fast_whoosh_granular",
+17.1,
+"peak",
+-21,
+{
+"cut": 1.0,
+"fo": 0.35
+}
+],
+[
+"v_whoosh_airy_tonal_whoosh_02",
+17.2,
+"peak",
+-16,
+{
+"rate": 0.85
+}
+],
+[
+"deepdry",
+17.5,
+"onset",
+-20.0,
+{
+"cut": 0.45,
+"fo": 0.2
+}
+],
+[
+"click1",
+17.52,
+"onset",
+-23.0,
+{
+"cut": 0.15,
+"rate": 1.0
+}
+],
+[
+"click1",
+17.64,
+"onset",
+-23.0,
+{
+"cut": 0.15,
+"rate": 1.08
+}
+],
+[
+"click1",
+17.76,
+"onset",
+-22.0,
+{
+"cut": 0.15,
+"rate": 1.16
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+18.27,
+"peak",
+-19,
+{
+"cut": 0.5
+}
+],
+[
+"click2",
+18.28,
+"onset",
+-14.0,
+{
+"cut": 0.18,
+"rate": 1.2
+}
+],
+[
+"v_whoosh_airy_whoosh_04",
+19.0,
+"peak",
+-15,
+{
+"ss": 0,
+"fo": 0.45,
+"cut": 1.0,
+"lp": 3000
+}
+],
+[
+"v_popup_digital_popup_01",
+19.33,
+"onset",
+-19,
+{
+"cut": 0.4
+}
+],
+[
+"v_text_keyboard_writing_02",
+19.72,
+"onset",
+-14,
+{
+"ss": 0.3,
+"cut": 0.62,
+"fo": 0.12
+}
+],
+[
+"click2",
+20.84,
+"onset",
+-16.0,
+{
+"cut": 0.18
+}
+],
+[
+"v_whoosh_fast_whoosh",
+20.9,
+"peak",
+-22,
+{
+"rate": 1.2
+}
+],
+[
+"ld_ui_loading",
+21.0,
+"onset",
+-18,
+{
+"cut": 1.3,
+"fi": 0.05,
+"fo": 0.3
+}
+],
+[
+"tick_metal",
+21.98,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+22.14,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_whoosh_fast_whoosh_granular",
+22.5,
+"peak",
+-21,
+{
+"cut": 0.8
+}
+],
+[
+"v_hover_simple_hover_01",
+22.62,
+"onset",
+-27,
+{
+"cut": 0.4,
+"rate": 0.8
+}
+],
+[
+"impact_dark",
+23.04,
+"peak",
+-6.0,
+{
+"cut": 2.2,
+"fo": 0.9
+}
+],
+[
+"click2",
+23.04,
+"onset",
+-12.0,
+{
+"cut": 0.2,
+"rate": 0.75
+}
+],
+[
+"tick50",
+23.1,
+"onset",
+-19.0,
+{}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+23.1,
+"peak",
+-19,
+{}
+],
+[
+"el_premium",
+24.18,
+"onset",
+-17,
+{}
+],
+[
+"tick_metal",
+24.88,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_popup_marimba_dampened_hit",
+25.23,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_popup_marimba_dampened_hit",
+25.4,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_airy_tonal_whoosh_02",
+25.85,
+"peak",
+-20,
+{
+"rate": 0.85
+}
+],
+[
+"click2",
+26.06,
+"onset",
+-11.0,
+{
+"cut": 0.2,
+"rate": 0.7
+}
+],
+[
+"deepdry",
+26.06,
+"onset",
+-14.0,
+{
+"cut": 0.5,
+"fo": 0.2
+}
+],
+[
+"v_popup_digital_popup_01",
+26.2,
+"onset",
+-21,
+{}
+],
+[
+"v_popup_marimba_dampened_hit",
+26.43,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_airy_whoosh_04",
+26.8,
+"peak",
+-16,
+{}
+],
+[
+"tick50",
+27.02,
+"onset",
+-19.0,
+{}
+],
+[
+"text_l3",
+27.12,
+"onset",
+-23.0,
+{
+"cut": 0.6,
+"fo": 0.12
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+27.86,
+"peak",
+-19,
+{}
+],
+[
+"tick_metal",
+27.95,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+28.05,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+28.15,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_whoosh_fast_whoosh",
+28.7,
+"peak",
+-19,
+{
+"rate": 0.9
+}
+],
+[
+"v_hover_simple_hover_01",
+28.8,
+"onset",
+-23,
+{
+"cut": 0.6
+}
+],
+[
+"click1",
+29.1,
+"onset",
+-23.0,
+{
+"cut": 0.15,
+"rate": 1.2
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+29.55,
+"peak",
+-20,
+{
+"rate": 1.1
+}
+],
+[
+"tick50",
+29.6,
+"onset",
+-19.0,
+{}
+],
+[
+"tick50",
+29.82,
+"onset",
+-19.0,
+{}
+],
+[
+"v_whoosh_fast_whoosh",
+30.5,
+"peak",
+-20,
+{
+"rate": 1.1
+}
+],
+[
+"v_bleep_digital_bleep_01",
+30.52,
+"onset",
+-21,
+{
+"cut": 0.23
+}
+],
+[
+"v_text_low_wobbly_text",
+30.65,
+"onset",
+-20,
+{
+"cut": 0.8,
+"fo": 0.3
+}
+],
+[
+"v_whoosh_light_whoosh_03",
+31.2,
+"peak",
+-20,
+{
+"rate": 0.75
+}
+],
+[
+"tick_metal",
+31.22,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_whoosh_fast_whoosh_granular",
+32.02,
+"peak",
+-19,
+{
+"cut": 1.1,
+"fo": 0.4
+}
+],
+[
+"deepdry",
+32.3,
+"onset",
+-13.0,
+{
+"cut": 1.6,
+"fo": 0.8
+}
+],
+[
+"tick50",
+32.3,
+"onset",
+-19.0,
+{}
+],
+[
+"v_transition_granular_transition_02",
+33.05,
+"onset",
+-24,
+{
+"cut": 1.6,
+"fo": 0.6
+}
+],
+[
+"v_transition_lush_tonal_transition_02",
+33.3,
+"onset",
+-26,
+{
+"ss": 0.1,
+"cut": 2.1,
+"fi": 0.4,
+"fo": 0.7
+}
+],
+[
+"counter",
+33.5,
+"onset",
+-25,
+{
+"ss": 0.24,
+"cut": 1.7,
+"fo": 0.4
+}
+],
+[
+"v_whoosh_tonal_whoosh_01",
+33.9,
+"peak",
+-22,
+{
+"cut": 1.6,
+"fo": 0.4
+}
+],
+[
+"v_foley_rustle_whoosh",
+34.07,
+"peak",
+-27,
+{}
+],
+[
+"tick_metal",
+34.42,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"v_popup_drum_flam_low",
+34.74,
+"onset",
+-25,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_digital_light_whoosh",
+35.28,
+"peak",
+-16,
+{}
+],
+[
+"v_whoosh_slide_appear",
+35.68,
+"peak",
+-19,
+{}
+],
+[
+"v_popup_drum_flam_low",
+35.94,
+"onset",
+-25,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+36.68,
+"peak",
+-18,
+{}
+],
+[
+"click50",
+36.88,
+"onset",
+-14.0,
+{}
+],
+[
+"deepdry",
+36.88,
+"onset",
+-19.0,
+{
+"cut": 0.9,
+"fo": 0.45
+}
+],
+[
+"v_tiles_glass_tap_tiles_02",
+37.57,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_fast_whoosh",
+37.8,
+"peak",
+-17,
+{}
+],
+[
+"cam_flash",
+38.05,
+"onset",
+-19,
+{}
+],
+[
+"v_tiles_glass_tap_tiles_02",
+38.37,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_airy_tonal_whoosh_02",
+38.72,
+"peak",
+-18,
+{}
+],
+[
+"glitch50",
+38.85,
+"onset",
+-22,
+{
+"cut": 0.15,
+"fo": 0.05
+}
+],
+[
+"tick50",
+38.9,
+"onset",
+-19.0,
+{}
+],
+[
+"tick50",
+39.06,
+"onset",
+-19.0,
+{}
+],
+[
+"tick_metal",
+39.84,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick_metal",
+40.08,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"deepdry",
+40.08,
+"onset",
+-15.0,
+{
+"cut": 0.6,
+"fo": 0.25
+}
+],
+[
+"v_tiles_glass_tap_tiles_02",
+40.97,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_tiles_glass_tap_tiles_02",
+41.33,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_fast_whoosh_granular",
+41.5,
+"peak",
+-21,
+{
+"cut": 1.0,
+"fo": 0.35
+}
+],
+[
+"v_whoosh_airy_tonal_whoosh_02",
+41.62,
+"peak",
+-16,
+{
+"rate": 0.85
+}
+],
+[
+"deepdry",
+41.92,
+"onset",
+-20.0,
+{
+"cut": 0.45,
+"fo": 0.2
+}
+],
+[
+"text_l3",
+42.37,
+"onset",
+-22.0,
+{
+"cut": 0.14,
+"fo": 0.05
+}
+],
+[
+"v_whoosh_airy_whoosh_04",
+42.5,
+"peak",
+-17,
+{}
+],
+[
+"text_l3",
+42.61,
+"onset",
+-22.0,
+{
+"cut": 0.14,
+"fo": 0.05
+}
+],
+[
+"text_l3",
+42.83,
+"onset",
+-22.0,
+{
+"cut": 0.14,
+"fo": 0.05
+}
+],
+[
+"text_l3",
+42.97,
+"onset",
+-22.0,
+{
+"cut": 0.14,
+"fo": 0.05
+}
+],
+[
+"text_l3",
+43.47,
+"onset",
+-22.0,
+{
+"cut": 0.18,
+"fo": 0.05
+}
+],
+[
+"click50",
+43.68,
+"onset",
+-17.0,
+{
+"rate": 0.9
+}
+],
+[
+"deepdry",
+43.68,
+"onset",
+-21.0,
+{
+"cut": 0.3,
+"fo": 0.12
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+43.7,
+"peak",
+-19,
+{}
+],
+[
+"v_tiles_glass_tap_tiles_02",
+44.07,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"v_whoosh_digital_light_whoosh",
+44.26,
+"peak",
+-15,
+{
+"rate": 1.1
+}
+],
+[
+"v_popup_drum_flam_low",
+44.44,
+"onset",
+-25,
+{
+"cut": 0.5
+}
+],
+[
+"counter",
+44.62,
+"onset",
+-26,
+{
+"ss": 0.24,
+"cut": 0.62,
+"fo": 0.08
+}
+],
+[
+"tick50",
+45.26,
+"onset",
+-19.0,
+{
+"rate": 1.0
+}
+],
+[
+"tick50",
+45.76,
+"onset",
+-21.0,
+{
+"rate": 1.08
+}
+],
+[
+"v_tiles_glass_tap_tiles_02",
+46.67,
+"onset",
+-23,
+{
+"cut": 0.5
+}
+],
+[
+"counter",
+46.84,
+"onset",
+-26,
+{
+"ss": 3.24,
+"cut": 0.38,
+"fo": 0.08
+}
+],
+[
+"v_whoosh_tonal_whoosh_01",
+47.0,
+"peak",
+-23,
+{
+"cut": 0.9,
+"fo": 0.3
+}
+],
+[
+"tick_metal",
+47.22,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 1.0
+}
+],
+[
+"tick_metal",
+47.8,
+"onset",
+-20.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 1.1
+}
+],
+[
+"tick_metal",
+48.08,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 0.9
+}
+],
+[
+"tick_metal",
+48.24,
+"onset",
+-16.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 0.9
+}
+],
+[
+"deepdry",
+48.24,
+"onset",
+-18.0,
+{
+"cut": 0.4,
+"fo": 0.15
+}
+],
+[
+"tick50",
+49.0,
+"onset",
+-18.0,
+{
+"rate": 0.95
+}
+],
+[
+"tick50",
+49.18,
+"onset",
+-17.0,
+{
+"rate": 0.95
+}
+],
+[
+"v_whoosh_airy_whoosh_01",
+49.18,
+"onset",
+-22,
+{
+"cut": 0.6,
+"fo": 0.25
+}
+],
+[
+"v_whoosh_fast_whoosh",
+49.87,
+"peak",
+-17,
+{}
+],
+[
+"text_l3",
+50.42,
+"onset",
+-22.0,
+{
+"cut": 0.3,
+"fo": 0.05
+}
+],
+[
+"click2",
+51.26,
+"onset",
+-16.0,
+{
+"cut": 0.15
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+51.36,
+"peak",
+-21,
+{
+"rate": 1.15
+}
+],
+[
+"click50",
+51.58,
+"onset",
+-16.0,
+{
+"rate": 1.15
+}
+],
+[
+"tick_metal",
+51.9,
+"onset",
+-19.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 1.15
+}
+],
+[
+"v_whoosh_light_whoosh_03",
+52.72,
+"peak",
+-18,
+{
+"rate": 0.9
+}
+],
+[
+"click50",
+53.36,
+"onset",
+-20.0,
+{
+"rate": 0.9,
+"pan": 0.35
+}
+],
+[
+"click50",
+53.42,
+"onset",
+-16.0,
+{
+"rate": 0.85
+}
+],
+[
+"tick50",
+53.46,
+"onset",
+-19.0,
+{
+"rate": 1.0
+}
+],
+[
+"tick_metal",
+53.649,
+"onset",
+-19.0,
+{
+"rate": 1.15,
+"pan": -0.35,
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"tick50",
+53.872,
+"onset",
+-18.0,
+{
+"rate": 1.0,
+"pan": 0.35
+}
+],
+[
+"click2",
+54.059,
+"onset",
+-20.0,
+{
+"rate": 1.25,
+"pan": -0.35,
+"cut": 0.08,
+"fo": 0.03
+}
+],
+[
+"tick_metal",
+54.224,
+"onset",
+-19.0,
+{
+"rate": 0.85,
+"pan": 0.35,
+"cut": 0.04,
+"fo": 0.015
+}
+],
+[
+"click50",
+54.373,
+"onset",
+-18.0,
+{
+"rate": 1.1,
+"pan": -0.35
+}
+],
+[
+"tick50",
+54.511,
+"onset",
+-20.0,
+{
+"rate": 1.3,
+"pan": 0.35
+}
+],
+[
+"v_whoosh_slide_transition_whoosh_01",
+54.63,
+"peak",
+-22,
+{
+"cut": 1.3,
+"fo": 0.4
+}
+],
+[
+"text_l2",
+54.638502647780065,
+"onset",
+-27.0,
+{
+"cut": 1.6,
+"fi": 0.8,
+"fo": 0.05
+}
+],
+[
+"tick_metal",
+55.77,
+"onset",
+-22.6,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 0.935,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+55.84,
+"onset",
+-22.4,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 0.949,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+55.894,
+"onset",
+-22.3,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 0.961,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+55.94,
+"onset",
+-22.2,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 0.97,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.016,
+"onset",
+-22.0,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 0.986,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.081,
+"onset",
+-21.9,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 0.999,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.138,
+"onset",
+-21.7,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.011,
+"pan": 0.15
+}
+],
+[
+"text_all",
+56.139,
+"onset",
+-24.0,
+{
+"cut": 1.161497352219932,
+"fi": 0.4,
+"fo": 0.03,
+"rate": 1.08
+}
+],
+[
+"tick_metal",
+56.189,
+"onset",
+-21.6,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.021,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.236,
+"onset",
+-21.5,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.031,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.301,
+"onset",
+-21.4,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.044,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.36,
+"onset",
+-21.2,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.057,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.415,
+"onset",
+-21.1,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.068,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.467,
+"onset",
+-21.0,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.078,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.515,
+"onset",
+-20.8,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.088,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.562,
+"onset",
+-20.7,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.098,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.62,
+"onset",
+-20.6,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.11,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.675,
+"onset",
+-20.5,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.121,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.728,
+"onset",
+-20.3,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.132,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.778,
+"onset",
+-20.2,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.142,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.826,
+"onset",
+-20.1,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.152,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.872,
+"onset",
+-20.0,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.162,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+56.928,
+"onset",
+-19.9,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.173,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+56.981,
+"onset",
+-19.8,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.184,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+57.032,
+"onset",
+-19.6,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.195,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+57.082,
+"onset",
+-19.5,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.205,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+57.13,
+"onset",
+-19.4,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.215,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+57.177,
+"onset",
+-19.3,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.225,
+"pan": 0.15
+}
+],
+[
+"tick_metal",
+57.222,
+"onset",
+-19.2,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.234,
+"pan": -0.15
+}
+],
+[
+"tick_metal",
+57.274,
+"onset",
+-19.1,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.245,
+"pan": 0.15
+}
+],
+[
+"deepdry",
+57.3,
+"onset",
+-13.0,
+{
+"cut": 0.6,
+"fo": 0.25
+}
+],
+[
+"click2",
+57.3,
+"onset",
+-15.0,
+{
+"cut": 0.15,
+"rate": 0.75
+}
+],
+[
+"tick_metal",
+57.3,
+"onset",
+-19.0,
+{
+"cut": 0.035,
+"fo": 0.012,
+"rate": 1.25,
+"pan": -0.15
+}
+],
+[
+"v_whoosh_paper_fast_whoosh",
+58.38,
+"peak",
+-17,
+{}
+],
+[
+"impact_dark",
+58.44,
+"peak",
+-10.0,
+{
+"cut": 1.1,
+"fo": 0.6
+}
+],
+[
+"tick_metal",
+58.44,
+"onset",
+-17.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 0.95
+}
+],
+[
+"click50",
+58.46,
+"onset",
+-14.0,
+{
+"rate": 0.75
+}
+],
+[
+"tick_metal",
+58.72,
+"onset",
+-18.0,
+{
+"cut": 0.04,
+"fo": 0.015,
+"rate": 0.95
+}
+]
+]

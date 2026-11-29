@@ -1,0 +1,62 @@
+{
+ "id": "land-oversized-expo",
+ "name": "Neuer Shot landet aus Uebergroesse",
+ "family": "land",
+ "summary": "Der eingehende Shot startet 10-30 % zu gross und schrumpft per Expo-out auf 100 % - der Schnitt bekommt Wucht ohne sichtbare Fahrt.",
+ "use_when": "Schnitt auf B-Roll (~20 f) oder Talking-Head (~6 f), wenn der Schnitt Energie braucht.",
+ "styles": [
+  "talking-head",
+  "keynote-ui"
+ ],
+ "duration_s": 0.6667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "shot",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   },
+   "props": {
+    "scale": [
+     1.2,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Erste Frames -8,6/-4,4/-3,3/-2,6/-2,0 % pro Frame, danach ausrollen.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Start 10-30 % zu gross; Expo-out -8.6/-4.4/-3.3/-2.6/-2.0 %/f; B-Roll ~20 f, TH ~6 f [A19, ref-keynote-ui]; 1,20 x Schritte = 0.968 nach 5 f (Startwert 1,2 gesetzt)"
+ },
+ "rules": [
+  "Kamera/Shot landet ohne Ueberschwinger."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "A19 + ref-keynote-ui",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

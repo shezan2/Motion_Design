@@ -1,0 +1,265 @@
+{
+ "schema": "director.lessons/1",
+ "lessons": [
+  {
+   "id": "L0001",
+   "type": "preference",
+   "rule": "End scenes: one beat drop on the final lock, then silence. No shutter clicks, beeps, whooshes or drone under the final card.",
+   "why": "in the last scene there is no need for the shutter click or that instrument sound just a beat drop then silent",
+   "check": "waveform: one transient at the lock, RMS below -60 dB for the last 0.4 s, no other cue in the end scene",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:34+00:00",
+   "updated": "2026-11-29T03:25:34+00:00"
+  },
+  {
+   "id": "L0002",
+   "type": "avoid",
+   "rule": "Focus brackets, reticles and highlight marks must sit exactly on the ball or the face, including faint ghost frames and holds.",
+   "why": "for some of the frames the focus isn't exactly on the ball its slightly off / in the last image of the ball the focus wasn't on the ball",
+   "check": "one settled frame per shot: mark centre within 3% of frame width of the subject centre; subject points measured on labelled crops, never estimated",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:34+00:00",
+   "updated": "2026-11-29T03:25:34+00:00"
+  },
+  {
+   "id": "L0003",
+   "type": "preference",
+   "rule": "Montages of client photos mix the sports or subjects; never let one sport dominate or run two of the same back to back.",
+   "why": "include these pics to balance out the diff sports instead of only football",
+   "check": "list the shot order with its sport tag: no two adjacent shots share a sport; no sport above ~35% of shots",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:34+00:00",
+   "updated": "2026-11-29T03:25:34+00:00"
+  },
+  {
+   "id": "L0004",
+   "type": "preference",
+   "rule": "Short mysterious teasers (<=15 s) get no voiceover; picture, SFX and music carry them. Explainers and onboarding films may get a short VO, with a muted cut kept for ads.",
+   "why": "need any voiceover for the vid or better not (agreed: teaser no, onboarding optional)",
+   "check": "teaser has no speech track; explainer delivers VO and no-VO versions",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:34+00:00",
+   "updated": "2026-11-29T03:25:34+00:00"
+  },
+  {
+   "id": "L0005",
+   "type": "preference",
+   "rule": "Ad-grade craft is the bar for every client film: one case followed end to end, a carried object, magnified UI, motivated seams, designed sound.",
+   "why": "make it look extremely professional and like a million dollar video, using best Advertisement references out there",
+   "check": "storyboard names the carried object and the seam for every cut",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0006",
+   "type": "preference",
+   "rule": "Borrow the client's own signature motion (their site's hovers, wipes, scrolls) so the film feels like their product.",
+   "why": "ensure some of the cool animations from the website are also included",
+   "check": "at least two moves in the film are named after a real client UI interaction",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0007",
+   "type": "preference",
+   "rule": "Compose 9:16 first, not adapted from 16:9; crop every format around a stored subject point.",
+   "why": "design the video specifically for portrait",
+   "check": "portrait frames checked: no subject cut at the frame edge",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0008",
+   "type": "avoid",
+   "rule": "Pacing too fast: give the lines that matter longer holds and room to breathe; keep moves snappy rather than slowing everything.",
+   "why": "its a bit too fast paced btw slow it down a bit",
+   "check": "each statement holds >= reading time (about 0.3 s per word + 0.6 s)",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0009",
+   "type": "avoid",
+   "rule": "No website-footer end cards; end on a short designed lockup.",
+   "why": "that last scene is the website footer looks very awkward",
+   "check": "final card has at most wordmark + one line + URL",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0010",
+   "type": "avoid",
+   "rule": "No fake live indicators; copy must match the product's real state.",
+   "why": "remove that glowing live circle before the live word at the end",
+   "check": "no pulsing dot / LIVE badge unless the product is live",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0011",
+   "type": "preference",
+   "rule": "Voiceover: a warm feminine voice or a deep male voice, neutral accent (not Singaporean); level-matched lines, no ambience bed under the voice; test a short line before a full take.",
+   "why": "either a very womanly woman's voice or a mans deep voice / i dont want a singaporean voice / remove the noise in the background",
+   "check": "VO lines within 1 LU of each other; no bed under speech; one test line approved first",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0012",
+   "type": "preference",
+   "rule": "Deliver prompts, scripts and messages as ready-to-paste blocks.",
+   "why": "i need something i can copy paste",
+   "check": "copy lives in code blocks",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0013",
+   "type": "preference",
+   "rule": "Picture and SFX cut first; the voiceover comes later as a separate version. Keep launch dates and prices as constants in one place.",
+   "why": "remove voiceover ill add a new one later / dates moved 16 -> 20 -> 22 -> 24 Nov -> 30.11",
+   "check": "dates/prices defined once in the build script",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T03:25:35+00:00",
+   "updated": "2026-11-29T03:25:35+00:00"
+  }
+ ]
+}

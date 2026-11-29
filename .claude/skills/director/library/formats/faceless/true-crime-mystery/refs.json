@@ -1,0 +1,56 @@
+[
+ {
+  "title": "Cicada 3301: An Internet Mystery",
+  "url": "https://www.youtube.com/watch?v=I2O7blSSzpI",
+  "platform": "youtube",
+  "channel": "LEMMiNO",
+  "why": "LEMMiNO Cicada 3301 (42,9 Mio): Referenz fuer Faceless-Mystery mit eigener Grafik/Musik.",
+  "structure_notes": "17:54. Kaltstart-Mysterium, chronologische Rekonstruktion, offenes Ende. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Jennifer's Solution",
+  "url": "https://www.youtube.com/watch?v=UQt46gvYO40",
+  "platform": "youtube",
+  "channel": "JCS - Criminal Psychology",
+  "why": "JCS Criminal Psychology (47,5 Mio): Verhoervideo + Analyse-Kommentar, Longform.",
+  "structure_notes": "1:27:41. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "The Hinterkaifeck Murders 😨",
+  "url": "https://www.youtube.com/shorts/SUGniooLuwQ",
+  "platform": "youtube-shorts",
+  "channel": "Zack D. Films",
+  "why": "Zack D. Films 'Hinterkaifeck' (9,1 Mio): Crime als 3D-animierter Short, deutscher Fall.",
+  "structure_notes": "Short. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "HELLO KITTY MURDER CASE 😱 #shorts #mystery #truecrime #murdermystery",
+  "url": "https://www.youtube.com/shorts/jVBC6EVsEMI",
+  "platform": "youtube-shorts",
+  "channel": "Jumpers Jump Clips",
+  "why": "'Hello Kitty Murder Case' (5,9 Mio): Crime-Short mit Clip-Material.",
+  "structure_notes": "Short. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "The Internet's Deepest Rabbit Hole",
+  "url": "https://www.youtube.com/watch?v=6zLCZ_Ic1hI",
+  "platform": "youtube",
+  "channel": "Nexpo",
+  "why": "Nexpo (10,3 Mio): Internet-Mystery, Screen-/Archivmaterial + Atmosphaere.",
+  "structure_notes": "51:34. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Ed Kemper: schlimmster & schlauster Serienmörder | True Crime Doku",
+  "url": "https://www.youtube.com/watch?v=pSfmXQS5SoE",
+  "platform": "youtube",
+  "channel": "Real Crime Deutschland",
+  "why": "Real Crime Deutschland (1 Mio): deutschsprachige True-Crime-Doku als Sprach-Referenz.",
+  "structure_notes": "46:18. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

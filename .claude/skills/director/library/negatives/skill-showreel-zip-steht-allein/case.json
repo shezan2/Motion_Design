@@ -1,0 +1,49 @@
+{
+  "id": "skill-showreel-zip-steht-allein",
+  "date": "2026-10-27",
+  "project": "Skill Showreel",
+  "category": "timing",
+  "quote": "(sinngemäß, README Runden 5/7/12) keine ZIP mehr allein im Weißen / ZIP sofort im Finder / ZIP steht 0,6 s kürzer",
+  "symptom": "Das Ergebnis eines Morphs (Download-Button -> ZIP-Datei) steht allein im leeren Bild und wartet, bevor der Zielkontext (Finder) da ist und die nächste Aktion (Doppelklick) kommt.",
+  "diagnosis": "Drei Runden am selben Objekt: Runde 4/5 blieb die ZIP mittig im Weißen stehen und der Finder öffnete erst ab hook-g 70 (20/60 s nach Morph-Start g 50). Runde 6 dauerte der Morph 44/60 s (fertig g 94). Runde 7: Morph auf 26/60 s (fertig g 76), Finder ab g 52 in 16/60 s, Dateiname schon während des Morphs (g 56-62). Runde 12: Doppelklick von g 140 auf g 104 vorgezogen, alles danach -36. Alle Werte in hook-g (vor dem Zeit-Warp).",
+  "measurable": [
+    {
+      "metric": "morph_duration_s (Button -> Datei)",
+      "bad": "0,73 (44/60)",
+      "good": "0,43 (26/60)"
+    },
+    {
+      "metric": "target_context_delay_s (Morph-Start bis Zielfenster beginnt)",
+      "bad": "0,33 (20/60)",
+      "good": "<=0,05 (2/60)"
+    },
+    {
+      "metric": "hold_alone_before_next_action_s (Morph-Ende bis Doppelklick)",
+      "bad": "1,07 (g 76 -> 140)",
+      "good": "0,47 (g 76 -> 104)"
+    },
+    {
+      "metric": "label_appears",
+      "bad": "nach dem Morph",
+      "good": "während des Morphs"
+    }
+  ],
+  "fix": "Zielfenster wächst schon ab dem 2. Morph-Frame um das Objekt herum, Morph auf 26/60 s, Dateiname erscheint während des Morphs, nächste Aktion 28/60 s nach Morph-Ende.",
+  "rule": "Ein verwandeltes Objekt steht nie allein: der Kontext, in dem es weiterlebt, ist da, bevor die Verwandlung fertig ist, und die nächste Handlung folgt in unter 0,5 s.",
+  "before": {
+    "path": "<projekte>/Skill Showreel/cache/Hook_before_rebuildUI.tsx",
+    "symbol": "WhopScene / Finder (Doppelklick dbl(140))",
+    "frames": [
+      "<projekte>/Skill Showreel/cache/zip_r6.jpg",
+      "<projekte>/Skill Showreel/cache/zip_r7.jpg"
+    ]
+  },
+  "after": {
+    "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Hook.tsx",
+    "symbol": "WhopScene (morph 50/26) + Finder win run(g,52,16)"
+  },
+  "related_transitions": [
+    "morph-button-to-file-icon"
+  ],
+  "shareable": true
+}

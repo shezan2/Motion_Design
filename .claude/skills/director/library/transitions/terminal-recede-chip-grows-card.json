@@ -1,0 +1,129 @@
+{
+ "id": "terminal-recede-chip-grows-card",
+ "name": "Terminal taucht weg, Chip waechst zur Karte (verworfen)",
+ "family": "morph",
+ "summary": "Das Terminal sinkt weich nach hinten (Groesse 90 %, Unschaerfe, ausblenden), waehrend der Output-Chip federnd zur grossen Video-Karte aufgeht.",
+ "use_when": "Nicht verwenden; in Runde 13 durch swipe-card-hang-settle ersetzt.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.9333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "terminal",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.9
+    ],
+    "blur": [
+     0,
+     5.6
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.0333,
+   "dur_s": 0.8333,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE_SOFT"
+   },
+   "props": {
+    "width": [
+     351.0,
+     787.5
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.0667,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE_SOFT"
+   },
+   "props": {
+    "height": [
+     43.2,
+     443.2
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.0333,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "x": [
+     -200.8,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.5667,
+ "handoff": "Chip-Position INOUT, Groesse SETTLE_SOFT getrennt (Hoehe 2/60 s spaeter); Inhalt blendet ab +10/60 s ueber 22/60 s ein.",
+ "overshoot": {
+  "pct": 3.5,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 5.6,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus cache/Hook_before_swipe2.tsx gelesen, px von 1920 auf 1080",
+  "raw": "out = run(g,296,36,INOUT): opacity 1-out, scale 1-0.1*out, blur 10*out; cw lerp(520*1.2, 1400, run(gp,214,50,SETTLE_SOFT)), ch lerp(64*1.2, 788, run(gp,216,54,SETTLE_SOFT)); m = run(gp,214,40,INOUT) Position; content = run(gp,224,22); x-Startwert der Chip-Mitte geschaetzt aus chipWorld"
+ },
+ "rules": [
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht."
+ ],
+ "pitfalls": [
+  "Runde 10 eingefuehrt (statt hartem Wechsel), Runde 13 ersetzt: 'Terminal -> COOL VIDEO ist kein Morph mehr, sondern ein Swipe' - README nennt keinen Einzelgrund; die Runde-13-Kritik war 'alles zu gross/zu nah'.",
+  "Zwei Bewegungen in der Tiefe (alt sinkt, neu waechst) ohne gemeinsame Achse - der Swipe haengt beide an EINE Kurve."
+ ],
+ "verdict": "rejected",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook_before_swipe2.tsx",
+   "symbol": "Abschnitt C/D",
+   "lines": "404-430"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (Zwischenstand)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

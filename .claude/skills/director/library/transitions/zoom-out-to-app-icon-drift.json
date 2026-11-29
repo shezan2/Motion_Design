@@ -1,0 +1,98 @@
+{
+ "id": "zoom-out-to-app-icon-drift",
+ "name": "Lockup zoomt zum App-Icon und driftet weiter",
+ "family": "morph",
+ "summary": "Das Logo-Lockup wird kleiner und bekommt Ecken und Schatten, bis es ein abgerundetes App-Icon ist; danach driftet es sehr langsam weiter kleiner und steht nie still.",
+ "use_when": "Abschluss eines Logo-Stings, Uebergang Logo -> App/Produkt.",
+ "styles": [
+  "product-ui",
+  "logo-sting"
+ ],
+ "duration_s": 5.3333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "icon",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.16,
+     1,
+     0.3,
+     1
+    ]
+   },
+   "props": {
+    "scale": [
+     1,
+     0.76
+    ],
+    "radius": [
+     0,
+     237
+    ],
+    "shadow": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "icon",
+   "start_s": 0,
+   "dur_s": 5.3333,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale_drift": [
+     0,
+     -0.1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Ankunft (EXPO_OUT 36 f) und Drift (linear -0,1 ueber 320 f) sind addiert - schnelle Ankunft, nie ein harter Stopp.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus ElevenLabsLogo.tsx gelesen",
+  "raw": "T_ZOOM = startAt + 2*(anim+pause) = 8+104 = 112; zoom EXPO_OUT [T_ZOOM, +36]; iconScaleEnd 0.76, iconRadiusEnd 237, driftAmount -0.1, driftLen 320"
+ },
+ "rules": [
+  "Auftritt und Weiterbewegung als eine Formel bauen (Sprung mit Abklingen plus konstantes Kriechen), nie zwei Rampen hintereinander - sonst steht das Bild an der Naht.",
+  "Gleichmaessige Beats: jede Phase gleich lang (anim), gleiche Pause dazwischen."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:ElevenLabsLogo.tsx",
+   "symbol": "zoom / drift",
+   "lines": "84-91"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "logo-sting-template",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Template parametrisch; Defaults = ElevenLabs, vor Weitergabe neutralisieren"
+}

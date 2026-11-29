@@ -1,0 +1,47 @@
+{
+ "id": "sfx-zu-dicht-slop",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "sound",
+ "quote": "",
+ "symptom": "Dauerndes Klicken, Piepen und Ploppen; alles klingt gleich wichtig.",
+ "diagnosis": "v3: 302 Effekte in 51 s (~6/s), 119 synthetische Einzelanschläge, 49 Blips, 43 Pops, zufaellige Tonhöhe. Vorher (v2) schon 'Soundeffekte Katastrophe' mit doppelten Ebenen auf demselben Moment (91 Cues). Original: Skill Showreel/tools/sound_v3.py (Kette) -> tools/sound_v4.py.",
+ "measurable": [
+  {
+   "metric": "sfx_per_second",
+   "bad": ">3",
+   "good": "~2 (hier 103 Cues / 51 s)"
+  },
+  {
+   "metric": "min_gap_same_class_frames@60 (Pops / Whooshes)",
+   "bad": "<40 / <24",
+   "good": ">=40 / >=24"
+  },
+  {
+   "metric": "layers_on_same_event",
+   "bad": ">1",
+   "good": "1"
+  },
+  {
+   "metric": "random_pitch",
+   "bad": "an",
+   "good": "aus"
+  },
+  {
+   "metric": "typing_sound",
+   "bad": "ein synthetischer Klick pro Zeichen",
+   "good": "eine echte Tastaturaufnahme pro Tipp-Strecke"
+  }
+ ],
+ "fix": "sound_v4: 103 statt 302 Effekte, Blips/Ticks raus, Mindestabstände (lauterer bleibt), Pops -3 dB, Whooshes -2 dB, echte Tastatur pro Strecke, keine Tonhöhen-Streuung.",
+ "rule": "Nicht jede Bewegung braucht einen Ton. Höchstens ~2 Effekte pro Sekunde, Mindestabstand pro Klasse, ein Ton pro Ereignis.",
+ "before": {
+  "path": "before.py",
+  "symbol": "external:sound_v3.py"
+ },
+ "after": {
+  "path": "after.py",
+  "symbol": "external:sound_v4.py"
+ },
+ "shareable": true
+}

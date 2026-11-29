@@ -1,0 +1,19 @@
+{
+ "id": "verdecktes-objekt-zoomt-unsichtbar",
+ "date": "2026-08-13",
+ "project": "own project",
+ "category": "transition",
+ "quote": "",
+ "symptom": "Ein Zoom ist im Code da, im Bild aber nicht zu sehen.",
+ "diagnosis": "Das Objekt hatte keine eigene Deckkraft und wurde nur von einer Ebene zugedeckt bzw. freigegeben; das Wachstum lief, bevor es sichtbar war.",
+ "measurable": [
+  {
+   "metric": "scale_change_while_visible (Anteil der Skalierung bei Deckkraft >0,5)",
+   "bad": "<30 %",
+   "good": ">70 %"
+  }
+ ],
+ "fix": "Objekt mit eigener Deckkraft, Wachstum zeitgleich mit dem Sichtbarwerden.",
+ "rule": "Bewegung zählt nur, solange das Objekt sichtbar ist: Skalierung und Einblendung müssen zusammenfallen.",
+ "shareable": true
+}

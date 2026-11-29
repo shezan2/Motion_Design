@@ -1,0 +1,89 @@
+{
+ "id": "rack-focus-dissolve",
+ "name": "Schaerfe-Blende als einzige erlaubte Ueberblendung",
+ "family": "blur-dissolve",
+ "summary": "Der alte Shot wird unscharf und blendet aus, der neue kommt aus derselben Unschaerfe scharf; beide ueberlappen nur 3-5 Frames.",
+ "use_when": "Ruhige Editorial-/Poster-Folgen, in denen eine Bewegungsnaht zu laut waere.",
+ "styles": [
+  "editorial"
+ ],
+ "duration_s": 0.4,
+ "phases": [
+  {
+   "role": "out",
+   "target": "shot",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "blur": [
+     0,
+     14
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "shot",
+   "start_s": 0.1333,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "blur": [
+     14,
+     0
+    ],
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1333,
+ "handoff": "Uebergabe in maximaler Unschaerfe (14 px), schwere Fassung 30-40 px.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 14,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "alt Blur 0 -> 14 px + Fade, neu 14 -> 0, Ueberlappung 3-5 f; schwer 30-40 px [ERA transitions, pin-1086]; Einzeldauern 8 f gesetzt"
+ },
+ "rules": [
+  "Sonst keine Crossfades zwischen Shots."
+ ],
+ "pitfalls": [
+  "Einzeldauern sind nicht gemessen, nur die Ueberlappung."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "ERA transitions",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "markenschrift-faellt-still-zurueck",
+ "date": "2026-08-08",
+ "project": "own project",
+ "category": "typography",
+ "quote": "",
+ "symptom": "Captions sehen 'fast richtig' aus, sind aber in einer Systemschrift.",
+ "diagnosis": "fontFamily gesetzt, ohne die Datei per FontFace zu laden -> Browser/Renderer fällt still auf eine ähnliche Systemschrift zurück. Wiederholter Fehler.",
+ "measurable": [
+  {
+   "metric": "rendered_text_width_vs_expected (Breite eines Testworts)",
+   "bad": "Abweichung >2 % (Fallback)",
+   "good": "<1 %"
+  },
+  {
+   "metric": "font_loaded_via_fontface_before_render",
+   "bad": "nein",
+   "good": "ja (delayRender/continueRender mit catch)"
+  }
+ ],
+ "fix": "Fonts in public/, Loader mit FontFace + delayRender/continueRender; Verifikation am Render (Wortbreite, Glyphenform).",
+ "rule": "Jede Markenschrift explizit laden und am gerenderten Bild verifizieren; nie auf den Namen in fontFamily vertrauen.",
+ "shareable": true
+}

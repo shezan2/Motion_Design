@@ -1,0 +1,163 @@
+{
+ "id": "morph-button-to-file-icon",
+ "name": "Button morpht zur Datei, Fenster waechst drumherum",
+ "family": "morph",
+ "summary": "Ein Download-Button wird in einer Form zur Datei (Kachel -> Papier, Eselsohr klappt, Pfeil wird Reissverschluss); die Seite dahinter blendet dunkel in dunkel weg, das Finder-Fenster waechst um die Datei herum.",
+ "use_when": "Wenn eine UI-Aktion ihr Ergebnis erzeugt (Klick -> Datei, Button -> Objekt) und der Blick auf dem Objekt bleiben soll.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.6,
+ "phases": [
+  {
+   "role": "in",
+   "target": "shape",
+   "start_s": 0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "named",
+    "name": "MORPH"
+   },
+   "props": {
+    "width_u": [
+     47,
+     85
+    ],
+    "height_u": [
+     47,
+     113.7
+    ],
+    "radius_u": [
+     11.75,
+     3
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE_SOFT"
+   },
+   "props": {
+    "scale": [
+     1.244,
+     1.32
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "window",
+   "start_s": 0.0333,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "page",
+   "start_s": 0.1333,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ],
+    "blur": [
+     0,
+     7.9
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1667,
+ "handoff": "Form laeuft auf MORPH ohne Ueberschwinger, nur Lage/Groesse federn (SETTLE_SOFT); das Fenster steht deckend, bevor die alte Seite geht; ab g 76 uebernimmt das Finder-Icon pixelgleich.",
+ "overshoot": {
+  "pct": 3.5,
+  "applies_to": "object",
+  "note": "SETTLE_SOFT auf Lage und Groesse, Form ohne Ueberschwinger"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 7.9,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "click",
+   "offset_s": 0,
+   "anchor": "start",
+   "gain_db": -20
+  },
+  {
+   "kind": "pop",
+   "offset_s": 0.0333,
+   "anchor": "start",
+   "gain_db": -25
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1667,
+   "anchor": "start",
+   "gain_db": -20
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "morph = run(g,50,26,MORPH); morphS = run(g,50,36,SETTLE_SOFT); pageOut = run(g,58,24,INOUT) + blur 14*pageOut; Finder win = run(g,52,16,INOUT); DlToZip: b=47 Papier-Einheiten -> 85x113.7, Radius b*0.25 -> 3, Eselsohr ab t 0.25, Pfeil weg 0.2-0.55, Zipper 0.3-0.85, 'ZIP' 0.7-1; Groesse 32*k.s/47 (k.s ~1.83 bei g 50) -> ZIP_U 1.32; SFX click 50, pop 52, whoosh_push 60 (Spitze)"
+ },
+ "rules": [
+  "Nur Lage und Groesse federn lassen; Form-Parameter (Radius, Farbe) laufen ohne Ueberschwinger, Inhalt skaliert mit, sonst blitzt der Rand.",
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht.",
+  "Ein Objekt traegt die Naht: das Ergebnis entsteht aus dem Ausloeser, nicht als neue Szene."
+ ],
+ "pitfalls": [
+  "Runde 6: Morph ueber 44/60 s - in Runde 7 auf 26/60 s gekuerzt ('ZIP sofort im Finder'), Dateiname erscheint schon waehrend des Morphs.",
+  "Frueher 3x hochskalierter Screenshot -> unscharf; jetzt Vektor (ZipIcon/DlToZip).",
+  "Liegt kurz in der weichen Hook-Beschleunigung (hookTime ab g 76): Ende minimal schneller als im Code notiert."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "WhopScene (morph/morphS/pageOut), Finder win",
+   "lines": "45-84, 364-366"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:ui.tsx",
+   "symbol": "DlToZip",
+   "lines": "258-300"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md",
+   "external:sfx.json"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

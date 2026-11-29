@@ -1,0 +1,97 @@
+{
+ "id": "product-flip-360",
+ "name": "Produkt-Flip 360 Grad mit Inhaltswechsel",
+ "family": "3d-turn",
+ "summary": "Das Handy dreht sich einmal komplett um Y; waehrend die Rueckseite zu sehen ist, wechselt der Bildschirm-Inhalt, danach schwingt die Drehung leicht nach.",
+ "use_when": "Zustandswechsel eines Geraets (Tastenfeld -> Anruf) ohne Schnitt.",
+ "styles": [
+  "device-ui-3d"
+ ],
+ "duration_s": 0.8333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "device",
+   "start_s": 0,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "rotate_y": [
+     0,
+     -360
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "device",
+   "start_s": 0.3333,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "wobble",
+    "params": [
+     1,
+     12,
+     0.4
+    ]
+   },
+   "props": {
+    "rotate_y": [
+     0,
+     10.3
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Inhalt wechselt bei 60 % des Flips (Rueckseite sichtbar); Kippen (0,5 rad) und Tiefen-Dip (-0,8) als Sinusbogen ueber den Flip; Kamera geht dabei frontal.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Rotations-Nachschwingen 0,18 rad (omega 12, zeta 0,4)"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 60,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.4067,
+   "anchor": "start"
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "phoneAt f70-84: e = easeInOutCubic(prog(f,70,10)); ry -e*2pi; rx sin(e pi)*0.5; z -sin(e pi)*0.8; +wobble(f,80,30,0.18,12,0.4); Screen-Wechsel bei f76; DirBlur phoneSpin*120 (Winkel -20); Audio-Onset 2,74 s"
+ },
+ "rules": [
+  "Inhaltswechsel verstecken, waehrend die Rueckseite zu sehen ist."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:Aesaket.tsx",
+   "symbol": "phoneAt (Flip)",
+   "lines": "69-72, 86-94"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "aesaket",
+  "docs": [
+   "external:aesaket.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

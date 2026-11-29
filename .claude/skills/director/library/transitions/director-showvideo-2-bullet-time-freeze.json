@@ -1,0 +1,83 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [],
+ "rules": [
+  "Neue Idee aus der Bedeutung des Satzes, nicht aus dem Wortbild (L0091)."
+ ],
+ "pitfalls": [
+  "Wasser-/Versink-Version fiel durch (F35)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-wortbild-statt-bedeutung"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-bullet-time-freeze",
+ "name": "Bullet-Time: platzen, einfrieren, umkreisen",
+ "family": "camera-move",
+ "summary": "Das 3D-Objekt platzt auf einem Wort, die Szenenzeit laeuft danach fast still (tw = FZ + (1-e^(-3,5 dt))/3,5 + 0,02 dt), die Kamera umkreist den eingefrorenen Moment (Gierung -0,62 ueber 1,76 s).",
+ "use_when": "Satz wie \"let that sink in\": Bedeutung (Zeit steht) statt Wortbild.",
+ "duration_s": 1.76,
+ "phases": [
+  {
+   "role": "in",
+   "target": "burst",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   }
+  },
+  {
+   "role": "camera",
+   "target": "orbit",
+   "start_s": 0,
+   "dur_s": 1.76,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutSine"
+   },
+   "props": {
+    "yaw_rad": [
+     0,
+     -0.62
+    ],
+    "window_s": [
+     12.62,
+     14.38
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Konstanten scene3.js",
+  "raw": "FZ 12.86, k 3.5, drift 0.02, orbit yaw -0.62 12.62-14.38 | burst.ex=0.42*(1-e^(-5(t-FZ+0.03))); burst.FZ_s=12.86"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/camera/camera_paths.js",
+   "symbol": "bulletTime"
+  },
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/scenes/scene3.js",
+   "symbol": "FZ"
+  }
+ ]
+}

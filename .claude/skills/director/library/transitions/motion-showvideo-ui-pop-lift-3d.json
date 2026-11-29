@@ -1,0 +1,193 @@
+{
+ "id": "motion-showvideo-ui-pop-lift-3d",
+ "name": "Profil-Elemente wachsen aus Punkten und heben sich 3D aus dem Handy-Screen",
+ "family": "pop-in",
+ "summary": "Profilbild, Follow, Message und die drei Tabs wachsen nacheinander (2 f versetzt) aus runden Punkten nach der gemessenen emile-popIn-Kurve (10 f, Skala 0,03 -> 1) und heben sich 1,5 f spaeter mit derselben Kurve 55 px entlang der Handy-Normalen ab; ein weicher Schatten (blur 8-18 px, 55 %) bleibt auf dem Screen. Follow/Message schwellen danach einmal um 16 % an; beim Tippen sinkt Follow ein (-80 % Hoehe), wird 'Following', Follower 0 -> 1.",
+ "use_when": "Wenn UI-Elemente eines Screens betont werden sollen (Follow-CTA, Buttons).",
+ "styles": [
+  "motionbyemile",
+  "3d-product"
+ ],
+ "duration_s": 0.3833,
+ "phases": [
+  {
+   "role": "in",
+   "target": "element",
+   "start_s": 0.0,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.0309
+     ],
+     [
+      0.2,
+      0.1237
+     ],
+     [
+      0.3,
+      0.299
+     ],
+     [
+      0.4,
+      0.5773
+     ],
+     [
+      0.5,
+      0.7629
+     ],
+     [
+      0.6,
+      0.8763
+     ],
+     [
+      0.7,
+      0.9485
+     ],
+     [
+      0.8,
+      0.9691
+     ],
+     [
+      0.9,
+      0.9897
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0.03,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "element",
+   "start_s": 0.05,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.0309
+     ],
+     [
+      0.2,
+      0.1237
+     ],
+     [
+      0.3,
+      0.299
+     ],
+     [
+      0.4,
+      0.5773
+     ],
+     [
+      0.5,
+      0.7629
+     ],
+     [
+      0.6,
+      0.8763
+     ],
+     [
+      0.7,
+      0.9485
+     ],
+     [
+      0.8,
+      0.9691
+     ],
+     [
+      0.9,
+      0.9897
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "lift_px": [
+     0,
+     30.94
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.2667,
+ "handoff": "Gilt pro Element; 6 Elemente je 2 f versetzt (gesamt 21,5 f). Einsaetze av 136,5 / fol 138,5 / msg 140,5 / Tabs 142,5-146,5 (u-Zeit), Elemente starten als Kreis (border-radius 50 % bis q 3).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "tick50 pro Element",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -24
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "popIn-Kurve aus dem motionbyemile-Nachbau gemessen (EM_POPT, emPopIn)",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). popIn q -2,5..7,5: 0,03 0,06 0,15 0,32 0,59 0,77 0,88 0,95 0,97 0,99 1; Abheben z = -55·emPopIn(q-1,5) bei Handy-Breite 470 (F54; vorher ~40-Modell-px nach L0130, dann weiter, dann zurueck auf 55); Schatten 10·L px versetzt. Video: Ticks 17,625 / 17,692 / 17,758 s (-24), dann -27."
+ },
+ "rules": [
+  "Elemente 2-4 f versetzt",
+  "Abheben dezent (~55 px bei 470 px Handy)"
+ ],
+ "pitfalls": [
+  "Elemente zu weit herausgestellt: 'die elemente sollen auch nicht zu weit rausstehen'"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-handy-dreht-zu-weit"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "POPIN_KEYS, POP_LIFT_PX"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "PhoneEm (POPS9, EM_POPT, emPopIn)",
+   "lines": "1798-1802, 2044-2099"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen. Instagram-Layout ist nachgebaut (Marke), Profilbild/Thumbnail privat."
+}

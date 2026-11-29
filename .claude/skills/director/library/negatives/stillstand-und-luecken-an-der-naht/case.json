@@ -1,0 +1,37 @@
+{
+ "id": "stillstand-und-luecken-an-der-naht",
+ "date": "2026-08-09",
+ "project": "own project",
+ "category": "smoothness",
+ "quote": "",
+ "symptom": "Nach einer Bewegung steht das Bild sichtbar still, bevor die nächste beginnt; ein Folgezustand erscheint erst, wenn der Morph fertig ist.",
+ "diagnosis": "Mehrere Belege, gleiche Ursache (Bewegung endet vor dem nächsten Ereignis): (1) ElevenLabs: front-geladene Spring/Expo-Reveals sind nach 1/3 der Zeit fertig und halten dann. (2) Skill Showreel Part 2: 2,5 s ohne Bewegung (Feedback-Runde 9). (3) Skill Showreel Part 3/4 (3D): Kamera stand zwischen Keyframes -> Fix: ständiger Drift (Yaw +0,012 Grad/Frame, Zoom +0,022 %/Frame). (4) Zoom-Punch ohne Weiterkriechen friert nach 9 Frames ein. (5) Skill Showreel r7: Finder erschien erst nach dem ZIP-Morph -> Finder schon während des Morphs. Original: Skill Showreel/cache/Part4_before_drift.tsx -> remotion/src/scenes/Part4.tsx.",
+ "measurable": [
+  {
+   "metric": "still_frames (Frames mit Frame-Differenz < Schwelle innerhalb eines Beats)",
+   "bad": ">12 Frames bei 60 fps (>0,2 s) außer bewusst gesetzter Pause",
+   "good": "0-6"
+  },
+  {
+   "metric": "gap_s (Start nächste Bewegung - Ende vorige)",
+   "bad": ">0,1",
+   "good": "<=0 (Überlappung)"
+  },
+  {
+   "metric": "camera_speed_between_keys",
+   "bad": "0 px/Frame",
+   "good": ">0 (Kriechen/Drift)"
+  }
+ ],
+ "fix": "Bewegungen so legen, dass sie enden, wenn die nächste beginnt (oder überlappen); überdämpfte Federn statt front-geladener Kurven; Kamera und Punches kriechen nach der Hauptbewegung weiter.",
+ "rule": "Kein toter Halt: Jede Bewegung endet genau dort, wo die nächste anfängt, oder überlappt sie. Zwischen Keyframes bewegt sich die Kamera minimal weiter. Nahtstellen immer per Frame-Differenz-Scan prüfen.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Part4_before_drift.tsx"
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Part4.tsx"
+ },
+ "shareable": true
+}

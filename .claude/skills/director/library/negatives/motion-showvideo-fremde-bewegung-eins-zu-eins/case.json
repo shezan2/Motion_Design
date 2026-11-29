@@ -1,0 +1,36 @@
+{
+ "id": "motion-showvideo-fremde-bewegung-eins-zu-eins",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "curve",
+ "quote": "ja smooth schon aber es passt nicht zu unserer bewegung mache es wieder wie vorher aber implementiere sachen daraus und feder es am ende einfach ein bisschen",
+ "symptom": "v16: die Linse fuhr exakt wie bei ref-seamless-11 gemessen (zwei Kanten, keine Feder) - glatt, aber fremd im Video.",
+ "diagnosis": "Gemessene Referenzfahrt (Vorderkante 10->90 % in ~4 f, Hinterkante 2,5 f spaeter, kein Ueberschwinger) widersprach der schon abgenommenen eigenen Sprache (Ausholen + Feder).",
+ "measurable": [
+  {
+   "metric": "Ueberschwinger am Ende",
+   "bad": "0 % (Referenz 1:1)",
+   "good": "2-3 % (zeta ~0,76), ein weicher Rueckweg"
+  },
+  {
+   "metric": "Kantenversatz",
+   "bad": "2,5 f",
+   "good": "1-1,5 f"
+  }
+ ],
+ "fix": "Eigene Fahrt behalten, nur den Kantenversatz (1,2 f) aus der Referenz uebernehmen, Ende mit leichter Feder.",
+ "rule": "Fremde gemessene Bewegung nicht 1:1 uebernehmen, wenn das Video schon eine eigene Bewegungssprache hat: nur einzelne Zutaten einbauen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S4At (bd11-Zwei-Kanten-Fahrt) | Stand v16"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "lensEdges"
+ },
+ "related_transitions": [
+  "motion-showvideo-lens-glide-two-edges"
+ ],
+ "memory": "director L0121, L0122",
+ "shareable": true
+}

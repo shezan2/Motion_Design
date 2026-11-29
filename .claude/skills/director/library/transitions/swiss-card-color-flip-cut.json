@@ -1,0 +1,101 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "swiss-card-color-flip-cut",
+ "name": "Swiss-Textkarten-Schnitt mit Farbflip, Tippen laeuft weiter",
+ "family": "cut",
+ "summary": "Harte Schnitte genau auf dem Wort zwischen Navy-, Weiss- und Schwarzkarten (~10 Frames pro Karte); das Tippen des Lead-Satzes (1 Zeichen pro 2 Frames) laeuft ueber den Farbwechsel hinweg weiter, Keyword-Opazitaet 0->1 in 3-4 Frames.",
+ "use_when": "Schnelle Textpassage ohne Bild (5 Karten in 48 Frames), Rhythmus aus Schnitten.",
+ "duration_s": 0.4167,
+ "phases": [
+  {
+   "role": "in",
+   "target": "typing",
+   "start_s": 0,
+   "dur_s": 0.4167,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "chars": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "keyword-opacity",
+   "start_s": 0,
+   "dur_s": 0.1083,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2308,
+      0.238
+     ],
+     [
+      0.6154,
+      0.636
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "handoff": "Kein Bewegungs-Uebergang: der laufende Tipp-Text ist die Kontinuitaet ueber den Schnitt.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Frame-Zaehlung Report + Opazitaets-Messung",
+  "raw": "Karten f21-27 weiss, f28-41 navy, f42-53 weiss, f54-68 navy; Navy #04204E, Weiss #FCFCFC, Schwarz #00020D, Text #404040 auf Weiss. Tippen 1 Zeichen/2 f (Lead). ABLE_A 45.4:0, 46:.238, 47:.636, 48:1. Groessen: Lead ~3.8 % FH, Keyword 7.6-11.7 % FH, Breite 51-77 %."
+ },
+ "rules": [
+  "Schnitt exakt auf dem Wort",
+  "Farbe wechselt auf JEDER Phrase",
+  "Dunkelgrau statt Schwarz auf Weiss"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "typed / draw_cards / ABLE_A",
+   "lines": "57,99-135"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:textsys.py",
+   "symbol": "typing_char / KW_RAMP_A",
+   "lines": "234-242"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Original-Font Helvetica (kommerziell) im Nachbau durch Inter ersetzt."
+}

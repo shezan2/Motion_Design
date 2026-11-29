@@ -1,0 +1,96 @@
+{
+ "id": "spring-caption-overshoot",
+ "name": "Feder-Caption von rechts",
+ "family": "text-reveal",
+ "summary": "Die Caption kommt 52 px von rechts, schwingt einmal ueber die Endposition hinaus und ist nach 13 Frames ruhig; Blur 2,5 -> 0.",
+ "use_when": "Wenn Ueberschwingen bei Text ausdruecklich gewollt ist (verspielte Reels).",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 0.4333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "caption",
+   "start_s": 0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.0769,
+      0.346
+     ],
+     [
+      0.1538,
+      0.673
+     ],
+     [
+      0.2308,
+      1
+     ],
+     [
+      0.3077,
+      1.208
+     ],
+     [
+      0.3846,
+      0.956
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     52,
+     0
+    ],
+    "blur": [
+     2.5,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Daempfung 0,27/f, Kreisfrequenz 0,54 rad/f.",
+ "overshoot": {
+  "pct": 20.8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 2.5,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "52 px von rechts, damping 0.27/f, omega 0.54 rad/f: +34 -> +17 -> 0 -> -10.8 -> +2.3, ruhig nach 13 f [vani]; Zeitpunkte der Messwerte als aufeinanderfolgende Frames gelesen"
+ },
+ "rules": [
+  "Normalfall bei Text: kein Ueberschwinger - diese Variante nur bewusst."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "vani",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

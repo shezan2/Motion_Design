@@ -1,0 +1,39 @@
+{
+ "id": "motion-showvideo-vo-pausen-zu-lang",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "voice",
+ "quote": "nein passt nicht du musst die pausen natuerlich cutten / after im going to the pause is way to long also after show you the pause is also to long / die pausen sind immernoch zu lang",
+ "symptom": "v09-v12: erst eingefuegte 0,3-s-Pausen, dann zu lange Rest-Pausen zwischen 'I'm going to | show you | how to get'.",
+ "diagnosis": "Pausen wurden bei -45 dB gemessen; Ausklang und Atem zaehlten als Sprache, die hoerbare Pause blieb zu lang. Eingefuegte Pausen statt geschnittener machten den Satz zaeh.",
+ "measurable": [
+  {
+   "metric": "hoerbare Pause innerhalb eines Satzes (Pegel > max-25 dB = Sprache)",
+   "bad": "> 0,12 s",
+   "good": "~0,12 s"
+  },
+  {
+   "metric": "Pause an Satzenden",
+   "bad": "> 0,3 s",
+   "good": "~0,28 s"
+  },
+  {
+   "metric": "Schnittblende",
+   "bad": "harter Schnitt / zwei Takes gestueckelt",
+   "good": "25 ms Gleichleistungsblende Stille-auf-Stille"
+  }
+ ],
+ "fix": "Nutzer nahm die VO neu auf ('Voiceover Showcase 3'); daraus vo_v7.wav mit 7 Schnitten in Stillen (zusammen 1,6 s), Bild per Zeit-Warp (PCHIP durch akustisch gemessene Satzanfaenge) angebunden.",
+ "rule": "VO-Pausen natuerlich kuerzen: hoerbar messen (> max-25 dB = Sprache), im Satz ~0,12 s, Satzende ~0,28 s, nur in echten Stillen schneiden; dann das Bild per Zeit-Warp an die neuen Satzanfaenge binden. Wenn das nicht reicht: neu aufnehmen lassen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+  "symbol": "Abschnitt Ton/VO (Original-Takes vo_pad_v2..vo_v6 im Projekt)"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/warp_v4.json",
+  "symbol": "Zeit-Warp + vo_v7-Schnittliste in PLAYBOOK.md"
+ },
+ "related_transitions": [],
+ "memory": "director L0116, L0117, L0118",
+ "shareable": true
+}

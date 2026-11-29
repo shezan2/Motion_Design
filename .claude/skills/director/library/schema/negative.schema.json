@@ -1,0 +1,140 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "negative.schema.json",
+ "title": "Negativ-Beispiel",
+ "description": "Ein abgelehnter Stand: was der Nutzer gesagt hat, was falsch war (messbar), was die Korrektur war. Liegt als negatives/<id>/case.json, Code-Staende daneben.",
+ "type": "object",
+ "required": [
+  "id",
+  "date",
+  "project",
+  "category",
+  "quote",
+  "diagnosis",
+  "fix",
+  "rule",
+  "shareable"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "date": {
+   "type": "string",
+   "description": "YYYY-MM-DD"
+  },
+  "project": {
+   "type": "string"
+  },
+  "category": {
+   "enum": [
+    "smoothness",
+    "transition",
+    "timing",
+    "curve",
+    "overshoot",
+    "camera",
+    "zoom",
+    "caption",
+    "typography",
+    "layout",
+    "safe-zone",
+    "graphic-choice",
+    "fill-the-frame",
+    "3d",
+    "sound",
+    "voice",
+    "music",
+    "cut",
+    "gaze",
+    "color",
+    "pacing",
+    "brand",
+    "other"
+   ]
+  },
+  "quote": {
+   "type": "string",
+   "description": "Worte des Nutzers (woertlich, wenn vorhanden)"
+  },
+  "symptom": {
+   "type": "string",
+   "description": "was man sieht/hoert"
+  },
+  "diagnosis": {
+   "type": "string",
+   "description": "technische Ursache"
+  },
+  "measurable": {
+   "type": "array",
+   "description": "Pruefbare Kriterien, die einen automatischen Check ermoeglichen",
+   "items": {
+    "type": "object",
+    "properties": {
+     "metric": {
+      "type": "string",
+      "description": "z. B. velocity_jump_at_seam, still_frames, overshoot_pct, gap_s"
+     },
+     "bad": {
+      "type": "string"
+     },
+     "good": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "fix": {
+   "type": "string"
+  },
+  "rule": {
+   "type": "string",
+   "description": "allgemeine Regel fuer kuenftige Builds"
+  },
+  "before": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "symbol": {
+     "type": "string"
+    },
+    "frames": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "after": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "symbol": {
+     "type": "string"
+    },
+    "frames": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "related_transitions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "shareable": {
+   "type": "boolean",
+   "description": "Regel/Diagnose ist immer teilbar; true nur wenn auch die Code-Staende keine Kunden-Assets enthalten"
+  }
+ }
+}

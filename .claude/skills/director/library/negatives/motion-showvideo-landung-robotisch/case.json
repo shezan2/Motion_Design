@@ -1,0 +1,37 @@
+{
+ "id": "motion-showvideo-landung-robotisch",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "overshoot",
+ "quote": "wenn der regler auf to get landet soll er wenigstens nachfedern oder sich bei der bewegung stretchen und dann erst normal werden so sieht es nicht clean aus. wir brauchen sowas als regel damit bewegung nicht so robotisch aussieht",
+ "symptom": "v13: die Linse kam auf 'to get' an und stand sofort, ohne Form- oder Positionsreaktion.",
+ "diagnosis": "Ease-in-out auf den Mittelpunkt, Breite/Hoehe konstant: kein Ueberschwinger, keine Streckung, kein Ausholen.",
+ "measurable": [
+  {
+   "metric": "Ueberschwinger der Landung",
+   "bad": "0 %",
+   "good": "1-3 % des Wegs"
+  },
+  {
+   "metric": "Streckung in Fahrtrichtung bei Spitzentempo",
+   "bad": "0 %",
+   "good": "+12..22 %"
+  }
+ ],
+ "fix": "Ausholen 6 f gegen die Laufrichtung, Streckung an die Geschwindigkeit gekoppelt, Landung mit leichter Feder (zeta 0,76-0,8).",
+ "rule": "Kein bewegtes Objekt landet robotisch: Ausholen, in der Fahrt mit der Geschwindigkeit strecken, bei der Landung leicht nachfedern. Kamera nie.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S4At (Linse ohne Feder) | Stand v13"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "lensEdges / knobFx"
+ },
+ "related_transitions": [
+  "motion-showvideo-lens-glide-two-edges",
+  "motion-showvideo-knob-anticipate-stretch"
+ ],
+ "memory": "director L0119",
+ "shareable": true
+}

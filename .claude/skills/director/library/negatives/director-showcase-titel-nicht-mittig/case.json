@@ -1,0 +1,20 @@
+{
+  "id": "director-showcase-titel-nicht-mittig",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "layout",
+  "quote": "und das What If soll mittiger stehen es ist jetzt eher auf der oberen hälfte",
+  "symptom": "'What If...' sitzt in der oberen Bildhaelfte.",
+  "diagnosis": "Titel am Plate verankert, optische Mitte nicht gemessen.",
+  "measurable": [
+    {
+      "metric": "title_center_y_px (1080 hoch)",
+      "bad": "deutlich < 540",
+      "good": "542 gemessen (Ziel 540), optische Mitte ueber Cap-Hoehe ~0,54 em"
+    }
+  ],
+  "fix": "Anker CY_HOLD neu berechnet, Grundlinie = Mitte + 0,27 em; im Render gemessen 542/540.",
+  "rule": "Mittig heisst gemessen mittig: Position im Render messen (optische Mitte = Cap-Hoehe), nicht im Layout schaetzen.",
+  "related_transitions": [],
+  "shareable": true
+}

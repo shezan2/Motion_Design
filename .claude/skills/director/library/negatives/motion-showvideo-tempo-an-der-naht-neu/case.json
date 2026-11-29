@@ -1,0 +1,32 @@
+{
+ "id": "motion-showvideo-tempo-an-der-naht-neu",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "transition",
+ "quote": "damit eine Transition smooth wirkt muss das objekt danach die selbe geschwindigkeit beim reinkommen haben und in der selben bewegung sein wie das vorherige objekt",
+ "symptom": "v03: an der Naht S02 -> S03 startete die neue Bewegung aus eigener Geschwindigkeit; der Bruch war sichtbar.",
+ "diagnosis": "Ausgang (bd1-Whip) und Eingang (bd11-Eindrehkurve) waren unabhaengige Kurven mit anderer Drehrate und Richtung.",
+ "measurable": [
+  {
+   "metric": "Verhaeltnis Geschwindigkeit (px/f bzw. °/f) letzter Frame vor / erster Frame nach der Naht",
+   "bad": "< 0,8 oder > 1,25, oder Richtungswechsel",
+   "good": "0,9-1,1, gleiche Richtung"
+  }
+ ],
+ "fix": "EINE Kurve ueber die Naht: quadratisches Ease-in bis zum Nahtframe, dort mit derselben Ableitung als Expo-out weiter (A1 = n/(n+2·tau)); der Hintergrund-Track laeuft an der Naht mit Tempo 1 weiter und bremst weich ab.",
+ "rule": "Das Objekt nach der Naht kommt mit derselben Geschwindigkeit und in derselben Richtung herein, mit der das vorherige rausging; Geschwindigkeit an der Naht messen und uebernehmen, auch im Hintergrund.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S23At | Stand v03"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "seamCurve"
+ },
+ "related_transitions": [
+  "motion-showvideo-player-flip-to-glass-card",
+  "motion-showvideo-swipe-exp-cut-at-peak"
+ ],
+ "memory": "director L0107",
+ "shareable": true
+}

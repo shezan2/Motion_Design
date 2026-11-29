@@ -1,0 +1,17 @@
+{
+ "id": "top-10-ranking",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Vorhandene Tier-List-Komponente ist Logo-basiert; kein vertikales Listen-Overlay 'Platz 5→1' mit Clip-Zone",
+  "Keine Messung, ab welchem Platz Zuschauer abspringen",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Fremdclips pro Platz (Filme, TV, Memes) = Content-ID-Risiko; nur Eigen-, Stock- oder lizenzierte Clips",
+  "Marken/Logos in Rankings: Markenrecht bei Abwertung beachten",
+  "Rankings mit Faktenbehauptung (z. B. IQ nach Land) brauchen Quelle"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

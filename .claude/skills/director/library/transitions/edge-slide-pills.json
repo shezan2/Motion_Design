@@ -1,0 +1,114 @@
+{
+ "id": "edge-slide-pills",
+ "name": "Pills gleiten vom Bildrand ein (abwechselnd L/R)",
+ "family": "land",
+ "summary": "Skill-Pills kommen zeilenweise abwechselnd von links und rechts vom Bildrand, federn leicht ueber die Mitte-Fuge und setzen sich.",
+ "use_when": "Aufzaehlung/Skill-Liste als Pills.",
+ "styles": [
+  "editorial-light",
+  "keynote-ui"
+ ],
+ "duration_s": 0.6,
+ "phases": [
+  {
+   "role": "in",
+   "target": "pill",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.4054
+     ],
+     [
+      0.1667,
+      0.7408
+     ],
+     [
+      0.25,
+      0.9593
+     ],
+     [
+      0.3333,
+      1.0695
+     ],
+     [
+      0.4167,
+      1.103
+     ],
+     [
+      0.5,
+      1.0936
+     ],
+     [
+      0.5833,
+      1.0672
+     ],
+     [
+      0.6667,
+      1.0399
+     ],
+     [
+      0.75,
+      1.0192
+     ],
+     [
+      0.8333,
+      1.0067
+     ],
+     [
+      0.9167,
+      1.0011
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     -562,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Stagger 0.14 s pro Pill, Seite wechselt L/R; Startpunkt -Breite-40 bzw. W+40.",
+ "overshoot": {
+  "pct": 9.6,
+  "applies_to": "object"
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "k=spring(t-ts,1.5,8); x0=lerp(-wd-40, W/2-18-wd, k) bzw. lerp(W+40, W/2+18, k); ts=6.8+i*.14; Hoehe 104, Zeilenabstand 136; Strecke links = 540-18+40 = 562 px (unabhaengig von wd)"
+ },
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:wipe15.py",
+   "symbol": "page4",
+   "lines": "132-150"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "wipe15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

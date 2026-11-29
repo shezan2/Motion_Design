@@ -1,0 +1,191 @@
+{
+ "id": "page-push-wipe-expo",
+ "name": "Seiten-Push (Expo in-out 14)",
+ "family": "push",
+ "summary": "Ganze Seite schiebt sich in 0.25 s nach oben (oder links) raus, die naechste haengt direkt daran; fast der ganze Weg passiert in den mittleren Frames, dazu 12 Subframes Motion Blur.",
+ "use_when": "Seite-zu-Seite-Wechsel im weissen Editorial-/ref-editorial-Look, Showreel mit vielen Seiten.",
+ "styles": [
+  "editorial-light",
+  "keynote-ui"
+ ],
+ "duration_s": 0.25,
+ "phases": [
+  {
+   "role": "out",
+   "target": "page",
+   "start_s": 0,
+   "dur_s": 0.25,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0088
+     ],
+     [
+      0.1667,
+      0.0197
+     ],
+     [
+      0.25,
+      0.0442
+     ],
+     [
+      0.3333,
+      0.0992
+     ],
+     [
+      0.4167,
+      0.2227
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5833,
+      0.7773
+     ],
+     [
+      0.6667,
+      0.9008
+     ],
+     [
+      0.75,
+      0.9558
+     ],
+     [
+      0.8333,
+      0.9803
+     ],
+     [
+      0.9167,
+      0.9912
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     -1920
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "page",
+   "start_s": 0,
+   "dur_s": 0.25,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0088
+     ],
+     [
+      0.1667,
+      0.0197
+     ],
+     [
+      0.25,
+      0.0442
+     ],
+     [
+      0.3333,
+      0.0992
+     ],
+     [
+      0.4167,
+      0.2227
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5833,
+      0.7773
+     ],
+     [
+      0.6667,
+      0.9008
+     ],
+     [
+      0.75,
+      0.9558
+     ],
+     [
+      0.8333,
+      0.9803
+     ],
+     [
+      0.9167,
+      0.9912
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     1920,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.25,
+ "handoff": "Beide Seiten haengen aneinander (gleiche Kurve), Variante 'left' mit x statt y (W=1080).",
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "ewipe(u)=.5*2^(14u-7) bzw. 1-.5*2^(-14u+7); WIPES=(1.92,2.17,up),(4.28,4.55,roll),(6.6,6.85,left),(8.98,9.23,up),(11.3,11.55,left),(13.34,13.6,up); Render: 12 Subframes ueber .8 Frame im Fenster wipe +-0.03 s, sonst 5"
+ },
+ "rules": [
+  "Ohne die 12 Subframes Motion Blur wirkt der Expo-14-Sprung wie ein Schnitt",
+  "Jede Seite eigener Clip (clipRect) + Vignette"
+ ],
+ "pitfalls": [
+  "Expo 14: Spitzentempo in der Mitte = 4,9x Durchschnitt (14*ln2/2); 13-Punkt-pchip glaettet die Spitze etwas - fuer exakte Werte ewipe() aus dem Code nehmen"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:wipe15.py",
+   "symbol": "ewipe / compose / WIPES",
+   "lines": "12-16, 239-267, 286-294"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "wipe15 (Wipe-Showreel)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

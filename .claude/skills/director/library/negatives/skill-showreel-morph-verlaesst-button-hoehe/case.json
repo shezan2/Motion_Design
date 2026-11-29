@@ -1,0 +1,35 @@
+{
+  "id": "skill-showreel-morph-verlaesst-button-hoehe",
+  "date": "2026-10-27",
+  "project": "Skill Showreel",
+  "category": "camera",
+  "quote": "(sinngemäß, Runde 12; im Reel als Note 'zip at button height') ZIP auf Button-Höhe",
+  "symptom": "Der Download-Button verwandelt sich in die ZIP, aber an der Übergabe ans Finder-Icon springt das Objekt vertikal: es verlässt die Höhe, auf der der Button saß.",
+  "diagnosis": "Kamera B (Finder) zentrierte die Mitte des Icon-Rahmens (240x230-Einheiten), der Morph endet aber auf der Papiermitte. Papiermitte liegt 39,35 Einheiten über der Rahmenmitte (PAPER_DY = 75,65 - 115). Der Morph lief deshalb auf (CX, CY + PAPER_DY * ZIP_U) statt auf die Bildmitte. Bei Icon-Breite 132 Welt-px und Finder-Kamera x3 (Stand vor Runde 12) sind das 64,9 px im 1920er Bild (36,5 px bei 1080 Breite); mit dem heutigen x2,4 wären es 51,9 px.",
+  "measurable": [
+    {
+      "metric": "vertical_offset_px (Morph-Ziel vs. Button-Höhe, 1920er Bild)",
+      "bad": "64,9",
+      "good": "0"
+    },
+    {
+      "metric": "camera_focus",
+      "bad": "Mitte des Bild-Rahmens (Icon-Bounding-Box)",
+      "good": "Mitte der sichtbaren Form (Papier)"
+    }
+  ],
+  "fix": "camB fy = ICON.y + PAPER_DY * ICON.w / 240: die Kamera zentriert die Papiermitte; DlToZip ist auf die Papiermitte normiert (u = px pro Einheit).",
+  "rule": "Bei einem Morph über zwei Kameras/Ebenen den Pivot auf den sichtbaren Schwerpunkt der Form legen, nicht auf den Rahmen der Grafik; Übergabe-Frame mit Overlay prüfen (Versatz 0 px).",
+  "before": {
+    "path": "<projekte>/Skill Showreel/cache/Hook_before_rebuildUI.tsx",
+    "symbol": "camB (fy = ICON.y), Morph-Ziel CY + PAPER_DY * ZIP_U"
+  },
+  "after": {
+    "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Hook.tsx",
+    "symbol": "camB / PAPER_DY / ZIP_U"
+  },
+  "related_transitions": [
+    "morph-button-to-file-icon"
+  ],
+  "shareable": true
+}

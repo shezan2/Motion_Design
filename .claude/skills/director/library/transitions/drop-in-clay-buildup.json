@@ -1,0 +1,177 @@
+{
+ "id": "drop-in-clay-buildup",
+ "name": "Objekte fallen in den Clay-Raum",
+ "family": "land",
+ "summary": "Moebel und Kram fallen nacheinander mit Schwerkraft von oben an ihre Plaetze, hopsen 5 % und stauchen 12 % beim Aufprall; erst Grosses, dann Mittleres, zuletzt ein Schwarm Kleinteile.",
+ "use_when": "Setup-Reveals, 'so habe ich das gebaut', Vorher/Nachher-Aufbau.",
+ "styles": [
+  "3d-product",
+  "clay-buildup"
+ ],
+ "duration_s": 0.5,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "fall"
+   },
+   "props": {
+    "y": [
+     6,
+     0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0.2667,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.2373
+     ],
+     [
+      0.1667,
+      0.4167
+     ],
+     [
+      0.25,
+      0.5303
+     ],
+     [
+      0.3333,
+      0.5774
+     ],
+     [
+      0.4167,
+      0.5635
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5833,
+      0.4025
+     ],
+     [
+      0.6667,
+      0.2887
+     ],
+     [
+      0.75,
+      0.1768
+     ],
+     [
+      0.8333,
+      0.0833
+     ],
+     [
+      0.9167,
+      0.0216
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0.2667,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      1
+     ],
+     [
+      0.3333,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "scale_y": [
+     1,
+     0.88
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Stauchung setzt im Aufprallframe voll ein und klingt im ersten Drittel des Hopsers ab; Eigendrehung klingt linear ueber den Fall ab. Versatz 3-6 f, Schwarm 20+ Teile ueber ~22 f.",
+ "overshoot": {
+  "pct": 5,
+  "applies_to": "object",
+  "note": "Hopser = 5 % der Fallhoehe"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "Drop: dropLand(f, at, dur=8, bounce 0.05, bounceDur 7): h = 1-t^2; Hopser 0.05*sin(pi b)*(1-b); squash max(0,1-3b)*0.12 (y 1-squash, xz 1+squash/2); h0 6 Einheiten; Breakdown: 8-10 f Fall"
+ },
+ "rules": [
+  "Clay braucht Tonwert-Trennung: Raumhuelle dunkler (#8E8E92) als Objekte (#E2E2E2)."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Sprung: die Stauchung springt im Aufprallframe - so gewollt (Aufprall)."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:BuildUp.tsx",
+   "symbol": "Drop",
+   "lines": "21-30"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:curves.ts",
+   "symbol": "dropLand",
+   "lines": "29-36"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "akshit",
+  "docs": [
+   "external:akshit.md",
+   "external:3d-product-motion.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

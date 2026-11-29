@@ -1,0 +1,73 @@
+{
+  "source": "52 unique motion-design reference videos (premium short-form, ads, lyric videos, UI motion), measured 2026-11-05 with premium.py at 4 fps; a stock After-Effects template and a rejected test video excluded",
+  "world_change_layout_dist": 20,
+  "corpus": {
+    "frame0_cov": {
+      "p10": 0.0,
+      "p25": 0.002,
+      "p50": 0.149,
+      "p75": 0.257,
+      "p90": 0.436
+    },
+    "cov_median": {
+      "p10": 0.11,
+      "p25": 0.169,
+      "p50": 0.266,
+      "p75": 0.341,
+      "p90": 0.426
+    },
+    "cov_p10": {
+      "p10": 0.019,
+      "p25": 0.042,
+      "p50": 0.081,
+      "p75": 0.142,
+      "p90": 0.252
+    },
+    "hero_h_median": {
+      "p10": 0.219,
+      "p25": 0.321,
+      "p50": 0.5,
+      "p75": 0.693,
+      "p90": 0.875
+    },
+    "hero_a_median": {
+      "p10": 0.105,
+      "p25": 0.188,
+      "p50": 0.302,
+      "p75": 0.568,
+      "p90": 0.733
+    },
+    "still_share": {
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 0.051,
+      "p75": 0.108,
+      "p90": 0.163
+    },
+    "world_changes_per_10s": {
+      "p10": 7.295,
+      "p25": 15.64,
+      "p50": 23.245,
+      "p75": 29.17,
+      "p90": 30.812
+    },
+    "longest_same_world_s": {
+      "p10": 2.0,
+      "p25": 2.438,
+      "p50": 3.875,
+      "p75": 6.062,
+      "p90": 10.225
+    }
+  },
+  "finding": "none of these pixel statistics separates premium from templated: the stock template sits above the median on coverage and hero size, sparse premium styles sit at the bottom. They are positions in the corpus (INFO/WARN), never a pass/fail; the verdict comes from the side-by-side sheet + checklist.",
+  "negative_example": {
+    "frame0_cov": 0.131,
+    "cov_median": 0.389,
+    "cov_p10": 0.303,
+    "hero_h_median": 1.0,
+    "hero_a_median": 1.0,
+    "still_share": 0.0,
+    "world_changes_per_10s": 16.0,
+    "longest_same_world_s": 2.75
+  }
+}

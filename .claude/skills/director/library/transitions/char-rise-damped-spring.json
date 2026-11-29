@@ -1,0 +1,138 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "char-rise-damped-spring",
+ "name": "Buchstaben steigen einzeln mit gedaempfter Feder auf",
+ "family": "text-reveal",
+ "summary": "Jeder Buchstabe startet 0,5 em unter der Grundlinie, steigt in 3 Frames auf, schiesst 0,17 em ueber und pendelt in ~20 Frames aus; Opazitaet in 2 Frames voll.",
+ "use_when": "Getippte Kapitaelchen-Zeilen und Script-Akzentwoerter, buchstabenweise gestaffelt.",
+ "duration_s": 0.6667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "char",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.05,
+      0.3907
+     ],
+     [
+      0.1,
+      0.814
+     ],
+     [
+      0.15,
+      1.1302
+     ],
+     [
+      0.2,
+      1.3116
+     ],
+     [
+      0.25,
+      1.3349
+     ],
+     [
+      0.3,
+      1.2558
+     ],
+     [
+      0.35,
+      1.1395
+     ],
+     [
+      0.4,
+      1.0326
+     ],
+     [
+      0.45,
+      0.9488
+     ],
+     [
+      0.5,
+      0.907
+     ],
+     [
+      0.55,
+      0.907
+     ],
+     [
+      0.6,
+      0.9116
+     ],
+     [
+      0.65,
+      0.9535
+     ],
+     [
+      0.7,
+      0.9674
+     ],
+     [
+      0.75,
+      1.0047
+     ],
+     [
+      0.85,
+      1.0047
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y_em": [
+     -0.495,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 33.5,
+  "applies_to": "object",
+  "note": "+7.2/43.4 em (f4) bei 21.5/43.4 em Weg, Gegenschwinger -2.0"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Offset pro Frame (px/43.4 = em)",
+  "raw": "SPR_K [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 19], SPR_V (px) [-21.5, -13.1, -4.0, 2.8, 6.7, 7.2, 5.5, 3.0, 0.7, -1.1, -2.0, -2.0, -1.9, -1.0, -0.7, 0.1, 0.1, 0.0] /43.4; OPA -2:0, -0.4:0, 0:.27, .5:.58, 1:.85, 1.5:.95, 2:1. Typing 1 Zeichen/Frame."
+ },
+ "rules": [
+  "Feder auf jedem Buchstaben einzeln, Start gestaffelt"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "SPR / OPA / spring_em / char_opa / draw_chars",
+   "lines": "14-45"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

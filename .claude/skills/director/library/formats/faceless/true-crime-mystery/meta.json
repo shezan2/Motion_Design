@@ -1,0 +1,19 @@
+{
+ "id": "true-crime-mystery",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Kein Dossier-/Akten-/Pinnwand-Baustein",
+  "Kein Timeline-Baustein fuer Tathergang",
+  "Keine Rechtspruefung-Checkliste fuer DE-Faelle",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Persoenlichkeitsrecht (auch postmortal) von Opfern und Angehoerigen; Unschuldsvermutung bei Verdaechtigen – Namen/Fotos in DE stark eingeschraenkt",
+  "Polizei-/Gerichtsmaterial (Verhoervideos, Bodycams): Nutzungsrechte je nach Land unterschiedlich (USA oft Public Records, DE nicht)",
+  "YouTube-Richtlinien zu Gewalt und werbefreundlichen Inhalten (Demonetarisierung)",
+  "Gesichter Unbeteiligter verpixeln (Face-Tracking-Pixelate vorhanden)"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "quiz-trivia",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Keine Quiz-Komponente (Frage, Optionen, Timer-Ring, Aufloesung, Punkte)",
+  "Kein Daten-Generator fuer Fragen mit verifizierter Antwort",
+  "Opus-Sammlung enthaelt 0 Quiz-Prompts",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Promi-Bilder (Guess the celebrity): Recht am eigenen Bild + Foto-Urheberrecht",
+  "Film-/Song-Ausschnitte (Audio-Quiz): Content ID",
+  "Falsche Antworten schaden Glaubwuerdigkeit – Fakten pruefen"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

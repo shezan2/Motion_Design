@@ -1,0 +1,260 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "sfx_catalog.schema.json",
+ "title": "SFX catalogue",
+ "description": "Measured catalogue of a user's own sound effects, written by director/scripts/sfx_catalog.py index. Times in seconds from the file start. onset_s is the transient (same 50 %-envelope rule as ref_analyze.py) that mix.py places on the event.",
+ "type": "object",
+ "required": [
+  "schema",
+  "version",
+  "root",
+  "entries"
+ ],
+ "properties": {
+  "schema": {
+   "const": "sfx_catalog"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "root": {
+   "type": "string",
+   "description": "folder of the sounds, relative to the catalogue file"
+  },
+  "created": {
+   "type": "string"
+  },
+  "generator": {
+   "type": "string"
+  },
+  "errors": {
+   "type": "array"
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "path",
+     "sha256",
+     "duration_s",
+     "class",
+     "licence",
+     "shippable"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+     },
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "bytes": {
+      "type": "integer"
+     },
+     "sample_rate": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "channels": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "codec": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "duration_s": {
+      "type": "number"
+     },
+     "start_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "onset_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "peak_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "end_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "attack_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "tail_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "active_s": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "peak_pos": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "peak_dbfs": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "true_peak_dbtp": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "rms_dbfs": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lufs_i": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lufs_m_max": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "centroid_hz": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "brightness": {
+      "enum": [
+       "dark",
+       "mid",
+       "bright"
+      ]
+     },
+     "flatness": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "centroid_slope_hz": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "n_onsets": {
+      "type": "integer"
+     },
+     "bursts": {
+      "type": "integer"
+     },
+     "class": {
+      "type": "string"
+     },
+     "class_source": {
+      "enum": [
+       "filename",
+       "acoustic"
+      ]
+     },
+     "acoustic_class": {
+      "type": "string"
+     },
+     "acoustic_confidence": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "acoustic_reason": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "licence": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "shippable": {
+      "type": "boolean"
+     },
+     "licence_from": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "library_rule": {
+      "type": "string"
+     },
+     "rating": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+     }
+    }
+   }
+  }
+ }
+}

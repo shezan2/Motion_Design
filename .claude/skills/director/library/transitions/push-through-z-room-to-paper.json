@@ -1,0 +1,102 @@
+{
+ "id": "push-through-z-room-to-paper",
+ "name": "Push-through-Z: Raum zoomt weg, Paper-Buehne deckt",
+ "family": "push",
+ "summary": "Das Presenter-Bild beschleunigt auf 134 % und verschwimmt, gleichzeitig legt sich die Paper-Buehne aus 112 % deckend darueber; am Ende des Blocks laeuft es gespiegelt zurueck.",
+ "use_when": "Wechsel zwischen Presenter-Take und Vollbild-Grafikblock ohne harten Schnitt.",
+ "styles": [
+  "editorial-luxury-brutalism"
+ ],
+ "duration_s": 0.8667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "presenter",
+   "start_s": 0,
+   "dur_s": 0.8667,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.34
+    ],
+    "blur": [
+     0,
+     18
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "paper",
+   "start_s": 0,
+   "dur_s": 0.8667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.12,
+     1
+    ],
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.8667,
+ "handoff": "Beide starten im selben Frame (PAPER_IN); Paper ist schnell deckend (Ease-out), der Raum beschleunigt dahinter weg. Rueckweg: Paper 1 -> 1,3 Ease-in 26 f, Raum 1,18 -> 1 + Blur 14 -> 0 Ease-out.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "max_px": 18,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "aus Main.tsx (PaperStage) und Room.tsx gelesen",
+  "raw": "PaperStage: inP ramp(0,26,EOUT), outP ramp(LEN-26,LEN,EIN), scale lerp(1.12,1,inP)*lerp(1,1.3,outP); Room: push ramp(PAPER_IN, +26, EIN) scale x1.34 + blur 18*push; back ramp(RETURN_AT, PAPER_END, EOUT) scale 1.18->1, blur 14->0; Opener open 1.25->1.0 Easing.out(exp) ueber 30 f"
+ },
+ "rules": [
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht.",
+  "Was zoomen soll, muss eigene Deckkraft haben und waehrend des Wachsens sichtbar sein - was nur zugedeckt wird, zoomt nicht."
+ ],
+ "pitfalls": [
+  "Memory nennt fuer den Start-Zoom 54 f Easing.out(exp) (125 % -> 111 % in 0,2 s); der Code in der Projektkopie hat 30 f - Stand vor Uebernahme pruefen.",
+  "Ausgang Ease-in + Eingang Ease-out: Paper deckt nach ~1/4 der Zeit zu ~58 % - gewollt, weil es den Raum zudecken soll."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Main.tsx",
+   "symbol": "PaperStage",
+   "lines": "23-34"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Room.tsx",
+   "symbol": "Zoom/Push",
+   "lines": "40-60"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "5-nischen-listicle",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "eigener Code"
+}

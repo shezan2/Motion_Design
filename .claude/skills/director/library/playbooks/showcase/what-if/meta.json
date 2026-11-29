@@ -1,0 +1,27 @@
+{
+  "slug": "what-if",
+  "title": "What If – Claude-Skill-Showcase (Version B)",
+  "kind": "showcase",
+  "duration": 40.03,
+  "format": "1920x1080, 30 fps",
+  "status": "in Abnahme (v30 bis Wolkenkarte am 26.11.2026 abgenommen; v61 mit F88 offen: Swipe-Sound 1-4, Atmo A/B)",
+  "engines": ["python (numpy/Pillow/OpenCV)", "three.js r170 + puppeteer", "blender 5.2 cycles", "ffmpeg"],
+  "shareable": {
+    "code": true,
+    "note": "Nur der eigene Code in code/ ist teilbar. Nicht teilbar und nicht enthalten: Claude-Logo/Claude-Fenster/Claude-Code-UI (Anthropic-Marke), Instagram-UI (Meta), macOS-Icons (Apple), Helvetica Now Display (kommerziell), Nutzer-MacBook-/Desk-/Raum-Modelle, das eingebettete Motion-Showvideo, alle Sounds (Vector/Ocular, Epidemic, ElevenLabs-generiert, ask ai, 50 SFX pack, The Provence – privat laut licenses/rules.json), Kork-Textur (Herkunft unklar). patch_screen.py enthält als Beispiel projektgebundenen Inhalt (Claude-Maskottchen) – nur das Muster ist der Baustein.",
+    "not_shareable_parts": ["Claude-Marke", "Instagram-UI", "macOS-Icons", "Helvetica Now", "3D-Modelle (privat)", "Showvideo", "Sounds", "Kork-Textur"]
+  },
+  "needs": [
+    "Python 3 + numpy, scipy, Pillow, opencv-python (OPENCV_IO_ENABLE_OPENEXR=1 für UV-Pass)",
+    "node + puppeteer-core + Chrome für px_world und die Previz",
+    "three.js r170 (MIT) nach px_world/lib kopieren",
+    "Blender 5.2 + eigene oder CC0-Modelle (MacBook, Schreibtisch, Raum), Poly-Haven-HDRI",
+    "ffmpeg (ohne drawtext/libass reicht)",
+    "eigene Bold-Schrift, eigenes Hintergrundbild, eigene Sound-Bibliothek mit _meta.json"
+  ],
+  "transitions": ["what-if-titel-kippfahrt-stillstand", "what-if-wort-steigt-deblur", "what-if-lockup-zoom-durch-kamera", "what-if-zoom-out-aufs-macbook", "what-if-swipe-rechts-3d-zu-text", "what-if-text-von-rechts-nach-swipe", "what-if-durchstreichen-orange", "what-if-karte-von-rechts-mit-blatt", "what-if-karte-waechst-blatt-bleibt", "what-if-enter-klick", "what-if-maus-packt-datei", "what-if-flug-aus-weiss-zum-laptop", "what-if-zoom-durch-stempel-ins-weiss", "what-if-handy-einflug-posen", "what-if-pinnwand-zettel-stempel", "what-if-woerter-um-datei-3d"],
+  "negatives": ["what-if-titel-wandert-mit", "what-if-kurze-fahrt-easeinout", "what-if-bildschirm-letterbox", "what-if-tisch-mitten-im-raum", "what-if-nur-x-aendern", "what-if-sonnenfleck-am-swipe-rand", "what-if-props-unter-negation", "what-if-karten-zoom-zu-kurz", "what-if-kamera-wippt-zielwechsel", "what-if-flug-ohne-randblur", "what-if-text-extrudiert-frontal", "what-if-orange-ringe-hinter-handy", "what-if-weisser-punkt-uebergang", "what-if-papier-sound-beim-durchstreichen", "what-if-pause-zu-lang"],
+  "sources": ["Projekt What If (eigen/, html/, html_px/, blender/, edit/sfx/, edit/.director/state.json)"],
+  "test": {"command": "py_compile/ast aller .py, node --check aller .js/.mjs, bash -n aller .sh, Import-Test whatif_motion/flights/card_grow/uv_screen_insert im Speicher", "date": "2026-11-27", "material": "synthetische Arrays, kein Render", "result": "siehe Abschlussbericht"},
+  "verdict": "untested"
+}

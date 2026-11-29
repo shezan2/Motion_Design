@@ -1,0 +1,152 @@
+{
+ "id": "motion-showvideo-lens-iris-to-page",
+ "name": "Linse wird Kreis, oeffnet sich als Iris zur Kalenderseite",
+ "family": "mask-reveal",
+ "summary": "Die gelandete Linse wird in 5 f rund und milchig weiss (eOutCubic), dann oeffnet sich ein Kreis (Radius 118 -> 1500 px, eInOut 12 f) als Maske auf die Kalenderseite. In der Mitte waechst der rote Heute-Punkt per Feder (omega 13, zeta 0,62) zu '3D', die Wochentage spreizen sich 2 f versetzt (eOutExpo 12 f). Kamera faehrt vom Linsenort zur Mitte (eInOut 20 f), rollt -6° -> 0 und zoomt 1,85 -> 1,38 aus, danach kriecht sie (+0,0025/f).",
+ "use_when": "Uebergang aus einem kleinen Traeger (Linse, Punkt, Knopf) in eine ganze neue Seite.",
+ "styles": [
+  "apple-liquid-glass"
+ ],
+ "duration_s": 1.1333,
+ "phases": [
+  {
+   "role": "carrier",
+   "target": "lens",
+   "start_s": 0.0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "w": [
+     213.75,
+     132.75
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "iris",
+   "start_s": 0.1,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "r": [
+     66.38,
+     843.75
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0667,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "x": [
+     776.25,
+     540.0
+    ],
+    "y": [
+     303.75,
+     264.38
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0667,
+   "dur_s": 1.0667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.85,
+     1.38
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0667,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "rot_deg": [
+     -6,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.0667,
+ "handoff": "Iris-Rand ist die Linse selbst (blendet ab 55 % Oeffnung aus); die Szene darunter (Tab-Bar ohne Linse) bleibt bis zur vollen Oeffnung stehen.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh3",
+   "offset_s": 0.1,
+   "anchor": "peak-velocity",
+   "gain_db": -20
+  },
+  {
+   "kind": "glass_t1",
+   "offset_s": 0.2,
+   "anchor": "start",
+   "gain_db": -19
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus S5At/S5Cam berechnet",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). S5A = W4.get+6 = 261,8; IRIS 264,8-276,8; Kamera u = eInOut(p01(t,S5A+2,S5A+22)), Zoom eOutCubic bis S5A+34, Rollen bis S5A+26; Punkt dotR = 84·spring(t, W5.d3-4, 13, 0,62). Unter-Frames 8. Video: glass_t2 8,262 s (-24), whoosh3 8,395 s (-20), glass_t1 8,498 s (-19). Achtung: Zoom/Rollen mit eOutCubic starten mit Spitzentempo (siehe L0053) - hier abgenommen, weil die Linse die Bewegung traegt."
+ },
+ "rules": [
+  "Traeger (Linse) wird zur Maske, kein Schnitt",
+  "Neue Welt erst zeigen, wenn die Maske sie freigibt"
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "S5Cam / S5At",
+   "lines": "787-864"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "director-showcase-fahrt-zoom-kriechen-nacheinander",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "camera",
+  "quote": "der zoom nach unten ist auch nicht clean",
+  "symptom": "Kranfahrt runter zum Monitor wirkt ruckig, an den Uebergaengen zwischen Fahrt, Zoom und Kriechen sieht man einen Knick.",
+  "diagnosis": "Fahrt, Zoom und angehaengtes Kriechen als drei aufeinanderfolgende Kurven: an jeder Naht springt die Geschwindigkeit.",
+  "measurable": [
+    {
+      "metric": "velocity_jump_at_seam",
+      "bad": "sichtbarer Sprung zwischen Fahrt-Ende und Kriechen",
+      "good": "C1-stetig: eine Kurve, Kriechen ab Frame 0 addiert"
+    },
+    {
+      "metric": "zoom_during_photo_pan",
+      "bad": "Zoom aendert sich waehrend der Fahrt ueber das Foto",
+      "good": "konstant"
+    }
+  ],
+  "fix": "EINE lange Ease-Kurve (CRANE bezier 0.55,0,0.15,1 bzw. camInOut) mit von Anfang an addiertem Kriechen.",
+  "rule": "Kamerafahrt als EINE durchgehende Bewegung bauen (eine Ease-Kurve + Kriechen ab Frame 0), nie Fahrt + Zoom + Kriechen nacheinander; bei Fahrten ueber ein Foto den Zoom waehrend der Fahrt konstant halten (L0049).",
+  "related_transitions": [
+    "director-showcase-sky-tilt-crane"
+  ],
+  "shareable": true,
+  "before": {
+    "path": "<projekte>/Director Showcase/html/scene_v02_backup.js"
+  },
+  "after": {
+    "path": "<projekte>/Director Showcase/html/scene.js",
+    "symbol": "camBase"
+  }
+}

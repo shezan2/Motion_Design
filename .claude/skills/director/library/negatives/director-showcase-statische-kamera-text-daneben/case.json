@@ -1,0 +1,28 @@
+{
+  "id": "director-showcase-statische-kamera-text-daneben",
+  "date": "2026-11-09",
+  "project": "Director Showcase",
+  "category": "camera",
+  "quote": "die Kamerafahrt ist sehr stark, sowas will ich bei meinem Video auch öfter, und der generelle Style gefällt mir auch",
+  "symptom": "Szene 'made with that exact skill' zuerst mit statischer Kamera und Textoverlay daneben.",
+  "diagnosis": "Text als Overlay neben dem Bild statt Teil der Welt; Kamera erzaehlt nichts.",
+  "measurable": [
+    {
+      "metric": "camera_moves_during_beat",
+      "bad": "0",
+      "good": ">= 1 durchgehender Weg (Reveal -> Sturz -> flach landen -> Follow)"
+    },
+    {
+      "metric": "text_in_world",
+      "bad": "nein (Overlay)",
+      "good": "ja (Titelzeile unter dem Player)"
+    }
+  ],
+  "fix": "Nachbau ref-seamless1 14-17 s: Pull-back, Sturz auf die Titelzeile, Bogenfahrt mit getipptem Titel, Whip.",
+  "rule": "Text in die UI/Welt legen statt daneben schweben lassen; Kamera als ein durchgehender Weg (Zitat ist das Lob der Referenz, die Ablehnung steht in der Memory).",
+  "related_transitions": [
+    "director-showcase-pullback-swoop-title"
+  ],
+  "shareable": true,
+  "memory": "feedback_kamerafahrt_swoop_ref-seamless.md"
+}

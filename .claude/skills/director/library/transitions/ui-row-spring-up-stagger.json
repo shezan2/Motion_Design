@@ -1,0 +1,179 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "ui-row-spring-up-stagger",
+ "name": "UI-Karte und Listenzeilen federn von unten ein (5 f Stagger)",
+ "family": "pop-in",
+ "summary": "Karte und jede Listenzeile im Handy-Screen kommen 213 px von unten, schiessen 27,5 px ueber und pendeln in ~28 Frames aus; Einblendung in 4 Frames, 5 Frames Versatz pro Zeile.",
+ "use_when": "Listen/Zeilen in einem UI-Mockup nacheinander aufbauen.",
+ "duration_s": 0.9333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "row",
+   "start_s": 0,
+   "dur_s": 0.9333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0357,
+      0.2629
+     ],
+     [
+      0.0714,
+      0.5047
+     ],
+     [
+      0.1071,
+      0.7582
+     ],
+     [
+      0.1429,
+      1.0023
+     ],
+     [
+      0.1786,
+      1.0986
+     ],
+     [
+      0.2143,
+      1.1291
+     ],
+     [
+      0.25,
+      1.1291
+     ],
+     [
+      0.2857,
+      1.1033
+     ],
+     [
+      0.3214,
+      1.054
+     ],
+     [
+      0.3571,
+      1.0056
+     ],
+     [
+      0.3929,
+      0.9709
+     ],
+     [
+      0.4286,
+      0.9531
+     ],
+     [
+      0.4643,
+      0.9545
+     ],
+     [
+      0.5,
+      0.9681
+     ],
+     [
+      0.5357,
+      0.9869
+     ],
+     [
+      0.5714,
+      1.0047
+     ],
+     [
+      0.6071,
+      1.0174
+     ],
+     [
+      0.6429,
+      1.0235
+     ],
+     [
+      0.6786,
+      1.0235
+     ],
+     [
+      0.7143,
+      1.0174
+     ],
+     [
+      0.75,
+      1.0094
+     ],
+     [
+      0.7857,
+      1.0014
+     ],
+     [
+      0.8214,
+      0.9962
+     ],
+     [
+      0.8571,
+      0.9944
+     ],
+     [
+      0.8929,
+      0.9953
+     ],
+     [
+      0.9286,
+      0.9977
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     213,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 12.9,
+  "applies_to": "object",
+  "note": "-27.5 px (f6-7), +10 (f12), -5 (f18-19), +1.2 (f24) bei 213 px Weg"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Offset pro Frame seit Start",
+  "raw": "U f0:213, f1:157, f2:105.5, f3:51.5, f4:-0.5, f5:-21, f6:-27.5, f7:-27.5, f8:-22, f9:-11.5, f10:-1.2, f11:6.2, f12:10, f13:9.7, f14:6.8, f15:2.8, f16:-1, f17:-3.7, f18:-5, f19:-5, f20:-3.7, f21:-2, f22:-0.3, f23:0.8, f24:1.2, f25:1, f26:0.5, f28:0; vor Start lineare Extrapolation U0+56*(-k). Opazitaet -1:0, 0:.25, 1:.46, 2:.67, 3:.83, 4:1. Stagger 5 f: Karte f288, Zeilen 293/298/303."
+ },
+ "rules": [
+  "Gleiche Feder fuer alle Zeilen, nur zeitversetzt",
+  "Fade fertig bevor die Feder umkehrt (4 f)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "U / OP / spring_off / fade / draw_row",
+   "lines": "70-75,196-205"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

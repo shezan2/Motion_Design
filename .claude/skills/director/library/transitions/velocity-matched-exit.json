@@ -1,0 +1,119 @@
+{
+ "id": "velocity-matched-exit",
+ "name": "Ausgang mit uebergebener Geschwindigkeit",
+ "family": "exit",
+ "summary": "Ein Element beschleunigt per Ease-in ueber 12 Frames aus dem Bild; die naechste Szene startet in derselben Richtung mit demselben Tempo.",
+ "use_when": "Element verlaesst die Szene in den Schnitt, die naechste Szene uebernimmt den Vektor.",
+ "styles": [
+  "editorial",
+  "keynote-ui"
+ ],
+ "duration_s": 0.4,
+ "phases": [
+  {
+   "role": "out",
+   "target": "element",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0243
+     ],
+     [
+      0.1667,
+      0.0437
+     ],
+     [
+      0.25,
+      0.068
+     ],
+     [
+      0.3333,
+      0.0922
+     ],
+     [
+      0.4167,
+      0.1262
+     ],
+     [
+      0.5,
+      0.1602
+     ],
+     [
+      0.5833,
+      0.2087
+     ],
+     [
+      0.6667,
+      0.2718
+     ],
+     [
+      0.75,
+      0.3592
+     ],
+     [
+      0.8333,
+      0.4854
+     ],
+     [
+      0.9167,
+      0.699
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     206.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Der Nachfolger startet mit ~62 px/f in dieselbe Richtung und bremst dann aus.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Delta 5,4,5,5,7,7,10,13,18,26,44,62 px/f -> Schnitt [buksedits]"
+ },
+ "rules": [
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht.",
+  "Abgang nie nur ueber Deckkraft."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Endsprung: gewollt, die Naht uebernimmt das Tempo."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "buksedits",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

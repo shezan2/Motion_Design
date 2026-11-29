@@ -1,0 +1,17 @@
+{
+ "id": "ai-animal-story",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Keine KI-Video-Pipeline (Higgsfield/Kling) getestet",
+  "Keine Charakter-Konsistenz-Methode (gleiche Katze ueber Szenen)",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "KI-Video-Generator-AGB, Kennzeichnungspflicht",
+  "Massenware/Reupload anderer KI-Clips verbreitet – nur eigene Generierungen",
+  "Kinder als Zielgruppe: 'Made for Kids'-Einstufung (COPPA) beachten"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

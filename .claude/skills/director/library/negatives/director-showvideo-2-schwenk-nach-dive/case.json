@@ -1,0 +1,19 @@
+{
+ "id": "director-showvideo-2-schwenk-nach-dive",
+ "date": "2026-11-15",
+ "category": "camera",
+ "quote": "warum wird eigentlich nach oben links gefilmt das passt gar nicht mit der zoom ins motion",
+ "symptom": "Nach dem Dive in den MacBook-Screen schwenkt die Kamera nach oben links, um Platz fuer Text zu schaffen.",
+ "diagnosis": "Die Folgebewegung lief auf einer anderen Achse als der Dive; die Richtung bricht.",
+ "measurable": [
+  {
+   "metric": "richtungswechsel_nach_dive",
+   "bad": "Schwenk auf neue Achse",
+   "good": "gleiche Achse, Zielpunkt = Dive-Ziel"
+  }
+ ],
+ "fix": "Kamera faehrt auf derselben Achse weiter, der Text richtet sich nach dem Framing.",
+ "rule": "Nach einem Zoom/Dive auf derselben Achse weiterfahren, kein Schwenk; Text folgt dem Framing (L0087).",
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "what-if-flug-ohne-randblur",
+  "date": "2026-11-26",
+  "category": "transition",
+  "quote": "okay es muss am rand motion blur kommen weil jetzt sieht es aus als ob der bildschirm auf und zu kommt und nicht wir auf den bildschirm",
+  "diagnosis": "Beim Flug aus dem Weiß auf den Laptop wurde nur das Objekt skaliert; ohne Bewegungsunschärfe am Bildrand liest das Auge „Objekt kommt“ statt „wir fliegen“.",
+  "measurable": [
+    {
+      "metric": "Radial-Blur am Rand während des Flugs",
+      "bad": "0",
+      "good": "ks = 0,55·|L|/FTAU/FPS, 14 Abtastungen, Maske ab r 0,18"
+    }
+  ],
+  "fix": "Radialer Zoom-Blur proportional zur Log-Fluggeschwindigkeit, Bildmitte scharf, Hintergrund mit Parallaxe e^(0,2·L).",
+  "rule": "Kamerafahrt auf ein Objekt braucht Zoom-Blur am Rand, sonst wirkt es wie Skalieren.",
+  "related_transitions": [
+    "what-if-flug-aus-weiss-zum-laptop"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

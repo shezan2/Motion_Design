@@ -1,0 +1,19 @@
+{
+  "language": "en",
+  "work_mode": "checkpoints",
+  "project_root": "/home/user/w5-recovery-club-website/jobs",
+  "brands": [
+    {"name": "Outtakes", "folder": "/home/user/w5-recovery-club-website/jobs/outtakes",
+     "captions": "OT Wordmark condensed black italic caps; accent word in brand green",
+     "colors": "ground #0f0f11 with green glow from the bottom; ink #121214; brand green #4bff2c (on light #1f9e10); Studio orange #f77128; light ground #e5e9ec, cards #f4f6f7",
+     "fonts": "/home/user/w5-recovery-club-website/outtakes-launch-lottie/brand/fonts (ot-wordmark statements, ot-display titles, ot-body / Archivo body, ot-label captions)",
+     "logo": "OUTTAKES wordmark set in ot-wordmark.ttf",
+     "music": [], "brand_skill": "ozen-motion-design",
+     "notes": "Singapore sports-photographer booking platform. Photos: outtakes-launch-lottie/brand/photos (v4-hook-*, teaser-extra-*, teaser-more-*). Launch 30.11 5PM SGT, outtakes.sg, tagline 'Get in the frame'. Fees: S$1 on bookings up to S$70, 2% above. Never: stock imagery, the site's demo reviews."}
+  ],
+  "libraries": {"music_dirs": [], "sfx_dir": null, "fonts_dir": "/home/user/w5-recovery-club-website/outtakes-launch-lottie/brand/fonts", "arrows_dir": null},
+  "voices": [],
+  "integrations": {"elevenlabs": "claude.ai connector (no local key)", "higgsfield": "claude.ai connector", "descript": "not_connected", "figma": "claude.ai connector"},
+  "engines": {"ffmpeg": true, "drawtext": true, "opencv": true, "remotion": false, "hyperframes": false, "lottie_skottie": "outtakes-launch-lottie/tools/render.mjs"},
+  "house_rules": []
+}

@@ -1,0 +1,205 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0.5667,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "nur der Ordner-Pop (SETTLE 8 %)"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0,
+   "anchor": "start",
+   "gain_db": -25
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.3333,
+   "anchor": "peak-velocity",
+   "gain_db": -21
+  },
+  {
+   "kind": "thud",
+   "offset_s": 0.8,
+   "anchor": "land",
+   "gain_db": -18
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-drag-folder-into-terminal",
+ "name": "Entpacken, Ordner im Bogen ins Terminal ziehen",
+ "family": "carrier",
+ "summary": "Die ZIP schrumpft und wird zum Ordner (federt auf), der Finder tritt nach hinten oben weg und wird unscharf, das Terminal faehrt von unten ein; ein Geister-Ordner fliegt im Bogen an die Eingabezeile und verschwindet dort.",
+ "use_when": "Software-Ablauf zeigen (Datei -> App) ohne Schnitt: das gezogene Objekt traegt die Naht zwischen zwei Fenstern.",
+ "duration_s": 1.3667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "zip",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.7
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "folder",
+   "start_s": 0.0333,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "terminal",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     769.5,
+     0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "finder",
+   "start_s": 0.1,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "y": [
+     0,
+     -112.5
+    ],
+    "scale": [
+     1,
+     0.86
+    ],
+    "blur": [
+     0,
+     2.81
+    ]
+   }
+  },
+  {
+   "role": "carrier",
+   "target": "ghost-folder",
+   "start_s": 0.3,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "path_t": [
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     0.55
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "ghost-folder",
+   "start_s": 0.7667,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "named",
+    "name": "EXIT"
+   },
+   "props": {
+    "scale": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "finder",
+   "start_s": 1.0667,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  }
+ ],
+ "handoff": "Terminal-Einfahrt und Finder-Rueckzug laufen fast gleichzeitig (6/60 s Versatz); der Geister-Ordner zielt auf die mitfahrende Eingabezeile (Ziel wird pro Frame aus camC + Terminal-Versatz berechnet).",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Hook.tsx Abschnitt B/C gelesen (hook-g, VOR dem Zeit-Warp)",
+  "raw": "unzip run(g,114,14,INOUT) scale 1->0.7; folderPop run(g,116,22,SETTLE); Terminal termY lerp(2500,1060,run(g,114,40)) bei Kamera s 0.95 (= 1368 px @1920); recede run(g,120,40,INOUT) translateY -200, scale 1-0.14, blur 5; Finder-Opacity 1-prog(g,178,196); grab run(g,132,30) arc bow -220 px, ghostS lerp(1,0.55,grab)*(1-run(g,160,8,EXIT)). Bogen: quadratische Bezier, Bauch senkrecht zur Strecke (motion.ts arc). SFX: 'ZIP entpackt' pack/blip_up -25 @114, 'Terminal faehrt ein' el/n_whoosh_soft -21 Spitze @134, 'Ordner faellt ins Terminal' el/n_thud -18 @162. Im Final real 1,76-2,9 s (Warp x1,2-1,7)."
+ },
+ "rules": [
+  "Cursor zieht mit (Spitze 10/14 px neben dem Geister-Objekt), Ziel ist ein bewegtes Ziel: pro Frame neu berechnen.",
+  "Der Rueckzug des alten Fensters (hoch, kleiner, unscharf) und die Einfahrt des neuen ueberlappen, nie nacheinander."
+ ],
+ "pitfalls": [
+  "Code-Dauern sind hook-g: im Final laeuft der Block im Zeit-Warp-Fenster (skill-showreel-hook-time-warp) bis x1,675 schneller.",
+  "check.py meldet ~11 Frames Stillstand zwischen Geister-Ende (hook-g 168) und Finder-Ausblende (178): im Code blendet dort nur die @-Erwaehnung ein (162-168) und der Caret blinkt; durch den Warp sind es im Final ~6-7 Frames."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Hook.tsx",
+   "symbol": "Hook Abschnitt B (unzip / folderPop / recede / grab / drag / ghostS)"
+  }
+ ]
+}

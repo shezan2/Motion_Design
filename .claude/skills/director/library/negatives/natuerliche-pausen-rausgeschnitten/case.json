@@ -1,0 +1,24 @@
+{
+ "id": "natuerliche-pausen-rausgeschnitten",
+ "date": "2026-08-02",
+ "project": "own project",
+ "category": "cut",
+ "quote": "",
+ "symptom": "Clip wirkt gehetzt, Pointen landen ohne Luft.",
+ "diagnosis": "Jede Sprechpause zwischen Sätzen entfernt; in Segment-Architekturen geht Stille zwischen Segmenten automatisch verloren.",
+ "measurable": [
+  {
+   "metric": "inter_sentence_pauses_removed_pct",
+   "bad": ">80",
+   "good": "<30 (nur Dead Air und Versprecher)"
+  },
+  {
+   "metric": "pause_before_punchline_s",
+   "bad": "<0,15",
+   "good": "0,3-0,8"
+  }
+ ],
+ "fix": "Segmentgrenzen so legen, dass Satz-zu-Satz-Pausen innerhalb der Segmente liegen.",
+ "rule": "Nur Versprecher und lange Dead-Air-Blöcke schneiden; Pausen vor Pointen und zwischen Gedanken bleiben.",
+ "shareable": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "what-if-pause-zu-lang",
+  "date": "2026-11-26",
+  "category": "pacing",
+  "quote": "die pause after skill file ist immernoch zu lang",
+  "diagnosis": "Pausen wurden bei −45 dB gemessen; Ausklang und Atem zählten als Sprache, die hörbare Pause blieb zu lang. Bestehende Regel L0118 war nicht angewendet.",
+  "measurable": [
+    {
+      "metric": "Lücke nach „skill file.“ (bei −25 dB gemessen)",
+      "bad": "1,16 s, dann 0,50 s",
+      "good": "0,19 s"
+    }
+  ],
+  "fix": "PAUSE2 −0,96 s nach 7,10 in der VO-Zeitachse; Pausen hörbar bei −25 dB messen.",
+  "rule": "Pausen bei −25 dB messen; im Satz ≤ 0,15 s, Satzende ~0,28 s (L0118).",
+  "project": "What If (Version B)",
+  "shareable": true
+}

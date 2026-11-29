@@ -1,0 +1,19 @@
+{
+ "id": "finance-faceless",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Kein Chart-Kit (Kurse, Zinseszins-Kurve, Balken, Waehrungsbetraege mit Zaehler)",
+  "Kein Datenanschluss (Kursdaten-API) fuer aktuelle Zahlen",
+  "Keine deutsche Finanz-Faceless-Referenz eindeutig verifiziert (Finanzfluss-Shorts ggf. mit Gesicht)",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Anlageberatung: keine Kauf-/Verkaufsempfehlungen ohne Disclaimer; in DE ggf. Finanzanlagenvermittler-/WpHG-Fragen",
+  "Werbung/Affiliate (Broker-Links) kennzeichnen",
+  "Kursdaten/Charts von Anbietern (TradingView, Bloomberg) haben eigene Lizenzbedingungen",
+  "Buchzusammenfassungen: Inhalte zusammenfassen ok, Buchcover/Textpassagen nur kurz zitieren"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

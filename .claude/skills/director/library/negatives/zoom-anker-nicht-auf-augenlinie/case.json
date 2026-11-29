@@ -1,0 +1,29 @@
+{
+ "id": "zoom-anker-nicht-auf-augenlinie",
+ "date": "2026-09-17",
+ "project": "own project",
+ "category": "zoom",
+ "quote": "",
+ "symptom": "Der Auftakt-Zoom wirkt wie ein Zoom mit Schwenk; das Gesicht rutscht.",
+ "diagnosis": "Gemessen: Augen wanderten 168 px, Kinn 223 px. Ursachen: (1) PUSH_D=260 lag zwischen dem Spielraum in Ruhe (172) und auf der Zoomspitze (458) -> Klemmung wurde zur Bewegung mit Knick (118 px Schwenk). (2) ZOOM_BIAS 0,34 aus einem Vorgängerprojekt -> Fixpunkt in der Stirn statt auf den Pupillen (y=780 -> 0,406).",
+ "measurable": [
+  {
+   "metric": "eye_line_drift_px während Zoom",
+   "bad": ">10",
+   "good": "0-3"
+  },
+  {
+   "metric": "zoom_origin_y vs eye_line_y",
+   "bad": "Abstand >20 px",
+   "good": "Fixpunkt auf Augenlinie"
+  },
+  {
+   "metric": "push_offset <= room_at_min_zoom - 2",
+   "bad": "verletzt",
+   "good": "erfüllt"
+  }
+ ],
+ "fix": "ZOOM_BIAS auf die ausgemessene Augenlinie (0,406), PUSH_D unter den Spielraum bei kleinstem Zoom (168). Augen danach 0 px Drift.",
+ "rule": "Der Zoom-Ursprung ist eine Ortsangabe (Augenlinie der konkreten Kadrierung), kein Stilparameter; nie aus einem anderen Projekt übernehmen. 'Sieht komisch aus' bei Zooms = Ankerpunkt-Drift messen.",
+ "shareable": true
+}

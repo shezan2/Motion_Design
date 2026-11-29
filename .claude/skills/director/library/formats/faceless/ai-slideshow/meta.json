@@ -1,0 +1,19 @@
+{
+ "id": "ai-slideshow",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Swipe-Karussell-Chassis vorhanden, aber kein TikTok-Fotomodus-Export (Einzelbilder + Musik)",
+  "Keine Bildgenerierungs-Pipeline getestet",
+  "Keine TikTok-URLs verifiziert (oEmbed rate-limited) – nur YouTube-Referenzen",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "KI-Label-Pflicht bei realistischen Bildern",
+  "Bildgenerator-AGB (kommerzielle Nutzung, Personen des oeffentlichen Lebens)",
+  "Laender-/Volks-Stereotype in 'Countries as humans' – Hassrede/Diskriminierungs-Richtlinien",
+  "TikTok-Musik im Fotomodus: nur Commercial Music Library bei Business-Accounts"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

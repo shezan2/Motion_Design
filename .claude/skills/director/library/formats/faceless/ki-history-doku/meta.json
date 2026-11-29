@@ -1,0 +1,19 @@
+{
+ "id": "ki-history-doku",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Keine Bildgenerierungs-Pipeline (Higgsfield-MCP ist da, aber nicht authentifiziert/getestet)",
+  "Kein Ken-Burns/Parallax-Baustein fuer Standbilder",
+  "Kein Faktencheck-Schritt im Workflow definiert",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "KI-Bilder: in USA kein Urheberrechtsschutz fuer reine KI-Ausgabe (Copyright Office) – Kanalinhalt kaum schuetzbar",
+  "KI-Label: YouTube 'altered or synthetic content' und TikTok-KI-Kennzeichnung bei realistisch wirkenden Szenen",
+  "Historische Falschdarstellung (Faktencheck-Videos wie 'magnify' gehen viral) – Reputationsrisiko",
+  "Nutzungsbedingungen des Bildgenerators (kommerzielle Nutzung je nach Plan)"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

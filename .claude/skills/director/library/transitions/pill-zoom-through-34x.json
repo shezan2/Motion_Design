@@ -1,0 +1,175 @@
+{
+ "id": "pill-zoom-through-34x",
+ "name": "Zoom durch die Pill (34x)",
+ "family": "zoom-through",
+ "summary": "Die weisse 'Match Cut'-Pill pulsiert, Kamera zentriert sie und zoomt exponentiell 34x hinein, bis ihre Fuellfarbe (= Hintergrund der naechsten Seite) das Bild fuellt; die Schlussseite steht schon dahinter.",
+ "use_when": "Chip/Pill/Button wird zur naechsten Seite (Farbe der Pill = BG der Folgeszene).",
+ "styles": [
+  "keynote-ui",
+  "dark-ui"
+ ],
+ "duration_s": 0.65,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "pill-pulse",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.7071
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      0.75,
+      0.7071
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1,
+     1.07
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "pan-to-pill",
+   "start_s": 0.27,
+   "dur_s": 0.38,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     1
+    ],
+    "y": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "zoom",
+   "start_s": 0.35,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0002
+     ],
+     [
+      0.1667,
+      0.0003
+     ],
+     [
+      0.25,
+      0.0006
+     ],
+     [
+      0.3333,
+      0.0011
+     ],
+     [
+      0.4167,
+      0.0019
+     ],
+     [
+      0.5,
+      0.0035
+     ],
+     [
+      0.5833,
+      0.0066
+     ],
+     [
+      0.6667,
+      0.0127
+     ],
+     [
+      0.75,
+      0.0262
+     ],
+     [
+      0.8333,
+      0.0617
+     ],
+     [
+      0.9167,
+      0.189
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1,
+     34
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Bei 11.1 s Szenenwechsel auf die weisse Endseite, der Bounce-Text 'Alles' startet exakt dort; pan-Props sind Anteile der Strecke Pill-Mitte -> (540,960).",
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "pulse 1+.07*sin(pi*prog(10.45,10.75)); zk=eie(prog(10.8,11.1)); z=exp(ln34*zk); pk=eioc(prog(10.72,11.1)); translate((540-pcx)*pk,(960-pcy)*pk); BG-Wechsel DARK->BG bei EXP1=11.1, Pill-Fuellung = BG (246,246,244)"
+ },
+ "rules": [
+  "Pill-Fuellfarbe = Hintergrund der Zielseite, sonst blitzt der Schnitt",
+  "Zoom im Log-Raum (34^eie), nicht linear in scale"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "scene_chips / scene_chips_inner",
+   "lines": "432-478"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": [],
+ "pitfalls": [
+  "Smooth-Check: Puls-Huegel sin(pi*u) endet mit Knick (end-snap)",
+  "Smooth-Check: Zoom endet auf Spitzentempo (Expo-in) - gewollt, der Szenenwechsel bei 11.1 s muss die Geschwindigkeit uebernehmen, sonst wirkt es wie Anhalten"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0.36,
+ "sfx": [
+  {
+   "kind": "whoosh6",
+   "anchor": "peak-velocity",
+   "gain_db": -14
+  }
+ ],
+ "rules": [
+  "Erst Bogen davor, dann gerade hinein und bremsen, Endtempo ~0,5 log/s (L0099)."
+ ],
+ "pitfalls": [
+  "Zoom in den PC war nicht clean (F44)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-pc-zoom-nicht-clean"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-monitor-arc-dive",
+ "name": "Bogen-Flug in einen 3D-Monitor + 2D-Weiterkriechen",
+ "family": "zoom-through",
+ "summary": "Kamera fliegt im quadratischen Bezier-Bogen (ueber FC +1,2 y, +40 z) frontal vor den Monitor, dann gerade hinein und bremst; Blick frueh auf die Screen-Mitte (1-(1-sd)^3), Farbe 0,36 s ins 2D ueberblendet; 2D uebernimmt mit RATE 0,5 log/s, tau 0,35, Kriechen 0,02.",
+ "use_when": "Aus einer 3D-Szene in den Bildschirminhalt, der die naechste 2D-Szene ist.",
+ "duration_s": 1.21,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "arc",
+   "start_s": 0,
+   "dur_s": 0.86,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "color",
+   "start_s": 0.44,
+   "dur_s": 0.36,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   }
+  },
+  {
+   "role": "camera",
+   "target": "2d-continue",
+   "start_s": 0.86,
+   "dur_s": 0.35,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "office3d.js / scene10.js",
+  "raw": "TD 31.26 TE 32.12, FC +1.2y +40z, m0 0.6, crossfade 0.36 from TE-0.42, RATE 0.5 TAU 0.35 creep 0.02 | arc.TD_s=31.26; arc.TE_s=32.12; arc.m0=0.6; arc.look=1-(1-sd)^3; color.start=TE-0.42; 2d-continue.RATE=0.5; 2d-continue.TAU_s=0.35; 2d-continue.creep=0.02"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/camera/camera_paths.js",
+   "symbol": "arcDive, zoom2DContinue"
+  },
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/scenes/office3d.js",
+   "symbol": "shot()"
+  }
+ ]
+}

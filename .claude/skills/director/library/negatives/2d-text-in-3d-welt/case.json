@@ -1,0 +1,19 @@
+{
+ "id": "2d-text-in-3d-welt",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "3d",
+ "quote": "",
+ "symptom": "Flacher 2D-Text liegt über einer beleuchteten 3D-Welt und wirkt aufgeklebt.",
+ "diagnosis": "Typo als Overlay statt als Geometrie im Raum (kein Licht, keine Tiefe).",
+ "measurable": [
+  {
+   "metric": "text_is_scene_geometry in 3D-Szene mit Kamerafahrt",
+   "bad": "nein",
+   "good": "ja (extrudiert, beleuchtet), Endzustand gerade"
+  }
+ ],
+ "fix": "OTF -> three-typeface (CFF-Konturen umdrehen), Mesh pro Zeichen, Wörter klappen hoch und landen gerade.",
+ "rule": "In einer durchgehenden 3D-Welt steht der Text als Geometrie im Raum; 2D-Typo nur bei bewusster 2D/3D-Kombination mit klar getrennter Ebene.",
+ "shareable": true
+}

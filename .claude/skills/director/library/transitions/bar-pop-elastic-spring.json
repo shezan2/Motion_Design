@@ -1,0 +1,127 @@
+{
+ "id": "bar-pop-elastic-spring",
+ "name": "Balken-Pop mit elastischer Feder",
+ "family": "pop-in",
+ "summary": "Zwei Logo-Balken wachsen von 15 % auf volle Hoehe, schiessen ~7 % ueber und setzen sich; der zweite folgt 4 Frames spaeter.",
+ "use_when": "Logo-Sting, Balken-/Saeulen-Elemente, die aufploppen sollen.",
+ "styles": [
+  "product-ui",
+  "logo-sting"
+ ],
+ "duration_s": 0.6833,
+ "phases": [
+  {
+   "role": "in",
+   "target": "bar",
+   "start_s": 0,
+   "dur_s": 0.6833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.0833,
+      0.19
+     ],
+     [
+      0.1667,
+      0.5319
+     ],
+     [
+      0.25,
+      0.8215
+     ],
+     [
+      0.3333,
+      0.995
+     ],
+     [
+      0.4167,
+      1.0654
+     ],
+     [
+      0.5,
+      1.0718
+     ],
+     [
+      0.5833,
+      1.0507
+     ],
+     [
+      0.6667,
+      1.0257
+     ],
+     [
+      0.75,
+      1.0073
+     ],
+     [
+      0.8333,
+      0.9976
+     ],
+     [
+      0.9167,
+      0.9946
+     ],
+     [
+      1,
+      0.9951
+     ]
+    ]
+   },
+   "props": {
+    "scale_y": [
+     0.15,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Stagger 4/60 s; die Deckkraft haengt an der Feder (0 -> 15 % Fortschritt = 0 -> 1), daher kein separates Einblenden.",
+ "overshoot": {
+  "pct": 7.4,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "Remotion spring() mit derselben Config in Node abgetastet (13 Punkte, Zeit normiert)",
+  "raw": "spring {damping 13, mass 0.8, stiffness 130}, natuerliche Dauer 41 f @60, Maximum 1.0744"
+ },
+ "rules": [
+  "Ueberschwinger nur bei Logo/UI-Pops.",
+  "'Clean' heisst nicht schneller: Bewegungsdauer lassen, nur die Pausen zwischen den Beats kuerzen."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:ElevenLabsLogo.tsx",
+   "symbol": "barSprings",
+   "lines": "72-77"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Teaser.tsx",
+   "symbol": "bar1/bar2",
+   "lines": "75-79"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "logo-sting-template",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "Template parametrisch (text/fg); Defaults = ElevenLabs-Wortmarke, vor Weitergabe neutralisieren"
+}

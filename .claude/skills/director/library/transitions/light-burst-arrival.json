@@ -1,0 +1,123 @@
+{
+ "id": "light-burst-arrival",
+ "name": "Licht-Burst bei der Ankunft",
+ "family": "light-burst",
+ "summary": "In dem Moment, in dem das Produkt landet, schiessen weiche weisse Strahlen hinter ihm auf, bleiben gedaempft stehen und drehen sich langsam.",
+ "use_when": "Belohnung fuer die Ankunft eines Hero-Objekts.",
+ "styles": [
+  "3d-product"
+ ],
+ "duration_s": 1.76,
+ "phases": [
+  {
+   "role": "in",
+   "target": "rays",
+   "start_s": 0,
+   "dur_s": 0.16,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "opacity": [
+     0,
+     0.95
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "rays",
+   "start_s": 0.16,
+   "dur_s": 0.84,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "opacity": [
+     0.95,
+     0.4
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "rays",
+   "start_s": 1.0,
+   "dur_s": 0.76,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "opacity": [
+     0.4,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "rays",
+   "start_s": 0,
+   "dur_s": 1.76,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "rotate": [
+     0,
+     13.2
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Startet im Ankunftsframe; geht, wenn die Satelliten gehen (toysOut + 4 f).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 6,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "track(f, [[52,0],[56,0.95,easeOutCubic],[77,0.4],[96,0]]); rot f*0.3 Grad; 13 Strahlen, Breite 3-10, Laenge 620*(0.55..1) bei 1920, screen-Blend, Blur 6"
+ },
+ "rules": [
+  "Ankunft ist ein Ereignis: Licht, Satelliten oder Sound-Hit belohnen sie."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Transitions2D.tsx",
+   "symbol": "LightBurst",
+   "lines": "106-125"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "burstO",
+   "lines": "103, 145"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d",
+  "docs": [
+   "external:stunn3d.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

@@ -1,0 +1,193 @@
+{
+ "id": "blur-rise-word",
+ "name": "Blur-Rise Wort (kurz, Seite)",
+ "family": "text-reveal",
+ "summary": "Wort steigt 36 px auf seine finale Position, Deckkraft in 3 Frames voll, Blur 13 -> 0 in 6 Frames. Standard-Einstieg fuer Text auf weissen Seiten.",
+ "use_when": "Text auf hellen Grafik-Seiten, Wort fuer Wort im Sprechtempo (3 f Stagger), Woerter 2-4 f VOR der Stimme.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.3,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      0.1389
+     ],
+     [
+      0.2222,
+      0.3889
+     ],
+     [
+      0.3333,
+      0.5917
+     ],
+     [
+      0.4444,
+      0.7444
+     ],
+     [
+      0.5556,
+      0.8528
+     ],
+     [
+      0.6667,
+      0.925
+     ],
+     [
+      0.7778,
+      0.9694
+     ],
+     [
+      0.8889,
+      0.9917
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     36.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      0.54
+     ],
+     [
+      0.6667,
+      0.86
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1667,
+      0.1231
+     ],
+     [
+      0.3333,
+      0.4615
+     ],
+     [
+      0.5,
+      0.6538
+     ],
+     [
+      0.6667,
+      0.8
+     ],
+     [
+      0.8333,
+      0.9231
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     13.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 13,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill auf 'aber', 'anstatt', 'direkt', 'Geldjagd' (ben C)",
+  "raw": "sc_c RISE_DY -1:36, 0:31, 1:22, 2:14.7, 3:9.2, 4:5.3, 5:2.7, 6:1.1, 7:0.3, 8:0; RISE_A -1:0, 0:0.54, 1:0.86, 2:1; RISE_B -1:13, 0:11.4, 1:7, 2:4.5, 3:2.6, 4:1, 5:0; Variante sc_b: dy 32->0 8 f, blur 8->0 7 f, a .35->1 4 f; Headline-Variante (D): dy 31,22,15,9,5,3,0 blur 10,6,4,2,1,0 a .55,.86,1; Stagger 3 f"
+ },
+ "rules": [
+  "Wort steht an finaler Position im vorab gelayouteten Satz, nichts zentriert neu",
+  "Text selbst nie mit Motion Blur, nur Defokus"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "rise / RISE_DY / RISE_A / RISE_B",
+   "lines": "82-89"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "rise",
+   "lines": "74-81"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_c.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

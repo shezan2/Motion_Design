@@ -1,0 +1,22 @@
+{
+ "id": "director-showvideo-2-text-zu-schnell",
+ "date": "2026-11-15",
+ "category": "typography",
+ "quote": "die transition zu written out ist zwar schnell was mir aber nicht gefällt ist wie schnell written out rein kommt das ist viel zu schnell und sieht nicht smooth aus",
+ "symptom": "\"WRITTEN OUT\" hing an der Welt und fuhr mit der Swipe-Ankunft ins Bild.",
+ "diagnosis": "Text war in Weltkoordinaten verankert: 32 Welt-Einheiten in ca. 0,3 s Bewegung beim Ankommen.",
+ "measurable": [
+  {
+   "metric": "text_weg_im_einstieg",
+   "bad": "32 Welt-Einheiten in ~0,3 s",
+   "good": "240 px ueber 0,75 s (easeOutCubic)"
+  }
+ ],
+ "fix": "Eigener Einstieg softArrive: 240 px, easeOutCubic 0,75 s, Deckkraft smoothstep 0,45 s, Blur 12 -> 0.",
+ "rule": "Text in einer schnellen Ankunft nie an die Welt haengen (L0092).",
+ "related_transitions": [
+  "director-showvideo-2-text-soft-arrive"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

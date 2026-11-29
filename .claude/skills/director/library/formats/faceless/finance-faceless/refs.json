@@ -1,0 +1,56 @@
+[
+ {
+  "title": "THE PSYCHOLOGY OF MONEY (BY MORGAN HOUSEL)",
+  "url": "https://www.youtube.com/watch?v=TJDcGv9OH4Q",
+  "platform": "youtube",
+  "channel": "The Swedish Investor",
+  "why": "The Swedish Investor: Buch-Zusammenfassung mit Strichfiguren-Illustration, 5,8 Mio.",
+  "structure_notes": "15:35. Kapitel = Lektionen, gezeichnete Szenen + Zahlen. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "How Old Money Kills Economies",
+  "url": "https://www.youtube.com/watch?v=2a0veEb3znU",
+  "platform": "youtube",
+  "channel": "Economics Explained",
+  "why": "Economics Explained: Faceless-Makro-Explainer mit Charts, Stock und Karten.",
+  "structure_notes": "15:22. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Monkey Economics How Bank Work",
+  "url": "https://www.youtube.com/shorts/rWbZwFnI7dQ",
+  "platform": "youtube-shorts",
+  "channel": "Monkey Economics",
+  "why": "Monkey Economics (7,6 Mio): Finanz-Erklaerung als Tier-Gleichnis (Affen), Short.",
+  "structure_notes": "Short. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "How Money Works Explained in One Minute",
+  "url": "https://www.youtube.com/watch?v=mwSAuNb44lU",
+  "platform": "youtube",
+  "channel": "One Minute Economics",
+  "why": "One Minute Economics: 1-Minuten-Finance-Explainer, minimaler Animationsstil.",
+  "structure_notes": "1:11, 215K. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Ab wann bin ich reich? 💶 #reichtum",
+  "url": "https://www.youtube.com/shorts/kTvOaP0apeM",
+  "platform": "youtube-shorts",
+  "channel": "Finanzfluss",
+  "why": "Finanzfluss-Short (DE, 677K): deutsche Finanz-Shorts als Sprach- und Themen-Referenz (pruefen ob faceless).",
+  "structure_notes": "Short. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "This Time the Stock Market Crash Hits Everything",
+  "url": "https://www.youtube.com/watch?v=TRupV4DhlxE",
+  "platform": "youtube",
+  "channel": "Casual Finance",
+  "why": "Casual Finance: Faceless-Marktkommentar mit Charts/Stock (892K).",
+  "structure_notes": "15:41. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

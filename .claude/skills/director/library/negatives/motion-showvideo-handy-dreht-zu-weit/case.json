@@ -1,0 +1,37 @@
+{
+ "id": "motion-showvideo-handy-dreht-zu-weit",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "3d",
+ "quote": "und das handy soll sich nicht zu weit drehen + die elemente sollen auch nicht zu weit rausstehen",
+ "symptom": "v30: das Handy drehte voll wie in der Referenz um die Hochachse, die Profil-Elemente standen weit aus dem Screen.",
+ "diagnosis": "Referenz-Posen 1:1 (ry Faktor 1) und Abheben weiter als die ~40 Modell-px aus L0130.",
+ "measurable": [
+  {
+   "metric": "Drehung um die Hochachse relativ zur Referenz",
+   "bad": "1,0",
+   "good": "0,45 (rvec y x0,45)"
+  },
+  {
+   "metric": "Abheben der UI-Elemente bei 470 px Handybreite",
+   "bad": "> 55 px",
+   "good": "~55 px"
+  }
+ ],
+ "fix": "PhoneEm: v[1] x0,45, z = -55·L; nach der Landung kaum Nachdrehen.",
+ "rule": "Handy-/Objekt-3D dezent halten: Drehung ~45 % der Referenz, Elemente nur ~55 px (bei 470 px Handy) aus dem Screen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "PhoneEm (ry 1,0) | Stand v30"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "PhoneEm"
+ },
+ "related_transitions": [
+  "motion-showvideo-phone-pnp-flyin",
+  "motion-showvideo-ui-pop-lift-3d"
+ ],
+ "memory": "director L0139",
+ "shareable": true
+}

@@ -1,0 +1,116 @@
+{
+ "id": "axis-jump-double-cut",
+ "name": "Achsensprung-Doppel auf zwei Audio-Hits",
+ "family": "match-cut",
+ "summary": "Eine Handlung (Einstecken) wird aus zwei Winkeln erzaehlt: Schnitt in die Untersicht, die Aktion laeuft, Schnitt zurueck nach vorne genau auf die Fortsetzung der Aktion.",
+ "use_when": "Eine wichtige physische Aktion betonen, einmal pro Video.",
+ "styles": [
+  "3d-product"
+ ],
+ "duration_s": 0.8,
+ "phases": [
+  {
+   "role": "out",
+   "target": "front-view",
+   "start_s": 0,
+   "dur_s": 0,
+   "curve": {
+    "type": "hold"
+   }
+  },
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.24,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "x": [
+     -1.2,
+     0.03
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0.52,
+   "dur_s": 0.28,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "y": [
+     1.06,
+     0.62
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "back-view",
+   "start_s": 0.8,
+   "dur_s": 0,
+   "curve": {
+    "type": "hold"
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Beide Schnitte auf Audio-Hits; nach dem Rueckschnitt rutscht das Ende des Teils easeOutCubic in 9 f in den Schacht (Match auf der Aktion). Untersicht 22 mm, Roll -6 Grad, dunklerer Hintergrund.",
+ "overshoot": {
+  "pct": 6,
+  "applies_to": "object",
+  "note": "Ausricht-Feder omega 10 zeta 0,45 auf 1,06 gedeckelt"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "impact",
+   "offset_s": 0.18,
+   "anchor": "start"
+  },
+  {
+   "kind": "impact",
+   "offset_s": 0.8,
+   "anchor": "start"
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "Schnitt 1 f129 (5,16 s, Hit 5,34 s), Schnitt 2 f149 (5,96 s, Hit 5,96 s); cb x track [[129,-1.2],[135,0.03,easeOutCubic],[149,0]], y [[129,1.0],[135,1.1],[142,1.06],[149,0.62,easeInCubic]]; seat easeOutCubic prog(f,149,9)"
+ },
+ "rules": [
+  "Bruch nur einmal, auf Audio-Hits."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Stillstand zwischen Ausrichten und Einschieben (f135-142): das kurze Halten ueber dem Schacht ist Teil der Aktion."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "camBack / cb / seat",
+   "lines": "89-100"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d",
+  "docs": [
+   "external:stunn3d.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

@@ -1,0 +1,148 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Shake ist eine gedaempfte Sinus-Schwingung (wobble), kein Ueberschwinger einer Landung"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "error",
+   "offset_s": 0.0167,
+   "anchor": "start",
+   "gain_db": -16
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-strike-shake-fade",
+ "name": "Rot durchstreichen, schuetteln, Text weg",
+ "family": "exit",
+ "summary": "Auf 'not' zieht sich ein roter Strich durch den Prompt, der Text faerbt sich rot, die Pille schuettelt kurz gedaempft; danach blenden Text und Tag aus und die Pille kollabiert zum Punkt.",
+ "use_when": "Widerspruch in der VO ('It's not a prompt'): ein Objekt wird sichtbar verneint, bevor es sich in das Naechste verwandelt.",
+ "duration_s": 0.4667,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "strike-line",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "width_pct": [
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "text",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "red_mix": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "pill",
+   "start_s": 0.0333,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "wobble",
+    "params": [
+     1,
+     75.884,
+     0.113
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     6.75
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "text",
+   "start_s": 0.3,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "EXIT"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "tag",
+   "start_s": 0.3,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "named",
+    "name": "EXIT"
+   },
+   "props": {
+    "scale": [
+     1,
+     0
+    ]
+   }
+  }
+ ],
+ "handoff": "Ab gp 666 (22/60 s nach Strich-Start) uebernimmt der Pillen-Kollaps (siehe pill-collapse-to-dot), Text ist dann schon zur Haelfte weg.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Hook.tsx Abschnitt E gelesen (gp = hook-g - 84)",
+  "raw": "strike run(gp,644,14,INOUT); red run(gp,644,10,INOUT); shake wobble(gp-646, 12 px, tau 7, period 5); textO 1-run(gp,662,10,EXIT); tag *(1-run(gp,662,8,EXIT)); Strich 5 px hoch, Farbe TINT.red #E23B4E; SFX 'Durchgestrichen' el/n_error.wav -16 dB bei gp 645. Im Final bei 11,23 s ('not' 11,24 s)."
+ },
+ "rules": [
+  "Strich und Farbe starten im selben Frame, Shake 2 Frames spaeter.",
+  "Shake nur an der Pille, nie an der Kamera."
+ ],
+ "pitfalls": [
+  "check.py meldet beim Shake Geschwindigkeitsspruenge: das ist die Schwingung selbst (Periode 5/60 s), kein Fehler."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Hook.tsx",
+   "symbol": "Hook Abschnitt E (strike / red / shake / textO / tag)"
+  }
+ ]
+}

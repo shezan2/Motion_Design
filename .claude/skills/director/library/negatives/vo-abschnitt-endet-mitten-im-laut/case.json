@@ -1,0 +1,28 @@
+{
+ "id": "vo-abschnitt-endet-mitten-im-laut",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "voice",
+ "quote": "",
+ "symptom": "Stimme bricht am Ende einzelner Abschnitte hart ab, teils mit Knackser.",
+ "diagnosis": "6 TTS-Takes enden mitten im letzten Laut (letzte 10 ms noch -20 dB).",
+ "measurable": [
+  {
+   "metric": "vo_segment_last_10ms_level_db",
+   "bad": "> -40",
+   "good": "< -50"
+  },
+  {
+   "metric": "vo_tail_fade_ms",
+   "bad": "0",
+   "good": ">=140"
+  }
+ ],
+ "fix": "build_vo.py blendet jedes Abschnittsende 140 ms aus, Knackser-Stellen abgeschnitten; Abriss-Scan danach ohne Befund.",
+ "rule": "Jeder VO-Abschnitt endet in Stille oder mit kurzer Ausblende; generierte Takes vor dem Zusammensetzen auf harte Enden scannen.",
+ "after": {
+  "path": "after.py",
+  "symbol": "external:build_vo.py"
+ },
+ "shareable": true
+}

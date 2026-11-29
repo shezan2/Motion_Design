@@ -1,0 +1,85 @@
+{
+ "id": "camera-creep-base-layer",
+ "name": "Kamera kriecht immer (Grundschicht)",
+ "family": "camera-move",
+ "summary": "Unter jeder Szene laeuft ein lineares Kriechen der Kamera (Zoom, in 3D zusaetzlich Gier), damit zwischen den Keyframes nie ein Standbild entsteht.",
+ "use_when": "Immer im UI- und 3D-Motion-Stil; Punches und Fahrten sitzen multiplikativ obendrauf.",
+ "styles": [
+  "keynote-ui",
+  "3d-voxel-room"
+ ],
+ "duration_s": 1.0,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 1.0,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.054
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Als Faktor (1 + k*t) aufmultipliziert, nie als eigene Rampe mit Start/Ende.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "Raten pro 60stel: Montage 0.0013, Satz/Pill 0.0009, Part 4 0.0007, Endkarte 0.0011, Whop 0.0015; Part 3 (3D): Gier +0.01 Grad und Zoom +0.0002 pro 60stel (README nennt 0.012 Grad / 0.022 %)"
+ },
+ "rules": [
+  "Auftritt und Weiterbewegung als eine Formel bauen (Sprung mit Abklingen plus konstantes Kriechen), nie zwei Rampen hintereinander - sonst steht das Bild an der Naht.",
+  "Keine toten Halte: eine Bewegung endet, wenn die naechste beginnt, oder ueberlappt sie.",
+  "Kamera ueberschwingt nie."
+ ],
+ "pitfalls": [
+  "Abgenommene 2D-Raten liegen bei ~4-8 %/s, deutlich ueber den 0,3-2 %/s aus dem Technik-Katalog (3D-Welten) - in 3D wurde +32 % Kriechen in Part 3 als 'zu nah' auf +12 % gesenkt.",
+  "README und Code weichen bei der 3D-Drift leicht ab (0,012 vs 0,01 Grad/60stel)."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Montage.tsx",
+   "symbol": "montageCam",
+   "lines": "27"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Part3.tsx",
+   "symbol": "camAt (Drift)",
+   "lines": "58-59"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Part4.tsx",
+   "symbol": "camZ",
+   "lines": "134"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

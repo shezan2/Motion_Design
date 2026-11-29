@@ -1,0 +1,103 @@
+{
+  "id": "what-if-text-von-rechts-nach-swipe",
+  "name": "Erste Zeile nach dem Swipe kommt von rechts, Folgewort gestaffelt",
+  "family": "text-reveal",
+  "summary": "„Not“ kommt 102 px (1080-Breite) von rechts mit derselben Feder wie das Steigen (SETTLE 8 %, 0,55 s), „an editor,“ folgt 0,18 s später aus 69 px mit SOFT (3,5 %) über 0,34 s. Die Zeile geht später auf der anderen Achse (nach oben) raus.",
+  "use_when": "Direkt nach einem Swipe nach rechts.",
+  "duration_s": 0.73,
+  "phases": [
+    {
+      "role": "in",
+      "target": "text",
+      "start_s": 0,
+      "dur_s": 0.55,
+      "curve": {
+        "type": "named",
+        "name": "SETTLE"
+      },
+      "props": {
+        "x": [
+          102.4,
+          0
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "text",
+      "start_s": 0.18,
+      "dur_s": 0.34,
+      "curve": {
+        "type": "named",
+        "name": "SETTLE_SOFT"
+      },
+      "props": {
+        "x": [
+          69.5,
+          0
+        ]
+      }
+    },
+    {
+      "role": "out",
+      "target": "text",
+      "start_s": 0.53,
+      "dur_s": 0.2,
+      "curve": {
+        "type": "named",
+        "name": "easeInOutCubic"
+      },
+      "props": {
+        "y": [
+          0,
+          -84.4
+        ],
+        "blur": [
+          0,
+          7.9
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.02,
+  "overshoot": {
+    "pct": 8,
+    "applies_to": "object"
+  },
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (scene2.py ENTRY=right), Schrift 130 px bei 1920; Startzeiten relativ zu „Not“ (3,50 s) - 0,06; Ausgang-Start hier symbolisch nach dem Eingang, im Video erst bei just-0,24 = 5,14 s",
+    "raw": "r = rise(t, T['Not']-.06, S2=130) -> x = xs + r[0]; an editor: u = P(t, T['an']-.06, .34), dxs = S2*.95*(1-SOFT(u)); fin = eioc(P(t, T['just']-.24, .20)) -> y -150*fin, blur +14*fin"
+  },
+  "rules": [
+    "Quer-Auftritt: alte Zeile auf der anderen Achse raus, neue in Swipe-Richtung rein (L0225).",
+    "Ausgang 2 Bilder früher fertig, damit sich die Wörter nie berühren."
+  ],
+  "pitfalls": [
+    "Lektion L0223 sagt „kritisch gedämpft, kein Überschwinger“; abgenommen ist aber diese Fassung mit 8 % (slide() ist im Code, wird nicht benutzt)."
+  ],
+  "verdict": "approved",
+  "negative_ids": [
+    "what-if-nur-x-aendern"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/whatif_motion.py",
+      "symbol": "rise / slide"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer 26.11.: v30 abgenommen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

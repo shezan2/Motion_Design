@@ -1,0 +1,60 @@
+{
+ "id": "ring-wipe-linear",
+ "name": "Ring-Wipe aus der Brust",
+ "family": "mask-reveal",
+ "summary": "Ein Ring mit heller 2-3-px-Kontur oeffnet sich linear aus der Brust des Sprechers und legt das neue Bild frei.",
+ "use_when": "Kapitelgrenzen im Talking-Head, wenn das Neue 'aus der Person' kommen soll.",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 0.4,
+ "phases": [
+  {
+   "role": "in",
+   "target": "mask",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "radius": [
+     110,
+     1070
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Mittelpunkt auf der Brust; ~85 px/f.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Radius ~85 px/f linear 110 -> 1070 in 12 f, 2-3 px helle Kontur [render.rrush]"
+ },
+ "rules": [
+  "Licht-/Ring-Effekte nur an Kapitelgrenzen."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "render.rrush",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

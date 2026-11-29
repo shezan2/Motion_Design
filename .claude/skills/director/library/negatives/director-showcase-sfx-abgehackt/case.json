@@ -1,0 +1,29 @@
+{
+  "id": "director-showcase-sfx-abgehackt",
+  "date": "2026-11-15",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "Sounds klangen abgehackt",
+  "symptom": "In 30,4-37,4 s brechen Sounds hart ab, dazwischen Loecher.",
+  "diagnosis": "Kurze cut-Werte mit 0,06-s-Default-Fade schneiden Ausklaenge ab; Luecken ohne Grundschicht.",
+  "measurable": [
+    {
+      "metric": "fade_out_s_on_long_moves",
+      "bad": "0,06 (Default)",
+      "good": "0,4-0,8 (cut 1,1-1,7 s)"
+    },
+    {
+      "metric": "silent_gaps",
+      "bad": "ja",
+      "good": "Klangteppich ~-26 dB (lush tonal 33,3-35,4 s)"
+    }
+  ],
+  "fix": "LONG-Tabelle: deepdry cut 1,6 fo 0,8; granular cut 1,1-1,6 fo 0,4-0,6; counter cut 1,7; Klangteppich lush tonal -26.",
+  "rule": "Ausklaenge nicht abschneiden: fo >= 0,4 s auf Whooshes/Impacts; Luecken mit einer leisen Schicht 10-20 dB unter der VO fuellen.",
+  "related_transitions": [],
+  "shareable": true,
+  "after": {
+    "path": "<projekte>/Director Showcase/edit_v2/build_cues_v2.py",
+    "symbol": "LONG"
+  }
+}

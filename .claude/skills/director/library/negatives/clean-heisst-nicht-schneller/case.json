@@ -1,0 +1,24 @@
+{
+ "id": "clean-heisst-nicht-schneller",
+ "date": "2026-08-09",
+ "project": "own project",
+ "category": "pacing",
+ "quote": "",
+ "symptom": "Nach einer Pacing-Korrektur wirkt alles hektisch statt sauber.",
+ "diagnosis": "Auf 'zu langsam/nicht clean' wurde mit kürzeren Bewegungsdauern reagiert statt mit kürzeren Pausen. Beleg BOF-Hook: Wort-Einflug auf 0,57 s verkürzt -> als zu schnell abgelehnt, freigegeben ~1,1 s.",
+ "measurable": [
+  {
+   "metric": "motion_duration_vs_approved (neue Dauer / freigegebene Dauer)",
+   "bad": "<0,7",
+   "good": "0,9-1,1"
+  },
+  {
+   "metric": "pause_share (Anteil statischer Zeit zwischen Beats)",
+   "bad": "unverändert, während Bewegungen gekürzt wurden",
+   "good": "Pausen gekürzt, Bewegungsdauern gleich"
+  }
+ ],
+ "fix": "Bewegungsdauern ruhig lassen, nur Leerlauf zwischen den Beats kürzen.",
+ "rule": "Bei 'zu langsam' zuerst die Pausen kürzen, nie die Bewegungen. Eine Bewegung muss lang genug sein, um als Kurve gelesen zu werden.",
+ "shareable": true
+}

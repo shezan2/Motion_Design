@@ -1,0 +1,102 @@
+{
+ "id": "circle-wipe-dot-morph",
+ "name": "Punkt waechst zum Kreis-Wipe",
+ "family": "mask-reveal",
+ "summary": "Ein Punkt wird zur Kreismaske, die in 10 Frames das Bild oeffnet - das groesste Wachstum liegt in Frame 3-4; danach wird er Akzentpunkt bzw. Avatar.",
+ "use_when": "Morph als Naht: Grafikelement wird zur Blende in die naechste Szene.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.3,
+ "phases": [
+  {
+   "role": "in",
+   "target": "mask",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      0.0454
+     ],
+     [
+      0.2222,
+      0.1678
+     ],
+     [
+      0.3333,
+      0.4195
+     ],
+     [
+      0.4444,
+      0.6836
+     ],
+     [
+      0.5556,
+      0.8129
+     ],
+     [
+      0.6667,
+      0.8886
+     ],
+     [
+      0.7778,
+      0.9409
+     ],
+     [
+      0.8889,
+      0.9794
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "radius": [
+     72,
+     799
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Danach Punkt -> Akzentpunkt -> Avatar im selben Objekt.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Radius 72 -> 105 -> 194 -> 377 -> 569 -> 663 -> 718 -> 756 -> 784 -> 799 px in 10 f [adiishere]"
+ },
+ "rules": [
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "adiishere",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

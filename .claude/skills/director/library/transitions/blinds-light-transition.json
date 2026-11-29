@@ -1,0 +1,106 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "blinds-light-transition",
+ "name": "Jalousie-Licht-Uebergang (vertikale Streifen)",
+ "family": "wipe",
+ "summary": "Vertikale helle Streifen (Periode 15,7 px) mit Helligkeitsanhebung legen sich ueber 2 Frames ueber das Bild, das Bild ist kurz fast weiss verschleiert, dann faellt es in 2 Frames in die neue Szene.",
+ "use_when": "Lichtiger Szenenwechsel Sprecher -> B&W-B-Roll in warmen Editorial-Reels.",
+ "duration_s": 0.1333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "stripes-up",
+   "start_s": 0,
+   "dur_s": 0.0667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.5574
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "strength": [
+     1,
+     62
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "stripes-down",
+   "start_s": 0.0667,
+   "dur_s": 0.0667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.7419
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "strength": [
+     62,
+     0.3
+    ]
+   }
+  }
+ ],
+ "handoff": "Schnitt unter dem hellsten Frame (f77/78), Streifen tragen die Naht.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Per-Kanal-Least-Squares: out = V*(1-m)+S*m, V=aV*img+bV (Schleier), S=aS*img+bS (Schlitz)",
+  "raw": "Streifenmaske periodische Gauss: Periode 15.72 px, Sigma 1.88, Peak 1.046 (auf 1 geclippt), erste Schlitzmitte x=25. BLINDS (aV,bV,aS,bS) BGR: f76 (.334,.306,.337)(138.9,143.3,145.5)(.857,.894,.851)(13.5,7.3,4.2); f77 (.036,.020,.013)(242.5,246.1,248.9)(.786,.864,.791)(19.8,8.4,2.6); f78 (.067,.059,.044)(232.3,234.8,239.2)(.804,.891,.805)(14.9,2.3,-2.2); f79 (.532,.534,.538)(58.5,58.4,58.7)(.939,.946,.938)(3.1,2.4,2.3). Report: Luma 88->148->198->191->76->48, Streifenstaerke 1->35->62->62->16->0.3 (4 f)."
+ },
+ "rules": [
+  "Nur 4 Frames, Streifen nie stehen lassen"
+ ],
+ "pitfalls": [
+  "Streifenstaerke-Kurve hier aus 3 Report-Werten pro Haelfte – Zwischenwerte grob"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "BLINDS / LINES / blinds",
+   "lines": "250-269"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

@@ -1,0 +1,76 @@
+{
+ "id": "opener-zoom-two-stage",
+ "name": "Opener-Zoom zweistufig",
+ "family": "camera-move",
+ "summary": "Der erste Frame startet bei 130 %, zieht in 12 Frames ease-out schnell auf 110 % und dann langsam linear auf 100 %.",
+ "use_when": "Erster Shot eines Talking-Head-Reels (Hook).",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 2.4,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.3,
+     1.1
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.4,
+   "dur_s": 2.0,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale": [
+     1.1,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Laenge der linearen Stufe = Rest des Opener-Segments (hier 2,0 s angesetzt).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Regel aus Nutzer-Feedback (zweimal ausdruecklich angefordert)",
+  "raw": "130 % -> 110 % in 12 f easeOut, dann langsam linear auf 100 %"
+ },
+ "rules": [
+  "Zoom-in schnell (Punch ~9 f ease-out + kaum sichtbares Weiterkriechen), Zoom-out langsam und linear ueber das ganze Segment."
+ ],
+ "pitfalls": [
+  "Widerspricht der Regel aus dem 5-Nischen-Reel, einen Start-Zoom NIE in zwei Segmente zu teilen (Geschwindigkeitssprung an der Naht) - dort eine Kurve Easing.out(exp) 125 % -> 100 %. An der Stufe 110 % springt die Geschwindigkeit, wenn die zweite Stufe nicht mit dem Endtempo der ersten startet."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "the client-talking-head",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "eigene Regel"
+}

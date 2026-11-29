@@ -1,0 +1,56 @@
+[
+ {
+  "title": "You are an absolute monster for doing that 😱",
+  "url": "https://www.youtube.com/shorts/Jjt1fVYBkmQ",
+  "platform": "youtube-shorts",
+  "channel": "Amazing Stories",
+  "why": "Groesster gefundener Reddit-Story-Short (4,9 Mio): Minecraft-Parkour-Hintergrund + TTS + Wort-Captions.",
+  "structure_notes": "24 s laut Seitendaten. Kanalbeschreibung nennt Minecraft-Parkour als festes Format. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Reddit Stories 🌜 #redditstories #reddit #stories #minecraft #parkour #viral #shorts",
+  "url": "https://www.youtube.com/shorts/EiHja9FGVjU",
+  "platform": "youtube-shorts",
+  "channel": "Rono",
+  "why": "Typischer Reddit-Story-Short mit Minecraft-Parkour, Hashtag-Titel statt Story-Titel.",
+  "structure_notes": "Short, 222K Views. Post-Karte oben, Gameplay vollflaechig, TTS. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "My friends disappeared 7 years ago - Reddit subway surfers scary short stories #redditstories",
+  "url": "https://www.youtube.com/watch?v=eHDsIQ2gaLU",
+  "platform": "youtube",
+  "channel": "The World Of horror",
+  "why": "Reddit-Horror-Variante mit Subway Surfers: anderes Genre, gleiche Maschine.",
+  "structure_notes": "1:00, 221K Views. Horror-Titel als Hook, Subway-Surfers-Gameplay. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Der einzige Mensch, den er niemals hätte ansehen dürfen... |reddit stories deutsch",
+  "url": "https://www.youtube.com/shorts/9Bpq7Mc6ueI",
+  "platform": "youtube-shorts",
+  "channel": "Kurz Mix ",
+  "why": "Deutsche Reddit-Story ('reddit stories deutsch'): Referenz fuer DE-TTS und deutsche Hook-Saetze.",
+  "structure_notes": "Short, 94K Views. Titel = erster Satz der Story mit Auslassungspunkten (Cliffhanger). (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Meine Familie ließ meine kleine Nichte am Flughafen stehen, damit ich sie mit nach Mallorca nehme",
+  "url": "https://www.youtube.com/shorts/Rzksq7fyq9o",
+  "platform": "youtube-shorts",
+  "channel": "Pikante Geschichten",
+  "why": "Deutscher Familien-Drama-Short (AITA-Typ): zeigt, welche Themen auf DE funktionieren.",
+  "structure_notes": "Short, 35K Views. Titel = komplette Pramisse als Satz. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "reddit stories and minecraft to watch while you play minecraft",
+  "url": "https://www.youtube.com/watch?v=mwJYtMZ1yEg",
+  "platform": "youtube",
+  "channel": "babyjamie1",
+  "why": "Longform-Kompilation (43 min, 825K): Reddit-Stories als Hintergrund-Content zum Nebenbei-Hoeren.",
+  "structure_notes": "43:28. Mehrere Stories hintereinander, Gameplay durchgehend. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

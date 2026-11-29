@@ -1,0 +1,3062 @@
+{
+ "source": "refs/opus-5-5-videos (MIT, Sammlung von X-Posts; Prompts gehoeren den jeweiligen Autoren – nur zitieren mit Quelle)",
+ "generated": "2026-10-28",
+ "n": 143,
+ "items": [
+  {
+   "slug": "ror-fly-880547",
+   "author": "@Ror_Fly",
+   "post_url": "https://x.com/Ror_Fly/status/2102853258582880547",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/ror-fly-880547"
+  },
+  {
+   "slug": "deedydas-252537",
+   "author": "@deedydas",
+   "post_url": "https://x.com/deedydas/status/2102787937482252537",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/deedydas-252537"
+  },
+  {
+   "slug": "sudo-kiran-335993",
+   "author": "@sudo_kiran",
+   "post_url": "https://x.com/sudo_kiran/status/2103761658745335993",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap",
+    "css"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/sudo-kiran-335993"
+  },
+  {
+   "slug": "0xvalure-331584",
+   "author": "@0xValure",
+   "post_url": "https://x.com/0xValure/status/2103603025579331584",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    10
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/0xvalure-331584"
+  },
+  {
+   "slug": "verbove-268381",
+   "author": "@verbove",
+   "post_url": "https://x.com/verbove/status/2103483957266268381",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "karten-geo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "ffmpeg",
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/verbove-268381"
+  },
+  {
+   "slug": "ajith-io-562538",
+   "author": "@ajith_io",
+   "post_url": "https://x.com/ajith_io/status/2103800569584562538",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    40
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/ajith-io-562538"
+  },
+  {
+   "slug": "twoclipping-000267",
+   "author": "@twoclipping",
+   "post_url": "https://x.com/twoclipping/status/2102554209166000267",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "svg",
+    "css"
+   ],
+   "tools_in_prompt": [
+    "playwright",
+    "ffmpeg",
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    2,
+    240
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/twoclipping-000267"
+  },
+  {
+   "slug": "brainextends-606193",
+   "author": "@brainextends",
+   "post_url": "https://x.com/brainextends/status/2103801834930606193",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "kinetische-typo",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "shader",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/brainextends-606193"
+  },
+  {
+   "slug": "linearuncle-971663",
+   "author": "@LinearUncle",
+   "post_url": "https://x.com/LinearUncle/status/2103128559174971663",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "svg",
+    "audio"
+   ],
+   "tools_in_prompt": [
+    "manim",
+    "tts-sonst"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/linearuncle-971663"
+  },
+  {
+   "slug": "alexalbert-274839",
+   "author": "@alexalbert__",
+   "post_url": "https://x.com/alexalbert__/status/2102466523164274839",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    10
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/alexalbert-274839"
+  },
+  {
+   "slug": "michaelzsguo-782312",
+   "author": "@Michaelzsguo",
+   "post_url": "https://x.com/Michaelzsguo/status/2102592355165782312",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "shader",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    120
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/michaelzsguo-782312"
+  },
+  {
+   "slug": "jackfriks-338762",
+   "author": "@jackfriks",
+   "post_url": "https://x.com/jackfriks/status/2103132260589338762",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/jackfriks-338762"
+  },
+  {
+   "slug": "kloss-xyz-941143",
+   "author": "@kloss_xyz",
+   "post_url": "https://x.com/kloss_xyz/status/2103664956482941143",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "audio"
+   ],
+   "tools_in_prompt": [
+    "ffmpeg"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/kloss-xyz-941143"
+  },
+  {
+   "slug": "alex-prompter-997524",
+   "author": "@alex_prompter",
+   "post_url": "https://x.com/alex_prompter/status/2103499977632997524",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/alex-prompter-997524"
+  },
+  {
+   "slug": "emollick-019567",
+   "author": "@emollick",
+   "post_url": "https://x.com/emollick/status/2103688362960019567",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/emollick-019567"
+  },
+  {
+   "slug": "kloss-xyz-067876",
+   "author": "@kloss_xyz",
+   "post_url": "https://x.com/kloss_xyz/status/2103652674336067876",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "css"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/kloss-xyz-067876"
+  },
+  {
+   "slug": "felipemoller-936736",
+   "author": "@felipemoller",
+   "post_url": "https://x.com/felipemoller/status/2103846311149936736",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [
+    "playwright",
+    "ffmpeg"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/felipemoller-936736"
+  },
+  {
+   "slug": "howdevelop-733090",
+   "author": "@HowDevelop",
+   "post_url": "https://x.com/HowDevelop/status/2103840883812733090",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "kinetische-typo",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    15
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/howdevelop-733090"
+  },
+  {
+   "slug": "redpersongpt-284430",
+   "author": "@redpersongpt",
+   "post_url": "https://x.com/redpersongpt/status/2103807094554284430",
+   "category": "interactive",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "karten-geo"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    2,
+    10,
+    15
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/redpersongpt-284430"
+  },
+  {
+   "slug": "henkvaness-975279",
+   "author": "@henkvaness",
+   "post_url": "https://x.com/henkvaness/status/2103801351993975279",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/henkvaness-975279"
+  },
+  {
+   "slug": "froessell-562325",
+   "author": "@froessell",
+   "post_url": "https://x.com/froessell/status/2103789415323562325",
+   "category": "interactive",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "threejs",
+    "canvas",
+    "physics",
+    "playable"
+   ],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    2
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/froessell-562325"
+  },
+  {
+   "slug": "bilimfili1-459762",
+   "author": "@Bilimfili1",
+   "post_url": "https://x.com/Bilimfili1/status/2103743617848459762",
+   "category": "interactive",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    2,
+    50
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/bilimfili1-459762"
+  },
+  {
+   "slug": "amitsingha89-780553",
+   "author": "@AmitSingha89",
+   "post_url": "https://x.com/AmitSingha89/status/2103737604277780553",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/amitsingha89-780553"
+  },
+  {
+   "slug": "tak3sh8-441895",
+   "author": "@tak3sh8",
+   "post_url": "https://x.com/tak3sh8/status/2103667481139441895",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle"
+   ],
+   "tech_tags": [
+    "canvas",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/tak3sh8-441895"
+  },
+  {
+   "slug": "astrothewizard-618782",
+   "author": "@AstroTheWizard",
+   "post_url": "https://x.com/AstroTheWizard/status/2103629247751618782",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "kinetische-typo",
+    "whiteboard-doodle",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "tts-sonst",
+    "webaudio-synth"
+   ],
+   "aspect": "16:9",
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/astrothewizard-618782"
+  },
+  {
+   "slug": "sudo-kiran-254201",
+   "author": "@sudo_kiran",
+   "post_url": "https://x.com/sudo_kiran/status/2103486573476254201",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "css"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/sudo-kiran-254201"
+  },
+  {
+   "slug": "iamtanzil-120030",
+   "author": "@iamtanzil_",
+   "post_url": "https://x.com/iamtanzil_/status/2103459843831120030",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "css"
+   ],
+   "tools_in_prompt": [
+    "gsap"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/iamtanzil-120030"
+  },
+  {
+   "slug": "gdgtify-929495",
+   "author": "@Gdgtify",
+   "post_url": "https://x.com/Gdgtify/status/2103458245213929495",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "kinetische-typo",
+    "whiteboard-doodle",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "webaudio-synth",
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    20
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/gdgtify-929495"
+  },
+  {
+   "slug": "sarut0bisasuke-069973",
+   "author": "@Sarut0biSasuke",
+   "post_url": "https://x.com/Sarut0biSasuke/status/2103418429248069973",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/sarut0bisasuke-069973"
+  },
+  {
+   "slug": "raphaelaubryy-687877",
+   "author": "@RaphaelAubryy",
+   "post_url": "https://x.com/RaphaelAubryy/status/2103413596822687877",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "css"
+   ],
+   "tools_in_prompt": [
+    "playwright",
+    "ffmpeg",
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    2,
+    240
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/raphaelaubryy-687877"
+  },
+  {
+   "slug": "tomandrieu96707-875264",
+   "author": "@TomAndrieu96707",
+   "post_url": "https://x.com/TomAndrieu96707/status/2103411144899875264",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30,
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/tomandrieu96707-875264"
+  },
+  {
+   "slug": "0xnfrith-068999",
+   "author": "@0xnfrith",
+   "post_url": "https://x.com/0xnfrith/status/2103358957050068999",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/0xnfrith-068999"
+  },
+  {
+   "slug": "supremebeme-306746",
+   "author": "@supremebeme",
+   "post_url": "https://x.com/supremebeme/status/2103272941832306746",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/supremebeme-306746"
+  },
+  {
+   "slug": "1stnoel-603851",
+   "author": "@1stnoel_",
+   "post_url": "https://x.com/1stnoel_/status/2103247530259603851",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "gsap"
+   ],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/1stnoel-603851"
+  },
+  {
+   "slug": "retropunkai-277590",
+   "author": "@RetropunkAI",
+   "post_url": "https://x.com/RetropunkAI/status/2103237989065277590",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap",
+    "ai-image"
+   ],
+   "tools_in_prompt": [
+    "gsap"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/retropunkai-277590"
+  },
+  {
+   "slug": "parkerrex-701462",
+   "author": "@ParkerRex",
+   "post_url": "https://x.com/ParkerRex/status/2103206747846701462",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "physics"
+   ],
+   "tools_in_prompt": [
+    "seek(t)"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/parkerrex-701462"
+  },
+  {
+   "slug": "anjmaxx-459455",
+   "author": "@anjmaxx",
+   "post_url": "https://x.com/anjmaxx/status/2103173729656459455",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "whiteboard-doodle",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "pixel"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    20
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/anjmaxx-459455"
+  },
+  {
+   "slug": "charlesmendez-476517",
+   "author": "@charlesmendez",
+   "post_url": "https://x.com/charlesmendez/status/2102847039415476517",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/charlesmendez-476517"
+  },
+  {
+   "slug": "nikolajankovic-616097",
+   "author": "@_nikolajankovic",
+   "post_url": "https://x.com/_nikolajankovic/status/2102867033100616097",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/nikolajankovic-616097"
+  },
+  {
+   "slug": "x4b47x-034026",
+   "author": "@x4b47x",
+   "post_url": "https://x.com/x4b47x/status/2103019799614034026",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "whiteboard-doodle"
+   ],
+   "tech_tags": [
+    "canvas",
+    "particles",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/x4b47x-034026"
+  },
+  {
+   "slug": "0xlangeai-178533",
+   "author": "@0xlangeai",
+   "post_url": "https://x.com/0xlangeai/status/2104119716533178533",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "css"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/0xlangeai-178533"
+  },
+  {
+   "slug": "stephanferraro-224281",
+   "author": "@StephanFerraro",
+   "post_url": "https://x.com/StephanFerraro/status/2103020274107224281",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "physics"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    1260
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/stephanferraro-224281"
+  },
+  {
+   "slug": "chudry223-081860",
+   "author": "@chudry223",
+   "post_url": "https://x.com/chudry223/status/2103044654187081860",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/chudry223-081860"
+  },
+  {
+   "slug": "voxyz-ai-345550",
+   "author": "@Voxyz_ai",
+   "post_url": "https://x.com/Voxyz_ai/status/2103117246860345550",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas",
+    "gsap"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/voxyz-ai-345550"
+  },
+  {
+   "slug": "explorations-iq-921682",
+   "author": "@explorations_iq",
+   "post_url": "https://x.com/explorations_iq/status/2103317768669921682",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/explorations-iq-921682"
+  },
+  {
+   "slug": "nybobs-680050",
+   "author": "@nybobs",
+   "post_url": "https://x.com/nybobs/status/2103385835328680050",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "threejs",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/nybobs-680050"
+  },
+  {
+   "slug": "garmdotcom-987439",
+   "author": "@garmdotcom",
+   "post_url": "https://x.com/garmdotcom/status/2103516101518987439",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/garmdotcom-987439"
+  },
+  {
+   "slug": "cyrilxbt-149036",
+   "author": "@cyrilXBT",
+   "post_url": "https://x.com/cyrilXBT/status/2103532793406149036",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "physics"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/cyrilxbt-149036"
+  },
+  {
+   "slug": "miguel07code-091611",
+   "author": "@Miguel07Code",
+   "post_url": "https://x.com/Miguel07Code/status/2103626582896091611",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "audio",
+    "ai-image"
+   ],
+   "tools_in_prompt": [
+    "hyperframes"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/miguel07code-091611"
+  },
+  {
+   "slug": "kureshirfan-386691",
+   "author": "@kureshirfan",
+   "post_url": "https://x.com/kureshirfan/status/2103788564840386691",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/kureshirfan-386691"
+  },
+  {
+   "slug": "amberpromptai-345137",
+   "author": "@AmberPromptai",
+   "post_url": "https://x.com/AmberPromptai/status/2103793821012345137",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/amberpromptai-345137"
+  },
+  {
+   "slug": "iniyanai-856596",
+   "author": "@iniyanai",
+   "post_url": "https://x.com/iniyanai/status/2103814603100856596",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "threejs",
+    "svg",
+    "audio"
+   ],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/iniyanai-856596"
+  },
+  {
+   "slug": "acoramaa-053577",
+   "author": "@Acoramaa",
+   "post_url": "https://x.com/Acoramaa/status/2103833991879053577",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/acoramaa-053577"
+  },
+  {
+   "slug": "kgonia7-746268",
+   "author": "@kgonia7",
+   "post_url": "https://x.com/kgonia7/status/2103835848575746268",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas",
+    "particles"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/kgonia7-746268"
+  },
+  {
+   "slug": "nathanwilbanks-981110",
+   "author": "@NathanWilbanks_",
+   "post_url": "https://x.com/NathanWilbanks_/status/2103881538592981110",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    38
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/nathanwilbanks-981110"
+  },
+  {
+   "slug": "hunzai-842605",
+   "author": "@hunzai",
+   "post_url": "https://x.com/hunzai/status/2103904436141842605",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/hunzai-842605"
+  },
+  {
+   "slug": "konstantinsaifo-501736",
+   "author": "@konstantinsaifo",
+   "post_url": "https://x.com/konstantinsaifo/status/2104094723887501736",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/konstantinsaifo-501736"
+  },
+  {
+   "slug": "rakhsh-tech-544921",
+   "author": "@Rakhsh_Tech",
+   "post_url": "https://x.com/Rakhsh_Tech/status/2104144532644544921",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/rakhsh-tech-544921"
+  },
+  {
+   "slug": "arthurkatcher-604161",
+   "author": "@arthurkatcher",
+   "post_url": "https://x.com/arthurkatcher/status/2104198927549604161",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    40
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/arthurkatcher-604161"
+  },
+  {
+   "slug": "moguzbulbul-215591",
+   "author": "@moguzbulbul",
+   "post_url": "https://x.com/moguzbulbul/status/2104206095313215591",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap",
+    "css"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/moguzbulbul-215591"
+  },
+  {
+   "slug": "irinatoxi-962937",
+   "author": "@irinatoxi",
+   "post_url": "https://x.com/irinatoxi/status/2104212841657962937",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    20
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/irinatoxi-962937"
+  },
+  {
+   "slug": "konstantinsaifo-587629",
+   "author": "@konstantinsaifo",
+   "post_url": "https://x.com/konstantinsaifo/status/2104216976801587629",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/konstantinsaifo-587629"
+  },
+  {
+   "slug": "stefanostraus-971191",
+   "author": "@StefanoStraus",
+   "post_url": "https://x.com/StefanoStraus/status/2104236916316971191",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "canvas"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/stefanostraus-971191"
+  },
+  {
+   "slug": "timguignard-623571",
+   "author": "@TimGuignard",
+   "post_url": "https://x.com/TimGuignard/status/2104515756159623571",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "hyperframes"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/timguignard-623571"
+  },
+  {
+   "slug": "itsahmedharoon-544194",
+   "author": "@itsahmedharoon",
+   "post_url": "https://x.com/itsahmedharoon/status/2103986344414544194",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "tts-sonst"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/itsahmedharoon-544194"
+  },
+  {
+   "slug": "stokebuilder-356793",
+   "author": "@stokebuilder",
+   "post_url": "https://x.com/stokebuilder/status/2103896101120356793",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "kinetische-typo",
+    "whiteboard-doodle",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "hyperframes"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/stokebuilder-356793"
+  },
+  {
+   "slug": "ik-builds-585923",
+   "author": "@ik_builds",
+   "post_url": "https://x.com/ik_builds/status/2103890476885585923",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "kinetische-typo",
+    "whiteboard-doodle",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "hyperframes",
+    "gsap"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    2,
+    15
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/ik-builds-585923"
+  },
+  {
+   "slug": "henritoivar-445215",
+   "author": "@HenriToivar",
+   "post_url": "https://x.com/HenriToivar/status/2102832525798445215",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [
+    "hyperframes",
+    "tts-sonst"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/henritoivar-445215"
+  },
+  {
+   "slug": "l3d1c-632524",
+   "author": "@l3d1c",
+   "post_url": "https://x.com/l3d1c/status/2104649028193632524",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion",
+    "elevenlabs"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    6,
+    15,
+    30
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/l3d1c-632524"
+  },
+  {
+   "slug": "rpa-dake-593915",
+   "author": "@rpa_dake",
+   "post_url": "https://x.com/rpa_dake/status/2104466394859593915",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/rpa-dake-593915"
+  },
+  {
+   "slug": "itsyashf-692347",
+   "author": "@itsyashf",
+   "post_url": "https://x.com/itsyashf/status/2104227261142692347",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/itsyashf-692347"
+  },
+  {
+   "slug": "daniel-haida-636937",
+   "author": "@daniel_haida",
+   "post_url": "https://x.com/daniel_haida/status/2104139720829636937",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "kinetische-typo",
+    "whiteboard-doodle",
+    "3d-explainer",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "css"
+   ],
+   "tools_in_prompt": [
+    "remotion",
+    "webaudio-synth"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/daniel-haida-636937"
+  },
+  {
+   "slug": "itakahashikun-990109",
+   "author": "@iTakahashikun",
+   "post_url": "https://x.com/iTakahashikun/status/2103731575661990109",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/itakahashikun-990109"
+  },
+  {
+   "slug": "cboyack-407181",
+   "author": "@cboyack",
+   "post_url": "https://x.com/cboyack/status/2103617085402407181",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    15
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/cboyack-407181"
+  },
+  {
+   "slug": "salmanr2d2-661615",
+   "author": "@salmanr2d2",
+   "post_url": "https://x.com/salmanr2d2/status/2103608284825661615",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/salmanr2d2-661615"
+  },
+  {
+   "slug": "ninjaswebcom-684126",
+   "author": "@ninjaswebcom",
+   "post_url": "https://x.com/ninjaswebcom/status/2103537378283684126",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "remotion",
+    "elevenlabs"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/ninjaswebcom-684126"
+  },
+  {
+   "slug": "tony-tt-872147",
+   "author": "@_Tony_TT_",
+   "post_url": "https://x.com/_Tony_TT_/status/2103227891009872147",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "remotion",
+    "tts-sonst",
+    "webaudio-synth"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/tony-tt-872147"
+  },
+  {
+   "slug": "samissudo-927179",
+   "author": "@samissudo",
+   "post_url": "https://x.com/samissudo/status/2102860811219927179",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/samissudo-927179"
+  },
+  {
+   "slug": "imthatcarlos-133592",
+   "author": "@imthatcarlos",
+   "post_url": "https://x.com/imthatcarlos/status/2102849219388133592",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [
+    "canvas",
+    "svg",
+    "ai-image"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/imthatcarlos-133592"
+  },
+  {
+   "slug": "0xlangeai-597929",
+   "author": "@0xlangeai",
+   "post_url": "https://x.com/0xlangeai/status/2106391068367597929",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/0xlangeai-597929"
+  },
+  {
+   "slug": "xamfonos-004331",
+   "author": "@xamfonos_",
+   "post_url": "https://x.com/xamfonos_/status/2107809209593004331",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/xamfonos-004331"
+  },
+  {
+   "slug": "tetsu-tetsu333-576886",
+   "author": "@tetsu_tetsu333",
+   "post_url": "https://x.com/tetsu_tetsu333/status/2106177888265576886",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [
+    "remotion",
+    "tts-sonst"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/tetsu-tetsu333-576886"
+  },
+  {
+   "slug": "aylmerth-356252",
+   "author": "@AylmerTH",
+   "post_url": "https://x.com/AylmerTH/status/2105346401878356252",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "canvas"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/aylmerth-356252"
+  },
+  {
+   "slug": "falcong-j-277506",
+   "author": "@FalconG_J",
+   "post_url": "https://x.com/FalconG_J/status/2105033204319277506",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [
+    "svg",
+    "gsap"
+   ],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": true,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/falcong-j-277506"
+  },
+  {
+   "slug": "aichrislee-408244",
+   "author": "@aichrislee",
+   "post_url": "https://x.com/aichrislee/status/2108709764817408244",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/aichrislee-408244"
+  },
+  {
+   "slug": "0xspikez-483865",
+   "author": "@0xSpikez",
+   "post_url": "https://x.com/0xSpikez/status/2108550549532483865",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "shader",
+    "svg"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/0xspikez-483865"
+  },
+  {
+   "slug": "eyadnour-172216",
+   "author": "@eyadnour",
+   "post_url": "https://x.com/eyadnour/status/2108314868189172216",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "canvas",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/eyadnour-172216"
+  },
+  {
+   "slug": "aichrislee-378670",
+   "author": "@aichrislee",
+   "post_url": "https://x.com/aichrislee/status/2107985027254378670",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "3d-explainer"
+   ],
+   "tech_tags": [
+    "threejs",
+    "canvas",
+    "audio"
+   ],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": true,
+   "skillry_url": "https://skillry.dev/ai-videos/opus-5-5/aichrislee-378670"
+  },
+  {
+   "slug": "fleyta88-443662",
+   "author": "@fleyta88",
+   "post_url": "https://x.com/fleyta88/status/2108249741125443662",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "gsap",
+    "playwright"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "flxrnc-251921",
+   "author": "@flxrnc",
+   "post_url": "https://x.com/flxrnc/status/2108242454105251921",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    0,
+    1,
+    12,
+    14
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "wilzerjb-007630",
+   "author": "@wilzerjb",
+   "post_url": "https://x.com/wilzerjb/status/2107892042320007630",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "eleanorina-653042",
+   "author": "@_eleanorina",
+   "post_url": "https://x.com/_eleanorina/status/2107841006909653042",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "manim",
+    "tts-sonst"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "okazaky-084783",
+   "author": "@okazaky",
+   "post_url": "https://x.com/okazaky/status/2107826563786084783",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    50
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "nakazakifam-831964",
+   "author": "@nakazakifam",
+   "post_url": "https://x.com/nakazakifam/status/2107715000227831964",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "kinetische-typo"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "incognitoprince-849212",
+   "author": "@IncognitoPrince",
+   "post_url": "https://x.com/IncognitoPrince/status/2107664651760849212",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "kinetische-typo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "rashadmirza404-020971",
+   "author": "@RashadMirza404",
+   "post_url": "https://x.com/RashadMirza404/status/2107310721600020971",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "nilou-salehi-458567",
+   "author": "@nilou_salehi",
+   "post_url": "https://x.com/nilou_salehi/status/2107184179947458567",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "ivysparkleai-543294",
+   "author": "@IvySparkleAI",
+   "post_url": "https://x.com/IvySparkleAI/status/2107065771658543294",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "archiveexplorer-560622",
+   "author": "@ArchiveExplorer",
+   "post_url": "https://x.com/ArchiveExplorer/status/2106732275685560622",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "hyperframes"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "xodud-rkd-160324",
+   "author": "@xodud_rkd",
+   "post_url": "https://x.com/xodud_rkd/status/2106732228181160324",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "cryptoxorz-359201",
+   "author": "@Cryptoxorz",
+   "post_url": "https://x.com/Cryptoxorz/status/2106632900049359201",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle",
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "haribuilds-007643",
+   "author": "@hariBuilds_",
+   "post_url": "https://x.com/hariBuilds_/status/2106440528435007643",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "karten-geo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "ulyssexbt-205279",
+   "author": "@ulyssexbt",
+   "post_url": "https://x.com/ulyssexbt/status/2106383971093205279",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "webaudio-synth",
+    "seek(t)"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    15
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "henrygsing-050247",
+   "author": "@HenrygSing",
+   "post_url": "https://x.com/HenrygSing/status/2106208175792050247",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "remotion"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "twoclipping-551116",
+   "author": "@twoclipping",
+   "post_url": "https://x.com/twoclipping/status/2106101258834551116",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough",
+    "karten-geo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "playwright",
+    "ffmpeg",
+    "seek(t)"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    0,
+    25,
+    29
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "michaelraspuzzi-740595",
+   "author": "@michaelraspuzzi",
+   "post_url": "https://x.com/michaelraspuzzi/status/2106083592820740595",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "woojinrad-455731",
+   "author": "@woojinrad",
+   "post_url": "https://x.com/woojinrad/status/2106083299462455731",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": "4:5",
+   "duration_s_in_prompt": [
+    25
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "koushikde-937635",
+   "author": "@_koushikde_",
+   "post_url": "https://x.com/_koushikde_/status/2105730717455937635",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle",
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "playwright",
+    "ffmpeg",
+    "webaudio-synth",
+    "seek(t)"
+   ],
+   "aspect": "16:9",
+   "duration_s_in_prompt": [
+    15
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "gabzofar-852359",
+   "author": "@GabZoFar",
+   "post_url": "https://x.com/GabZoFar/status/2105657821475852359",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "gdgtify-130294",
+   "author": "@Gdgtify",
+   "post_url": "https://x.com/Gdgtify/status/2105570411870130294",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "kinetische-typo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    20
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "mablesjoseph-735781",
+   "author": "@mablesjoseph",
+   "post_url": "https://x.com/mablesjoseph/status/2105472483054735781",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "remotion",
+    "elevenlabs"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "blueoctopusai-270222",
+   "author": "@blueoctopusai",
+   "post_url": "https://x.com/blueoctopusai/status/2105116391439270222",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "jdverolme-302685",
+   "author": "@jdverolme",
+   "post_url": "https://x.com/jdverolme/status/2105013143596302685",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    60
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "everestchris6-399895",
+   "author": "@everestchris6",
+   "post_url": "https://x.com/everestchris6/status/2104965415164399895",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "gsap",
+    "ffmpeg"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "sudo-kiran-670892",
+   "author": "@sudo_kiran",
+   "post_url": "https://x.com/sudo_kiran/status/2104846546768670892",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    30
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "king1818888-642123",
+   "author": "@king1818888",
+   "post_url": "https://x.com/king1818888/status/2104764925478642123",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "charlessieg-370949",
+   "author": "@charlessieg",
+   "post_url": "https://x.com/charlessieg/status/2104688668405370949",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "andrewmichaelsa-385936",
+   "author": "@andrewmichaelsa",
+   "post_url": "https://x.com/andrewmichaelsa/status/2104490962139385936",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "buildfastwithai-780900",
+   "author": "@BuildFastWithAI",
+   "post_url": "https://x.com/BuildFastWithAI/status/2104451249269780900",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "noah-z-zhang-765393",
+   "author": "@noah_z_zhang",
+   "post_url": "https://x.com/noah_z_zhang/status/2104408692816765393",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "kinetische-typo",
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "gandamu-ml-124280",
+   "author": "@gandamu_ml",
+   "post_url": "https://x.com/gandamu_ml/status/2104402167906124280",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "deedydas-407965",
+   "author": "@deedydas",
+   "post_url": "https://x.com/deedydas/status/2104391577091407965",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "karten-geo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "tts-sonst"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    420
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "johnmckeownn-511049",
+   "author": "@JohnMcKeownn",
+   "post_url": "https://x.com/JohnMcKeownn/status/2104306146299511049",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    110
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "koldo2k-741714",
+   "author": "@koldo2k",
+   "post_url": "https://x.com/koldo2k/status/2104114332430741714",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    20
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "linke1427832-343079",
+   "author": "@linke1427832",
+   "post_url": "https://x.com/linke1427832/status/2104099543839343079",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": "16:9",
+   "duration_s_in_prompt": [
+    120
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "astroboysoup-861770",
+   "author": "@astroboysoup",
+   "post_url": "https://x.com/astroboysoup/status/2104063140371861770",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    15
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "bradmillscan-839974",
+   "author": "@bradmillscan",
+   "post_url": "https://x.com/bradmillscan/status/2104048013362839974",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "yunn260414-016888",
+   "author": "@Yunn260414",
+   "post_url": "https://x.com/Yunn260414/status/2104044910769016888",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "howlemont-503897",
+   "author": "@howlemont",
+   "post_url": "https://x.com/howlemont/status/2104023736370503897",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "cagrimbakirci-842869",
+   "author": "@cagrimbakirci",
+   "post_url": "https://x.com/cagrimbakirci/status/2104011756397842869",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "dotey-927166",
+   "author": "@dotey",
+   "post_url": "https://x.com/dotey/status/2103964025683927166",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle",
+    "karten-geo"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "ffmpeg"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "ldataengineer-823010",
+   "author": "@Ldataengineer",
+   "post_url": "https://x.com/Ldataengineer/status/2103945508972823010",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "pluginplay-472343",
+   "author": "@PluginPlay__",
+   "post_url": "https://x.com/PluginPlay__/status/2103910844677472343",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    15
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "kurahu-capten-054506",
+   "author": "@kurahu_capten",
+   "post_url": "https://x.com/kurahu_capten/status/2103742110747054506",
+   "category": "motion",
+   "group": "faceless-nah",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "dotey-522564",
+   "author": "@dotey",
+   "post_url": "https://x.com/dotey/status/2103683057689522564",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "bitfish-539054",
+   "author": "@bitfish",
+   "post_url": "https://x.com/bitfish/status/2103670987879539054",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "allgemein/produkt"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "yankis0x-174321",
+   "author": "@yankis0x",
+   "post_url": "https://x.com/yankis0x/status/2103502194578174321",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "playwright",
+    "ffmpeg",
+    "seek(t)"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    14
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "amol909s-607293",
+   "author": "@Amol909S",
+   "post_url": "https://x.com/Amol909S/status/2103456534768607293",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [
+    20
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "sanjeevn72-151834",
+   "author": "@sanjeevn72",
+   "post_url": "https://x.com/sanjeevn72/status/2103456484793151834",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "screen-ui-walkthrough",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "rneayan-417829",
+   "author": "@rneayan",
+   "post_url": "https://x.com/rneayan/status/2103400657856417829",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "karten-geo",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "retropunkai-060898",
+   "author": "@RetropunkAI",
+   "post_url": "https://x.com/RetropunkAI/status/2103237991091060898",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "gsap"
+   ],
+   "aspect": null,
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "agioyaz-397647",
+   "author": "@AGIOyaZ",
+   "post_url": "https://x.com/AGIOyaZ/status/2103167623303397647",
+   "category": "3d",
+   "group": "faceless-nah",
+   "subforms": [
+    "3d-explainer",
+    "2d-infografik-daten"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "webaudio-synth"
+   ],
+   "aspect": "9:16",
+   "duration_s_in_prompt": [
+    3,
+    11,
+    14,
+    19
+   ],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  },
+  {
+   "slug": "so-ainsight-225926",
+   "author": "@so_ainsight",
+   "post_url": "https://x.com/so_ainsight/status/2103119227192225926",
+   "category": "explainer",
+   "group": "explainer",
+   "subforms": [
+    "whiteboard-doodle"
+   ],
+   "tech_tags": [],
+   "tools_in_prompt": [
+    "tts-sonst"
+   ],
+   "aspect": "16:9",
+   "duration_s_in_prompt": [],
+   "prompt_partial": false,
+   "has_remake": false,
+   "skillry_url": null
+  }
+ ]
+}

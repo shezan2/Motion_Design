@@ -1,0 +1,32 @@
+{
+  "id": "director-showcase-whoosh-zu-hell",
+  "date": "2026-11-15",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "alle I1-I5 zu hell",
+  "symptom": "Whoosh fuer das Intro-Kippen und die Fahrt zum Monitor klingt zu hell/duenn.",
+  "diagnosis": "Helle Vector-Whooshes ohne Tiefpass auf grossen Kamerabewegungen.",
+  "measurable": [
+    {
+      "metric": "lowpass_hz_on_big_camera_whoosh",
+      "bad": "keiner",
+      "good": "1500-2500 Hz (bzw. rate 0,65-0,75)"
+    },
+    {
+      "metric": "gain_db_big_move",
+      "bad": "-17 bis -22",
+      "good": "-10 (Intro/Monitor, v83)"
+    }
+  ],
+  "fix": "Intro = ES Bass Rolling (T3, -10 dB), Fahrt zum Monitor = v64 whoosh4 mit lp 1500 Hz (M2, -10), Zoom-through D15L (+4 dB, lp 1500).",
+  "rule": "Grosse Kamerabewegungen bekommen tiefe, dumpfe Whooshes (Tiefpass 1,5-2,5 kHz, laut), nicht helle UI-Whooshes.",
+  "related_transitions": [
+    "director-showcase-sky-tilt-crane",
+    "director-showcase-monitor-zoom-through"
+  ],
+  "shareable": true,
+  "after": {
+    "path": "<projekte>/Director Showcase/edit_v2/build_cues_v2.py",
+    "symbol": "DV / MV / ZOOM"
+  }
+}

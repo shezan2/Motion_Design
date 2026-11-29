@@ -1,0 +1,38 @@
+{
+ "id": "hochskalierter-screenshot-statt-vektor",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "ZIP-Icon und Finder-Fenster unscharf; Seitenleiste mit abgeschnittenen Wörtern; Morph-Start und Screenshot passen nicht pixelgleich.",
+ "diagnosis": "PNG-Screenshots 3x hochskaliert und als Kamera-Ziel benutzt; Raster lässt sich nicht morphen. Original: Skill Showreel/cache/Hook_before_rebuildUI.tsx + cache/ui_before_rebuildUI.tsx -> remotion/src/ui.tsx (WhopPage, FinderLight, MacFolder, ZipIcon, DlToZip).",
+ "measurable": [
+  {
+   "metric": "raster_upscale_factor",
+   "bad": ">1,5",
+   "good": "<=1 (oder Vektor)"
+  },
+  {
+   "metric": "ui_elements_as_png",
+   "bad": ">0 bei Elementen, die morphen/gezoomt werden",
+   "good": "0"
+  }
+ ],
+ "fix": "UI als Vektor-Komponenten nachgebaut; Morph Download-Button -> ZIP als eine Form (Breite/Höhe/Radius, Eselsohr, Reißverschluss).",
+ "rule": "Alles, was gezoomt oder gemorpht wird, als Vektor nachbauen; Screenshots nur unverzoomt und als Beleg.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:ui_before_rebuildUI.tsx",
+  "frames": [
+   "before.jpg"
+  ]
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:ui.tsx",
+  "frames": [
+   "after.jpg"
+  ]
+ },
+ "shareable": true
+}

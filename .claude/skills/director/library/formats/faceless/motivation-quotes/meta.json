@@ -1,0 +1,17 @@
+{
+ "id": "motivation-quotes",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Keine lizenzierte Rede-/VO-Quelle (eigene VO statt fremder Speeches)",
+  "Kein Zitat-Typo-Template (Statue/Stock + Zitat-Reveal)",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Fremde Reden (Eric Thomas, Goggins, Filmszenen) sind geschuetzt – Motiversity lizenziert seine Sprecher",
+  "Zitate: kurze Zitate meist frei, aber falsch zugeschriebene Zitate sind haeufig – Quelle pruefen",
+  "Stock-Footage muss lizenziert sein; Musik (epische Trailer-Tracks) Content-ID"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

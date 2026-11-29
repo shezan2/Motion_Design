@@ -1,0 +1,109 @@
+{
+ "id": "suck-into-button",
+ "name": "Ganze Welt saugt sich in einen Button",
+ "family": "zoom-through",
+ "summary": "Die komplette 3D-Szene schrumpft beschleunigt auf 10 % und verschwimmt in der Bildmitte; dort blueht der Send-Button federnd auf.",
+ "use_when": "Kapitelende, das in eine einzelne Handlung muendet (Szene -> Button, Welt -> Icon).",
+ "styles": [
+  "keynote-ui",
+  "3d-voxel-room"
+ ],
+ "duration_s": 0.5667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "named",
+    "name": "DIVE"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.1
+    ],
+    "blur": [
+     0,
+     7.9
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "button",
+   "start_s": 0.1333,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0.15,
+     1
+    ],
+    "blur": [
+     3.4,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1,
+ "handoff": "Button startet, waehrend die Szene noch beschleunigt kleiner wird; beide teilen die Bildmitte als Fluchtpunkt.",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "max_px": 7.9,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1333,
+   "anchor": "start",
+   "gain_db": -20
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "out = run(g, SO-12, 14, DIVE): scale 1-0.9*out, opacity 1-prog(out,0.55,1), blur 14*out; bloom = run(g, SO-4, 26, SETTLE): d = 170*lerp(0.15,1,bloom), blur (0.6-bloom)*10 solange bloom<0.6; SFX whoosh_push 1703 (Spitze); Part-3-Kriechen von +32 % auf +12 % gesenkt (Runde 15)"
+ },
+ "rules": [
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht.",
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Part3.tsx",
+   "symbol": "out (PART3_COLLAPSE)",
+   "lines": "496, 509"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Part4.tsx",
+   "symbol": "bloom",
+   "lines": "121, 176-190"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

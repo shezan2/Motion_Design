@@ -1,0 +1,334 @@
+{
+ "id": "director-showcase-sky-tilt-crane",
+ "name": "Himmel-Tilt -> Halt -> Kranfahrt zum Schreibtisch",
+ "family": "camera-move",
+ "summary": "Start leicht reingezoomt und unscharf im Himmel; Kamera kippt/zoomt in 1,28 s runter bis der Horizont tief sitzt (weich eingeschwungen), haelt auf 'What If...', faehrt kurz vor dem naechsten Satz in 1,05 s (langsam-schnell-langsam + 2,5 % Feder) zum Monitor; ab Sichtbarkeit des Monitors beginnt ein beschleunigender Push, der ohne Plateau in den Zoom-through laeuft.",
+ "use_when": "Cold Open auf einem Foto/Plate mit Himmel ueber einem Objekt (Monitor, Produkt). Titel steht mittig im Himmel, Woerter des naechsten Satzes landen um das Objekt.",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 3.22,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 1.2825,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0625,
+      0.0878
+     ],
+     [
+      0.125,
+      0.2757
+     ],
+     [
+      0.1875,
+      0.4843
+     ],
+     [
+      0.25,
+      0.6704
+     ],
+     [
+      0.3125,
+      0.816
+     ],
+     [
+      0.375,
+      0.9182
+     ],
+     [
+      0.4375,
+      0.9824
+     ],
+     [
+      0.5,
+      1.0175
+     ],
+     [
+      0.5625,
+      1.0324
+     ],
+     [
+      0.625,
+      1.0348
+     ],
+     [
+      0.6875,
+      1.0305
+     ],
+     [
+      0.75,
+      1.0235
+     ],
+     [
+      0.8125,
+      1.0163
+     ],
+     [
+      0.875,
+      1.0101
+     ],
+     [
+      0.9375,
+      1.0054
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.25,
+     0.95
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "plate",
+   "start_s": 0.0,
+   "dur_s": 0.7,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "blur": [
+     12,
+     0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.28,
+   "dur_s": 1.05,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0
+     ],
+     [
+      0.0625,
+      0.0021
+     ],
+     [
+      0.125,
+      0.0169
+     ],
+     [
+      0.1875,
+      0.057
+     ],
+     [
+      0.25,
+      0.135
+     ],
+     [
+      0.3125,
+      0.2637
+     ],
+     [
+      0.375,
+      0.4556
+     ],
+     [
+      0.4375,
+      0.6779
+     ],
+     [
+      0.5,
+      0.8353
+     ],
+     [
+      0.5625,
+      0.9361
+     ],
+     [
+      0.625,
+      0.9928
+     ],
+     [
+      0.6875,
+      1.0182
+     ],
+     [
+      0.75,
+      1.0248
+     ],
+     [
+      0.8125,
+      1.0237
+     ],
+     [
+      0.875,
+      1.0152
+     ],
+     [
+      0.9375,
+      1.0047
+     ],
+     [
+      1.0,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     886.5
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.75,
+   "dur_s": 1.47,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.045
+     ],
+     [
+      0.1667,
+      0.096
+     ],
+     [
+      0.25,
+      0.153
+     ],
+     [
+      0.3333,
+      0.2165
+     ],
+     [
+      0.4167,
+      0.2867
+     ],
+     [
+      0.5,
+      0.364
+     ],
+     [
+      0.5833,
+      0.4486
+     ],
+     [
+      0.6667,
+      0.5412
+     ],
+     [
+      0.75,
+      0.642
+     ],
+     [
+      0.8333,
+      0.7517
+     ],
+     [
+      0.9167,
+      0.8708
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.2905
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.58,
+ "handoff": "Push (ab 1,75 s, exp(0,10u+0,05u^2)) wird multiplikativ auf die Kranfahrt gelegt und endet MIT Tempo in der Zoom-through-Rampe (director-showcase-monitor-zoom-through). Dazu laeuft die ganze Zeit ein Kriechen z*(1+0,018 t) und cy-6 px/s, damit nie ein toter Halt entsteht.",
+ "overshoot": {
+  "pct": 2.5,
+  "applies_to": "camera",
+  "note": "Nutzer-Wunsch (F12) 'Nachfedern': Kran 2,5 % (camInOut: 78 % easeInOutCubic bis 1,025, dann easeInOutSine zurueck), Tilt settle(0,035). Regel L0053: max 2-3 %, nur NACH dem Auslaufen."
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh-deep (Intro-Kippen, v83: ES Bass Rolling, Peak-Anker)",
+   "offset_s": 0.27,
+   "anchor": "peak-velocity",
+   "gain_db": -10
+  },
+  {
+   "kind": "whoosh dumpf (v83: whoosh4 lp 1500 Hz)",
+   "offset_s": 1.75,
+   "anchor": "peak-velocity",
+   "gain_db": -10
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Werte aus html/scene.js (camBase) uebernommen, nicht gemessen; Zeiten absolut im Video = relativ hier (Start 0,00 s)",
+  "raw": "TILT=0.95, Dauer TILT*1.35=1.2825 s, Z_SKY 1.25 -> Z0 0.95, CAM_SETTLE=settle(0.035); Defokus 12 px -> 0 in 0.7 s easeOutCubic; Kran ab B.claude-0.62 (1.28 s) 1.05 s camInOut(0.025), cy CY_HOLD=190-0.34*H/Z0=-196.5 -> 690 Plate-px (886.5 px Weg, Plate 2752x1536 + Himmel); Push ab B.claude-0.15: exp(0.10u+0.05u^2); Mitte gleitet ab 1.75 s mit 0.35*smoothstep(1.2 s) auf den Monitor"
+ },
+ "rules": [
+  "Kamerafahrt immer langsam-schnell-langsam, Geschwindigkeit 0 an beiden Enden; Feder max 2-3 % erst NACH dem Auslaufen",
+  "Halt auf dem Titel ist kein Stillstand: Kriechen +1,8 %/s laeuft weiter",
+  "Kran startet erst kurz (0,62 s) vor dem naechsten Satz",
+  "Push in den Monitor beginnt, sobald er sichtbar ist, und geht ohne Plateau in den Zoom-through"
+ ],
+ "pitfalls": [
+  "Fahrt + Zoom + angehaengtes Kriechen nacheinander -> Geschwindigkeitssprung (L0049)",
+  "settle/spring-Sprungantwort als Kamerakurve beschleunigt in 3 Frames voll (L0053) - hier nur fuer den Tilt aus dem Defokus, der Kran nutzt camInOut",
+  "y-Werte sind Plate-Pixel (Plate 2752 px breit), nicht 1080er Raster"
+ ],
+ "negative_ids": [
+  "director-showcase-fahrt-zoom-kriechen-nacheinander",
+  "director-showcase-kamera-starr-ohne-nachfedern",
+  "director-showcase-kamera-federsprung-ohne-blur"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene.js",
+   "symbol": "camBase / camInOut / CRANE_SETTLE"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

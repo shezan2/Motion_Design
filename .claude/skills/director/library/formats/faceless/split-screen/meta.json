@@ -1,0 +1,18 @@
+{
+ "id": "split-screen",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Kein Split-Layout-Template (Hauptclip oben, Satisfying/Gameplay unten, Safe Zones)",
+  "Kein eigener lizenzsicherer Satisfying-/Gameplay-Fundus",
+  "Keine Daten, ob Split-Screen 2026 noch Retention bringt oder nur als Meme gilt",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Hauptclip (Family Guy, Podcasts, Filme) fast immer fremdes Material – hohes Content-ID-/Strike-Risiko",
+  "Unterer Clip aus 'No Copyright'-Uploads: Lizenzkette unklar",
+  "YouTube 'reused content': reines Zusammenfuegen fremder Clips ohne eigenen Beitrag nicht monetarisierbar"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

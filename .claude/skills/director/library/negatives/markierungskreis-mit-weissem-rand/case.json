@@ -1,0 +1,19 @@
+{
+ "id": "markierungskreis-mit-weissem-rand",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "Roter Markierungskreis mit weißer Kontur wirkt wie ein Sticker.",
+ "diagnosis": "Weiße Kontur um die Markierung; gewünscht ist reines Rot mit Schatten.",
+ "measurable": [
+  {
+   "metric": "marker_outline_white",
+   "bad": "vorhanden",
+   "good": "keine (Rot 200,22,22, Breite 12 + Schatten)"
+  }
+ ],
+ "fix": "Kreis nur Rot (200,22,22), Breite 12, Schatten; Template-Standard.",
+ "rule": "Markierungskreise einfarbig mit Schatten, ohne Kontrastkontur.",
+ "shareable": true
+}

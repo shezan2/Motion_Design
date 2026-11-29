@@ -1,0 +1,38 @@
+{
+ "el_lamp_hum.mp3": {
+  "prompt": "Hot film studio spotlight lamp electrical hum, steady low 50 Hz buzz with faint filament crackle, constant, close, no music, no voice",
+  "model": "eleven_text_to_sound_v2",
+  "duration_s_requested": 8.0,
+  "prompt_influence": 0.3,
+  "loop": true,
+  "licence": "ElevenLabs generated output (paid plan)",
+  "licence_note": "Commercial use of ElevenLabs output requires a paid ElevenLabs plan at generation time; check the current ElevenLabs terms. Generated sounds can resemble existing audio - review before shipping."
+ },
+ "el_set_ambience.mp3": {
+  "prompt": "Large film studio soundstage ambience, quiet room tone, distant film crew murmuring softly, occasional equipment clicks and cable rustle, calm, no music",
+  "model": "eleven_text_to_sound_v2",
+  "duration_s_requested": 8.0,
+  "prompt_influence": 0.3,
+  "loop": true,
+  "licence": "ElevenLabs generated output (paid plan)",
+  "licence_note": "Commercial use of ElevenLabs output requires a paid ElevenLabs plan at generation time; check the current ElevenLabs terms. Generated sounds can resemble existing audio - review before shipping."
+ },
+ "el_icon_hover.mp3": {
+  "prompt": "Small magical creature hovering in the air, soft wobbling hum with gentle airy shimmer, floating up and down, cute, quiet, no music, no voice",
+  "model": "eleven_text_to_sound_v2",
+  "duration_s_requested": 6.0,
+  "prompt_influence": 0.3,
+  "loop": true,
+  "licence": "ElevenLabs generated output (paid plan)",
+  "licence_note": "Commercial use of ElevenLabs output requires a paid ElevenLabs plan at generation time; check the current ElevenLabs terms. Generated sounds can resemble existing audio - review before shipping."
+ },
+ "el_megaphone_cut.mp3": {
+  "prompt": "Film director shouting 'Cut!' through a megaphone in a large studio soundstage, distant, short, one word",
+  "model": "eleven_text_to_sound_v2",
+  "duration_s_requested": 2.0,
+  "prompt_influence": 0.3,
+  "loop": false,
+  "licence": "ElevenLabs generated output (paid plan)",
+  "licence_note": "Commercial use of ElevenLabs output requires a paid ElevenLabs plan at generation time; check the current ElevenLabs terms. Generated sounds can resemble existing audio - review before shipping."
+ }
+}

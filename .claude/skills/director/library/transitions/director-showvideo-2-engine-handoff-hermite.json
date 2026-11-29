@@ -1,0 +1,107 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0.14,
+ "sfx": [
+  {
+   "kind": "whoosh6",
+   "anchor": "peak-velocity",
+   "gain_db": -13
+  }
+ ],
+ "rules": [
+  "An einer Engine-Naht bremst die Kamera nie auf 0 (L0085).",
+  "Ueberblenden erst, wenn beide Bilder deckungsgleich sind (L0080)."
+ ],
+ "pitfalls": [
+  "Harter Schnitt auf einen neu gerahmten Frame war sofort sichtbar (F23).",
+  "Blender-Kurve, die auf 0 auslief, liess die Naht stehen (F30)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-engine-naht-stillstand"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-engine-handoff-hermite",
+ "name": "Engine-Naht Blender -> three.js ohne Stillstand",
+ "family": "carrier",
+ "summary": "Der Blender-Dive in den MacBook-Bildschirm endet mit Restgeschwindigkeit; three.js startet in der exportierten Pose (Kamera relativ zum Screen) und uebernimmt Position + Tempo per Hermite, Ueberblendung erst bei deckungsgleichen Bildern.",
+ "use_when": "Ein Teil kommt aus einem Offline-Renderer (Blender), der naechste wird live im Browser gerendert und die Kamera soll durchlaufen.",
+ "duration_s": 1.09,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "blender-dive",
+   "start_s": 0,
+   "dur_s": 0.12,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   }
+  },
+  {
+   "role": "camera",
+   "target": "three-hermite",
+   "start_s": 0.12,
+   "dur_s": 0.95,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "crossfade",
+   "start_s": 0.0,
+   "dur_s": 0.14,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "window_s": [
+     5.58,
+     5.72
+    ]
+   }
+  }
+ ],
+ "handoff": "Folgeszene startet exakt in hookcam.json-Pose (Frames 130-174) und bremst selbst.",
+ "motion_blur": {
+  "type": "frame-blend",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Werte aus scene2.js / hook_build.py",
+  "raw": "DIVE 4.95, DV1 5.80, SEND 0.05, HD 0.95, Crossfade 5.58-5.72 smoothstep | blender-dive.note=letzte Hook-Frames: DIVE 4.95 -> DV1 5.80 s, erste Haelfte k=4d^3, Ende mit SEND 0.05 Restweg; three-hermite.HD_s=0.95; three-hermite.start_tempo=Finite Differenz der letzten Blender-Posen"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/camera/camera_paths.js",
+   "symbol": "handoff, blenderDiveK"
+  },
+  {
+   "lang": "blender",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/blender/campose.py",
+   "symbol": "hookcam export"
+  },
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/scenes/scene2.js",
+   "symbol": "camAt (Start)"
+  }
+ ]
+}

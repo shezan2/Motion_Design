@@ -1,0 +1,82 @@
+{
+ "id": "push-out-viewfinder",
+ "name": "Push-out in einen Viewfinder",
+ "family": "zoom-through",
+ "summary": "Footage schrumpft in ein Monitor-Fenster (Radius ~30 px, Glow-Rand) auf einem Raster-Hintergrund; Breite 1080 -> 789 px (Faktor ~0,73) per Ease-out in ~14 Frames, Captions laufen im Fenster weiter.",
+ "use_when": "'Next scene', Kamera-/Monitor-Metapher.",
+ "styles": [
+  "grid-ui"
+ ],
+ "duration_s": 0.4671,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "scene",
+   "start_s": 0,
+   "dur_s": 0.4671,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2,
+      0.2577
+     ],
+     [
+      0.4,
+      0.433
+     ],
+     [
+      0.6,
+      0.7113
+     ],
+     [
+      0.8,
+      0.9313
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "width_px": [
+     1080,
+     789
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 29.97,
+  "method": "Feature-Tracking hani f242-256; Frame-Zuordnung der 6 Breiten gleichmaessig angenommen",
+  "raw": "Breite 1080 -> 1005 -> 954 -> 873 -> 809 -> 789 px, Faktor ~0,73, 'Ease-out ueber ~14 f'"
+ },
+ "pitfalls": [
+  "Messreihe nicht monoton abnehmend in den Schritten (-75,-51,-81,-64,-20): Abtastzeitpunkte unbekannt, Kurve daher unsicher"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "haniarteq",
+  "docs": [
+   "external:Reverse_Engineering.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "nur Messwerte, kein Code (Nachbau abgebrochen)",
+ "negative_ids": []
+}

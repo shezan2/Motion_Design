@@ -1,0 +1,94 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "keyword-rise-620-preset",
+ "name": "Keyword schiesst 620 px von unten hoch (7 Frames)",
+ "family": "text-reveal",
+ "summary": "Grosses Keyword auf der Seitenkamera kommt 620 px von unten, Restfaktor ~0,43 pro Frame, nach 7 Frames still; Opazitaet in 5 Frames linear auf 1.",
+ "use_when": "Keyword nach einem Zoom-out-Reveal ('pay', 'stuff.').",
+ "duration_s": 0.2917,
+ "phases": [
+  {
+   "role": "in",
+   "target": "keyword",
+   "start_s": 0,
+   "dur_s": 0.2917,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.1429,
+      0.5677
+     ],
+     [
+      0.2857,
+      0.8484
+     ],
+     [
+      0.4286,
+      0.9339
+     ],
+     [
+      0.5714,
+      0.9726
+     ],
+     [
+      0.7143,
+      0.9903
+     ],
+     [
+      0.8571,
+      0.9968
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     620,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Offset pro Frame, gemessen auf 'stuff.' f277-283 und 'pay' f246-252",
+  "raw": "RISE_K f-2:620, f-1:268, f0:94, f1:41, f2:17, f3:6, f4:2, f5:0; RISE_A -2:0, -1:.18, 0:.37, 1:.57, 2:.77, 3:.98, 4:1."
+ },
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "RISE_K / RISE_A / rise",
+   "lines": "60-66"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

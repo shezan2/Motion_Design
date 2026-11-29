@@ -1,0 +1,100 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [],
+ "rules": [
+  "Text in schneller Ankunft nie an die Welt haengen (L0092)."
+ ],
+ "pitfalls": [
+  "Vorher fuhr der Text mit der Welt: 32 Welt-Einheiten in ~0,3 s (F38)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-text-zu-schnell"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-text-soft-arrive",
+ "name": "Weicher Text-Einstieg in einer schnellen Ankunft",
+ "family": "text-reveal",
+ "summary": "Text haengt nicht an der Welt, sondern gleitet eigenstaendig 240 px ein (easeOutCubic 0,75 s), Deckkraft smoothstep 0,45 s, Blur 12 -> 0, Skala 0,94 -> 1.",
+ "use_when": "Text erscheint, waehrend die Kamera noch schnell ankommt.",
+ "duration_s": 0.75,
+ "phases": [
+  {
+   "role": "in",
+   "target": "position",
+   "start_s": 0,
+   "dur_s": 0.75,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "dx_px": [
+     240,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "opacity",
+   "start_s": 0,
+   "dur_s": 0.45,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "blur",
+   "start_s": 0,
+   "dur_s": 0.45,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "blur_px": [
+     12,
+     0
+    ],
+    "scale": [
+     0.94,
+     1
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Code typo.js softArrive (Kommentar sagte 380 px, der Code nutzt 240)",
+  "raw": "240 px, easeOutCubic 0.75 s, smoothstep 0.45 s, blur 12, scale 0.94"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/typo/typo.js",
+   "symbol": "softArrive"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "motion-showvideo-sfx-drone-und-impacts",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "sound",
+ "quote": "ja aber die soundeffekte finde ich gar nicht passend / ich will mehr swoosh oder whoosh sound oder swipes wenn die morphs passieren und wenn transitions kommen",
+ "symptom": "Vorschau v01 (S01+S02) klang dumpf und filmisch: Raumton, Drone, tiefer Schlag, Interface-Toene und Klicks statt Luftbewegung.",
+ "diagnosis": "Cue-Liste v01 (cues_s01_s02.json, 16 Cues): room_amb -34, drone_ant -33, deepdry -26, 3x iface_open, 3x click50, 2x text_l2 - nur 5 Whooshes, die nicht auf den schnellsten Momenten lagen. Apple-/ref-seamless-Look braucht leichte Luft-Sounds auf jeder Bewegung.",
+ "measurable": [
+  {
+   "metric": "Anteil Morphs/Transitions mit Swoosh/Whoosh auf der Spitzengeschwindigkeit (+-2 f)",
+   "bad": "< 100 %",
+   "good": "100 %"
+  },
+  {
+   "metric": "Drone/Raumton/tiefe Impacts im Cue-File",
+   "bad": ">= 1 (room_amb, drone_ant, deepdry)",
+   "good": "0"
+  },
+  {
+   "metric": "Tick-Pegel pro getipptem Buchstaben",
+   "bad": "Klicks -24 / Interface -21",
+   "good": "tick50 -31..-32,5 (S01)"
+  }
+ ],
+ "fix": "Variante C2 (von Nutzer gewaehlt): glass_t1 -22 beim Auftauchen, tick50 -31 pro Buchstabe (rate 0,95/1,0/1,06 im Wechsel), swoosh_rev -19, Morph whoosh3 -16 + airy_slice -21, Liste slide_woosh -18, Transition whoosh2 -14 + whoosh5 -18 (rate 0,92), Zoom-out snapshot_woosh -22 (cut 1,4 s).",
+ "rule": "Im Apple-/UI-Stil kein Drone, kein Raumton, keine tiefen Schlaege und Kino-Whooshes: jeder Morph und jede Transition bekommt einen Swoosh/Whoosh auf dem schnellsten Moment, getippter Text leise Ticks, sonst nichts.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/sound.md",
+  "symbol": "Abschnitt 'Abgelehnt v01' (Original: Projekte/Motion Showvideo/edit/cues_s01_s02.json)"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/sound/cues_final.json",
+  "symbol": "Cues bis 3,61 s (= cues_s0102_C2.json)"
+ },
+ "related_transitions": [
+  "motion-showvideo-notif-to-spotlight-morph",
+  "motion-showvideo-drop-push-opaque"
+ ],
+ "memory": "director L0106",
+ "shareable": true
+}

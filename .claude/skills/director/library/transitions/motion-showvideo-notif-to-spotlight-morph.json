@@ -1,0 +1,126 @@
+{
+ "id": "motion-showvideo-notif-to-spotlight-morph",
+ "name": "Glas-Notification morpht zur Spotlight-Leiste (ein Objekt, Feder)",
+ "family": "morph",
+ "summary": "Die Milchglas-Notification (1486x263,5, Mitte 988/537) formt sich als EIN Glasobjekt zur Spotlight-Leiste (1120x116, Mitte 960/380) um: Mitte, Breite, Hoehe und Radius folgen einer Feder (omega 11, zeta 0,62), die leichte Drehung der Karte richtet sich dabei gerade. Der Notification-Inhalt blendet in 5 f aus, der Spotlight-Inhalt (Lupe, getippter Text, Cursor) 3-8 f nach Morph-Start ein.",
+ "use_when": "UI-Element wechselt seine Rolle (Mitteilung -> Suchfeld, Leiste -> Eingabefeld), statt zu schneiden.",
+ "styles": [
+  "apple-liquid-glass"
+ ],
+ "duration_s": 1.0,
+ "phases": [
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.0,
+   "dur_s": 1.0,
+   "curve": {
+    "type": "spring",
+    "params": [
+     11,
+     0.62
+    ]
+   },
+   "props": {
+    "w": [
+     835.88,
+     630.0
+    ],
+    "h": [
+     148.22,
+     65.25
+    ],
+    "y": [
+     302.29,
+     213.75
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "content",
+   "start_s": 0.0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "content",
+   "start_s": 0.1,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.0667,
+ "handoff": "Gleiches Objekt: kein Schnitt, nur der Inhalt wechselt waehrend der Form-Feder.",
+ "overshoot": {
+  "pct": 8.4,
+  "applies_to": "object",
+  "note": "aus zeta 0,62 berechnet; Code-Kommentar nennt ~6 %"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh3",
+   "offset_s": 0.164,
+   "anchor": "peak-velocity",
+   "gain_db": -16
+  },
+  {
+   "kind": "airy_slice",
+   "offset_s": 0.26,
+   "anchor": "peak-velocity",
+   "gain_db": -21
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Feder gesetzt; Notification-Wachstum davor aus bd11 sceneA gemessen (Tabelle NP, Zeit auf f0-10 gestaucht)",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). morphK = spring(f, 36, 11, 0,62); Radius -> SPOT.h/2; Inhalt aus p01(f,36,41), ein p01(f,39,44); Glas blur 22 saturate 1,35, Tint 62-72 % Weiss. Unter-Frames 10 bei f36-48. Video: whoosh3 1,434 s (-16), airy_slice 1,53 s (-21)."
+ },
+ "rules": [
+  "Ein Objekt, das sich umformt, nie Ueberblendung zweier Karten",
+  "Objekt darf federn, Kamera nie (Kamera kriecht hier stetig: s = 1 + 0,0007f + 0,00001f²)"
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "MorphCard / morphK / NP",
+   "lines": "79-96, 168-215"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

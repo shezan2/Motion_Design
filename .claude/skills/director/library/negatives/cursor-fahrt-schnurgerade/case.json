@@ -1,0 +1,28 @@
+{
+ "id": "cursor-fahrt-schnurgerade",
+ "date": "2026-08-09",
+ "project": "own project",
+ "category": "curve",
+ "quote": "",
+ "symptom": "Der Mauszeiger fährt eine exakt gerade Diagonale mit konstantem Tempo.",
+ "diagnosis": "Cursorpfad als lineare Interpolation zwischen zwei Punkten. Echte Handbewegungen beschreiben einen Bogen und bremsen auf das Ziel ab.",
+ "measurable": [
+  {
+   "metric": "cursor_path_curvature (max. Abstand von der Sehne / Streckenlänge)",
+   "bad": "0",
+   "good": "0,05-0,2"
+  },
+  {
+   "metric": "cursor_velocity_at_target",
+   "bad": ">30 % der Spitze im letzten Frame",
+   "good": "<10 %"
+  }
+ ],
+ "fix": "Quadratischer Bezier-Bogen mit senkrechtem Bauch + Feder-Timing, das auf das Ziel abbremst (cursorCurve / arc()).",
+ "rule": "Cursor fährt immer auf einem leichten Bogen und bremst auf das Ziel ab.",
+ "after": {
+  "path": "after.ts",
+  "symbol": "external:motion.ts"
+ },
+ "shareable": true
+}

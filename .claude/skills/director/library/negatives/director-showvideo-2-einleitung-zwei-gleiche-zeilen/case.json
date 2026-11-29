@@ -1,0 +1,19 @@
+{
+ "id": "director-showvideo-2-einleitung-zwei-gleiche-zeilen",
+ "date": "2026-11-16",
+ "category": "typography",
+ "quote": "der Text Most People still use Ai to write Emails gefällt mir nicht die anordnung ist langweilig",
+ "symptom": "\"MOST PEOPLE / still use AI to write emails\" als zwei gleich grosse Zeilen.",
+ "diagnosis": "Kein Groessenkontrast: alle Woerter in 86 px (office3d_v05_preTextLayout_backup.js), zwei Zeilen.",
+ "measurable": [
+  {
+   "metric": "groesse_haupt_zu_rest_px",
+   "bad": "86 : 86",
+   "good": "230 (Anton) : 58"
+  }
+ ],
+ "fix": "Variante A (\"die 1\"): MOST PEOPLE riesig in Anton mit einfallenden Buchstaben, Rest klein in einer Zeile, Schluesselwort farbig.",
+ "rule": "Einleitende Satzteile nie als zwei gleich grosse Zeilen stapeln; Groessenkontrast (L0104).",
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

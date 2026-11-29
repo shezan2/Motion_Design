@@ -1,0 +1,89 @@
+{
+ "id": "land-settle-object",
+ "name": "Landung mit Nachfedern (Objekt)",
+ "family": "land",
+ "summary": "UI-Objekt (Karte, Pill, Button) fliegt ein, schiesst einmal 3-8 % ueber das Ziel und setzt sich. Die Kamera bleibt glatt.",
+ "use_when": "Jede Landung und jeder Morph von UI-Objekten im Keynote-UI-Stil; ohne das wirkt es 'nicht clean'.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.6,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "settle",
+    "params": [
+     0.08
+    ]
+   },
+   "props": {
+    "y": [
+     140,
+     0
+    ],
+    "scale": [
+     0.9,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Nur Lage/Groesse federn, Form-Parameter (Radius, Farbe) laufen auf MORPH ohne Ueberschwinger; Inhalt mitskalieren, sonst blitzt der Kartenrand.",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "3.5 % (SETTLE_SOFT) fuer grosse Flaechen, 8 % (SETTLE) fuer Karten/Buttons"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 12,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "anchor": "land",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Frame-Drill ref-keynote-ui, Position pro Frame",
+  "raw": "Landungen +67 px Feder ~8 f, Blasen-Morph +3 % Breite, Pfeil 21 %, Knopf 1,24x, Knopf-Knauf 14 %"
+ },
+ "rules": [
+  "Kamera nie ueberschwingen lassen",
+  "Dauer ~1,5x laenger als ein LAND-Ease-out, weil die Spitze bei ~45 % liegt"
+ ],
+ "pitfalls": [
+  "Glatter Ease-out ohne Feder wirkt bei ref-keynote-ui-Stil leblos",
+  "Radius mitfedern -> Kante flackert"
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "runtime/curves.ts",
+   "symbol": "settle / SETTLE / SETTLE_SOFT"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:motion.ts",
+   "symbol": "settle"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

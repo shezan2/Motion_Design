@@ -1,0 +1,74 @@
+{
+ "slug": "director-showvideo-2",
+ "title": "Director Showvideo 2 – alles in diesem Video ist Code",
+ "kind": "showcase",
+ "formats": ["showcase", "explainer"],
+ "duration": 49.4,
+ "size": [1920, 1080],
+ "fps": 30,
+ "approved_version": {
+  "file": "<projekte>/Director Showvideo 2/final/Director_Showvideo_2_SFX_v02.mp4",
+  "date": "2026-11-16",
+  "loudness": {"lufs_i": -14.2, "true_peak_dbfs": -1.4, "lra_lu": 3.9},
+  "note": "Szenen 1-12 einzeln abgenommen (Bild und Ton, F22/F53-F66). Szene 13 (CTA) ohne eigene Abnahme. Nach dem Gesamtdurchlauf: 'ich glaube wir tauschen doch noch szenen aus' (F67, offen)."
+ },
+ "engines": ["blender-eevee-next", "blender-cycles (Game-Boy-Render aus code lab)", "three.js r170 im HTML-Canvas", "canvas-2d", "ffmpeg"],
+ "shareable": false,
+ "shareable_parts": {
+  "true": [
+   "code/typo/typo.js",
+   "code/camera/camera_paths.js",
+   "code/fx/wall_shatter.js",
+   "code/fx/reveals_2d.js",
+   "code/render/subframe_blur.js",
+   "code/render/render_mb.sh",
+   "code/sound/mix2.py",
+   "code/sound/measure_meta.py",
+   "code/blender/campose.py",
+   "code/blender/render.py",
+   "sound.md (nur Namen, keine Dateien)",
+   "lessons.md"
+  ],
+  "false": {
+   "code/scenes/*.js": "Referenz-Szenen enthalten Claude-/Anthropic-Inhalte (Claude-Code-Fenster-Nachbau ueber mac_desktop.js, Claude-Stern und 'director'-Karte auf dem Game Boy, Orange #D97757 als Claude-Akzent) und laden Nutzer-gekaufte 3D-Modelle (macbook.glb, desk.glb, apple_setup.glb) sowie Projekt-Renders. Nur als Muster lesen.",
+   "code/blender/hook_build.py": "eigener Code, aber auf Nutzer-gekaufte/geladene Modelle (Desk0.5.blend, macbookpro.blend, Apple+Ecosystem.fbx) zugeschnitten. Ohne diese Modelle nur als Muster (push(), Kamerapfad, Render-Setup) nutzbar.",
+   "code/sound/cues_full.py": "eigener Code, nennt aber nur Dateinamen aus lizenzierten Packs (Epidemic Sound, Vector/Ocular, 50 SFX pack, 'ask ai [sfx]') – Sounds selbst nie weitergeben.",
+   "code/scenes/project.json": "listet Helvetica Now Display Bold (kommerzielle Schrift, Lizenz nur fuer Nutzer)."
+  }
+ },
+ "needs": {
+  "tools": ["node >= 18", "Chrome/Chromium (puppeteer-core 25.13.0 oder playwright)", "ffmpeg mit libx264 + aac", "python3 + numpy", "Blender 4.2+ (Eevee Next, Rigid Body) fuer den Hook", "director-Skill: templates/html-starter (render.mjs, lib/runtime.js, lib/curves.js, lib/transition.js), scripts/transcribe.py, preview.py, sfx_synth.py, sfx_gen.py", "three.js-Modul + addons (EffectComposer, RenderPass, UnrealBloomPass, BokehPass, OutputPass, GLTFLoader)"],
+  "fonts": ["Helvetica Now Display Bold (kommerziell; Ersatz z. B. Inter Bold via typo.configure)", "Anton (OFL)", "Inter Regular/Medium/SemiBold (OFL)", "JetBrains Mono Medium/Bold (OFL)", "DepartureMono (LCD-Szene)"],
+  "sound_packs": ["Epidemic Sound (Abo)", "Vector / Ocular Construction Kits", "50 SFX pack", "'ask ai [sfx]'-Pack", "ElevenLabs-Generierungen (bezahlter Plan)", "freier Ersatz: director/scripts/sfx_synth.py"],
+  "keys": ["ELEVENLABS_API_KEY (nur fuer Scribe-Wortzeiten und neue Foley-Generierung; VO war fertig geliefert)"],
+  "assets_not_included": ["VO (vo.mp3/vo_pad.wav, words.json)", "Blender-Hook-Frames img/hook/f_0001-0174.jpg", "Game-Boy-Frames img/gb/f_0036-0195.jpg + bg_0036.jpg", "img/rew/r_00-29.jpg", "models/*.glb", "hookcam.json"]
+ },
+ "sources": [
+  "<projekte>/Director Showvideo 2/html (scene*.js, office3d.js, hookreal.js, render_mb.sh, scene.js)",
+  "<projekte>/Director Showvideo 2/edit (brief.md, storyboard_v3.md, storyboard_v4/storyboard.html, cues_full.py, mix2.py, .director/state.json, .director/log.jsonl, sfx/gen/*.provenance.json, costs.jsonl)",
+  "<projekte>/Director Showvideo 2/edit/3d/hook (build.py, campose.py, render.py)",
+  "<projekte>/Director Showcase/edit/SOUND_DESIGN.md (Pack-Herkunft eines Teils der lib2-Sounds)"
+ ],
+ "transitions": [
+  "director-showvideo-2-engine-handoff-hermite",
+  "director-showvideo-2-orbit-land-on-line",
+  "director-showvideo-2-swipe-exp-brake-arrival",
+  "director-showvideo-2-text-soft-arrive",
+  "director-showvideo-2-floor-spring-up",
+  "director-showvideo-2-bullet-time-freeze",
+  "director-showvideo-2-yaw-continue-hermite",
+  "director-showvideo-2-wall-breakthrough-shards",
+  "director-showvideo-2-log-zoom-into-display",
+  "director-showvideo-2-pixel-block-dissolve",
+  "director-showvideo-2-monitor-arc-dive",
+  "director-showvideo-2-circle-breakthrough",
+  "director-showvideo-2-button-fill-spring",
+  "director-showvideo-2-rigid-body-topple"
+ ],
+ "test": {
+  "command": "CUES_OUT=/tmp/x.json python3 code/sound/cues_full.py",
+  "date": "2026-11-27",
+  "result": "erzeugt 337 Cues, inhaltlich identisch mit edit/cues_all.json des Projekts; alle JS-Module mit node --check syntaktisch geprueft; kein Render ausgefuehrt"
+ },
+ "verdict": "approved"
+}

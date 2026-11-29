@@ -1,0 +1,31 @@
+{
+ "id": "motion-showvideo-cursor-laeuft-nicht-mit",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "typography",
+ "quote": "was mir am anfang bei silky smooth animations auffaellt ist, dass der cursor also der blaue strich nicht mit dem text geht",
+ "symptom": "v05: der blaue Cursor stand schon am Ende des ganzen Textes, waehrend noch getippt wurde.",
+ "diagnosis": "Noch nicht getippte Zeichen waren mit opacity 0 gerendert und belegten Platz; der Cursor hing am Ende der Zeile.",
+ "measurable": [
+  {
+   "metric": "Abstand Cursor-x zur rechten Kante des letzten getippten Zeichens",
+   "bad": "> 4 px (Cursor am Zeilenende)",
+   "good": "<= 4 px"
+  }
+ ],
+ "fix": "Zeichen erst rendern, wenn sie getippt sind (TypedSpot: `if (f < on + i*per) return null`), Cursor waehrend des Tippens durchgehend sichtbar, blinkt nur in Pausen (Takt 8 f).",
+ "rule": "Tipp-Animation: nur schon getippte Zeichen belegen Platz; Cursor beim Tippen immer sichtbar, blinkt nur in Pausen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "TypedSpot (opacity 0) | Stand v05"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "TypedSpot / MorphCard caretOn"
+ },
+ "related_transitions": [
+  "motion-showvideo-notif-to-spotlight-morph"
+ ],
+ "memory": "director L0113",
+ "shareable": true
+}

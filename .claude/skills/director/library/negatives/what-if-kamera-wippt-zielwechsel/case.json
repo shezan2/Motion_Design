@@ -1,0 +1,23 @@
+{
+  "id": "what-if-kamera-wippt-zielwechsel",
+  "date": "2026-11-26",
+  "category": "camera",
+  "quote": "es sieht nicht so clean aus wie bei dem 1 director video warum nicht ? muss der prompt länger sein das die bewegung schneller passiet ? außerdem wippt die kamera gefühlt",
+  "diagnosis": "Die Tipp-Kamera wechselte ihr Ziel (erst Feld, dann abgesenkt auf die Zeile) und baute den Zoom aus zwei Kurven – das ergibt einen zweiten Buckel im Tempo (Wippen).",
+  "measurable": [
+    {
+      "metric": "Zoom-Tempo-Profil",
+      "bad": "zwei Buckel",
+      "good": "eine kritisch gedämpfte Kurve, tau 0,14 s"
+    },
+    {
+      "metric": "Bewegungsunschärfe beim Mitfahren",
+      "bad": "voller Verschluss (Text unlesbar)",
+      "good": "~1/8 Bild"
+    }
+  ],
+  "fix": "Fokus von Anfang an fest auf der Textzeile, Zoom ZS 2,3 als eine Kurve, Mitfahren 0,85 x Cursor-Tempo mit 0,35-s-Rampe.",
+  "rule": "Kamera, die getipptem Text folgt: kein Zielwechsel, eine Kurve (L0232).",
+  "project": "What If (Version B)",
+  "shareable": true
+}

@@ -1,0 +1,131 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0.1067,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "sparkle",
+   "offset_s": 0.1,
+   "anchor": "start",
+   "gain_db": -24
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.56,
+   "anchor": "peak-velocity",
+   "gain_db": -21
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-magic-prompts-fall",
+ "name": "Zauber-Prompts schweben ein und fallen mit Schwerkraft",
+ "family": "exit",
+ "summary": "Um den Send-Button erscheinen vier Prompt-Pillen ('make it viral', 'cinematic, 4k' ...), schweben leicht; auf 'prompting' fallen sie gestaffelt wie unter Schwerkraft, drehen sich weg und werden unscharf.",
+ "use_when": "Etwas Verworfenes abraeumen: fallen statt ausblenden, damit die Absage physisch wirkt.",
+ "duration_s": 0.6933,
+ "phases": [
+  {
+   "role": "in",
+   "target": "pill",
+   "start_s": 0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     16.88,
+     0
+    ],
+    "blur": [
+     3.38,
+     0
+    ],
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "pill",
+   "start_s": 0.3267,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "fall"
+   },
+   "props": {
+    "y": [
+     0,
+     149.74
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "pill",
+   "start_s": 0.3267,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "rotate_deg": [
+     0,
+     26.4
+    ],
+    "blur": [
+     0,
+     1.86
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part4.tsx Zauber-Prompts gelesen",
+  "raw": "a = run(g, SO+2+i*5, 26, LAND) (Staffel 5/60 s), y +30*(1-a), blur (1-a)*6; Schweben sin((g+40i)*0.03)*10 px; Fall ab PROMPTING-6+i*4: fy = 0.55*t^2 (t in 60steln), rotate +-1.2 Grad/Frame, blur +0.15 px/Frame, opacity 1-clamp(t/22); Positionen (+-430..470, +-160..210) um die Mitte; Pille 40 px w500 #6E6D76 auf weiss 92 %. SFX 'P4 Zauber-Prompts glitzern' pack/ping_a -24, 'P4 Prompts fallen' el/n_whoosh_soft -21 Spitze."
+ },
+ "rules": [
+  "Fallrichtung abwechselnd drehen (i%2), Staffel 4/60 s beim Fallen kuerzer als beim Erscheinen (5/60 s)."
+ ],
+ "pitfalls": [
+  "Die Pillen fallen, bevor die letzte ganz eingeschwebt ist (Ueberlappung): gewollt, die Szene darf nicht stehen."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part4.tsx",
+   "symbol": "Part4 Zauber-Prompts (MAGIC_PROMPTS)"
+  }
+ ]
+}

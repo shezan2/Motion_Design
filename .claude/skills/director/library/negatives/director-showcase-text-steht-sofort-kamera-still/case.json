@@ -1,0 +1,29 @@
+{
+  "id": "director-showcase-text-steht-sofort-kamera-still",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "pacing",
+  "quote": "szene mit dem Director: Kamera steht still – wie bei a 3D-world creator soll jedes Wort einzeln reinkommen (Not as an Editor steht sofort ganz da) und die Kamera soll mitgehen wie in der Referenz 3-8 s",
+  "symptom": "Ganze Zeile steht auf einmal da, Kamera bewegt sich nicht.",
+  "diagnosis": "Zeile als ein Block eingeblendet, keine Kamera-Drift.",
+  "measurable": [
+    {
+      "metric": "words_revealed_individually",
+      "bad": "nein (ganze Zeile auf einmal)",
+      "good": "ja, jedes Wort auf seinem VO-Beat (0,05 s vorher)"
+    },
+    {
+      "metric": "camera_still_frames_during_text",
+      "bad": "alle",
+      "good": "0 (Drift/Kriechen + Follow)"
+    }
+  ],
+  "fix": "riseWord pro Wort auf dem Beat, 2D-Kamera folgt dem Text (Kriechen +4 % ueber die Zeile, Schwenk zur zweiten Zeile).",
+  "rule": "Text kommt Wort fuer Wort auf die VO, und die Kamera steht bei Text nie still.",
+  "related_transitions": [],
+  "shareable": true,
+  "after": {
+    "path": "<projekte>/Director Showcase/html/scene.js",
+    "symbol": "drawStudio / riseWord"
+  }
+}

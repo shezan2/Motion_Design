@@ -1,0 +1,219 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "card-springs-out-of-folder",
+ "name": "Karte springt aus dem Ordner",
+ "family": "pop-in",
+ "summary": "Eine Checklisten-Karte schießt in ~5 Frames 254 px aus einem Glas-Ordner nach oben, schwingt 58 px über das Ziel, federt mehrfach nach (+23, -5, +12 px) und setzt sich nach ~2 s; die Ordner-Rückwand weicht beim Start 36 px nach unten aus, die Front wird von deckend zu Glas.",
+ "use_when": "Inhalt aus einem Container auftauchen lassen (Ordner, Umschlag, Box), verspielter Widget-Stil.",
+ "styles": [
+  "widget-ui",
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.0667,
+   "dur_s": 2.0333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      1.2495
+     ],
+     [
+      0.1333,
+      1.1487
+     ],
+     [
+      0.2,
+      0.9033
+     ],
+     [
+      0.2667,
+      0.9218
+     ],
+     [
+      0.3333,
+      1.016
+     ],
+     [
+      0.4,
+      0.9957
+     ],
+     [
+      0.4667,
+      0.938
+     ],
+     [
+      0.5333,
+      0.963
+     ],
+     [
+      0.6,
+      0.9962
+     ],
+     [
+      0.6667,
+      0.9968
+     ],
+     [
+      0.7333,
+      0.9939
+     ],
+     [
+      0.8,
+      0.995
+     ],
+     [
+      0.8667,
+      0.9966
+     ],
+     [
+      0.9333,
+      0.9982
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     196.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "folder-back",
+   "start_s": 0.0,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      0.1111
+     ],
+     [
+      0.6667,
+      0.8333
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     36.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "folder-front",
+   "start_s": 0.0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2,
+      0.38
+     ],
+     [
+      0.4,
+      0.64
+     ],
+     [
+      0.6,
+      0.87
+     ],
+     [
+      0.8,
+      0.98
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity_solid": [
+     1.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.07,
+ "handoff": "Rückwand startet 2 Frames vor der Karte; Glas-Morph f3-8 läuft unter dem Sprung",
+ "overshoot": {
+  "pct": 23,
+  "applies_to": "object",
+  "note": "58 px auf 254 px Weg; Folgeschwinger 23,4 / -5,1 / 12,4 px"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "anchor": "start",
+   "offset_s": 0.07
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Karten-Offset pro Frame relativ zur Ruhelage (Welt-Einheiten = Screen-px Frame 60)",
+  "raw": "A_DY 5:196 -> 10:-58 -> 19:23.4 -> 27:-5.1 -> 33:12.4 -> 41:.9 -> 66:0 px; BACK_OFF 3:0 -> 6:36 -> 40:0; Front-Deckkraft op 1 -> 0 f3-8 (Glas); A_WB weißer Körper eigener Offset 300 -> -47 (f15); accum() Shutter 0.75, 12 Samples für schnelle Phasen; Items darin federn mit ITEM_O (190 -> -26 -> 10.5 -> -3 -> 0)"
+ },
+ "rules": [
+  "Container reagiert auf den Sprung (Rückwand weicht aus)",
+  "Mehrfaches Nachfedern nur bei verspieltem Widget-Stil"
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet jump an folder-back.y (0 -> 4 -> 30 -> 36 px in 3 Frames): so gemessen, die Rückwand wird praktisch weggestoßen",
+  "Gemessene Kurve ist zweigipflig (-58 und erneut +12 nach Rückgang), keine einfache Feder: als pchip übernehmen, nicht durch settle() ersetzen"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "A_DY / A_WB / BACK_OFF / draw_folder / sceneA",
+   "lines": "72-83, 233-296"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vitalyframes",
+  "docs": []
+ },
+ "license_note": "eigener Code; Fonts Source Serif 4 (OFL) + Inter",
+ "duration_s": 2.1
+}

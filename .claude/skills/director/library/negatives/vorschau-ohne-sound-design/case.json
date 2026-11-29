@@ -1,0 +1,19 @@
+{
+ "id": "vorschau-ohne-sound-design",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "sound",
+ "quote": "",
+ "symptom": "Bewegungsvorschau ohne Effekte; Übergänge wirken dadurch zusätzlich billig.",
+ "diagnosis": "Sound als späterer Schritt geplant; die Vorschau wird aber als Ganzes beurteilt.",
+ "measurable": [
+  {
+   "metric": "sfx_track_present_in_preview",
+   "bad": "nein",
+   "good": "ja (mindestens prozedurale Schicht auf denselben Cues)"
+  }
+ ],
+ "fix": "Prozedurale SFX aus denselben Cues/Saat wie das Bild (Whoosh am Schnitt, Thump bei Landung), Ducking unter der Stimme.",
+ "rule": "Jede Bewegungsvorschau hat Ton: mindestens eine einfache SFX-Schicht auf den Bild-Cues.",
+ "shareable": true
+}

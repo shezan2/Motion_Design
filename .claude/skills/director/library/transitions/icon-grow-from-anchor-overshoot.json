@@ -1,0 +1,114 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "icon-grow-from-anchor-overshoot",
+ "name": "Icon waechst aus seinem Fusspunkt mit Doppel-Nachfedern",
+ "family": "pop-in",
+ "summary": "Ein Blitz-Icon skaliert aus seinem Fusspunkt (Anker bleibt stehen) von 0 auf 1 in ~5 Frames mit Ease-in-Anlauf, schiesst 4,5 % ueber, faellt auf 0,95 und setzt sich bei 1,0.",
+ "use_when": "Grafisches Trenn-/Akzent-Element, das aus einem Punkt 'waechst' (Blitz, Pfeil, Linie).",
+ "duration_s": 0.3133,
+ "phases": [
+  {
+   "role": "in",
+   "target": "icon",
+   "start_s": 0,
+   "dur_s": 0.3133,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0426,
+      0.04
+     ],
+     [
+      0.1489,
+      0.12
+     ],
+     [
+      0.2553,
+      0.35
+     ],
+     [
+      0.3617,
+      0.635
+     ],
+     [
+      0.4681,
+      0.95
+     ],
+     [
+      0.5745,
+      1.045
+     ],
+     [
+      0.6809,
+      0.965
+     ],
+     [
+      0.7872,
+      0.95
+     ],
+     [
+      0.8936,
+      1.005
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 4.5,
+  "applies_to": "object",
+  "note": "1.045 (f35), Unterschwinger 0.95 (f37), 1.005 (f38)"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Brute-Force-Scale-Fit pro Frame gegen Original (Kopf maskiert)",
+  "raw": "BSX f29.6:0, f30:0.04, f31:0.12, f32:0.35, f33:0.635, f34:0.95, f35:1.045, f36:0.965, f37:0.95, f38:1.005, f39:1; Anker (547,397) = Fusspunkt; Motion Blur f29.5-34.6."
+ },
+ "rules": [
+  "Skalier-Anker am Fuss, nicht in der Mitte"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "BSX / BOLT_A / draw_bolt",
+   "lines": "186-241"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

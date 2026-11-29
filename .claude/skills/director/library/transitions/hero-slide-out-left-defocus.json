@@ -1,0 +1,153 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "hero-slide-out-left-defocus",
+ "name": "Hero-Objekt gleitet nach links raus und defokussiert",
+ "family": "exit",
+ "summary": "Das Handy beschleunigt in 4 Frames (S-Anlauf) und gleitet dann mit Expo-out 591 px nach links aus dem Fokus, Motion Blur nur in der schnellen Phase; Platz fuer Caption rechts.",
+ "use_when": "Objekt macht Platz fuer die naechste Ebene (Geldregen, Caption), ohne Schnitt.",
+ "duration_s": 0.8333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "phone",
+   "start_s": 0,
+   "dur_s": 0.8333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.04,
+      -0.0
+     ],
+     [
+      0.08,
+      0.011
+     ],
+     [
+      0.12,
+      0.0592
+     ],
+     [
+      0.16,
+      0.1589
+     ],
+     [
+      0.2,
+      0.3466
+     ],
+     [
+      0.24,
+      0.5224
+     ],
+     [
+      0.28,
+      0.6458
+     ],
+     [
+      0.32,
+      0.7253
+     ],
+     [
+      0.36,
+      0.7853
+     ],
+     [
+      0.4,
+      0.8318
+     ],
+     [
+      0.44,
+      0.869
+     ],
+     [
+      0.48,
+      0.8994
+     ],
+     [
+      0.52,
+      0.9256
+     ],
+     [
+      0.56,
+      0.9451
+     ],
+     [
+      0.6,
+      0.9615
+     ],
+     [
+      0.64,
+      0.9738
+     ],
+     [
+      0.68,
+      0.9839
+     ],
+     [
+      0.76,
+      0.9949
+     ],
+     [
+      0.84,
+      0.9992
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -591.5
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "rechte Handy-Kante pro Frame (Zeile y=1450)",
+  "raw": "SLIDE f345:0, f346:0, f347:-6.5, f348:-35, f349:-94, f350:-205, f351:-309, f352:-382, f353:-429, f354:-464.5, f355:-492, f356:-514, f357:-532, f358:-547.5, f359:-559, f360:-568.7, f361:-576, f362:-582, f364:-588.5, f366:-591, f370:-591.5; Motion Blur nur f346-364. Report: defokussiert und gleitet raus f347-361."
+ },
+ "rules": [
+  "Anlauf statt Sprung: erste 2 Frames < 10 px"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "SLIDE / phone_params / phone_mb",
+   "lines": "51-62,329-335"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

@@ -1,0 +1,138 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "script-word-drop-glow-stagger",
+ "name": "Leuchtendes Script-Wort faellt ein, Buchstaben von links gestaffelt",
+ "family": "text-reveal",
+ "summary": "Grosses Schreibschrift-Wort faellt aus -95 px, schiesst 38 px unter die Grundlinie und federt aus; rechte Buchstaben laufen 2 Frames hinter dem ersten (Stagger nach x), dazu orangener Glow.",
+ "use_when": "Ein Schluesselwort als Script-Akzent auf B-Roll ('Agreement').",
+ "duration_s": 0.65,
+ "phases": [
+  {
+   "role": "in",
+   "target": "script-word",
+   "start_s": 0,
+   "dur_s": 0.65,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0513,
+      0.3474
+     ],
+     [
+      0.0769,
+      0.6263
+     ],
+     [
+      0.1282,
+      1.0579
+     ],
+     [
+      0.1795,
+      1.3211
+     ],
+     [
+      0.2308,
+      1.4032
+     ],
+     [
+      0.2821,
+      1.3558
+     ],
+     [
+      0.3333,
+      1.2347
+     ],
+     [
+      0.3846,
+      1.1021
+     ],
+     [
+      0.4359,
+      0.9926
+     ],
+     [
+      0.4872,
+      0.9242
+     ],
+     [
+      0.5385,
+      0.9095
+     ],
+     [
+      0.5897,
+      0.92
+     ],
+     [
+      0.641,
+      0.9526
+     ],
+     [
+      0.6923,
+      0.9821
+     ],
+     [
+      0.7949,
+      1.0189
+     ],
+     [
+      0.8974,
+      1.0084
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     -95,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 40.3,
+  "applies_to": "object",
+  "note": "+38.3 px (f101), -8.6 (f107), +1.8 (f112) bei 95 px Weg"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Offset Buchstabe 'A' pro Frame (Canvas-px)",
+  "raw": "AGR_DY f96.5:-95, f97.5:-62, f98:-35.5, f99:5.5, f100:30.5, f101:38.3, f102:33.8, f103:22.3, f104:9.7, f105:-0.7, f106:-7.2, f107:-8.6, f108:-7.6, f109:-4.5, f110:-1.7, f112:1.8, f114:0.8, f116:0; Alpha 96.9:0, 97.4:.25, 97.8:.75, 98.2:.95, 98.5:1; Stagger 2.0 f / 735 px nach rechts; Glow #DD6200 (Sigma 6 a .42, Sigma 22 a .28)."
+ },
+ "rules": [
+  "Stagger nach x-Position statt pro Buchstabe fix"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "AGR_DY / AGR_ALPHA / AGR_STAG / s1_agreement_at",
+   "lines": "148-199"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

@@ -1,0 +1,84 @@
+{
+ "id": "card-whip-empty-frames",
+ "name": "Karten-Whip mit leeren Frames",
+ "family": "whip",
+ "summary": "Die Karte reisst in 5 Frames raus, 4 Frames bleibt das Bild leer, dann kommt sie in 12 Frames schraeg (-8 Grad) mit Ease-out zurueck.",
+ "use_when": "Kartenwechsel mit Pointe, wenn die Leere selbst Spannung erzeugt.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.7,
+ "phases": [
+  {
+   "role": "out",
+   "target": "card",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     -1080
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.3,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "x": [
+     1080,
+     0
+    ],
+    "rotate": [
+     -8,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": -0.1333,
+ "handoff": "Absichtliche Luecke von 4 Frames.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "5 f raus, 4 leere Frames, 12 f zurueck bei -8 Grad mit Ease-out [marksierraa]; Weg einer Bildbreite und Ease-in beim Ausgang gesetzt"
+ },
+ "rules": [
+  "Whip: Eingang etwa doppelt so lang wie Ausgang."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Luecke/Stillstand: die 4 leeren Frames sind der Effekt."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "marksierraa",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

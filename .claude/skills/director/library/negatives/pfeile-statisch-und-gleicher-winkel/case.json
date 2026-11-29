@@ -1,0 +1,34 @@
+{
+ "id": "pfeile-statisch-und-gleicher-winkel",
+ "date": "2026-10-26",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "Alle Pfeile waagerecht im rechten Winkel, gleich lang, bleiben lange stehen, während sich die Person bewegt.",
+ "diagnosis": "Pfeile ohne Tracking, fixer Winkel, zu lang (230-280 px statt 150-200 px), lange Standzeit.",
+ "measurable": [
+  {
+   "metric": "arrow_angle_stddev_deg über das Reel",
+   "bad": "<5",
+   "good": ">20"
+  },
+  {
+   "metric": "arrow_target_offset_drift_px (Spitze vs. Ziel über das Fenster)",
+   "bad": ">40",
+   "good": "<15 (folgt dem Objekt)"
+  },
+  {
+   "metric": "arrow_hold_s",
+   "bad": ">1,5",
+   "good": "~0,5"
+  },
+  {
+   "metric": "arrow_length_px bei 1080 Breite",
+   "bad": ">230",
+   "good": "150-200"
+  }
+ ],
+ "fix": "Lucas-Kanade-Track bzw. Keyframes alle 0,125 s; Winkel variieren; kurzer Pop rein, kurzer Fade raus; Alternativen roter Kreis/Aufleuchten. Anfang/Mitte/Ende jedes Pfeilfensters im Render prüfen.",
+ "rule": "Markierungen folgen dem Ziel, variieren im Winkel und bleiben kurz; Pfeil, Kreis und Aufleuchten mischen.",
+ "shareable": true
+}

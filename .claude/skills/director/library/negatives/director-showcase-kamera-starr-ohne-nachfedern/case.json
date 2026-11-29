@@ -1,0 +1,34 @@
+{
+  "id": "director-showcase-kamera-starr-ohne-nachfedern",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "overshoot",
+  "quote": "ja passt an sich schon aber was mir nicht gefällt ist die bewegeungskurve es ist kein nachfedern oder sonstiges drin. diese starre bewegung lässt es nicht clean aussehen.",
+  "symptom": "Kamera und Titel kommen hart zum Stehen.",
+  "diagnosis": "Kurven ohne jedes Ueberschwingen; Landung = abrupter Stopp.",
+  "measurable": [
+    {
+      "metric": "overshoot_pct_camera_landing",
+      "bad": "0",
+      "good": "2-3,5 % (umgesetzt Kran 2,5 %, Tilt 3,5 %), erst NACH dem Auslaufen"
+    },
+    {
+      "metric": "overshoot_pct_text",
+      "bad": "0",
+      "good": "8 % (SETTLE)"
+    }
+  ],
+  "fix": "v05: Nachfedern an Kamera-Landungen 3-3,5 %, 'What If'/Punkte SETTLE 8 %; spaeter Kran camInOut(0,025).",
+  "rule": "Landungen brauchen ein kleines Nachfedern: Objekte/Text 3-8 %, Kamera hoechstens 2-3 % und erst nach dem Auslaufen.",
+  "related_transitions": [
+    "director-showcase-sky-tilt-crane"
+  ],
+  "shareable": true,
+  "memory": "feedback_nachfedern_ref-keynote-ui.md",
+  "before": {
+    "path": "<projekte>/Director Showcase/html/scene_v04_backup.js"
+  },
+  "after": {
+    "path": "<projekte>/Director Showcase/html/scene_v05_backup.js"
+  }
+}

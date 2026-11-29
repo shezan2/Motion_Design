@@ -1,0 +1,292 @@
+{
+ "id": "motion-showvideo-swipe-exp-cut-at-peak",
+ "name": "bd11-Swipe: alte Szene beschleunigt exponentiell, Schnitt bei Spitzentempo, neue bremst exponentiell",
+ "family": "swipe",
+ "summary": "Kein Vollbild-Wisch: die alte Szene driftet 13 f exponentiell beschleunigend nach links (x1,22 pro Frame, gesamt nur 208 px bei 1920 Breite) und wird dabei leicht hochskaliert, damit kein Rand sichtbar wird. Harter Schnitt bei ~45 px/f. Die neue Szene startet mit ~57 px/f in derselben Richtung 300 px rechts und bremst exponentiell aus (x0,83 pro Frame).",
+ "use_when": "Szenenwechsel zwischen zwei UI-Welten (S06 -> S07 Suchleiste, S08 Claude -> S09 Dock). Bewegungsrichtung und Tempo an der Naht gleich.",
+ "styles": [
+  "apple-liquid-glass",
+  "ref-seamless-11"
+ ],
+ "duration_s": 1.4333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0.0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      0.0178
+     ],
+     [
+      0.1538,
+      0.0395
+     ],
+     [
+      0.2308,
+      0.066
+     ],
+     [
+      0.3077,
+      0.0983
+     ],
+     [
+      0.3846,
+      0.1379
+     ],
+     [
+      0.4615,
+      0.1861
+     ],
+     [
+      0.5385,
+      0.2451
+     ],
+     [
+      0.6154,
+      0.3172
+     ],
+     [
+      0.6923,
+      0.4051
+     ],
+     [
+      0.7692,
+      0.5126
+     ],
+     [
+      0.8462,
+      0.6439
+     ],
+     [
+      0.9231,
+      0.8042
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -117.08
+    ],
+    "scale": [
+     1,
+     1.2168
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "scene",
+   "start_s": 0.4333,
+   "dur_s": 1.0,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0333,
+      0.1736
+     ],
+     [
+      0.0667,
+      0.3172
+     ],
+     [
+      0.1,
+      0.4359
+     ],
+     [
+      0.1333,
+      0.5341
+     ],
+     [
+      0.1667,
+      0.6153
+     ],
+     [
+      0.2,
+      0.6825
+     ],
+     [
+      0.2333,
+      0.738
+     ],
+     [
+      0.2667,
+      0.7839
+     ],
+     [
+      0.3,
+      0.8219
+     ],
+     [
+      0.3333,
+      0.8533
+     ],
+     [
+      0.3667,
+      0.8793
+     ],
+     [
+      0.4,
+      0.9007
+     ],
+     [
+      0.4333,
+      0.9185
+     ],
+     [
+      0.4667,
+      0.9332
+     ],
+     [
+      0.5,
+      0.9453
+     ],
+     [
+      0.5333,
+      0.9554
+     ],
+     [
+      0.5667,
+      0.9637
+     ],
+     [
+      0.6,
+      0.9705
+     ],
+     [
+      0.6333,
+      0.9762
+     ],
+     [
+      0.6667,
+      0.9809
+     ],
+     [
+      0.7,
+      0.9848
+     ],
+     [
+      0.7333,
+      0.988
+     ],
+     [
+      0.7667,
+      0.9907
+     ],
+     [
+      0.8,
+      0.9929
+     ],
+     [
+      0.8333,
+      0.9947
+     ],
+     [
+      0.8667,
+      0.9962
+     ],
+     [
+      0.9,
+      0.9974
+     ],
+     [
+      0.9333,
+      0.9984
+     ],
+     [
+      0.9667,
+      0.9993
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     168.75,
+     0.56
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Schnitt bei Spitzengeschwindigkeit: raus 0,2·16,7·e^2,6 = 45 px/f, rein 0,19·300 = 57 px/f, gleiche Richtung (px bei 1920 Breite).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh2",
+   "offset_s": 0.4333,
+   "anchor": "peak-velocity",
+   "gain_db": -19
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Bewegung aus dem bd11-Nachbau gemessen (ref-seamless-11 f305-336, L0125), im Projekt als Formel",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). outX = -16,7·(e^(0,2·(t-(cut-13)))-1) bis cut, inX = 300·e^(-0,19·(t-cut)); alte Ebene scale 1+2·|outX|/1920; Hintergrund der neuen Szene mit 0,4·dx Parallaxe und scale 1,3. Unter-Frames n 10 bei cut-5..cut+6, Shutter 0,4 f. Cue whoosh2 -19 bei 11,092 s (S07) und 14,247 s (S09), glass_t1 -23 bei 14,355 s. Werte in props auf 1080 Breite umgerechnet (x0,5625); in-Phase hier nach 30 f abgeschnitten (Rest 1 px)."
+ },
+ "rules": [
+  "Abgehende Szene bleibt voll deckend, solange sie beschleunigt",
+  "Kein Ease-in-out auf den ganzen Weg, kein Vollbild-Wisch",
+  "Raender abdecken: alte Ebene leicht skalieren, neue mit Ueberbreite"
+ ],
+ "pitfalls": [
+  "Swipe mit Ease-in-out ueber die ganze Bildbreite: Nutzer 'die swipe transition ist nicht smooth'"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-swipe-vollbild-wisch"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "swipeOutX, swipeInX, swipeOutScale"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "outX / inX / S7At / S9DockB",
+   "lines": "1163-1172, 1985-1987"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

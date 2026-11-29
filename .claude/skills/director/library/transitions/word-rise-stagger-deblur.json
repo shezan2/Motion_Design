@@ -1,0 +1,222 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "word-rise-stagger-deblur",
+ "name": "Wort-Rise mit Stagger und Entschärfen",
+ "family": "text-reveal",
+ "summary": "Jedes Wort erscheint fast sofort (80 % Deckkraft in 0,7 Frames) 1,4 em unter seiner Zeile, leicht unscharf, und steigt mit exponentiellem Abklingen ohne Überschwinger an seinen Platz. Wörter starten ~2,6 Phone-Frames versetzt, Zeile bleibt links verankert.",
+ "use_when": "Satz-Aufbau im Keynote-UI-Stil (Hook-Zeile, Prompt-Text), wenn jedes Wort auf seinen Onset landen soll.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0.0,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.4506
+     ],
+     [
+      0.1667,
+      0.6766
+     ],
+     [
+      0.25,
+      0.8026
+     ],
+     [
+      0.3333,
+      0.8779
+     ],
+     [
+      0.4167,
+      0.9286
+     ],
+     [
+      0.5,
+      0.9558
+     ],
+     [
+      0.5833,
+      0.9766
+     ],
+     [
+      0.6667,
+      0.987
+     ],
+     [
+      0.75,
+      0.9922
+     ],
+     [
+      0.8333,
+      0.9961
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     64.97,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0.0,
+   "dur_s": 0.065,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.359,
+      0.8
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.4506
+     ],
+     [
+      0.1667,
+      0.6766
+     ],
+     [
+      0.25,
+      0.8026
+     ],
+     [
+      0.3333,
+      0.8779
+     ],
+     [
+      0.4167,
+      0.9286
+     ],
+     [
+      0.5,
+      0.9558
+     ],
+     [
+      0.5833,
+      0.9766
+     ],
+     [
+      0.6667,
+      0.987
+     ],
+     [
+      0.75,
+      0.9922
+     ],
+     [
+      0.8333,
+      0.9961
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     1.18,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.087,
+ "handoff": "Stagger 2,6 Phone-Frames (~0,087 s) pro Wort; nächstes Wort startet, wenn das vorige erst ~45 % seines Wegs hat.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none",
+  "note": "reine Exponential-Abklingkurve, x0,55-0,59 pro 24-fps-Frame"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 1.18,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Mittel über 7 Wörter, Frame-Tracking flat/NNNN.jpg (1280x720), umgerechnet x0,844 auf 1080 Breite",
+  "raw": "RISE {0:77,1.25:42.3,2.5:24.9,3.75:15.2,5:9.4,6.25:5.5,7.5:3.4,8.75:1.8,10:1,11.25:.6,12.5:.3,15:0} flat px vs Phone-Frames; RISE_A {-0.7:0,0:.8,1.25:1}; blur = 1.4*clamp(off/77)^0.7 flat px; Stagger Ask f1, Go f3, or f5.6, Key f8.3, to f12, run f14, a f17, skill f19; parallel Kamera-Push +13,5 % f6-40 (CAM_S .842->1.0)"
+ },
+ "rules": [
+  "Wort ist nach 1 Frame schon fast deckend, Bewegung trägt das Erscheinen, nicht der Fade",
+  "kein Überschwinger bei Text",
+  "Blur koppelt an den Restweg (Exponent 0,7), nicht an die Zeit"
+ ],
+ "pitfalls": [
+  "Linearer Fade über die ganze Dauer wirkt weich und billig",
+  "Blur über 40 Frames hinaus abschalten (Code: nur t<40), sonst bleibt Schmier stehen"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "RISE / RISE_A / word_y_off / draw_s1",
+   "lines": "36-44, 111-155"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 0.5
+}

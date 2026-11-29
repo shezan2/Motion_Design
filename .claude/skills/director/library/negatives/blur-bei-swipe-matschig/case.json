@@ -1,0 +1,19 @@
+{
+ "id": "blur-bei-swipe-matschig",
+ "date": "2026-08-11",
+ "project": "own project",
+ "category": "transition",
+ "quote": "",
+ "symptom": "Swipe-Übergänge verschmieren das ganze Bild.",
+ "diagnosis": "Kräftiger Blur (11-12 px) auch bei seitlichen Swipes; dort trägt die Verschiebung die Bewegung allein.",
+ "measurable": [
+  {
+   "metric": "blur_px bei Swipe-Übergang",
+   "bad": ">8",
+   "good": "<=6 (oder richtungsabhängige Bewegungsunschärfe aus der Geschwindigkeit)"
+  }
+ ],
+ "fix": "Blur nur bei Zoom-Übergängen; bei Swipes halbiert (11-12 -> 6) bzw. Richtungsunschärfe aus der Geschwindigkeit.",
+ "rule": "Blur gehört zu Zoom-Übergängen; bei Swipes höchstens leichte Richtungsunschärfe proportional zur Geschwindigkeit.",
+ "shareable": true
+}

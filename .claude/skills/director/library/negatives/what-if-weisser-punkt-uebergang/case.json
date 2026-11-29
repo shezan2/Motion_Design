@@ -1,0 +1,21 @@
+{
+  "id": "what-if-weisser-punkt-uebergang",
+  "date": "2026-11-26",
+  "category": "transition",
+  "quote": "okay die transition ist nicht smooth es taucht einfach random ein weißer punkt auf in den wir rein gehen das passt null man muss durchs bild fliegen und dann kommt das ha",
+  "diagnosis": "Übergang Pinnwand -> Handy war ein aufwachsender weißer Kreis ohne Bezug zum Bild.",
+  "fix": "Beschleunigter Log-Zoom (p³ auf x40) durch den Stempel, Stelle wandert in die Mitte, Weiß erst ab x8 – das Weiß entsteht aus dem Bild.",
+  "measurable": [
+    {
+      "metric": "Herkunft des Weiß",
+      "bad": "neuer Kreis aus dem Nichts",
+      "good": "Zoom ≥ x8 in eine helle Bildstelle, dann Überblendung"
+    }
+  ],
+  "rule": "Übergang ins Weiß = durch das Bild fliegen, nie ein unmotivierter Punkt.",
+  "related_transitions": [
+    "what-if-zoom-durch-stempel-ins-weiss"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

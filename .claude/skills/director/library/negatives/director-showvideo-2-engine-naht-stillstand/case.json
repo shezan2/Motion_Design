@@ -1,0 +1,27 @@
+{
+ "id": "director-showvideo-2-engine-naht-stillstand",
+ "date": "2026-11-15",
+ "category": "transition",
+ "quote": "die erste transition im pc ist auch nicht seamless man sieht den cut immernoch weil die bewegung stillsteht",
+ "symptom": "Am Wechsel Blender-Hook -> three.js-Szene 2 steht die Kamera kurz, der Schnitt ist sichtbar (zuerst sogar ein harter Schnitt auf neu gerahmten Frame, F23).",
+ "diagnosis": "Die Blender-Kamerakurve lief auf Tempo 0 aus, die Folgeszene startete aus der Ruhe; an der Naht entstand ein Stillstand.",
+ "measurable": [
+  {
+   "metric": "kamera_tempo_an_der_naht",
+   "bad": "0 (Stillstand)",
+   "good": "> 0, ohne Knick"
+  },
+  {
+   "metric": "pose_deckung_letzter_A_erster_B",
+   "bad": "neu gerahmt",
+   "good": "deckungsgleich (hookcam.json)"
+  }
+ ],
+ "fix": "Blender-Dive endet mit Restweg (SEND 0,05, DV1 5,80 s), three.js uebernimmt Pose + Tempo und bremst per Hermite ueber 0,95 s; Crossfade 5,58-5,72 s.",
+ "rule": "An einer Engine-Naht bremst die Kamera nie auf 0; die Folgeszene uebernimmt Position und Geschwindigkeit (L0080, L0085).",
+ "related_transitions": [
+  "director-showvideo-2-engine-handoff-hermite"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

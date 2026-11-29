@@ -1,0 +1,103 @@
+{
+ "id": "chip-iris-reveal-stagger",
+ "name": "Chips oeffnen sich aus der Mitte, beschleunigt gestaffelt",
+ "family": "mask-reveal",
+ "summary": "Listen-Chips oeffnen sich horizontal aus ihrer Mitte (Clip 50 % -> 0), steigen dabei 46 px auf und werden scharf; die Abstaende zwischen den Chips werden kuerzer.",
+ "use_when": "Aufzaehlungen/Crew-Listen, die sich aufbauen sollen, ohne dass jede Zeile gleich getaktet wirkt.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.4667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "chip",
+   "start_s": 0,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "clip_pct": [
+     50,
+     0
+    ],
+    "y": [
+     25.9,
+     0
+    ],
+    "blur": [
+     3.4,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "chip",
+   "start_s": 0,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Stagger 16/14/12/10 (60stel) - Ankuenfte beschleunigen; die Liste rueckt per INOUT 30/60 s mit, der Zoom faellt linear 1,05 -> 1,0 ueber 100/60 s.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 3.4,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0.0167,
+   "anchor": "start",
+   "gain_db": -25
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "CrewList: u = LAND(dt/28), y 46*(1-u) (erstes Chip 0), blur 6*(1-u), clipPath inset 0 50%*(1-u), opacity dt/6; at 700/716/730/742/752; Spinner im Chip schliesst 40-70; SFX pop nur auf Chip 4 (gp 743)"
+ },
+ "rules": [
+  "Ankuenfte beschleunigen statt gleichmaessig zu takten (ref-keynote-ui).",
+  "Ton auf dasselbe Ereignis wie das Bild legen (Einsatz oder Ton-Spitze), nie mehrere Ebenen auf denselben Moment stapeln."
+ ],
+ "pitfalls": [
+  "Nur ein Pop fuer fuenf Chips: Sound v4 haelt Pops mindestens 40/60 s auseinander."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "CrewList",
+   "lines": "253-291"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

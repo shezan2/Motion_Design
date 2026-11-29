@@ -1,0 +1,25 @@
+{
+  "_doc": "Testmaterial, das in die Verkaufsversion darf. status: ready = liegt vor, fetch = per tools/fetch_test_material.sh holen (Lizenz erlaubt Weitergabe), todo = muss erst erzeugt/aufgenommen werden. Nur Material mit Weitergaberecht! Pexels/Pixabay-Clips NICHT unveraendert mitliefern (deren Lizenz verbietet den Verkauf unveraenderter Kopien).",
+  "items": [
+    {"id": "sync-flash-beep", "file": "generated/sync_flash_beep_60fps.mp4", "status": "ready", "license": "eigen erzeugt (ffmpeg), frei",
+     "use": "A/V-Sync und SFX-Latenz messen: weisser Blitz 2 Frames + 33-ms-Piepton jede volle Sekunde, 1080x1920 60 fps, 10 s"},
+    {"id": "motion-pattern", "file": "generated/motion_pattern_9x16_60fps.mp4", "status": "ready", "license": "eigen erzeugt (ffmpeg testsrc2), frei",
+     "use": "Crop/Zoom/Tracking/Frame-Zaehlung testen, 1080x1920 60 fps, 10 s"},
+    {"id": "pauses", "file": "generated/pauses_0.8s_2.3s.wav", "status": "ready", "license": "eigen erzeugt, frei",
+     "use": "Pausen-/Schnitterkennung: Ton 1,0-3,2 s, 4,0-6,5 s, 8,8-11,0 s (Luecken 0,8 s und 2,3 s)"},
+    {"id": "talking-head-cc-by", "file": "external/tears_of_steel_excerpt.mp4", "status": "fetch",
+     "source": "https://mango.blender.org/ (Tears of Steel, Blender Foundation)", "license": "CC BY 3.0 — Weitergabe und Bearbeitung erlaubt, Namensnennung Pflicht",
+     "use": "Schauspieler mit Dialog: Gesichtserkennung, Blickrichtung, Schnitt an Wortgrenzen, Captions. Querformat → 9:16-Crop testen"},
+    {"id": "animation-cc-by", "file": "external/big_buck_bunny_excerpt.mp4", "status": "fetch",
+     "source": "https://peach.blender.org/ (Big Buck Bunny, Blender Foundation)", "license": "CC BY 3.0, Namensnennung Pflicht",
+     "use": "Storytelling-/Faceless-Schnitt mit Fremd-Footage, Tempo pro Segment, Pfeile/Kreise auf bewegtem Objekt"},
+    {"id": "talking-head-own", "file": "own/talking_head_9x16.mp4", "status": "todo", "license": "selbst aufgenommen + schriftliche Freigabe zur Weitergabe",
+     "use": "Wichtigster Demo-Clip fuer Kaeufer: 9:16 hochkant, Stativ, 45-60 s, mit 2-3 Versprechern/Neuansaetzen (zum Rawcut-Test), Blick 1x weg von der Kamera"},
+    {"id": "klon-takes-own", "file": "own/klon_take_{1,2,3}.mp4", "status": "todo", "license": "selbst aufgenommen",
+     "use": "Klon-Playbook testen: Stativ fix, 3 Sitzplaetze, gleiche Belichtung, je 20 s"},
+    {"id": "vo-sample", "file": "generated/vo_sample_en.mp3", "status": "todo", "license": "ElevenLabs-Ausgabe (bezahlter Plan: kommerzielle Nutzung erlaubt — Plan pruefen)",
+     "use": "Faceless/Storytelling-Pipeline ohne eigene Aufnahme testen, 30 s Englisch"},
+    {"id": "reference-replica-demo", "file": "generated/reference_demo.mp4", "status": "todo", "license": "eigen gebaut",
+     "use": "Referenz-Pipeline testen ohne Fremdvideo: eigenes 8-s-Motion-Reel mit bekannten Kurven (Ground Truth) -> Pipeline muss die Kurven zurueckmessen"}
+  ]
+}

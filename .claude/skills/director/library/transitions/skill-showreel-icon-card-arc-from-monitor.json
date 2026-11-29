@@ -1,0 +1,244 @@
+{
+ "styles": [
+  "3d-voxel-room"
+ ],
+ "overlap_s": 0.3667,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "Groesse federt (SETTLE), Kamera WHIP ohne Ueberschwinger"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1333,
+   "anchor": "peak-velocity",
+   "gain_db": -23
+  },
+  {
+   "kind": "pop",
+   "offset_s": 0.3333,
+   "anchor": "land",
+   "gain_db": -24
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-icon-card-arc-from-monitor",
+ "name": "Icon-Kachel fliegt im Bogen aus dem Monitor (3D)",
+ "family": "pop-in",
+ "summary": "Auf jedes Fachwort (timing, easing, transitions, sound design) fliegt eine dunkle Icon-Kachel aus dem Bildschirm im Bogen an ihren Platz, dreht sich dabei 270 Grad ein und federt auf Groesse; die Kamera whipt 2/60 s spaeter auf die Landestelle, Claude huepft.",
+ "use_when": "Aufzaehlung in einer 3D-Welt: jedes Wort bekommt ein Objekt UND eine eigene Einstellung.",
+ "duration_s": 0.5,
+ "phases": [
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "path_t": [
+     0,
+     1
+    ],
+    "rotateY_deg": [
+     270,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0,
+   "dur_s": 0.0784,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.0316
+     ],
+     [
+      0.2,
+      0.0856
+     ],
+     [
+      0.3,
+      0.1702
+     ],
+     [
+      0.4,
+      0.2943
+     ],
+     [
+      0.5,
+      0.461
+     ],
+     [
+      0.6,
+      0.6501
+     ],
+     [
+      0.7,
+      0.8164
+     ],
+     [
+      0.8,
+      0.9278
+     ],
+     [
+      0.9,
+      0.9844
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "arc_y_units": [
+     0,
+     1.1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.0784,
+   "dur_s": 0.3216,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.1333
+     ],
+     [
+      0.2,
+      0.3414
+     ],
+     [
+      0.3,
+      0.528
+     ],
+     [
+      0.4,
+      0.6773
+     ],
+     [
+      0.5,
+      0.7913
+     ],
+     [
+      0.6,
+      0.8751
+     ],
+     [
+      0.7,
+      0.934
+     ],
+     [
+      0.8,
+      0.9723
+     ],
+     [
+      0.9,
+      0.9935
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "arc_y_units": [
+     1.1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "card",
+   "start_s": 0,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0.25,
+     1
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0333,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "WHIP"
+   },
+   "props": {
+    "zoom": [
+     1.1,
+     1.95
+    ]
+   }
+  }
+ ],
+ "handoff": "Kamera startet 2/60 s nach der Kachel und ist vor ihr fertig (16 vs 24/60 s): das Bild steht schon, wenn die Kachel landet.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part3.tsx cardAt / camAt gelesen",
+  "raw": "t = run(g, c.at-6, 24, LAND); s = run(g, c.at-6, 30, SETTLE) scale lerp(0.25,1,s); Bogen sin(pi*t)*1.1 Einheiten; ry (1-t)*1.5pi + sin(g*0.02+i)*0.06 rad; Kamera lerpCam(..., cam0([to.x, to.y-0.9, to.z], yaw [-14,10,-8,12][i] Grad, pitch 4, zoom 1.95), run(g, c.at-4, 16, WHIP)); zoom-Startwert 1.1 = K1 (nur erste Kachel, danach vom vorigen Zustand). Ruecksprung auf 'What': run(g, WHAT-16+2i, 16, INOUT), scale -> 0, ry -pi. SFX 'P3 Kachel fliegt n' el/n_whoosh_swipe -23 Spitze len 0,5 s bei c.at+2, 'P3 Kachel landet n' pack/* -24 bei c.at+14 (timing: g 1113,6)."
+ },
+ "rules": [
+  "Kamera federt nie: WHIP ist ein Ease ohne Ueberschwinger.",
+  "Label (2D, 34 px x zoom) erscheint erst 8/60 s nach dem Wort und haengt per project() am 3D-Punkt."
+ ],
+ "pitfalls": [
+  "Ohne Grund-Drift (Gier +0,01 Grad, Zoom +0,02 % pro 60stel) steht das Bild zwischen den Whips (siehe camera-creep-base-layer)."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part3.tsx",
+   "symbol": "cardAt / camAt / IconCard"
+  }
+ ]
+}

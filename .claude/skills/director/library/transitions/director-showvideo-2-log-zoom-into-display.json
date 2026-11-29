@@ -1,0 +1,75 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [],
+ "rules": [
+  "Naechste Szene laeuft vorher schon im Bildschirm (L0078)."
+ ],
+ "pitfalls": [],
+ "negative_ids": [],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-log-zoom-into-display",
+ "name": "Log-Zoom in ein vermessenes Display mit Roll-Ausgleich",
+ "family": "zoom-through",
+ "summary": "Kamera zoomt logarithmisch (L = LEND*p^3) in das per OpenCV vermessene Game-Boy-Display, rollt die -11,24 Grad heraus und bremst drinnen mit tau 0,18 s; drinnen laeuft schon die LCD-Welt.",
+ "use_when": "Die naechste Szene laeuft in einem Bildschirm eines Renders, man soll hineinfliegen.",
+ "duration_s": 1.92,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "zoom",
+   "start_s": 0,
+   "dur_s": 1.92,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "roll_deg": [
+     -11.24,
+     0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "brake",
+   "start_s": 1.92,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "scene8.js (Code-Kommentar nennt PW 3,5, Code nutzt 3,0)",
+  "raw": "TA 22.4 TE 24.32 PW 3.0 LEND~1.708 roll -11.24 TAU 0.18 drift 0.03 | zoom.TA_s=22.4; zoom.TE_s=24.32; zoom.PW=3.0; zoom.LEND=ln(1920/RE.w*1.02) ~ 1.708 (berechnet, RE.w 354.9); brake.TAU_s=0.18; brake.drift=0.03"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/camera/camera_paths.js",
+   "symbol": "logZoomInto"
+  },
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/scenes/scene8.js",
+   "symbol": "drawGBCam"
+  }
+ ]
+}

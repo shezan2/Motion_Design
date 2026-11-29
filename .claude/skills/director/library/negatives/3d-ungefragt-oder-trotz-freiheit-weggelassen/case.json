@@ -1,0 +1,32 @@
+{
+ "id": "3d-ungefragt-oder-trotz-freiheit-weggelassen",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "3d",
+ "quote": "",
+ "symptom": "Erst Part 2 eigenmächtig in three.js gebaut (abgelehnt), später bei kreativer Freiheit gar kein 3D (ebenfalls bemängelt).",
+ "diagnosis": "Eine Absage für eine Stelle wurde zum Pauschalverbot verallgemeinert. Original: Skill Showreel/cache/Montage_3d_verworfen.tsx -> remotion/src/scenes/Montage.tsx.",
+ "measurable": [
+  {
+   "metric": "3d_at_previously_rejected_spot",
+   "bad": "ja",
+   "good": "nein"
+  },
+  {
+   "metric": "3d_used_when_creative_freedom_given",
+   "bad": "0 Stellen",
+   "good": ">=1 Stelle, wo es den Beat trägt, im Bericht genannt"
+  }
+ ],
+ "fix": "3D an der abgelehnten Stelle raus; bei Freiheit gezielt 3D (Voxel-Figur im Raum) kombiniert mit scharfer 2D-Typo.",
+ "rule": "Ablehnungen gelten für die Stelle, nicht für das Werkzeug. Bei kreativer Freiheit 3D dort einsetzen, wo es trägt, und im Bericht sagen, wo.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Montage_3d_verworfen.tsx"
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Montage.tsx"
+ },
+ "shareable": true
+}

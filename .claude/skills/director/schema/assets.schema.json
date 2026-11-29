@@ -1,0 +1,148 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "assets.schema.json",
+ "title": "Project asset manifest",
+ "description": "<project>/edit/assets.json, written by director/scripts/assets.py (and fonts.py get). One entry per third-party, generated or own file.",
+ "type": "object",
+ "required": [
+  "schema",
+  "assets"
+ ],
+ "properties": {
+  "schema": {
+   "const": "assets"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "assets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "kind",
+     "sha256",
+     "status",
+     "use",
+     "source"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "image",
+       "video",
+       "audio",
+       "font",
+       "other"
+      ]
+     },
+     "sha256": {
+      "type": "string"
+     },
+     "bytes": {
+      "type": "integer"
+     },
+     "status": {
+      "enum": [
+       "licensed",
+       "reference-only",
+       "generated",
+       "own"
+      ]
+     },
+     "use": {
+      "enum": [
+       "final",
+       "reference"
+      ]
+     },
+     "source": {
+      "type": "string"
+     },
+     "author": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "licence": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "licence_file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "provenance_file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "added": {
+      "type": "string"
+     },
+     "library_licence_class": {
+      "enum": [
+       "bundle",
+       "user-download",
+       "private",
+       "review"
+      ]
+     },
+     "library_licence_reason": {
+      "type": "string"
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "status": {
+         "const": "licensed"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "licence": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "use": {
+         "const": "reference"
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "status": {
+         "const": "reference-only"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "what-if-zoom-durch-stempel-ins-weiss",
+  "name": "Beschleunigter Zoom durch eine Bildstelle ins Weiß",
+  "family": "zoom-through",
+  "summary": "Log-Zoom ln(40)·p³ über 0,50 s auf eine Stelle (Stempel), die dabei per smoothstep in die Mitte wandert; Unterbilder aus der Zoomrate (bis 15); ab ×8 blendet Weiß ein, bei ×40 ist alles weiß.",
+  "use_when": "Abgang aus einer Szene, die in einem hellen/weißen Raum weitergeht (Handy auf Weiß).",
+  "duration_s": 0.5,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0,
+      "dur_s": 0.5,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.1,
+            0.001
+          ],
+          [
+            0.2,
+            0.008
+          ],
+          [
+            0.3,
+            0.027
+          ],
+          [
+            0.4,
+            0.064
+          ],
+          [
+            0.5,
+            0.125
+          ],
+          [
+            0.6,
+            0.216
+          ],
+          [
+            0.7,
+            0.343
+          ],
+          [
+            0.8,
+            0.512
+          ],
+          [
+            0.9,
+            0.729
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "props": {
+        "scale": [
+          1,
+          40
+        ]
+      }
+    },
+    {
+      "role": "overlay",
+      "target": "white",
+      "start_s": 0.32,
+      "dur_s": 0.18,
+      "curve": {
+        "type": "named",
+        "name": "smoothstep"
+      },
+      "props": {
+        "opacity": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.18,
+  "handoff": "Endet mit voller Geschwindigkeit im Weiß; der Handy-Einflug übernimmt sofort.",
+  "motion_blur": {
+    "type": "zoom",
+    "max_px": 0,
+    "follows_velocity": true
+  },
+  "sfx": [
+    {
+      "kind": "whoosh",
+      "offset_s": 0.48,
+      "anchor": "peak-velocity",
+      "gain_db": -14
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (scene3_end.py phone_cta); scale-Kurve = Anteil des Log-Wegs p^3; Weiß-Start: ln(8)/ln(40) = 0,56 des Log-Wegs -> p = 0,83 -> 0,41 s, Phase als 0,32..0,50 vereinfacht",
+    "raw": "TZ0 = want - 0.12 - 0.42, TZD 0.50, ZMAX 40, lz = log(ZMAX)*p^3; Punkt STAMPXY 831,727 -> Mitte per smoothstep; n = 1+min(14, dl*60); wf smoothstep zwischen ln8 und ln40"
+  },
+  "rules": [
+    "Kein Weißpunkt aus dem Nichts: durch das Bild fliegen (F81)."
+  ],
+  "verdict": "untested",
+  "negative_ids": [
+    "what-if-weisser-punkt-uebergang"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/flights.py",
+      "symbol": "zoom_through"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F78/F81 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

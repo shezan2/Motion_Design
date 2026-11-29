@@ -1,0 +1,175 @@
+{
+ "id": "motion-showvideo-dock-drag-remove-poof",
+ "name": "Icon aus dem Dock ziehen -> 'Remove' -> Poof, Luecke schliesst sich",
+ "family": "exit",
+ "summary": "Bei 'no keyframes' greift der Zeiger das After-Effects-Icon und zieht es in 12 f (eInOut) 330 px nach oben / 40 px nach rechts, das Icon wird leicht transparent (88 %). Der dunkle Tooltip 'Remove' springt per Feder auf (omega 13, zeta 0,7). Beim Loslassen verschwindet das Icon in 3 f (Skala 1 -> 0,6), 7 weisse Rauchwolken wachsen in 12 f (eOutCubic) auf und blenden aus, die Luecke im Dock schliesst sich per Feder (omega 10, zeta 0,82).",
+ "use_when": "'Nicht mehr noetig'-Aussagen (kein X mehr): das echte Entfernen-Verhalten des Systems zeigen statt Durchstreichen.",
+ "styles": [
+  "macos-real-ui"
+ ],
+ "duration_s": 1.5017,
+ "phases": [
+  {
+   "role": "out",
+   "target": "icon",
+   "start_s": 0.0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "y": [
+     0,
+     -185.62
+    ],
+    "x": [
+     0,
+     22.5
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "tooltip-remove",
+   "start_s": 0.1533,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "spring",
+    "params": [
+     13,
+     0.7
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "icon",
+   "start_s": 0.5683,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.6
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "poof",
+   "start_s": 0.5683,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "r": [
+     16.88,
+     90.0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "dock-gap",
+   "start_s": 0.6017,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "spring",
+    "params": [
+     10,
+     0.82
+    ]
+   },
+   "props": {
+    "gap_k": [
+     1,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Der Zeiger ist an das gezogene Icon gekoppelt; nach dem Poof faehrt er zum Claude-Icon (eInOut 10 f) und klickt, das Icon huepft (-95·|sin(pi·t/9)|·e^(-t/9)).",
+ "overshoot": {
+  "pct": 1.1,
+  "applies_to": "object",
+  "note": "Luecken-Feder; im Code auf 1,15 gekappt"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "tick50 (Greifen)",
+   "offset_s": -0.033,
+   "anchor": "start",
+   "gain_db": -22
+  },
+  {
+   "kind": "glass_t2 (Tooltip 'Remove')",
+   "offset_s": 0.153,
+   "anchor": "start",
+   "gain_db": -24
+  },
+  {
+   "kind": "airy_slice (Poof)",
+   "offset_s": 0.568,
+   "anchor": "start",
+   "gain_db": -20
+  },
+  {
+   "kind": "tick50",
+   "offset_s": 0.635,
+   "anchor": "start",
+   "gain_db": -26
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus dDrag/dockModel/S9DockB berechnet",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). GRAB = W9.no2-1 = 476,95 (Transition-Start = GRAB+1), REL 495; Tooltip Remove spring(t, W9.keyframes-2 = 482,55, 13, 0,7); dDrag = eInOut(p01(t,GRAB+1,GRAB+13)); Wolken: 7 Stueck, Winkel i·0,9+0,4, rr 30+130·eOutCubic(q), R 45+55·q, Deckkraft 1-q; rem = clamp(spring(t,REL+1,10,0,82),0,1,15). Video: tick50 15,468 s, glass_t2 15,655 s, airy_slice 16,068 s, tick50 16,135 s."
+ },
+ "rules": [
+  "Echtes Systemverhalten zeigen (Rausziehen, Remove, Poof, Luecke schliesst sich)"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-ui-nicht-echt"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "dDrag / dockModel / S9DockB",
+   "lines": "1939-2033"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen. Icons (After Effects, Claude, Apple-Apps) sind Marken und nie Teil der Weitergabe."
+}
