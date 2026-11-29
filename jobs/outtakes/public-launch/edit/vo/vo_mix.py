@@ -96,7 +96,8 @@ def win_db(x, t0, t1):
 for a, b, t, txt in PHRASES:                          # house rule: the voice sits >= 8 dB above everything else while it speaks
     v, x = win_db(vo * vo_gain, t, t + b - a), win_db(sfx * 0.55 * duck[:, None], t, t + b - a)
     print(f"  voice over SFX {v - x:+5.1f} dB   {txt}")
-mix[int((DUR - 0.43) * SR):] = 0.0                   # the last 0.43 s stays silent
+k = int(0.03 * SR); e = int((DUR - 0.40) * SR)          # the last 0.40 s stays silent (30 ms fade into it, no click)
+mix[e - k:e] *= np.linspace(1, 0, k)[:, None]; mix[e:] = 0.0
 mix *= 0.89 / max(np.abs(mix).max(), 1e-6)
 with wave.open(str(HERE / "vo_raw.wav"), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

@@ -254,23 +254,26 @@
       rw += (row.length ? 16 : 0) + w; row.push({ sp, w });
     }
     rows.push({ row, rw });
-    const out = C.easeInCubic(prog(f, T.press + 2, 10));            // they clear as the results come up
+    const outA = 1 - C.easeInOutCubic(prog(f, T.press + 2, 8));     // they fade away (no move) as the results come up
+    const glide = C.easeInOutCubic(prog(f, T.type + 9, 15));         // once only Football matches, it glides to the centre
     let k = 0;
     rows.forEach(({ row, rw }, ri) => {
-      let x = 535 - rw / 2; const cy = by + 160 + ri * 92 - 70 * out;
+      let x = 535 - rw / 2; const cy = by + 160 + ri * 92;
       for (const { sp, w } of row) {
         const u = prog(f, T.bar + 10 + k * 1.6, 14), sc = 0.6 + 0.4 * SET15(u);
         let miss = 0; const sl = sp.toLowerCase(); while (miss < typed.length && sl[miss] === typed[miss]) miss++;
         const isPick = miss === typed.length;
         const dimU = isPick ? 0 : C.easeOutCubic(prog(f, T.type + 2.6 * (miss + 1), 6));   // the letter that rules it out
-        const pick = isPick ? C.SETTLE(prog(f, T.type + 2.6 * typed.length, 12)) : 0;
-        const a = C.clamp(u * 3) * (1 - 0.74 * dimU) * (1 - out);
+        const pick = isPick ? C.easeInOutCubic(prog(f, T.type + 2.6 * typed.length - 2, 10)) : 0;   // turns green, grows 8 %, no spring jolt
+        const gone = isPick ? 0 : C.easeInOutCubic(C.clamp(prog(f, T.type + 9, 15) * 1.8));  // ruled-out chips fade (no move) before the pick passes
+        const a = C.clamp(u * 3) * (1 - 0.74 * dimU) * (1 - gone) * outA;
         if (a > 0.01) {
-          const cx = x + w / 2, z = sc * (1 + 0.06 * pick);
-          ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+          const cx = isPick ? mix(x + w / 2, 535, glide) : x + w / 2;
+          const z = sc * (1 + 0.08 * pick);
+          ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-(x + w / 2), -cy);
           shadow(ctx, 16, 6, 0.07); ctx.fillStyle = COL.white; rr(ctx, x, cy - 36, w, 72, 36); ctx.fill(); noShadow(ctx);
           if (pick > 0) { ctx.globalAlpha = a * C.clamp(pick); ctx.fillStyle = COL.green; rr(ctx, x, cy - 36, w, 72, 36); ctx.fill(); ctx.globalAlpha = a; }
-          ctx.fillStyle = COL.ink; ctx.fillText(sp, cx, cy + 2);
+          ctx.fillStyle = COL.ink; ctx.fillText(sp, x + w / 2, cy + 2);       // local coords: the transform carries it to cx
           ctx.restore();
         }
         x += w + 16; k++;

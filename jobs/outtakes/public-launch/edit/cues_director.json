@@ -8,7 +8,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel seam 0"
+   "gain_db": -9,
+   "end_s": 1.801,
+   "why": "reel seam 0"
   },
   {
    "id": "c03",
@@ -16,7 +18,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel seam 1"
+   "gain_db": -7,
+   "end_s": 2.228,
+   "why": "reel seam 1"
   },
   {
    "id": "c04",
@@ -24,7 +28,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel seam 2"
+   "gain_db": -7,
+   "end_s": 3.083,
+   "why": "reel seam 2"
   },
   {
    "id": "c05",
@@ -32,7 +38,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel seam 3"
+   "gain_db": -7,
+   "end_s": 3.64,
+   "why": "reel seam 3"
   },
   {
    "id": "c06",
@@ -40,7 +48,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel seam 4"
+   "gain_db": -7,
+   "end_s": 4.487,
+   "why": "reel seam 4"
   },
   {
    "id": "c07",
@@ -48,7 +58,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel flick"
+   "gain_db": -11,
+   "end_s": 4.893,
+   "why": "reel flick"
   },
   {
    "id": "c08",
@@ -56,7 +68,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel flick"
+   "gain_db": -11,
+   "end_s": 5.036,
+   "why": "reel flick"
   },
   {
    "id": "c09",
@@ -64,7 +78,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel flick"
+   "gain_db": -11,
+   "end_s": 5.184,
+   "why": "reel flick"
   },
   {
    "id": "c10",
@@ -72,7 +88,9 @@
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "reel lands on WHATEVER YOU PLAY"
+   "gain_db": -8,
+   "end_s": 6.327,
+   "why": "reel lands on WHATEVER YOU PLAY"
   },
   {
    "id": "c11",
@@ -80,295 +98,499 @@
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/tap.wav",
-   "what": "statement settles"
+   "gain_db": -10,
+   "end_s": 4.952,
+   "why": "statement settles"
   },
   {
    "id": "c12",
-   "t_s": 6.667,
+   "t_s": 6.733,
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "header shrinks, search bar rises"
+   "gain_db": -9,
+   "end_s": 8.494,
+   "why": "the statement leaves up, the search bar rises"
   },
   {
    "id": "c13",
+   "t_s": 6.867,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -13,
+   "end_s": 7.02,
+   "why": "selling point rolls in"
+  },
+  {
+   "id": "c14",
+   "t_s": 7.0,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "gain_db": -15,
+   "end_s": 7.139,
+   "why": "sport chips pop in"
+  },
+  {
+   "id": "c15",
+   "t_s": 7.133,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "gain_db": -15,
+   "end_s": 7.259,
+   "why": "sport chips pop in"
+  },
+  {
+   "id": "c16",
+   "t_s": 7.267,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "gain_db": -15,
+   "end_s": 7.383,
+   "why": "sport chips pop in"
+  },
+  {
+   "id": "c17",
    "t_s": 7.487,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 7.675,
+   "why": "typing"
   },
   {
-   "id": "c14",
+   "id": "c18",
    "t_s": 7.573,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 7.751,
+   "why": "typing"
   },
   {
-   "id": "c15",
+   "id": "c19",
    "t_s": 7.66,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 7.856,
+   "why": "typing"
   },
   {
-   "id": "c16",
+   "id": "c20",
    "t_s": 7.747,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 7.929,
+   "why": "typing"
   },
   {
-   "id": "c17",
+   "id": "c21",
    "t_s": 7.833,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 8.025,
+   "why": "typing"
   },
   {
-   "id": "c18",
+   "id": "c22",
    "t_s": 7.92,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 8.094,
+   "why": "typing"
   },
   {
-   "id": "c19",
+   "id": "c23",
    "t_s": 8.007,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 8.205,
+   "why": "typing"
   },
   {
-   "id": "c20",
+   "id": "c24",
    "t_s": 8.093,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/key.wav",
-   "what": "typing"
+   "gain_db": -9,
+   "end_s": 8.278,
+   "why": "typing"
   },
   {
-   "id": "c21",
+   "id": "c25",
+   "t_s": 8.1,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -8,
+   "end_s": 8.247,
+   "why": "Football chip picked (the last letter)"
+  },
+  {
+   "id": "c26",
    "t_s": 8.133,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/tap.wav",
-   "what": "search button appears"
+   "gain_db": -8,
+   "end_s": 8.274,
+   "why": "search button appears"
   },
   {
-   "id": "c22",
+   "id": "c27",
    "t_s": 8.4,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/tap.wav",
-   "what": "search pressed"
+   "gain_db": -3,
+   "end_s": 8.576,
+   "why": "search pressed"
   },
   {
-   "id": "c23",
+   "id": "c28",
    "t_s": 8.733,
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "results rise"
-  },
-  {
-   "id": "c24",
-   "t_s": 10.2,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "list scroll"
-  },
-  {
-   "id": "c25",
-   "t_s": 11.267,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "card carousel slide"
-  },
-  {
-   "id": "c26",
-   "t_s": 11.6,
-   "kind": "click",
-   "anchor": "onset",
-   "file": "edit/sfx/epidemic/tap.wav",
-   "what": "tap AJ shotzs"
-  },
-  {
-   "id": "c27",
-   "t_s": 12.033,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "card morphs into the profile"
-  },
-  {
-   "id": "c28",
-   "t_s": 13.667,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "profile carousel slide"
+   "gain_db": -10,
+   "end_s": 10.318,
+   "why": "results rise"
   },
   {
    "id": "c29",
-   "t_s": 14.867,
+   "t_s": 10.2,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/tap.wav",
-   "what": "tap See packages"
+   "gain_db": -13,
+   "end_s": 10.385,
+   "why": "selling point rolls in"
   },
   {
    "id": "c30",
-   "t_s": 15.4,
+   "t_s": 11.2,
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "booking sheet rises"
+   "gain_db": -6,
+   "end_s": 12.578,
+   "why": "list scroll"
   },
   {
    "id": "c31",
-   "t_s": 16.667,
-   "kind": "click",
-   "anchor": "onset",
-   "file": "edit/sfx/epidemic/tap.wav",
-   "what": "tap Sat 12"
+   "t_s": 13.367,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "gain_db": -14,
+   "end_s": 14.585,
+   "why": "card carousel slide"
   },
   {
    "id": "c32",
-   "t_s": 17.4,
+   "t_s": 13.733,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/tap.wav",
-   "what": "tap Book"
+   "gain_db": -2,
+   "end_s": 13.909,
+   "why": "tap AJ shotzs"
   },
   {
    "id": "c33",
-   "t_s": 17.5,
+   "t_s": 14.167,
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "request sent"
+   "gain_db": -7,
+   "end_s": 16.031,
+   "why": "card morphs into the profile"
   },
   {
    "id": "c34",
-   "t_s": 18.333,
-   "kind": "ui",
-   "anchor": "onset",
-   "file": "edit/sfx/epidemic/chime.wav",
-   "what": "AJ shotzs accepted"
-  },
-  {
-   "id": "c35",
-   "t_s": 19.0,
+   "t_s": 15.033,
    "kind": "click",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/tap.wav",
-   "what": "tap Pay"
+   "gain_db": -13,
+   "end_s": 15.193,
+   "why": "selling point rolls in"
+  },
+  {
+   "id": "c35",
+   "t_s": 15.9,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "gain_db": -14,
+   "end_s": 17.119,
+   "why": "profile carousel slide"
   },
   {
    "id": "c36",
-   "t_s": 19.1,
-   "kind": "ui",
+   "t_s": 17.5,
+   "kind": "click",
    "anchor": "onset",
-   "file": "edit/sfx/epidemic/chime.wav",
-   "what": "booked"
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -2,
+   "end_s": 17.676,
+   "why": "tap See packages"
+  },
+  {
+   "id": "c37",
+   "t_s": 18.033,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "gain_db": -8,
+   "end_s": 19.701,
+   "why": "booking sheet rises"
   },
   {
    "id": "c38",
-   "t_s": 20.667,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_big.wav",
-   "what": "push up into match day"
+   "t_s": 18.367,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -13,
+   "end_s": 18.558,
+   "why": "selling point rolls in"
   },
   {
    "id": "c39",
-   "t_s": 22.433,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_big.wav",
-   "what": "push left to the delivered photo"
+   "t_s": 18.567,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "gain_db": -16,
+   "end_s": 18.711,
+   "why": "free days light up"
   },
   {
    "id": "c40",
-   "t_s": 22.867,
+   "t_s": 18.833,
    "kind": "click",
    "anchor": "onset",
-   "file": "edit/sfx/epidemic/shutter.wav",
-   "what": "the photo lands: Your photos are in"
+   "file": "edit/sfx/epidemic/key.wav",
+   "gain_db": -16,
+   "end_s": 18.966,
+   "why": "free days light up"
   },
   {
    "id": "c41",
-   "t_s": 25.3,
-   "kind": "whoosh",
-   "anchor": "peak",
-   "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "the photo zooms out into the grid"
+   "t_s": 19.1,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/key.wav",
+   "gain_db": -16,
+   "end_s": 19.221,
+   "why": "free days light up"
   },
   {
    "id": "c42",
-   "t_s": 25.4,
+   "t_s": 19.667,
    "kind": "click",
    "anchor": "onset",
-   "file": "edit/sfx/epidemic/shutter.wav",
-   "what": "grid tile"
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -3,
+   "end_s": 19.843,
+   "why": "tap Sat 12"
   },
   {
    "id": "c43",
-   "t_s": 25.5,
+   "t_s": 20.4,
    "kind": "click",
    "anchor": "onset",
-   "file": "edit/sfx/epidemic/shutter.wav",
-   "what": "grid tile"
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -2,
+   "end_s": 20.585,
+   "why": "tap Book"
   },
   {
    "id": "c44",
-   "t_s": 25.6,
-   "kind": "click",
-   "anchor": "onset",
-   "file": "edit/sfx/epidemic/shutter.wav",
-   "what": "grid tile"
-  },
-  {
-   "id": "c45",
-   "t_s": 25.7,
-   "kind": "click",
-   "anchor": "onset",
-   "file": "edit/sfx/epidemic/shutter.wav",
-   "what": "grid tile"
-  },
-  {
-   "id": "c46",
-   "t_s": 25.8,
-   "kind": "click",
-   "anchor": "onset",
-   "file": "edit/sfx/epidemic/shutter.wav",
-   "what": "grid tile"
-  },
-  {
-   "id": "c47",
-   "t_s": 26.733,
+   "t_s": 20.5,
    "kind": "whoosh",
    "anchor": "peak",
    "file": "edit/sfx/epidemic/whoosh_airy.wav",
-   "what": "grid folds into the wordmark"
+   "gain_db": -15,
+   "end_s": 21.556,
+   "why": "request sent"
+  },
+  {
+   "id": "c45",
+   "t_s": 20.8,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -13,
+   "end_s": 20.949,
+   "why": "selling point rolls in"
+  },
+  {
+   "id": "c46",
+   "t_s": 22.0,
+   "kind": "ui",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/chime.wav",
+   "gain_db": -1,
+   "end_s": 23.985,
+   "why": "AJ shotzs accepted"
+  },
+  {
+   "id": "c47",
+   "t_s": 22.8,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -2,
+   "end_s": 22.985,
+   "why": "tap Pay"
   },
   {
    "id": "c48",
+   "t_s": 22.9,
+   "kind": "ui",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/chime.wav",
+   "gain_db": -3,
+   "end_s": 24.672,
+   "why": "booked, secure payment"
+  },
+  {
+   "id": "c50",
+   "t_s": 25.133,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_big.wav",
+   "gain_db": -3.5,
+   "end_s": 28.012,
+   "why": "push up into match day"
+  },
+  {
+   "id": "c51",
+   "t_s": 27.1,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_big.wav",
+   "gain_db": -6,
+   "end_s": 29.815,
+   "why": "push left to the delivered photo"
+  },
+  {
+   "id": "c52",
    "t_s": 27.133,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/tap.wav",
+   "gain_db": -13,
+   "end_s": 27.309,
+   "why": "selling point rolls in"
+  },
+  {
+   "id": "c53",
+   "t_s": 27.533,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "gain_db": -2,
+   "end_s": 27.979,
+   "why": "the photo lands: Your photos are in"
+  },
+  {
+   "id": "c54",
+   "t_s": 29.9,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "gain_db": -9,
+   "end_s": 31.66,
+   "why": "the photo zooms out into the grid"
+  },
+  {
+   "id": "c55",
+   "t_s": 30.0,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "gain_db": -12,
+   "end_s": 30.495,
+   "why": "grid tile"
+  },
+  {
+   "id": "c56",
+   "t_s": 30.1,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "gain_db": -12,
+   "end_s": 30.488,
+   "why": "grid tile"
+  },
+  {
+   "id": "c57",
+   "t_s": 30.2,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "gain_db": -12,
+   "end_s": 30.646,
+   "why": "grid tile"
+  },
+  {
+   "id": "c58",
+   "t_s": 30.3,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "gain_db": -12,
+   "end_s": 30.643,
+   "why": "grid tile"
+  },
+  {
+   "id": "c59",
+   "t_s": 30.4,
+   "kind": "click",
+   "anchor": "onset",
+   "file": "edit/sfx/epidemic/shutter.wav",
+   "gain_db": -12,
+   "end_s": 30.813,
+   "why": "grid tile"
+  },
+  {
+   "id": "c60",
+   "t_s": 32.467,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "file": "edit/sfx/epidemic/whoosh_airy.wav",
+   "gain_db": -6,
+   "end_s": 34.447,
+   "why": "grid folds into the wordmark"
+  },
+  {
+   "id": "c61",
+   "t_s": 32.867,
    "kind": "impact",
    "anchor": "onset",
    "file": "edit/sfx/epidemic/boom.wav",
-   "what": "BEAT DROP on the OUTTAKES lock"
+   "gain_db": -2.5,
+   "end_s": 34.907,
+   "why": "BEAT DROP on the OUTTAKES lock"
   }
  ]
 }

@@ -10,9 +10,9 @@ VO = "--vo" in sys.argv
 
 V = {
  # the user's own lessons
- "L0001": ("PASS — one beat drop on the lock (f986); after it only the voice says the CTA; no SFX cue after the drop except its ducked tail; last 0.43 s digital silence"
+ "L0001": ("PASS — one beat drop on the lock (f986); after it only the voice says the CTA; no SFX cue after the drop except its ducked tail; last 0.41 s digital silence (30 ms fade into it, no click)"
            if VO else
-           "PASS — drop onset on f986 (the lock); last 0.45 s is digital silence; room tone and crowd end before the lock; CTA and URL are silent"),
+           "PASS — drop onset on f986 (the lock); the drop fades out by 34.9 s, then 0.5 s of digital silence (-68 dBFS in the last 20 ms before it, no click); room tone ends 32.6 s and the crowd 30.1 s, both before the lock; CTA and URL are silent"),
  "L0002": "PASS — no focus brackets in this film; the finger's rings land on their targets (AJ's card, See packages, Sat 12, Book, Pay), checked on stills",
  "L0003": "PASS — reel: football, floorball, basketball, volleyball, rugby, padel, sepak takraw, silat (no two alike in a row); grid 3x4: no neighbours share a sport, football 4/12 = 33 %; the search chips list 9 sports + more",
  "L0004": ("PASS — this is the VO cut (36.8 s); the sound-effects cut (35.4 s) stays for ads"
@@ -81,14 +81,14 @@ TX = {79: "PASS — new hook figure (photo-filled sport reel), unlike earlier bu
 SO = {94: f"PASS — {60 if VO else 61} sound cues in this preview",
       95: "PASS — no synthesised SFX: all from the Epidemic Sound library (user's pick)",
       96: "PASS — the shutter is a real camera recording; movements get whooshes",
-      97: ("PASS — voice first: SFX ducked 12 dB under every phrase; mix -14.3 LUFS" if VO else "PASS — UI sounds -9 to -16 dB, transitions -3 to -6 dB relative; mix -15.2 LUFS"),
+      97: ("PASS — voice first: SFX ducked 12 dB under every phrase; mix -14.2 LUFS, true peak -2.0 dB" if VO else "PASS — UI sounds -9 to -16 dB, transitions -3 to -6 dB relative; mix -14.3 LUFS, true peak -1.9 dB"),
       98: "PASS — every push, morph and the zoom-out has a whoosh peaking on the fastest frame",
       100: "PASS — whoosh builds cut to 0.22 s before the peak; no riser",
       101: "PASS — one dark impact (the beat drop) in the whole film",
       104: "accepted deviation — grid tiles: every second tile, pitch 0.9-1.3, pan alternating, but one shutter file (not 3)",
       105: "PASS — no music bed",
       106: ("accepted deviation — no room tone in the VO cut (user rule: no bed under speech)" if VO else
-            "PASS — quiet room tone under every scene until the lock (removed before the end card per L0001)"),
+            "PASS — quiet room tone under every scene from 0 s until the lock (0-32.6 s; in v5 it started at 10 s, fixed with the bed anchor)"),
       107: "PASS — UI scenes: swooshes and quiet key ticks, no drone or impact",
       109: ("accepted deviation — the take was split into its 9 phrases at natural pauses (fades, no word cuts) so each lands on its picture beat" if VO else None)}
 DE = {113: "PASS — one idea per frame, clean layouts",

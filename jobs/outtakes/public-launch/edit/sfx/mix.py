@@ -59,7 +59,8 @@ def place(name, t, gain_db=0.0, rate=1.0, pan=0.0, src=(0, None), fin=0.004, fou
     a = S[name]
     s0 = int(src[0] * SR); s1 = len(a) if src[1] is None else int(src[1] * SR)
     a = varispeed(a[s0:s1], rate)
-    ref = (PEAK.get(name, 0) - src[0]) / rate if anchor == "peak" else (ONSET.get(name, 0) - src[0]) / rate
+    # anchor: "peak" / "onset" = that point of the file sounds at t; "start" = the trimmed segment itself starts at t (beds)
+    ref = 0.0 if anchor == "start" else ((PEAK.get(name, 0) - src[0]) / rate if anchor == "peak" else (ONSET.get(name, 0) - src[0]) / rate)
     a = fade(a, fin, fout) * (10 ** (gain_db / 20))
     lg, rg = np.sqrt(0.5 * (1 - pan)) * 1.414, np.sqrt(0.5 * (1 + pan)) * 1.414
     a = a * np.array([lg, rg], np.float32)
@@ -69,7 +70,7 @@ def place(name, t, gain_db=0.0, rate=1.0, pan=0.0, src=(0, None), fin=0.004, fou
     end = min(N, start + len(a))
     mix[start:end] += a[: end - start]
     cues.append({"t": round(t, 3), "frame": round(t * FPS, 1), "sound": name, "gain_db": gain_db, "rate": rate,
-                 "anchor": anchor, "what": what})
+                 "anchor": anchor, "what": what, "end_s": round(end / SR, 3)})
 
 
 def whoosh(f, gain=-6, rate=1.0, pan=0.0, what="", big=False):
@@ -118,7 +119,7 @@ place("tap", f(684), -2, 0.95, 0, what="tap Pay")
 place("chime", f(687), -3, 1.12, 0, fout=0.3, what="booked, secure payment")
 # --- match day
 whoosh(754, -3.5, 1.0, 0, "push up into match day", big=True)
-place("crowd", f(734), -7, 1.0, 0, src=(8.0, 13.6), fin=0.6, fout=0.7, what="stadium crowd under match day (cheer peaks as the photo lands)")
+place("crowd", f(734), -7, 1.0, 0, src=(8.0, 13.6), fin=0.6, fout=0.7, anchor="start", what="stadium crowd under match day (cheer peaks as the photo lands)")
 whoosh(813, -6, 1.06, 0, "push left to the delivered photo", big=True)
 place("shutter", f(826), -2, 1.0, 0, src=(0.33, None), what="the photo lands: Your photos are in")
 whoosh(897, -9, 0.9, 0, "the photo zooms out into the grid")
@@ -126,10 +127,10 @@ for k, fr in enumerate([900, 903, 906, 909, 912]):             # every second ti
     place("shutter", f(fr), -12, [0.9, 1.15, 1.0, 1.3, 1.08][k], (-1) ** k * 0.35, src=(0.33, None), what="grid tile")
 whoosh(974, -6, 0.8, 0, "grid folds into the wordmark")
 # --- the end: one beat drop on the lock, then silence
-place("boom", f(986), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.35), what="BEAT DROP on the OUTTAKES lock")
+place("boom", f(986), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.05), what="BEAT DROP on the OUTTAKES lock")   # fully faded by 34.9 s, before the silence
 # room tone glue, gone before the lock (nothing under the final card but the drop)
 if not VO:
-    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 42.6), fin=0.3, fout=0.5, what="room tone bed")
+    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 42.6), fin=0.3, fout=0.5, anchor="start", what="room tone bed")
 
 mix[int((DUR - 0.45) * SR):] = 0.0                              # last 0.45 s: true silence
 peak = np.abs(mix).max()

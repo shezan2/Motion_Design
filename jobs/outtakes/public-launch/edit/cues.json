@@ -8,8 +8,9 @@
    "sound": "roomtone",
    "gain_db": 4.0,
    "rate": 1.0,
-   "anchor": "onset",
-   "what": "room tone bed"
+   "anchor": "start",
+   "what": "room tone bed",
+   "end_s": 32.6
   },
   {
    "t": 0.133,
@@ -18,7 +19,8 @@
    "gain_db": -9,
    "rate": 0.95,
    "anchor": "peak",
-   "what": "reel seam 0"
+   "what": "reel seam 0",
+   "end_s": 1.801
   },
   {
    "t": 0.733,
@@ -27,7 +29,8 @@
    "gain_db": -7,
    "rate": 1.06,
    "anchor": "peak",
-   "what": "reel seam 1"
+   "what": "reel seam 1",
+   "end_s": 2.228
   },
   {
    "t": 1.467,
@@ -36,7 +39,8 @@
    "gain_db": -7,
    "rate": 0.98,
    "anchor": "peak",
-   "what": "reel seam 2"
+   "what": "reel seam 2",
+   "end_s": 3.083
   },
   {
    "t": 2.2,
@@ -45,7 +49,8 @@
    "gain_db": -7,
    "rate": 1.1,
    "anchor": "peak",
-   "what": "reel seam 3"
+   "what": "reel seam 3",
+   "end_s": 3.64
   },
   {
    "t": 2.933,
@@ -54,7 +59,8 @@
    "gain_db": -7,
    "rate": 1.02,
    "anchor": "peak",
-   "what": "reel seam 4"
+   "what": "reel seam 4",
+   "end_s": 4.487
   },
   {
    "t": 3.8,
@@ -63,7 +69,8 @@
    "gain_db": -11,
    "rate": 1.45,
    "anchor": "peak",
-   "what": "reel flick"
+   "what": "reel flick",
+   "end_s": 4.893
   },
   {
    "t": 4.0,
@@ -72,7 +79,8 @@
    "gain_db": -11,
    "rate": 1.53,
    "anchor": "peak",
-   "what": "reel flick"
+   "what": "reel flick",
+   "end_s": 5.036
   },
   {
    "t": 4.2,
@@ -81,7 +89,8 @@
    "gain_db": -11,
    "rate": 1.6099999999999999,
    "anchor": "peak",
-   "what": "reel flick"
+   "what": "reel flick",
+   "end_s": 5.184
   },
   {
    "t": 4.567,
@@ -90,7 +99,8 @@
    "gain_db": -8,
    "rate": 0.9,
    "anchor": "peak",
-   "what": "reel lands on WHATEVER YOU PLAY"
+   "what": "reel lands on WHATEVER YOU PLAY",
+   "end_s": 6.327
   },
   {
    "t": 4.7,
@@ -99,7 +109,8 @@
    "gain_db": -10,
    "rate": 0.7,
    "anchor": "onset",
-   "what": "statement settles"
+   "what": "statement settles",
+   "end_s": 4.952
   },
   {
    "t": 6.733,
@@ -108,7 +119,8 @@
    "gain_db": -9,
    "rate": 0.9,
    "anchor": "peak",
-   "what": "the statement leaves up, the search bar rises"
+   "what": "the statement leaves up, the search bar rises",
+   "end_s": 8.494
   },
   {
    "t": 6.867,
@@ -117,7 +129,8 @@
    "gain_db": -13,
    "rate": 1.15,
    "anchor": "onset",
-   "what": "selling point rolls in"
+   "what": "selling point rolls in",
+   "end_s": 7.02
   },
   {
    "t": 7.0,
@@ -126,7 +139,8 @@
    "gain_db": -15,
    "rate": 1.35,
    "anchor": "onset",
-   "what": "sport chips pop in"
+   "what": "sport chips pop in",
+   "end_s": 7.139
   },
   {
    "t": 7.133,
@@ -135,7 +149,8 @@
    "gain_db": -15,
    "rate": 1.5,
    "anchor": "onset",
-   "what": "sport chips pop in"
+   "what": "sport chips pop in",
+   "end_s": 7.259
   },
   {
    "t": 7.267,
@@ -144,7 +159,8 @@
    "gain_db": -15,
    "rate": 1.62,
    "anchor": "onset",
-   "what": "sport chips pop in"
+   "what": "sport chips pop in",
+   "end_s": 7.383
   },
   {
    "t": 7.487,
@@ -153,7 +169,8 @@
    "gain_db": -9,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 7.675
   },
   {
    "t": 7.573,
@@ -162,7 +179,8 @@
    "gain_db": -9,
    "rate": 1.06,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 7.751
   },
   {
    "t": 7.66,
@@ -171,7 +189,8 @@
    "gain_db": -9,
    "rate": 0.96,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 7.856
   },
   {
    "t": 7.747,
@@ -180,7 +199,8 @@
    "gain_db": -9,
    "rate": 1.03,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 7.929
   },
   {
    "t": 7.833,
@@ -189,7 +209,8 @@
    "gain_db": -9,
    "rate": 0.98,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 8.025
   },
   {
    "t": 7.92,
@@ -198,7 +219,8 @@
    "gain_db": -9,
    "rate": 1.08,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 8.094
   },
   {
    "t": 8.007,
@@ -207,7 +229,8 @@
    "gain_db": -9,
    "rate": 0.95,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 8.205
   },
   {
    "t": 8.093,
@@ -216,7 +239,8 @@
    "gain_db": -9,
    "rate": 1.02,
    "anchor": "onset",
-   "what": "typing"
+   "what": "typing",
+   "end_s": 8.278
   },
   {
    "t": 8.1,
@@ -225,7 +249,8 @@
    "gain_db": -8,
    "rate": 1.2,
    "anchor": "onset",
-   "what": "Football chip picked (the last letter)"
+   "what": "Football chip picked (the last letter)",
+   "end_s": 8.247
   },
   {
    "t": 8.133,
@@ -234,7 +259,8 @@
    "gain_db": -8,
    "rate": 1.25,
    "anchor": "onset",
-   "what": "search button appears"
+   "what": "search button appears",
+   "end_s": 8.274
   },
   {
    "t": 8.4,
@@ -243,7 +269,8 @@
    "gain_db": -3,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "search pressed"
+   "what": "search pressed",
+   "end_s": 8.576
   },
   {
    "t": 8.733,
@@ -252,7 +279,8 @@
    "gain_db": -10,
    "rate": 1.0,
    "anchor": "peak",
-   "what": "results rise"
+   "what": "results rise",
+   "end_s": 10.318
   },
   {
    "t": 10.2,
@@ -261,7 +289,8 @@
    "gain_db": -13,
    "rate": 0.95,
    "anchor": "onset",
-   "what": "selling point rolls in"
+   "what": "selling point rolls in",
+   "end_s": 10.385
   },
   {
    "t": 11.2,
@@ -270,7 +299,8 @@
    "gain_db": -6,
    "rate": 1.15,
    "anchor": "peak",
-   "what": "list scroll"
+   "what": "list scroll",
+   "end_s": 12.578
   },
   {
    "t": 13.367,
@@ -279,7 +309,8 @@
    "gain_db": -14,
    "rate": 1.3,
    "anchor": "peak",
-   "what": "card carousel slide"
+   "what": "card carousel slide",
+   "end_s": 14.585
   },
   {
    "t": 13.733,
@@ -288,7 +319,8 @@
    "gain_db": -2,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "tap AJ shotzs"
+   "what": "tap AJ shotzs",
+   "end_s": 13.909
   },
   {
    "t": 14.167,
@@ -297,7 +329,8 @@
    "gain_db": -7,
    "rate": 0.85,
    "anchor": "peak",
-   "what": "card morphs into the profile"
+   "what": "card morphs into the profile",
+   "end_s": 16.031
   },
   {
    "t": 15.033,
@@ -306,7 +339,8 @@
    "gain_db": -13,
    "rate": 1.1,
    "anchor": "onset",
-   "what": "selling point rolls in"
+   "what": "selling point rolls in",
+   "end_s": 15.193
   },
   {
    "t": 15.9,
@@ -315,7 +349,8 @@
    "gain_db": -14,
    "rate": 1.3,
    "anchor": "peak",
-   "what": "profile carousel slide"
+   "what": "profile carousel slide",
+   "end_s": 17.119
   },
   {
    "t": 17.5,
@@ -324,7 +359,8 @@
    "gain_db": -2,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "tap See packages"
+   "what": "tap See packages",
+   "end_s": 17.676
   },
   {
    "t": 18.033,
@@ -333,7 +369,8 @@
    "gain_db": -8,
    "rate": 0.95,
    "anchor": "peak",
-   "what": "booking sheet rises"
+   "what": "booking sheet rises",
+   "end_s": 19.701
   },
   {
    "t": 18.367,
@@ -342,7 +379,8 @@
    "gain_db": -13,
    "rate": 0.92,
    "anchor": "onset",
-   "what": "selling point rolls in"
+   "what": "selling point rolls in",
+   "end_s": 18.558
   },
   {
    "t": 18.567,
@@ -351,7 +389,8 @@
    "gain_db": -16,
    "rate": 1.3,
    "anchor": "onset",
-   "what": "free days light up"
+   "what": "free days light up",
+   "end_s": 18.711
   },
   {
    "t": 18.833,
@@ -360,7 +399,8 @@
    "gain_db": -16,
    "rate": 1.42,
    "anchor": "onset",
-   "what": "free days light up"
+   "what": "free days light up",
+   "end_s": 18.966
   },
   {
    "t": 19.1,
@@ -369,7 +409,8 @@
    "gain_db": -16,
    "rate": 1.55,
    "anchor": "onset",
-   "what": "free days light up"
+   "what": "free days light up",
+   "end_s": 19.221
   },
   {
    "t": 19.667,
@@ -378,7 +419,8 @@
    "gain_db": -3,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "tap Sat 12"
+   "what": "tap Sat 12",
+   "end_s": 19.843
   },
   {
    "t": 20.4,
@@ -387,7 +429,8 @@
    "gain_db": -2,
    "rate": 0.95,
    "anchor": "onset",
-   "what": "tap Book"
+   "what": "tap Book",
+   "end_s": 20.585
   },
   {
    "t": 20.5,
@@ -396,7 +439,8 @@
    "gain_db": -15,
    "rate": 1.5,
    "anchor": "peak",
-   "what": "request sent"
+   "what": "request sent",
+   "end_s": 21.556
   },
   {
    "t": 20.8,
@@ -405,7 +449,8 @@
    "gain_db": -13,
    "rate": 1.18,
    "anchor": "onset",
-   "what": "selling point rolls in"
+   "what": "selling point rolls in",
+   "end_s": 20.949
   },
   {
    "t": 22.0,
@@ -414,7 +459,8 @@
    "gain_db": -1,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "AJ shotzs accepted"
+   "what": "AJ shotzs accepted",
+   "end_s": 23.985
   },
   {
    "t": 22.8,
@@ -423,7 +469,8 @@
    "gain_db": -2,
    "rate": 0.95,
    "anchor": "onset",
-   "what": "tap Pay"
+   "what": "tap Pay",
+   "end_s": 22.985
   },
   {
    "t": 22.9,
@@ -432,7 +479,8 @@
    "gain_db": -3,
    "rate": 1.12,
    "anchor": "onset",
-   "what": "booked, secure payment"
+   "what": "booked, secure payment",
+   "end_s": 24.672
   },
   {
    "t": 24.467,
@@ -440,8 +488,9 @@
    "sound": "crowd",
    "gain_db": -7,
    "rate": 1.0,
-   "anchor": "onset",
-   "what": "stadium crowd under match day (cheer peaks as the photo lands)"
+   "anchor": "start",
+   "what": "stadium crowd under match day (cheer peaks as the photo lands)",
+   "end_s": 30.067
   },
   {
    "t": 25.133,
@@ -450,7 +499,8 @@
    "gain_db": -3.5,
    "rate": 1.0,
    "anchor": "peak",
-   "what": "push up into match day"
+   "what": "push up into match day",
+   "end_s": 28.012
   },
   {
    "t": 27.1,
@@ -459,7 +509,8 @@
    "gain_db": -6,
    "rate": 1.06,
    "anchor": "peak",
-   "what": "push left to the delivered photo"
+   "what": "push left to the delivered photo",
+   "end_s": 29.815
   },
   {
    "t": 27.133,
@@ -468,7 +519,8 @@
    "gain_db": -13,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "selling point rolls in"
+   "what": "selling point rolls in",
+   "end_s": 27.309
   },
   {
    "t": 27.533,
@@ -477,7 +529,8 @@
    "gain_db": -2,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "the photo lands: Your photos are in"
+   "what": "the photo lands: Your photos are in",
+   "end_s": 27.979
   },
   {
    "t": 29.9,
@@ -486,7 +539,8 @@
    "gain_db": -9,
    "rate": 0.9,
    "anchor": "peak",
-   "what": "the photo zooms out into the grid"
+   "what": "the photo zooms out into the grid",
+   "end_s": 31.66
   },
   {
    "t": 30.0,
@@ -495,7 +549,8 @@
    "gain_db": -12,
    "rate": 0.9,
    "anchor": "onset",
-   "what": "grid tile"
+   "what": "grid tile",
+   "end_s": 30.495
   },
   {
    "t": 30.1,
@@ -504,7 +559,8 @@
    "gain_db": -12,
    "rate": 1.15,
    "anchor": "onset",
-   "what": "grid tile"
+   "what": "grid tile",
+   "end_s": 30.488
   },
   {
    "t": 30.2,
@@ -513,7 +569,8 @@
    "gain_db": -12,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "grid tile"
+   "what": "grid tile",
+   "end_s": 30.646
   },
   {
    "t": 30.3,
@@ -522,7 +579,8 @@
    "gain_db": -12,
    "rate": 1.3,
    "anchor": "onset",
-   "what": "grid tile"
+   "what": "grid tile",
+   "end_s": 30.643
   },
   {
    "t": 30.4,
@@ -531,7 +589,8 @@
    "gain_db": -12,
    "rate": 1.08,
    "anchor": "onset",
-   "what": "grid tile"
+   "what": "grid tile",
+   "end_s": 30.813
   },
   {
    "t": 32.467,
@@ -540,7 +599,8 @@
    "gain_db": -6,
    "rate": 0.8,
    "anchor": "peak",
-   "what": "grid folds into the wordmark"
+   "what": "grid folds into the wordmark",
+   "end_s": 34.447
   },
   {
    "t": 32.867,
@@ -549,7 +609,8 @@
    "gain_db": -2.5,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "BEAT DROP on the OUTTAKES lock"
+   "what": "BEAT DROP on the OUTTAKES lock",
+   "end_s": 34.907
   }
  ]
 }

@@ -1,0 +1,22 @@
+c02    0.133 s  envelope peak -0.14 f   reel seam 0
+c03    0.733 s  envelope peak +1.76 f   reel seam 1
+c04    1.467 s  envelope peak -0.14 f   reel seam 2
+c05    2.200 s  envelope peak +1.62 f   reel seam 3
+c06    2.933 s  envelope peak -0.15 f   reel seam 4
+c07    3.800 s  envelope peak +1.35 f   reel flick
+c08    4.000 s  envelope peak +0.02 f   reel flick
+c09    4.200 s  envelope peak +0.03 f   reel flick
+c10    4.567 s  envelope peak -0.17 f   reel lands on WHATEVER YOU PLAY
+c12    6.733 s  envelope peak -0.15 f   the statement leaves up, the search bar rises
+c28    8.733 s  envelope peak -0.12 f   results rise
+c30   11.200 s  envelope peak -0.10 f   list scroll
+c31   13.367 s  envelope peak +1.44 f   card carousel slide
+c33   14.167 s  envelope peak -0.17 f   card morphs into the profile
+c35   15.900 s  envelope peak +0.04 f   profile carousel slide
+c37   18.033 s  envelope peak -0.15 f   booking sheet rises
+c44   20.500 s  envelope peak -2.19 f   request sent
+c50   25.133 s  envelope peak +0.15 f   push up into match day
+c51   27.100 s  envelope peak +0.13 f   push left to the delivered photo
+c54   29.900 s  envelope peak -0.16 f   the photo zooms out into the grid
+c60   32.467 s  envelope peak -0.20 f   grid folds into the wordmark
+whooshes 21: within 0.2 f 15, within 1 f 16, within 2.2 f 21; max 2.19 f
