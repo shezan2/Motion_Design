@@ -1,0 +1,791 @@
+{
+ "engine": "video",
+ "range_s": [
+  0.0,
+  32.633
+ ],
+ "scale": 0.5,
+ "fps": 30.0,
+ "frames": 979,
+ "render_s": 9.1,
+ "total_s": 58.9,
+ "has_audio": true,
+ "seams": [
+  0.0,
+  2.467,
+  5.867,
+  8.1,
+  14.233,
+  17.533,
+  23.233,
+  29.3,
+  30.1
+ ],
+ "seams_auto": false,
+ "cuts_s": [
+  2.667,
+  17.633,
+  17.8
+ ],
+ "findings": [
+  {
+   "kind": "object-overshoot",
+   "t": 0.0,
+   "frame": 0,
+   "value": 3.0,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": true,
+   "note": "object scale move overshoots 3.0% (objects: 3-8 % is the library target; changes span only 8% of the frame)"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 2.733,
+   "frame": 82,
+   "value": 12.4,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": false,
+   "note": "object scale move overshoots 12.4% (objects: 3-8 % is the library target; changes span only 9% of the frame)"
+  },
+  {
+   "kind": "start-jump",
+   "t": 2.767,
+   "frame": 83,
+   "value": 0.52,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": false,
+   "note": "speed goes 0 -> 52% of peak in one frame (peak 109.1 px/f)"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 4.033,
+   "frame": 121,
+   "value": 3.1,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": false,
+   "note": "object scale move overshoots 3.1% (objects: 3-8 % is the library target; changes span only 11% of the frame)"
+  },
+  {
+   "kind": "end-snap",
+   "t": 5.8,
+   "frame": 174,
+   "value": 1.0,
+   "severity": "WARN",
+   "negative": "stillstand-und-luecken-an-der-naht",
+   "at_seam": true,
+   "note": "move stops from 100% of peak to rest in one frame"
+  },
+  {
+   "kind": "start-jump",
+   "t": 5.833,
+   "frame": 175,
+   "value": 0.94,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": true,
+   "note": "speed goes 0 -> 94% of peak in one frame (peak 193.9 px/f)"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 7.9,
+   "frame": 237,
+   "value": 1.8,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": true,
+   "note": "object y move overshoots 1.8% (objects: 3-8 % is the library target; changes span only 19% of the frame)"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 8.0,
+   "frame": 240,
+   "value": 80.6,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": true,
+   "note": "object scale move overshoots 80.6% (objects: 3-8 % is the library target; changes span only 19% of the frame)"
+  },
+  {
+   "kind": "start-jump",
+   "t": 9.7,
+   "frame": 291,
+   "value": 0.65,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": false,
+   "note": "speed goes 0 -> 71% of peak in one frame (peak 2.7 px/f)"
+  },
+  {
+   "kind": "end-snap",
+   "t": 9.8,
+   "frame": 294,
+   "value": 0.54,
+   "severity": "WARN",
+   "negative": "stillstand-und-luecken-an-der-naht",
+   "at_seam": false,
+   "note": "move stops from 54% of peak to rest in one frame"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 9.833,
+   "frame": 295,
+   "value": 2.8,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": false,
+   "note": "object y move overshoots 2.8% (objects: 3-8 % is the library target; changes span only 43% of the frame)"
+  },
+  {
+   "kind": "velocity-jump",
+   "t": 9.933,
+   "frame": 298,
+   "value": 0.77,
+   "severity": "WARN",
+   "negative": "geschwindigkeitssprung-an-rampen-naht",
+   "at_seam": false,
+   "note": "speed changes by 77% of peak between two frames (3.8 -> 0.9 px/f)"
+  },
+  {
+   "kind": "start-jump",
+   "t": 10.033,
+   "frame": 301,
+   "value": 1.0,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": false,
+   "note": "speed goes 0 -> 100% of peak in one frame (peak 118.5 px/f)"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 14.1,
+   "frame": 423,
+   "value": 18.5,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": true,
+   "note": "object scale move overshoots 18.5% (objects: 3-8 % is the library target; changes span only 39% of the frame)"
+  },
+  {
+   "kind": "object-overshoot",
+   "t": 14.167,
+   "frame": 425,
+   "value": 13.6,
+   "severity": "INFO",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": true,
+   "note": "object x move overshoots 13.6% (objects: 3-8 % is the library target; changes span only 41% of the frame)"
+  },
+  {
+   "kind": "camera-overshoot",
+   "t": 17.8,
+   "frame": 534,
+   "value": 4.0,
+   "severity": "WARN",
+   "negative": "landung-ohne-nachfedern",
+   "at_seam": false,
+   "note": "whole-frame y move overshoots 4.0% (camera never overshoots; changes span 54% of the frame)"
+  },
+  {
+   "kind": "start-jump",
+   "t": 17.833,
+   "frame": 535,
+   "value": 1.0,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": false,
+   "note": "speed goes 0 -> 100% of peak in one frame (peak 168.3 px/f)"
+  },
+  {
+   "kind": "velocity-jump",
+   "t": 21.833,
+   "frame": 655,
+   "value": 0.64,
+   "severity": "WARN",
+   "negative": "geschwindigkeitssprung-an-rampen-naht",
+   "at_seam": false,
+   "note": "speed changes by 64% of peak between two frames (1.7 -> 4.8 px/f)"
+  },
+  {
+   "kind": "velocity-jump",
+   "t": 21.867,
+   "frame": 656,
+   "value": 0.87,
+   "severity": "WARN",
+   "negative": "geschwindigkeitssprung-an-rampen-naht",
+   "at_seam": false,
+   "note": "speed changes by 87% of peak between two frames (4.8 -> 0.6 px/f)"
+  },
+  {
+   "kind": "start-jump",
+   "t": 22.0,
+   "frame": 660,
+   "value": 0.96,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": false,
+   "note": "speed goes 0 -> 100% of peak in one frame (peak 2.3 px/f)"
+  },
+  {
+   "kind": "velocity-jump",
+   "t": 29.867,
+   "frame": 896,
+   "value": 0.88,
+   "severity": "WARN",
+   "negative": "geschwindigkeitssprung-an-rampen-naht",
+   "at_seam": true,
+   "note": "speed changes by 88% of peak between two frames (72.0 -> 8.4 px/f)"
+  },
+  {
+   "kind": "start-jump",
+   "t": 30.1,
+   "frame": 903,
+   "value": 0.98,
+   "severity": "WARN",
+   "negative": "bewegung-startet-mit-vollgas",
+   "at_seam": true,
+   "note": "speed goes 0 -> 100% of peak in one frame (peak 5.9 px/f)"
+  }
+ ],
+ "transition_checks": [],
+ "motion_segments": [
+  {
+   "channel": "y",
+   "start_s": 0.0,
+   "dur_s": 1.2,
+   "amount": -51.31,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeOutCubic",
+    "dur_s": 2.15,
+    "rmse": 0.0513,
+    "start_s": -0.161
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 2.2,
+   "dur_s": 0.433,
+   "amount": -698.977,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeInCubic",
+    "dur_s": 0.439,
+    "rmse": 0.0033,
+    "start_s": 2.193
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 0.0,
+   "dur_s": 1.2,
+   "amount": 0.9,
+   "overshoot_pct": 3.0,
+   "authored": {
+    "curve": "easeOutExpo",
+    "dur_s": 0.645,
+    "rmse": 0.0906,
+    "start_s": -0.012
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 2.333,
+   "dur_s": 0.2,
+   "amount": 0.988,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "SETTLE",
+    "dur_s": 0.073,
+    "rmse": 0.0551,
+    "start_s": 2.51
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 0.3,
+   "dur_s": 0.333,
+   "amount": -0.495,
+   "overshoot_pct": 2.3,
+   "authored": {
+    "curve": "fall",
+    "dur_s": 0.119,
+    "rmse": 0.0221,
+    "start_s": 0.381
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 2.333,
+   "dur_s": 0.2,
+   "amount": -1.031,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "EXIT",
+    "dur_s": 0.074,
+    "rmse": 0.0089,
+    "start_s": 2.455
+   }
+  },
+  {
+   "channel": "x",
+   "start_s": 3.6,
+   "dur_s": 0.467,
+   "amount": -5.359,
+   "overshoot_pct": 116.2,
+   "authored": {
+    "curve": "SETTLE",
+    "dur_s": 0.297,
+    "rmse": 0.3639,
+    "start_s": 3.716
+   }
+  },
+  {
+   "channel": "x",
+   "start_s": 5.3,
+   "dur_s": 1.033,
+   "amount": 7.317,
+   "overshoot_pct": 21.1,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 0.283,
+    "rmse": 0.2937,
+    "start_s": 5.597
+   }
+  },
+  {
+   "channel": "x",
+   "start_s": 8.133,
+   "dur_s": 0.8,
+   "amount": -9.912,
+   "overshoot_pct": 21.5,
+   "authored": {
+    "curve": "easeOutQuart",
+    "dur_s": 0.46,
+    "rmse": 0.1037,
+    "start_s": 8.3
+   }
+  },
+  {
+   "channel": "x",
+   "start_s": 14.167,
+   "dur_s": 1.167,
+   "amount": 22.493,
+   "overshoot_pct": 13.6,
+   "authored": {
+    "curve": "settle(0.136)",
+    "dur_s": 0.926,
+    "rmse": 0.0382,
+    "start_s": 14.307
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 2.733,
+   "dur_s": 3.6,
+   "amount": -4561.127,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "EXIT",
+    "dur_s": 5.498,
+    "rmse": 0.0363,
+    "start_s": 0.75
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 7.9,
+   "dur_s": 0.867,
+   "amount": -1253.375,
+   "overshoot_pct": 1.8,
+   "authored": {
+    "curve": "easeInCubic",
+    "dur_s": 0.538,
+    "rmse": 0.0143,
+    "start_s": 7.843
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 9.833,
+   "dur_s": 0.667,
+   "amount": -400.261,
+   "overshoot_pct": 2.8,
+   "authored": {
+    "curve": "easeOutCubic",
+    "dur_s": 0.306,
+    "rmse": 0.0124,
+    "start_s": 10.004
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 11.833,
+   "dur_s": 0.8,
+   "amount": -1515.638,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "INOUT",
+    "dur_s": 0.903,
+    "rmse": 0.0113,
+    "start_s": 11.765
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 13.967,
+   "dur_s": 1.333,
+   "amount": -192.306,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 1.339,
+    "rmse": 0.026,
+    "start_s": 14.21
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 2.733,
+   "dur_s": 1.233,
+   "amount": 1.083,
+   "overshoot_pct": 12.4,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 2.667,
+    "rmse": 0.2566,
+    "start_s": 2.44
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 4.033,
+   "dur_s": 1.633,
+   "amount": 1.074,
+   "overshoot_pct": 3.1,
+   "authored": {
+    "curve": "easeOutQuad",
+    "dur_s": 0.18,
+    "rmse": 0.3065,
+    "start_s": 5.0
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 5.467,
+   "dur_s": 0.9,
+   "amount": 1.169,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "linear",
+    "dur_s": 0.771,
+    "rmse": 0.1166,
+    "start_s": 5.601
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 8.0,
+   "dur_s": 0.9,
+   "amount": 0.966,
+   "overshoot_pct": 80.6,
+   "authored": {
+    "curve": "SETTLE_SOFT",
+    "dur_s": 0.258,
+    "rmse": 0.2945,
+    "start_s": 8.231
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 9.967,
+   "dur_s": 1.367,
+   "amount": 0.995,
+   "overshoot_pct": 335.8,
+   "authored": {
+    "curve": "settle(3.358)",
+    "dur_s": 0.955,
+    "rmse": 1.5898,
+    "start_s": 10.199
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 12.333,
+   "dur_s": 1.333,
+   "amount": 0.951,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 2.119,
+    "rmse": 0.0581,
+    "start_s": 12.27
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 14.1,
+   "dur_s": 1.233,
+   "amount": 0.824,
+   "overshoot_pct": 18.5,
+   "authored": {
+    "curve": "settle(0.184)",
+    "dur_s": 2.385,
+    "rmse": 0.0514,
+    "start_s": 14.176
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 3.1,
+   "dur_s": 0.367,
+   "amount": -2.885,
+   "overshoot_pct": 1.4,
+   "authored": {
+    "curve": "linear",
+    "dur_s": 0.228,
+    "rmse": 0.0679,
+    "start_s": 3.172
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 3.7,
+   "dur_s": 0.333,
+   "amount": 3.045,
+   "overshoot_pct": 4.8,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 0.365,
+    "rmse": 0.0812,
+    "start_s": 3.734
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 4.8,
+   "dur_s": 0.333,
+   "amount": -4.046,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "linear",
+    "dur_s": 0.172,
+    "rmse": 0.0393,
+    "start_s": 4.895
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 5.4,
+   "dur_s": 0.833,
+   "amount": 5.785,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 1.062,
+    "rmse": 0.0343,
+    "start_s": 5.451
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 8.0,
+   "dur_s": 0.433,
+   "amount": 1.354,
+   "overshoot_pct": 0.1,
+   "authored": {
+    "curve": "WHIP",
+    "dur_s": 0.067,
+    "rmse": 0.1776,
+    "start_s": 8.362
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 14.133,
+   "dur_s": 1.2,
+   "amount": -3.833,
+   "overshoot_pct": 4.0,
+   "authored": {
+    "curve": "easeInOutCubic",
+    "dur_s": 0.408,
+    "rmse": 0.0394,
+    "start_s": 14.229
+   }
+  },
+  {
+   "channel": "x",
+   "start_s": 24.967,
+   "dur_s": 0.6,
+   "amount": -1283.14,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeInOutCubic",
+    "dur_s": 0.705,
+    "rmse": 0.0025,
+    "start_s": 24.904
+   }
+  },
+  {
+   "channel": "x",
+   "start_s": 27.267,
+   "dur_s": 0.733,
+   "amount": 15.706,
+   "overshoot_pct": 2.8,
+   "authored": {
+    "curve": "easeOutExpo",
+    "dur_s": 0.298,
+    "rmse": 0.2507,
+    "start_s": 27.6
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 17.8,
+   "dur_s": 0.567,
+   "amount": -707.983,
+   "overshoot_pct": 4.0,
+   "authored": {
+    "curve": "easeOutCubic",
+    "dur_s": 0.374,
+    "rmse": 0.0188,
+    "start_s": 17.802
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 23.3,
+   "dur_s": 0.633,
+   "amount": -1915.346,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeInOutCubic",
+    "dur_s": 0.78,
+    "rmse": 0.0014,
+    "start_s": 23.23
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 27.2,
+   "dur_s": 0.867,
+   "amount": -187.163,
+   "overshoot_pct": 1.5,
+   "authored": {
+    "curve": "easeInOutCubic",
+    "dur_s": 0.689,
+    "rmse": 0.0135,
+    "start_s": 27.181
+   }
+  },
+  {
+   "channel": "y",
+   "start_s": 29.433,
+   "dur_s": 1.3,
+   "amount": -44.556,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeOutExpo",
+    "dur_s": 1.419,
+    "rmse": 0.0607,
+    "start_s": 29.627
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 17.9,
+   "dur_s": 0.967,
+   "amount": 1.012,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeOutExpo",
+    "dur_s": 0.583,
+    "rmse": 0.3248,
+    "start_s": 18.292
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 27.233,
+   "dur_s": 0.6,
+   "amount": 0.66,
+   "overshoot_pct": 0.2,
+   "authored": {
+    "curve": "easeInQuad",
+    "dur_s": 0.532,
+    "rmse": 0.014,
+    "start_s": 27.214
+   }
+  },
+  {
+   "channel": "scale",
+   "start_s": 29.4,
+   "dur_s": 1.0,
+   "amount": 0.564,
+   "overshoot_pct": 1.5,
+   "authored": {
+    "curve": "EXIT",
+    "dur_s": 0.475,
+    "rmse": 0.01,
+    "start_s": 29.364
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 17.8,
+   "dur_s": 0.9,
+   "amount": 0.808,
+   "overshoot_pct": 12.3,
+   "authored": {
+    "curve": "SETTLE_SOFT",
+    "dur_s": 0.794,
+    "rmse": 0.0482,
+    "start_s": 17.769
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 23.5,
+   "dur_s": 1.367,
+   "amount": -1.101,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "LAND",
+    "dur_s": 1.605,
+    "rmse": 0.0466,
+    "start_s": 23.499
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 25.033,
+   "dur_s": 0.567,
+   "amount": 0.807,
+   "overshoot_pct": 0.0,
+   "authored": {
+    "curve": "easeOutQuart",
+    "dur_s": 0.13,
+    "rmse": 0.656,
+    "start_s": 25.509
+   }
+  },
+  {
+   "channel": "rot",
+   "start_s": 27.367,
+   "dur_s": 0.6,
+   "amount": -0.844,
+   "overshoot_pct": 45.9,
+   "authored": {
+    "curve": "SETTLE",
+    "dur_s": 0.071,
+    "rmse": 0.1367,
+    "start_s": 27.601
+   }
+  }
+ ],
+ "input": "/home/user/w5-recovery-club-website/jobs/outtakes/public-launch/preview/v09/outtakes-launch-clients-9x16-v8.mp4",
+ "input_mtime": 1795957378.0674145,
+ "input_size": 22665647
+}
