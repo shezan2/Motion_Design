@@ -1,7 +1,7 @@
 #!/bin/bash
 # Assembles the two cuts of the launch film from the 120 fps chunk renders (cache/s_0..3.mp4):
 # 4 sub-frames averaged per output frame (motion blur) -> 30 fps master, then
-#   the sound-effects cut (33.1 s = 993 f, edit/sfx/sfx_mix.wav) and the voiceover cut (34.5 s = 1035 f, edit/vo/vo_mix.wav).
+#   the sound-effects cut (32.63 s = 979 f, edit/sfx/sfx_mix.wav) and the voiceover cut (34.03 s = 1021 f, edit/vo/vo_mix.wav).
 # Run from the job folder after bash edit/export_audio.sh:   bash edit/assemble.sh preview/v09 v8
 set -e
 cd "$(dirname "$0")/.."
@@ -10,11 +10,11 @@ mkdir -p "$OUT"
 printf "file 's_0.mp4'\nfile 's_1.mp4'\nfile 's_2.mp4'\nfile 's_3.mp4'\n" > cache/list_s.txt
 ffmpeg -v error -y -f concat -safe 0 -i cache/list_s.txt \
   -filter_complex "[0:v]tmix=frames=4:weights='1 1 1 1',fps=30,format=yuv420p[v]" -map "[v]" -c:v libx264 -preset slow -crf 16 cache/master_v9.mp4
-# the sound-effects cut ends at 33.1 s = 993 frames: encoded straight from the chunks (first generation), frame-exact
+# the sound-effects cut ends at 32.633 s = 979 frames: encoded straight from the chunks (first generation), frame-exact
 ffmpeg -v error -y -f concat -safe 0 -i cache/list_s.txt -i edit/sfx/sfx_mix.wav \
-  -filter_complex "[0:v]tmix=frames=4:weights='1 1 1 1',fps=30,format=yuv420p[v]" -map "[v]" -map 1:a -frames:v 993 \
+  -filter_complex "[0:v]tmix=frames=4:weights='1 1 1 1',fps=30,format=yuv420p[v]" -map "[v]" -map 1:a -frames:v 979 \
   -c:v libx264 -preset slow -crf 16 -c:a aac -b:a 256k -movflags +faststart "$OUT/outtakes-launch-clients-9x16-$V.mp4"
-# the voiceover cut is the whole master (1035 frames), video copied untouched
+# the voiceover cut is the whole master (1021 frames), video copied untouched
 ffmpeg -v error -y -i cache/master_v9.mp4 -i edit/vo/vo_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart \
   "$OUT/outtakes-launch-clients-9x16-$V-vo.mp4"
 cp edit/sfx/sfx_mix.wav "$OUT/outtakes-launch-sfx-stem-$V.wav"

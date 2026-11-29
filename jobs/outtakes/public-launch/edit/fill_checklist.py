@@ -1,7 +1,7 @@
 """Fill the lesson checklist of the newest preview with what was verified on that render (v9: the headaches, then the v6 film faster).
 Every line gets a verdict: PASS with evidence, n/a with the reason, or an accepted deviation named as such.
-    python3 edit/fill_checklist.py preview/v09/lessons_check.md          # the sound-effects cut (33.1 s)
-    python3 edit/fill_checklist.py preview/v09/lessons_check_vo.md --vo  # the voiceover cut (34.5 s)
+    python3 edit/fill_checklist.py preview/v09/lessons_check.md          # the sound-effects cut (32.6 s)
+    python3 edit/fill_checklist.py preview/v09/lessons_check_vo.md --vo  # the voiceover cut (34.0 s)
 """
 import re
 import sys
@@ -10,14 +10,14 @@ VO = "--vo" in sys.argv
 
 V = {
  # the user's own lessons
- "L0001": ("PASS — one beat drop on the lock (film f917); after it only the voice says the CTA; no SFX cue after the drop except its ducked tail; the voice fades out by 34.09 s, then 0.41 s digital silence" if VO else "PASS — drop onset on the lock (film f917); the drop fades out by 32.6 s, then 0.5 s of digital silence (-69.5 dBFS in the last 20 ms before it, no click); room tone ends 30.4 s and the crowd 29.1 s, both before the lock; CTA and URL are silent"),
+ "L0001": ("PASS — one beat drop on the lock (film f903); after it only the voice says the CTA; no SFX cue after the drop except its ducked tail; the voice fades out by 33.62 s, then 0.41 s digital silence" if VO else "PASS — drop onset on the lock (film f903); the drop fades out by 32.13 s, then 0.5 s of digital silence (-69.5 dBFS in the last 20 ms before it, no click); room tone ends 29.9 s and the crowd 28.7 s, both before the lock; CTA and URL are silent"),
  "L0002": "PASS — no focus brackets in this film; the finger's rings land on their targets (AJ's card, See packages, Sat 12, Book, Pay), checked on stills",
  "L0003": "PASS — reel: football, floorball, basketball, volleyball, rugby, padel, sepak takraw, silat (no two alike in a row); grid 3x4: no neighbours share a sport, football 4/12 = 33 %; the search chips list 9 sports + more",
- "L0004": ("PASS — this is the VO cut (34.5 s); the sound-effects cut (33.1 s) stays for ads" if VO else "PASS — no speech track in this cut; the VO cut (34.5 s) is its own version"),
+ "L0004": ("PASS — this is the VO cut (34.0 s); the sound-effects cut (32.6 s) stays for ads" if VO else "PASS — no speech track in this cut; the VO cut (34.0 s) is its own version"),
  "L0005": "accepted deviation — the headache opener (new on 29 Nov) is not in storyboard v1: its carrier (the stack: four lines pile up on a beat, fly up as the light comes on, the reel rolls in) is written in the scene header and was checked on engine stills (fast track); the rest keeps storyboard v1 (reel -> search bar -> chips -> card -> profile -> sheet -> delivered photo)",
  "L0006": "PASS — borrowed from the site: the photographer card's photo carousel with dots, the search, and the booking flow (Request sent -> accepted -> Pay)",
  "L0007": "PASS — composed for 9:16; delivered photo keeps ball and player in frame; no subject cut at an edge on the 1 f/s sheet",
- "L0008": "PASS — the headaches stay on screen from their slam to the exit: 3.2 / 2.7 / 2.2 / 1.8 s (each needs 1.2-1.5 s); WHATEVER YOU PLAY, 1.5 s (needs 1.5; the time map keeps it at x1.0); the 8 selling points hold 2.8 / 4.0 / 2.8 / 2.0 / 1.9 / 1.5 / 2.4 / 1.5 s (each needs 1.2-1.8 s); end card 2.5 s" + (" (3.9 s in the VO cut)" if VO else ""),
+ "L0008": "PASS — the headaches stay on screen from their slam to the exit: 2.7 / 2.3 / 1.8 / 1.35 s (each needs 1.2-1.5 s); WHATEVER YOU PLAY, 1.5 s (needs 1.5; the time map keeps it at x1.0); the 8 selling points hold 2.8 / 4.0 / 2.8 / 2.0 / 1.9 / 1.5 / 2.4 / 1.5 s (each needs 1.2-1.8 s); end card 2.5 s" + (" (3.9 s in the VO cut)" if VO else ""),
  "L0009": "PASS — end card: OUTTAKES + one CTA (Find a Photographer) + outtakes.sg",
  "L0010": "PASS — no live dot or badge anywhere",
  "L0011": ("PASS — the user's own take; 9 phrases level-matched (spread 8.3 dB -> 0 dB); the headaches and the reel carry no voice; no bed under speech (no room tone in this cut, SFX ducked 12 dB with 60 ms look-ahead, voice +13.5 to +43 dB above them)" if VO else "n/a — no voiceover in this cut (the VO cut carries it)"),
@@ -30,8 +30,8 @@ V = {
            "SECURE PAYMENTS. (Pay + Secure payment; it leaves with the booking page), PHOTOS DELIVERED. (the delivered photo lands), GET FEATURED. (the Photos of the week grid)"),
  "L0017": ("PASS — the film opens on the client's headaches before any Outtakes UI or brand green (NO PHOTOGRAPHER? NO REPLIES? NO CLEAR PRICES? PAY UPFRONT?, white on black); the light comes on with the reel and WHATEVER YOU PLAY,; act 2 answers each headache: "
            "NO PHOTOGRAPHER? -> EVERY SPORT. ONE PLACE. + REAL PORTFOLIOS.; NO REPLIES? -> SEE WHO'S FREE.; NO CLEAR PRICES? -> CLEAR PRICES UPFRONT.; PAY UPFRONT? -> PAY ONCE THEY ACCEPT. + SECURE PAYMENTS."),
- "L0018": ("PASS — the headaches take 3.1 s with a new line every 0.47 s (14 f beat); the v6 film plays through the time map (reel x1.3, solution x1.2): the solution beats are 17 % shorter; reading holds kept (the statement and the end card at x1.0); "
-           "sound-effects cut 33.1 s (v6: 35.4 s), VO cut 34.5 s (v6: 36.8 s)"),
+ "L0018": ("PASS — the headaches take 2.6 s with a new line every 0.47 s (14 f beat) and keep drifting while they hold; the v6 film plays through the time map (reel x1.3, solution x1.2): the solution beats are 17 % shorter; reading holds kept (the statement and the end card at x1.0); "
+           "sound-effects cut 32.6 s (v6: 35.4 s), VO cut 34.0 s (v6: 36.8 s)"),
 }
 WF = {1: "PASS — brand (Outtakes), English and style come from this request (brief.md)",
       2: "PASS — contact sheets of both references (edit/ref/*/shots.jpg) and of every own render",
@@ -87,7 +87,7 @@ SO = {94: f"PASS — {65 if VO else 66} sound cues in this preview",
       101: "PASS — one dark impact (the beat drop) in the whole film",
       104: "accepted deviation — grid tiles: every second tile, pitch 0.9-1.3, pan alternating, but one shutter file (not 3)",
       105: "PASS — no music bed",
-      106: ("accepted deviation — no room tone in the VO cut (user rule: no bed under speech)" if VO else "PASS — quiet room tone under every scene from 0 s until the lock (0-30.4 s)"),
+      106: ("accepted deviation — no room tone in the VO cut (user rule: no bed under speech)" if VO else "PASS — quiet room tone under every scene from 0 s until the lock (0-29.9 s)"),
       107: "PASS — the headaches: light, tight hits on the beat (the one dark impact stays the beat drop); UI scenes: swooshes and quiet key ticks; no drone",
       109: ("accepted deviation — the take was split into its 9 phrases at natural pauses (fades, no word cuts) so each lands on its picture beat" if VO else None)}
 DE = {113: "PASS — one idea per frame, clean layouts",
@@ -105,7 +105,7 @@ DE = {113: "PASS — one idea per frame, clean layouts",
       129: "accepted deviation — the finger arrives on a bow, hovers, presses with a ring; buttons press 3.5 % (calmer than 18 %), no camera punch"}
 WT = {136: "PASS — every revision has a new file name (v5, v6, v7, v8, each with -vo)",
       139: "PASS — fonts loaded via FontFace from files; the runtime fails on a missing font",
-      135: f"n/a — no caption offsets; {1035 if VO else 993} frames rendered exactly (nb_frames checked)"}
+      135: f"n/a — no caption offsets; {1021 if VO else 979} frames rendered exactly (nb_frames checked)"}
 
 
 def verdict(i):

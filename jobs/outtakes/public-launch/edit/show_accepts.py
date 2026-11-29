@@ -31,8 +31,8 @@ V6 = [  # (from, to) in v6 seconds, reason: the intended moves of the v6 film, p
     (32.8, 33.2, "OUTTAKES lock pops on the beat drop (intended accent)"),
 ]
 REASONS = [  # (from s, to s, reason) on the film's own timeline
-    (0.0, 2.6, "the headaches slam in on a 14 f beat (scale 1.55 -> 1, expo-out), older lines step back"),
-    (2.6, 3.5, "the headaches fly up out of frame as the light comes on and the first sport rises in"),
+    (0.0, 2.15, "the headaches slam in on a 14 f beat (scale 1.55 -> 1, expo-out), older lines step back, the stack drifts and zooms"),
+    (2.15, 3.05, "the headaches fly up out of frame as the light comes on and the first sport rises in"),
 ] + [(ns(a), ns(b), why) for a, b, why in V6]
 
 render, smooth = sys.argv[1], Path(sys.argv[2])

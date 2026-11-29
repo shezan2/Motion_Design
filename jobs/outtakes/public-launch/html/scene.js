@@ -1,12 +1,12 @@
 /* Outtakes public launch film (clients) — v9: the headaches first, then the v6 film, faster. Ozen Flow, built with Director.
- * 1080x1920, 30 fps; voiceover cut 34.5 s, sound-effects cut 33.1 s. Every frame is a pure function of t.
+ * 1080x1920, 30 fps; voiceover cut 34.0 s, sound-effects cut 32.6 s. Every frame is a pure function of t.
  * Real photographers (credits in ../edit/assets.json): Sukishotz, Shutterfiq, char, AJ shotzs.
  * User, 29 Nov: "lets stick to the version attatched (v6) ... start off with the main headaches, no photographer, worried about
  * payment terms, etc ... the pacing needs to be slighttttly more upbeat and faster".
  *
- *   f0-96    the headaches slam in on a 14 f beat (white on black, no green): NO PHOTOGRAPHER? NO REPLIES? NO CLEAR PRICES?
- *            PAY UPFRONT?; they fly up as the light comes on and the sport reel rolls in (f88)
- *   f88-     the v6 film through a time map (WARP): the reel x1.3, the WHATEVER YOU PLAY, hold x1.0 (reading time),
+ *   f0-82    the headaches slam in on a 14 f beat (white on black, no green): NO PHOTOGRAPHER? NO REPLIES? NO CLEAR PRICES?
+ *            PAY UPFRONT?; they fly up as the light comes on and the sport reel rolls in (f74)
+ *   f74-     the v6 film through a time map (WARP): the reel x1.3, the WHATEVER YOU PLAY, hold x1.0 (reading time),
  *            the solution x1.2 (search, cards, profile, booking, match day, delivered photo, grid), the end card x1.0.
  *            Below, f is always the v6 frame; draw() maps the film's own frame through WARP.
  */
@@ -34,7 +34,7 @@
   let E = null;                                   // env
   // the time map (user 29 Nov: slightly faster, more upbeat): film frame -> v6 frame, piecewise linear.
   // The same numbers live in ../edit/warp.py (sound and voiceover are placed through it).
-  const REEL_IN = 88;                              // the film frame where the v6 film (its frame -10) starts
+  const REEL_IN = 74;                              // the film frame where the v6 film (its frame -10) starts
   const SEG = [[-10, 141, 1.3], [141, 186, 1.0], [186, 980, 1.2], [980, 1400, 1.0]];   // [v6 from, v6 to, speed]
   const WARP = [[REEL_IN, -10]];
   for (const [a, b, sp] of SEG) { const [n0] = WARP[WARP.length - 1]; WARP.push([n0 + (b - a) / sp, b]); }
@@ -197,9 +197,9 @@
     }
   }
 
-  // ------------------------------------------------------------------ act 1: the headaches (film frames 0-96)
+  // ------------------------------------------------------------------ act 1: the headaches (film frames 0-82)
   const HEAD = [['NO PHOTOGRAPHER?', -3], ['NO REPLIES?', 11], ['NO CLEAR PRICES?', 25], ['PAY UPFRONT?', 39]];   // frame 0 is mid-slam
-  const H_OUT = 80;                                // the stack flies up; the light comes on as the first sport rolls in
+  const H_OUT = 66;                                // the stack flies up; the light comes on as the first sport rolls in
   function drawHeadaches(ctx, fn) {
     const flip = C.smoothstep(prog(fn, REEL_IN, 8));
     if (flip < 1) {
@@ -208,14 +208,14 @@
     }
     const ou = C.easeInCubic(prog(fn, H_OUT, 16)), lift = -1400 * ou;
     const vy = -1400 * (C.easeInCubic(prog(fn + 0.5, H_OUT, 16)) - C.easeInCubic(prog(fn - 0.5, H_OUT, 16)));
-    const z = 1 + 0.02 * prog(fn, 0, H_OUT);                         // a slow push while they pile up (kept inside the safe width)
+    const z = 1 + 0.045 * prog(fn, 0, H_OUT), drift = -0.6 * Math.min(fn, H_OUT);   // they keep moving while they pile up (no dead hold)
     HEAD.forEach(([txt, t0], i) => {
       if (fn < t0) return;
       const u = prog(fn, t0, 7), sc = (1.55 - 0.55 * C.easeOutCubic(u)) * z;   // slams in: big and fast, lands expo-out
       const next = i + 1 < HEAD.length ? HEAD[i + 1][1] : 1e9;
       const step = 1 - 0.5 * C.easeOutCubic(prog(fn, next, 6));       // older lines step back when the next one lands
       const a = C.clamp(u * 3) * step * (1 - C.clamp((ou - 0.6) / 0.4));
-      const y = 960 + ((i - 1.5) * 150) * z + lift;
+      const y = 960 + ((i - 1.5) * 150) * z + lift + drift;
       smear(ctx, E.cache.head[i], 525, y, sc, 0, vy * 0.5, a);        // the slot's centre line: right edge stays inside 930
     });
   }
@@ -701,7 +701,7 @@
       E.cache.band = BAND.map(([fr, parts, sch]) => bandSprite(parts, sch));
       { const [m] = canvasOf(4, 4); const mx = m.getContext('2d'); let px = 150;     // one size: the widest headache fits 790 px (safe zone)
         const wid = () => { mx.font = font('OT Wordmark', px); return Math.max(...HEAD.map(([t]) => mx.measureText(t).width)); };
-        while (px > 60 && wid() > 790) px -= 2;
+        while (px > 60 && wid() > 775) px -= 2;          // x1.045 at the end of the push still inside 930
         E.cache.head = HEAD.map(([t]) => textSprite([[[t, '#ffffff']]], px, 'OT Wordmark', '#ffffff', 26)); }
       E.cache.wordmark = textSprite([[['OUTTAKES', '#ffffff']]], 250, 'OT Wordmark', '#fff', 30);
       const [g, gx] = canvasOf(256 / E.scale, 256 / E.scale);

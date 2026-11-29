@@ -17,7 +17,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 SR, FPS = 48000, 30
-DUR = float(os.environ.get('OT_DUR', '33.1'))   # the SFX cut runs 33.1 s (993 f), the voiceover cut 34.5 s (1035 f)
+DUR = float(os.environ.get('OT_DUR', '32.633'))  # the SFX cut runs 32.63 s (979 f), the voiceover cut 34.03 s (1021 f)
 VO = os.environ.get('OT_VO') == '1'           # VO version: no room-tone bed under the voice (user rule)
 NOBED = os.environ.get('OT_NOBED') == '1'     # measurement stem: every cue, no room tone (edit/check_sync_direct.py)
 N = int(SR * DUR)
@@ -95,7 +95,7 @@ g = lambda v6frame: nf(v6frame) / FPS                            # v6 frames, th
 for k, (fr, hit, rate) in enumerate([(-3, 0.03, 1.0), (11, 2.015, 1.04), (25, 3.615, 0.97), (39, 0.03, 1.12)]):
     place("slam", f(max(0, fr + 4)), -5, rate, [0.0, -0.15, 0.15, 0.0][k], src=(hit - 0.02, hit + 0.62), fout=0.12, onset=hit,
           what="a headache slams in")
-whoosh(92, -6, 1.1, 0, "the headaches fly up, the light comes on, the first sport rolls in")
+whoosh(78, -6, 1.1, 0, "the headaches fly up, the light comes on, the first sport rolls in")
 # --- the reel: one swish per seam (fastest frame between two words), alternating pitch and pan
 for k, (fr, rate, pan) in enumerate([(4, 0.95, -0.25), (22, 1.06, 0.25), (44, 0.98, -0.25), (66, 1.10, 0.25), (88, 1.02, -0.2)]):
     whoosh(nf(fr), -7 if k else -9, rate, pan, f"reel seam {k}")
@@ -145,7 +145,7 @@ place("boom", g(986), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.05), what="BE
 if NOBED:
     pass
 elif not VO:
-    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 40.4), fin=0.3, fout=0.5, anchor="start", what="room tone bed")   # 0-30.4 s, ends before the lock (30.56 s)
+    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 39.9), fin=0.3, fout=0.5, anchor="start", what="room tone bed")   # 0-29.9 s, ends before the lock (30.09 s)
 
 mix[int((DUR - 0.45) * SR):] = 0.0                              # last 0.45 s: true silence
 peak = np.abs(mix).max()

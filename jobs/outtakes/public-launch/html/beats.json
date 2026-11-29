@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration_s": 34.5,
+ "duration_s": 34.0333,
  "beats": [
   {
    "id": "headaches",
@@ -8,35 +8,35 @@
   },
   {
    "id": "reel",
-   "frame": 88
+   "frame": 74
   },
   {
    "id": "play",
-   "frame": 190
+   "frame": 176
   },
   {
    "id": "search",
-   "frame": 257
+   "frame": 243
   },
   {
    "id": "profile",
-   "frame": 441
+   "frame": 427
   },
   {
    "id": "book",
-   "frame": 540
+   "frame": 526
   },
   {
    "id": "matchday",
-   "frame": 711
+   "frame": 697
   },
   {
    "id": "end",
-   "frame": 893
+   "frame": 879
   },
   {
    "id": "lock",
-   "frame": 917
+   "frame": 903
   }
  ]
 }

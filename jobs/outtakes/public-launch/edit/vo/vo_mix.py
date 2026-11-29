@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SR, DUR = 48000, 34.5          # v9: the headaches first (no voice), the v6 film faster; ends 0.48 s after the last word
+SR, DUR = 48000, 34.0333       # v9: the headaches first (no voice), the v6 film faster; ends 0.48 s after the last word
 N = int(SR * DUR)
 
 
