@@ -480,7 +480,7 @@
     glow(ctx, 540, 2050 - 60 * prog(f, T.lock, 86), 1100, 640, '75,255,44', 0.30 + 0.06 * Math.exp(-Math.max(0, f - T.lock) / 10) + 0.03 * prog(f, T.lock + 10, 70));
     if (f < T.lock) drawGrid(ctx, f, 1, false);
     const wu = prog(f, T.mark, 18), lock = f >= T.lock;
-    const sc = lock ? 1 + 0.02 * Math.exp(-(f - T.lock) / 6) * Math.cos((f - T.lock) / 2.2) + 0.05 * prog(f, T.lock + 4, 86) : mix(1.25, 1.0, C.easeOutCubic(wu));
+    const sc = lock ? 1 + 0.02 * Math.exp(-(f - T.lock) / 6) * Math.cos((f - T.lock) / 2.2) + 0.05 * prog(f, T.lock + 4, Math.max(86, E.duration * FPS - T.lock - 4)) : mix(1.25, 1.0, C.easeOutCubic(wu));
     const blur = lock ? 0 : 20 * (1 - C.easeOutCubic(wu));
     const a = C.easeOutCubic(prog(f, T.mark, 10));
     if (a > 0) {

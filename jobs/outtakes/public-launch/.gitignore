@@ -14,3 +14,5 @@ edit/sfx/epidemic/
 *.mp3
 look/
 edit/audio_in/
+html_vo/node_modules/
+html_vo/out/

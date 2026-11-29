@@ -6,13 +6,16 @@ The end: one beat drop on the OUTTAKES lock (f814), then silence (last 0.4 s bel
 Loudness (two-pass to -14 LUFS, -1.5 dBTP) is done by the export step.
 """
 import json
+import os
 import wave
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SR, DUR, FPS = 48000, 30.0, 30
+SR, FPS = 48000, 30
+DUR = float(os.environ.get('OT_DUR', '30'))    # the voiceover version runs 31 s
+VO = os.environ.get('OT_VO') == '1'           # VO version: no room-tone bed under the voice (user rule)
 N = int(SR * DUR)
 
 
@@ -118,13 +121,14 @@ whoosh(802, -6, 0.8, 0, "grid folds into the wordmark")
 # --- the end: one beat drop on the lock, then silence
 place("boom", f(814), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.35), what="BEAT DROP on the OUTTAKES lock")
 # room tone glue, gone before the lock (nothing under the final card but the drop)
-place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 37.1), fin=0.3, fout=0.5, what="room tone bed")
+if not VO:
+    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 37.1), fin=0.3, fout=0.5, what="room tone bed")
 
-mix[int(29.55 * SR):] = 0.0                                    # last 0.45 s: true silence
+mix[int((DUR - 0.45) * SR):] = 0.0                              # last 0.45 s: true silence
 peak = np.abs(mix).max()
 mix *= 0.89 / max(peak, 1e-6)
-with wave.open(str(HERE / "sfx_raw.wav"), "wb") as w:
+with wave.open(str(HERE / ("sfx_raw_vo.wav" if VO else "sfx_raw.wav")), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-(HERE.parent / "cues.json").write_text(json.dumps({"fps": FPS, "duration_s": DUR, "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
+(HERE.parent / ("cues_vo.json" if VO else "cues.json")).write_text(json.dumps({"fps": FPS, "duration_s": DUR, "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
 print(f"{len(cues)} cues, raw peak normalised; wrote sfx_raw.wav and ../cues.json")
