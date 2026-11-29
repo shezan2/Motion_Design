@@ -23,5 +23,9 @@ Never: the launch film's or teaser's motifs or hook (focus brackets, DM thread, 
   website-footer end card; synthesised SFX (house rule; real or generated SFX after a cost OK).
 Sound: picture + SFX first; end scene = one beat drop on the lock, then silence. Music: decided at the storyboard.
 Voice: none in this cut (user rule: VO comes later as a separate version).
+Direction: A, Whatever you play (user, 29 Nov). Main sports: football, floorball, basketball, volleyball, rugby; others flick by.
+Photographers (real, from the user, photos in order of ownership): Sukishotz (Football · Basketball · Rugby, from S$90),
+  Shutterfiq (Football · Basketball · Events and ..., from S$80), char (Basketball · Floorball · Badminton, from S$10),
+  AJ shotzs (Football · Basketball · Rugby, Football from S$65; international-match shots, shown inside the card only).
 Storyboard: html · Variants: 2 directions (each shown in its own look, fast track)
 Approvals: brief + concept (one step) · storyboard + animatic (one step) · preview · final

@@ -260,6 +260,29 @@
    "status": "active",
    "created": "2026-11-29T03:25:35+00:00",
    "updated": "2026-11-29T03:25:35+00:00"
+  },
+  {
+   "id": "L0014",
+   "type": "preference",
+   "rule": "Outtakes' main sports are football, floorball, basketball, volleyball and rugby: lead with these in any sport line-up or montage, then show that many more exist (quick flicks or 'and more').",
+   "why": "A but the main sports displayed should be football floorball basketball volleyball rugby and there are many many more but these are the main ones",
+   "check": "the first five sports shown are these five (any order); at least one further sport flicks by",
+   "scope": {
+    "kinds": [],
+    "channels": [
+     "outtakes"
+    ]
+   },
+   "sources": [
+    {
+     "date": "2026-11-29",
+     "project": "public-launch"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T05:17:31+00:00",
+   "updated": "2026-11-29T05:17:31+00:00"
   }
  ]
 }

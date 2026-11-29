@@ -5,12 +5,40 @@
  "created": "2026-11-29T03:35:45+00:00",
  "gates": {
   "brief": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T05:17:21+00:00",
+   "note": "user picked direction A after reading the brief; sports list changed in the same reply",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/brief.md",
+   "sha256": "6d11f0f9c6c646b9bef8e35c8275d3030d852c9d953f83ae9030d574717c72d6",
+   "history": [
+    {
+     "at": "2026-11-29T05:17:21+00:00",
+     "note": "user picked direction A after reading the brief; sports list changed in the same reply",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/brief.md",
+     "sha256": "6d11f0f9c6c646b9bef8e35c8275d3030d852c9d953f83ae9030d574717c72d6"
+    }
+   ]
   },
   "concept": {
-   "status": "pending",
-   "history": []
+   "at": "2026-11-29T05:17:21+00:00",
+   "note": "A, but the main sports are football, floorball, basketball, volleyball, rugby (many more exist)",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/concepts.json",
+   "sha256": "7c3c493c5f2dec43143daf3d4575da926d366251191eb718aaea20d82326c5c3",
+   "history": [
+    {
+     "at": "2026-11-29T05:17:21+00:00",
+     "note": "A, but the main sports are football, floorball, basketball, volleyball, rugby (many more exist)",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/concepts.json",
+     "sha256": "7c3c493c5f2dec43143daf3d4575da926d366251191eb718aaea20d82326c5c3"
+    }
+   ]
   },
   "script": {
    "status": "pending",
@@ -43,5 +71,19 @@
  },
  "todo": [],
  "next": null,
- "updated": "2026-11-29T03:35:45+00:00"
+ "updated": "2026-11-29T05:17:31+00:00",
+ "feedback": [
+  {
+   "id": "F01",
+   "at": "2026-11-29T05:17:21+00:00",
+   "said": "A but the main sports displayed should be football floorball basketball volleyball rugby and there are many many more but these are the main ones",
+   "on": "concepts",
+   "status": "done",
+   "lessons": [
+    "L0014"
+   ],
+   "one_off": null,
+   "done_at": "2026-11-29T05:17:31+00:00"
+  }
+ ]
 }

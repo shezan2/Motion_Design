@@ -5,3 +5,7 @@ cache/
 logs/*.log
 .DS_Store
 __pycache__/
+edit/storyboard_v1/check/
+*.mp4
+html/node_modules/
+html/out/

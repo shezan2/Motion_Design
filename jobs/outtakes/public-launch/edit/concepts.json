@@ -1,6 +1,10 @@
-{"title": "Outtakes public launch (clients)", "topic": "find a sports photographer for your game and book them on outtakes.sg",
+{
+ "title": "Outtakes public launch (clients)",
+ "topic": "find a sports photographer for your game and book them on outtakes.sg",
  "variants": [
-  {"id": "A", "title": "Whatever you play",
+  {
+   "id": "A",
+   "title": "Whatever you play",
    "pitch": "A clean product film. Giant sport words, each filled with a real photographer's shot, swap on the beat until 'WHATEVER YOU PLAY,' lands. The last word drops into the Outtakes search bar, which inflates into a real photographer's profile, stretches into the booking and opens onto the photos from match day.",
    "carrier": "the search bar with the sport word inside: it catches the falling word, inflates into the photographer's profile card, stretches into the booking sheet and finally opens like a window onto the delivered photo",
    "arc": "every sport in one place -> find the photographer for yours -> book the date -> the photos arrive",
@@ -10,13 +14,41 @@
    "why": "shows the range (every sport) and the whole flow in one continuous move; closest to the Apple-widgets and calbby references",
    "risk": "the safer, familiar story: many marketplaces show search-then-book, so it lives on craft rather than an idea",
    "moments": [
-    {"t": "0-3 s", "world": "light grey editorial ground", "what": "sport words filled with real photos swap on the beat; 'WHATEVER YOU PLAY,' lands"},
-    {"t": "3-7 s", "world": "white search bar on a soft green glow", "what": "the last word drops into the search bar ('Rugby · Sat 12 Dec'); sport chips orbit it"},
-    {"t": "7-14 s", "world": "white glass profile card on green glow", "what": "the bar inflates into a real photographer's profile: name, sports, three shots fly in, packages"},
-    {"t": "14-21 s", "world": "booking sheet over the blurred profile", "what": "package, the date tapped, Book; 'Accepted', then pay"},
-    {"t": "21-26 s", "world": "full-bleed match photos", "what": "the sheet flips into match day: three sharp shots on the beat, the gallery assembles"},
-    {"t": "26-30 s", "world": "near-black with the green glow", "what": "the grid collapses into OUTTAKES, 'Find a Photographer · outtakes.sg'; one beat drop, then silence"}]},
-  {"id": "B", "title": "Full time. No photo.",
+    {
+     "t": "0-3 s",
+     "world": "light grey editorial ground",
+     "what": "sport words filled with real photos swap on the beat; 'WHATEVER YOU PLAY,' lands"
+    },
+    {
+     "t": "3-7 s",
+     "world": "white search bar on a soft green glow",
+     "what": "the last word drops into the search bar ('Rugby · Sat 12 Dec'); sport chips orbit it"
+    },
+    {
+     "t": "7-14 s",
+     "world": "white glass profile card on green glow",
+     "what": "the bar inflates into a real photographer's profile: name, sports, three shots fly in, packages"
+    },
+    {
+     "t": "14-21 s",
+     "world": "booking sheet over the blurred profile",
+     "what": "package, the date tapped, Book; 'Accepted', then pay"
+    },
+    {
+     "t": "21-26 s",
+     "world": "full-bleed match photos",
+     "what": "the sheet flips into match day: three sharp shots on the beat, the gallery assembles"
+    },
+    {
+     "t": "26-30 s",
+     "world": "near-black with the green glow",
+     "what": "the grid collapses into OUTTAKES, 'Find a Photographer · outtakes.sg'; one beat drop, then silence"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Full time. No photo.",
    "pitch": "Every club knows this one: you win the final, the full-time graphic is ready to post, and the photo box is empty. Outtakes fills it. The empty box opens into the site, where the captain finds a real photographer for the next game, books the date and pays once they accept. On match day the box fills with a pro shot and the post goes up.",
    "carrier": "the empty photo box in the club's full-time post: it opens as the window into Outtakes, holds the booking, and on match day fills with the real photographer's shot",
    "arc": "a big win with no photo -> next game, book the photographer on Outtakes -> the post finally has its shot",
@@ -26,10 +58,38 @@
    "why": "a pain every team admin and athlete recognises in one frame, with a little humour; the payoff is exactly what they want to post; nothing like the launch film or the teaser",
    "risk": "the team name and score are illustrative; it needs one strong action or celebration photo from your photographers for the payoff",
    "moments": [
-    {"t": "0-4 s", "world": "dark club matchday graphic with the green glow", "what": "FULL TIME 24-17 slams in; the photo box pops up empty; 'WE WON THE FINAL.' / 'NOBODY GOT THE SHOT.'"},
-    {"t": "4-8 s", "world": "the box opens into the light grey site", "what": "'NEXT GAME, BOOK THE PHOTOGRAPHER.' Browse by sport whips past rugby, padel, basketball, sepak takraw (real shots) and stops on rugby"},
-    {"t": "8-15 s", "world": "white profile card inside the box", "what": "a real photographer's profile: name, sports, three shots, packages; the package and the date are picked"},
-    {"t": "15-19 s", "world": "booking sheet on light grey", "what": "Book, 'Accepted', pay; 'PAY ONCE THEY ACCEPT.'"},
-    {"t": "19-25 s", "world": "full-bleed match photos", "what": "match day: three sharp shots on the beat, the last one drops into the box"},
-    {"t": "25-30 s", "world": "the dark post, then the end lockup", "what": "the post goes up, likes count up, credit chip with the photographer's name; OUTTAKES, Find a Photographer, outtakes.sg; one beat drop, then silence"}]}],
- "chosen": ""}
+    {
+     "t": "0-4 s",
+     "world": "dark club matchday graphic with the green glow",
+     "what": "FULL TIME 24-17 slams in; the photo box pops up empty; 'WE WON THE FINAL.' / 'NOBODY GOT THE SHOT.'"
+    },
+    {
+     "t": "4-8 s",
+     "world": "the box opens into the light grey site",
+     "what": "'NEXT GAME, BOOK THE PHOTOGRAPHER.' Browse by sport whips past rugby, padel, basketball, sepak takraw (real shots) and stops on rugby"
+    },
+    {
+     "t": "8-15 s",
+     "world": "white profile card inside the box",
+     "what": "a real photographer's profile: name, sports, three shots, packages; the package and the date are picked"
+    },
+    {
+     "t": "15-19 s",
+     "world": "booking sheet on light grey",
+     "what": "Book, 'Accepted', pay; 'PAY ONCE THEY ACCEPT.'"
+    },
+    {
+     "t": "19-25 s",
+     "world": "full-bleed match photos",
+     "what": "match day: three sharp shots on the beat, the last one drops into the box"
+    },
+    {
+     "t": "25-30 s",
+     "world": "the dark post, then the end lockup",
+     "what": "the post goes up, likes count up, credit chip with the photographer's name; OUTTAKES, Find a Photographer, outtakes.sg; one beat drop, then silence"
+    }
+   ]
+  }
+ ],
+ "chosen": "A (Whatever you play); main sports football, floorball, basketball, volleyball, rugby, plus a flick of others; real photographers Sukishotz, Shutterfiq, char"
+}
