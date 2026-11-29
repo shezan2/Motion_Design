@@ -1,0 +1,65 @@
+c02    0.033 s  impact  onset -0.50 f   a headache slams in
+c03    0.500 s  impact  onset -1.04 f   a headache slams in
+c04    0.967 s  impact  onset +0.36 f   a headache slams in
+c05    1.433 s  impact  onset -0.42 f   a headache slams in
+c06    2.600 s  whoosh  peak  +1.73 f   the headaches fly up, the light comes on, the first sport rolls in
+c07    2.826 s  whoosh  peak  -0.15 f   reel seam 0
+c08    3.287 s  whoosh  peak  +1.75 f   reel seam 1
+c09    3.851 s  whoosh  peak  -0.12 f   reel seam 2
+c10    4.415 s  whoosh  peak  +1.70 f   reel seam 3
+c11    4.979 s  whoosh  peak  -0.14 f   reel seam 4
+c12    5.646 s  whoosh  peak  +1.15 f   reel flick
+c13    5.800 s  whoosh  peak  +0.05 f   reel flick
+c14    5.954 s  whoosh  peak  +1.04 f   reel flick
+c15    6.236 s  whoosh  peak  -0.16 f   reel lands on WHATEVER YOU PLAY
+c16    6.338 s  click   onset -1.50 f   statement settles
+c17    8.283 s  whoosh  peak  -0.16 f   the statement leaves up, the search bar rises
+c18    8.394 s  click   onset -1.50 f   selling point rolls in
+c19    8.505 s  click   onset -1.50 f   sport chips pop in
+c20    8.616 s  click   onset -1.06 f   sport chips pop in
+c21    8.727 s  click   onset -0.53 f   sport chips pop in
+c22    8.911 s  click   onset +0.36 f   typing
+c23    8.983 s  click   onset +0.35 f   typing
+c24    9.055 s  click   onset +0.39 f   typing
+c25    9.127 s  click   onset +0.37 f   typing
+c26    9.200 s  click   onset -0.96 f   typing
+c27    9.272 s  click   onset +0.34 f   typing
+c28    9.344 s  click   onset -1.01 f   typing
+c29    9.416 s  click   onset -1.08 f   typing
+c30    9.422 s  click   onset +0.09 f   Football chip picked (the last letter)
+c31    9.450 s  click   onset -0.42 f   search button appears
+c32    9.672 s  click   onset +0.03 f   search pressed
+c33    9.950 s  whoosh  peak  -0.14 f   results rise
+c34   11.172 s  click   onset +0.03 f   selling point rolls in
+c35   12.005 s  whoosh  peak  -0.10 f   list scroll
+c36   13.811 s  whoosh  peak  +1.44 f   card carousel slide
+c37   14.116 s  click   onset +0.04 f   tap AJ shotzs
+c38   14.477 s  whoosh  peak  -0.15 f   card morphs into the profile
+c39   15.200 s  click   onset -1.39 f   selling point rolls in
+c40   15.922 s  whoosh  peak  +0.03 f   profile carousel slide
+c41   17.255 s  click   onset +0.04 f   tap See packages
+c42   17.700 s  whoosh  peak  -0.17 f   booking sheet rises
+c43   17.977 s  click   onset -1.50 f   selling point rolls in
+c44   18.144 s  click   onset -1.01 f   free days light up
+c45   18.366 s  click   onset +0.27 f   free days light up
+c46   18.588 s  click   onset +0.25 f   free days light up
+c47   19.061 s  click   onset +0.02 f   tap Sat 12
+c48   19.672 s  click   onset +0.03 f   tap Book
+c49   19.755 s  whoosh  peak  -1.05 f   request sent
+c50   20.005 s  click   onset -1.50 f   selling point rolls in
+c51   21.005 s  ui      onset +0.16 f   AJ shotzs accepted
+c52   21.672 s  click   onset -1.46 f   tap Pay
+c53   21.755 s  ui      onset -1.24 f   booked, secure payment
+c55   23.616 s  whoosh  peak  +0.15 f   push up into match day
+c56   25.255 s  whoosh  peak  +0.14 f   push left to the delivered photo
+c57   25.283 s  click   onset -0.42 f   selling point rolls in
+c58   25.616 s  click   onset -1.50 f   the photo lands: Your photos are in
+c59   27.588 s  whoosh  peak  -0.76 f   the photo zooms out into the grid
+c60   27.672 s  click   onset -1.23 f   grid tile
+c61   27.755 s  click   onset -1.24 f   grid tile
+c62   27.838 s  click   onset -1.24 f   grid tile
+c63   27.922 s  click   onset -1.26 f   grid tile
+c64   28.005 s  click   onset -1.24 f   grid tile
+c65   29.727 s  whoosh  peak  -0.18 f   grid folds into the wordmark
+c66   30.094 s  impact  onset +0.14 f   BEAT DROP on the OUTTAKES lock
+cues 64: within 0.5 f 34, within 1 f 38, within 2.2 f 64; median |off| 0.42 f; max 1.75 f
