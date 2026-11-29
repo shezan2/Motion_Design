@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 REASONS = [  # (from s, to s, reason)
+    (0.0, 0.1, "frame 0: the team chat springs up into place with start velocity, so the film opens in motion (the hook)"),
     (2.8, 3.15, "push from the team chat to the DMs: the chat leaves the frame at speed and the DMs enter at speed on one curve; the tool loses or finds them at the edge"),
     (3.15, 4.2, "the DM threads arrive 10 f apart, each with the UI spring (start velocity)"),
     (5.2, 5.6, "the chat dims and STILL NO PHOTOGRAPHER. lands with the UI spring"),

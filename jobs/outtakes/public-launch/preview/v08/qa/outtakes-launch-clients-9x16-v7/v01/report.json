@@ -1,0 +1,328 @@
+{
+ "video": "/home/user/w5-recovery-club-website/jobs/outtakes/public-launch/preview/v08/outtakes-launch-clients-9x16-v7.mp4",
+ "platform": "reels",
+ "items": [
+  {
+   "group": "specs",
+   "item": "video codec",
+   "status": "PASS",
+   "value": "h264",
+   "target": "h264 (or hevc)",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "pixel format",
+   "status": "PASS",
+   "value": "yuv420p",
+   "target": "yuv420p (8-bit 4:2:0 plays everywhere)",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "resolution (displayed)",
+   "status": "PASS",
+   "value": "1080x1920",
+   "target": "1080x1920 (9:16)",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "rotation metadata",
+   "status": "PASS",
+   "value": 0,
+   "target": "0 (players/platforms disagree on rotated files)",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "frame rate",
+   "status": "PASS",
+   "value": "30.000",
+   "target": "constant 24/25/30/50/60",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "faststart (moov before mdat)",
+   "status": "PASS",
+   "value": true,
+   "target": "true",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "audio stream",
+   "status": "PASS",
+   "value": "aac 48000 Hz 2 ch",
+   "target": "",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "audio sample rate",
+   "status": "PASS",
+   "value": "48000",
+   "target": "48000 or 44100",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "A/V length delta",
+   "status": "PASS",
+   "value": "0.000 s",
+   "target": "<= 0.05 s",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "specs",
+   "item": "length within reels limit",
+   "status": "PASS",
+   "value": "38.53 s",
+   "target": "<= 180 s",
+   "basis": "estimated",
+   "negative": "",
+   "note": "platform limits change; check the current rule"
+  },
+  {
+   "group": "specs",
+   "item": "duration vs plan",
+   "status": "SKIP",
+   "value": "38.533 s",
+   "target": "no plan given (--plan-duration, beats duration_s or brief)",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "sound",
+   "item": "integrated loudness",
+   "status": "PASS",
+   "value": "-14.4 LUFS",
+   "target": "-14 ±1 LUFS",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "sound",
+   "item": "true peak",
+   "status": "PASS",
+   "value": "-1.5 dBTP",
+   "target": "<= -1.0 dBTP",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "sound",
+   "item": "loudness range",
+   "status": "INFO",
+   "value": "5.9 LU",
+   "target": "short-form usually 4-9 LU",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "sound",
+   "item": "dead silence >= 0.6 s (inside)",
+   "status": "PASS",
+   "value": "none",
+   "target": "none unless intended",
+   "basis": "measured",
+   "negative": "musik-bricht-am-ende-ab",
+   "note": ""
+  },
+  {
+   "group": "sound",
+   "item": "ending fades out",
+   "status": "PASS",
+   "value": "last 50 ms -180.0 dBFS (1 s before -37.0)",
+   "target": "fade to < -35 dBFS",
+   "basis": "measured",
+   "negative": "musik-bricht-am-ende-ab",
+   "note": ""
+  },
+  {
+   "group": "picture",
+   "item": "black at the start",
+   "status": "PASS",
+   "value": "none",
+   "target": "first frame has content",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "picture",
+   "item": "black frames inside",
+   "status": "PASS",
+   "value": "none",
+   "target": "none unless a dip is intended",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "picture",
+   "item": "frozen picture >= 0.5 s",
+   "status": "WARN",
+   "value": [
+    [
+     22.4,
+     22.9
+    ]
+   ],
+   "target": "none unless a deliberate hold",
+   "basis": "measured",
+   "negative": "stillstand-und-luecken-an-der-naht",
+   "note": ""
+  },
+  {
+   "group": "picture",
+   "item": "single-frame flashes/glitches",
+   "status": "PASS",
+   "value": "none",
+   "target": "none",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "picture",
+   "item": "white flashes",
+   "status": "INFO",
+   "value": [
+    [
+     5.2,
+     -3.0
+    ]
+   ],
+   "target": "accent flashes stay under ~60 % opacity",
+   "basis": "measured",
+   "negative": "weissblitz-zu-hart",
+   "note": ""
+  },
+  {
+   "group": "edit",
+   "item": "hard cuts",
+   "status": "INFO",
+   "value": "5 (7.8/min)",
+   "target": "",
+   "basis": "measured",
+   "negative": "",
+   "note": "5.267, 5.467, 7.133, 21.167, 21.333"
+  },
+  {
+   "group": "motion",
+   "item": "smoothness on the render",
+   "status": "WARN",
+   "value": "start-jump x10 @ 0.033, 3.067, 3.6, 5.5, 11.567, 11.933; end-snap x2 @ 3.0, 11.867; velocity-jump x5 @ 3.933, 7.6, 11.833, 26.167, 35.767; camera-overshoot x2 @ 21.333, 32.6",
+   "target": "0 findings",
+   "basis": "measured",
+   "negative": "geschwindigkeitssprung-an-rampen-naht / stillstand-und-luecken-an-der-naht",
+   "note": ""
+  },
+  {
+   "group": "hook",
+   "item": "visual change in the first 1.5 s",
+   "status": "PASS",
+   "value": "first change at 0.03 s",
+   "target": "<= 0.5 s (the first frames decide the scroll)",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "hook",
+   "item": "share of the first 1.5 s with visible change",
+   "status": "PASS",
+   "value": "100%",
+   "target": ">= 60 %",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "hook",
+   "item": "hook content (words, promise, first image)",
+   "status": "INFO",
+   "value": "",
+   "target": "",
+   "basis": "needs-human",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "layout",
+   "item": "text/graphics in reels deadzones",
+   "status": "WARN",
+   "value": "6/60 sampled frames (2.82, 7.31, 12.45, 13.09, 13.74, 34.93 s)",
+   "target": "0 frames",
+   "basis": "estimated",
+   "negative": "grafik-in-plattform-deadzone",
+   "note": "see safezones.jpg"
+  },
+  {
+   "group": "captions",
+   "item": "caption contrast vs real background",
+   "status": "SKIP",
+   "value": "no caption boxes given (--captions)",
+   "target": "",
+   "basis": "measured",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "captions",
+   "item": "caption words match the script",
+   "status": "INFO",
+   "value": "",
+   "target": "",
+   "basis": "needs-human",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "delivery",
+   "item": "rights of every third-party asset (footage, music, fonts)",
+   "status": "INFO",
+   "value": "",
+   "target": "",
+   "basis": "needs-human",
+   "negative": "",
+   "note": ""
+  },
+  {
+   "group": "delivery",
+   "item": "watch once with sound, full length",
+   "status": "INFO",
+   "value": "",
+   "target": "",
+   "basis": "needs-human",
+   "negative": "",
+   "note": ""
+  }
+ ],
+ "gaps": [],
+ "seconds": 81.7
+}
