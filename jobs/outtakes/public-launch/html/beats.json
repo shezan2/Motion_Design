@@ -1,1 +1,46 @@
-{"fps": 30, "duration_s": 36.8, "beats": [{"id": "hook", "frame": 0}, {"id": "play", "frame": 112}, {"id": "search", "frame": 196}, {"id": "profile", "frame": 416}, {"id": "book", "frame": 535}, {"id": "matchday", "frame": 740}, {"id": "end", "frame": 958}, {"id": "lock", "frame": 986}]}
+{
+ "fps": 30,
+ "duration_s": 40.0,
+ "beats": [
+  {
+   "id": "problem",
+   "frame": 0
+  },
+  {
+   "id": "dms",
+   "frame": 76
+  },
+  {
+   "id": "statement",
+   "frame": 160
+  },
+  {
+   "id": "turn",
+   "frame": 210
+  },
+  {
+   "id": "search",
+   "frame": 290
+  },
+  {
+   "id": "profile",
+   "frame": 510
+  },
+  {
+   "id": "book",
+   "frame": 629
+  },
+  {
+   "id": "matchday",
+   "frame": 834
+  },
+  {
+   "id": "end",
+   "frame": 1052
+  },
+  {
+   "id": "lock",
+   "frame": 1080
+  }
+ ]
+}

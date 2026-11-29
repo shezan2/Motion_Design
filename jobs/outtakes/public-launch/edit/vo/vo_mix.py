@@ -1,7 +1,7 @@
 """Voiceover version: the user's take (take1.wav, from their screen recording) split into its nine phrases, each phrase
 level-matched (house rule: lines within 1 LU), placed on its beat, and the SFX ducked under the voice. No bed under speech.
 
-    python3 edit/vo/vo_mix.py   -> edit/vo/vo_raw.wav (31 s, VO + ducked SFX, before loudness)
+    python3 edit/vo/vo_mix.py   -> edit/vo/vo_raw.wav (40 s, VO + ducked SFX, before loudness) + the captions (.srt)
 Phrase boundaries were measured on the take (pauses below max-25 dB); there was no transcript, the match to the script
 is by order and length (9 phrases = the script's 9 sentences).
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SR, DUR = 48000, 36.8          # the selling-points cut with voiceover
+SR, DUR = 48000, 40.0          # v8: the problem act first (no voice), the voice from the turn on
 N = int(SR * DUR)
 
 
@@ -28,15 +28,15 @@ sfx = np.pad(sfx, ((0, max(0, N - len(sfx))), (0, 0)))[:N]
 
 # (take start, take end, film time, text) — film times sit each phrase on its picture beat
 PHRASES = [
-    (0.95, 1.92, 4.72, "Whatever you play,"),                       # the reel lands on the statement (f141)
-    (2.39, 3.66, 6.75, "find a photographer for it."),              # the search bar rises, Football is typed
-    (4.09, 4.76, 10.30, "See their work."),                        # the real photographer cards, REAL PORTFOLIOS.
-    (5.30, 6.07, 15.00, "See their price."),                       # AJ's profile, CLEAR PRICES UPFRONT.
-    (6.55, 8.89, 19.50, "Pick your date, and pay once they accept."),  # tap Sat 12 (f590); PAY ONCE THEY ACCEPT. (f618)
-    (9.55, 10.77, 25.20, "Then just play."),                        # the push into match day (f740-768)
-    (11.21, 12.69, 27.20, "Your photos come to you."),             # PHOTOS DELIVERED. (f808), the photo lands (f826)
-    (13.49, 13.89, 32.99, "Outtakes."),                             # right after the beat drop on the lock (f986)
-    (14.60, 17.32, 33.60, "Find a photographer at outtakes dot S G."),  # the CTA and the URL
+    (0.95, 1.92, 7.30, "Whatever you play,"),                       # the turn: FIND EXACTLY WHAT YOU NEED. rises (f214-230)
+    (2.39, 3.66, 8.50, "find a photographer for it."),              # the turn statement holds, then the search bar rises (f290)
+    (4.09, 4.76, 13.433, "See their work."),                       # the real photographer cards, REAL PORTFOLIOS. (f394)
+    (5.30, 6.07, 18.133, "See their price."),                      # AJ's profile, CLEAR PRICES UPFRONT. (f539)
+    (6.55, 8.89, 22.633, "Pick your date, and pay once they accept."),  # tap Sat 12 (f684); PAY ONCE THEY ACCEPT. (f712)
+    (9.55, 10.77, 28.333, "Then just play."),                       # the push into match day (f834-862)
+    (11.21, 12.69, 30.333, "Your photos come to you."),            # PHOTOS DELIVERED. (f902), the photo lands (f920)
+    (13.49, 13.89, 36.123, "Outtakes."),                            # right after the beat drop on the lock (f1080)
+    (14.60, 17.32, 36.733, "Find a photographer at outtakes dot S G."),  # the CTA and the URL
 ]
 PAD0, PAD1, F0, F1 = 0.04, 0.07, 0.015, 0.045
 
@@ -104,3 +104,11 @@ with wave.open(str(HERE / "vo_raw.wav"), "wb") as w:
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
 lv = np.array(levels)
 print(f"phrase levels before matching: spread {lv.max() - lv.min():.1f} dB; all matched to {target:.1f} dB")
+
+# captions for the VO cut: one cue per phrase, on the film's timeline
+def ts(t):
+    ms = int(round(t * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+ends = [min(t + b - a + 0.25, (PHRASES[i + 1][2] - 0.05) if i + 1 < len(PHRASES) else DUR - 0.05) for i, (a, b, t, txt) in enumerate(PHRASES)]
+srt = [f"{i + 1}\n{ts(t)} --> {ts(ends[i])}\n{txt}\n" for i, (a, b, t, txt) in enumerate(PHRASES)]
+(HERE / "outtakes-launch-vo-v3.srt").write_text("\n".join(srt))
+print("captions -> outtakes-launch-vo-v3.srt")

@@ -131,7 +131,7 @@
  },
  "todo": [],
  "next": "show v07 (sound-effects cut + VO cut) to the user; on OK approve preview and final, lock the finals",
- "updated": "2026-11-29T09:15:50+00:00",
+ "updated": "2026-11-29T09:44:08+00:00",
  "feedback": [
   {
    "id": "F01",
@@ -169,6 +169,18 @@
    ],
    "one_off": null,
    "done_at": "2026-11-29T08:26:05+00:00"
+  },
+  {
+   "id": "F04",
+   "at": "2026-11-29T09:44:03+00:00",
+   "said": "I want it to have the direction of not being able to find photographers being the problem and the solution is the platform where they can find exactly what they need",
+   "on": "preview/v07",
+   "status": "done",
+   "lessons": [
+    "L0017"
+   ],
+   "one_off": null,
+   "done_at": "2026-11-29T09:44:08+00:00"
   }
  ]
 }
