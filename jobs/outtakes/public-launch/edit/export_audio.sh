@@ -11,7 +11,7 @@ loud() {  # loud IN OUT TARGET_LUFS: two-pass loudnorm, a peak limiter, then pas
   g() { echo "$M" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
   local LN="loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true"
   for pass in 1 2 3 4 5 6; do
-    ffmpeg -v error -y -i "$1" -af "$LN,volume=${pre}dB,aresample=192000,alimiter=limit=0.79:attack=1:release=60:level=disabled,aresample=48000" "$2"
+    ffmpeg -v error -y -i "$1" -af "$LN,volume=${pre}dB,aresample=192000,alimiter=limit=0.74:attack=1:release=60:level=disabled,aresample=48000" "$2"
     I=$(ffmpeg -hide_banner -nostats -i "$2" -af ebur128 -f null - 2>&1 | grep -E '^\s+I:' | tail -1 | awk '{print $2}')
     pre=$(python3 -c "d = $3 - ($I); print(round($pre + d, 2) if abs(d) > 0.25 else 'ok')")
     if [ "$pre" = ok ]; then break; fi
