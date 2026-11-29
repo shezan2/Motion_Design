@@ -1,0 +1,9 @@
+{"title": "Apple Widgets concept ad", "beats": [
+ {"function": "opener", "technique": "'Introducing' on white, glow rises from below", "why": "announces a launch before showing anything"},
+ {"function": "product reveal", "technique": "UI constellation orbiting the logo, then pushing past camera", "why": "shows range in one image"},
+ {"function": "transition", "technique": "dot + pill, red particle burst", "why": "a small object carries the change instead of a cut"},
+ {"function": "proof", "technique": "widget scales in, numbers count up inside the real UI", "why": "motion inside the product reads as 'it works'"},
+ {"function": "feature demo", "technique": "the widget resizes small -> medium, charts grow, blobs in its colours drift behind", "why": "the feature is the motion itself"},
+ {"function": "variety", "technique": "music widget tilts in 3D on a ground sampled from its art", "why": "new world without leaving the product"},
+ {"function": "payoff", "technique": "'End' grows into 'Endless creativity'", "why": "a word fragment completing itself is the closing idea"},
+ {"function": "sign-off", "technique": "logo resolves from a glitchy fill to white", "why": "the brand lands from the motif"}]}

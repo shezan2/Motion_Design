@@ -1,0 +1,70 @@
+{
+ "id": "apple-widgets-launch-t01",
+ "name": "apple-widgets-launch Transition 1 @ 0.55s",
+ "family": "light-burst",
+ "summary": "Automatisch gemessen bei 0.55 s: light-burst, Blur-Dip 0.33, Pan max 0.1 px/f.",
+ "styles": [],
+ "duration_s": 0.333,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.083,
+   "dur_s": 0.25,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.25,
+     0.329,
+     0.129,
+     1.016
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -1344.945
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.017,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     0.0,
+     -56.666
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 59.979,
+  "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+  "raw": "{\"family_guess\": \"light-burst\", \"blur_dip\": 0.33, \"max_pan_px_per_f\": 0.1, \"max_zoom_log_per_f\": 0.0003, \"flash\": true, \"exit_vel_px_f\": 0.0, \"entry_vel_px_f\": 0.1, \"dip_to_black\": false}"
+ },
+ "rules": [],
+ "pitfalls": [
+  "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "apple-widgets-launch"
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}

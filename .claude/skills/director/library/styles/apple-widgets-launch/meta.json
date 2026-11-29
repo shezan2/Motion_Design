@@ -1,0 +1,64 @@
+{
+  "slug": "apple-widgets-launch",
+  "title": "Apple Widgets launch (user reference r06)",
+  "tags": [
+    "9x16",
+    "launch",
+    "ui"
+  ],
+  "source": "/root/.claude/uploads/8e4b6730-cb35-51ff-92e1-6d538a53c653/7df6b582-ScreenRecording_11-24-2026_12-51-42_1.mp4",
+  "meta": {
+    "fps": 59.979028311779096,
+    "width": 970,
+    "height": 1206,
+    "rotation": 0,
+    "duration_s": 14.305079,
+    "frames_est": 858,
+    "has_audio": true,
+    "codec": "hevc",
+    "made_with": {
+      "tags": {
+        "major_brand": "mp42",
+        "creation_time": "2026-11-24T04:51:42.000000Z",
+        "handler_name": "Core Media Video",
+        "vendor_id": "[0][0][0][0]"
+      },
+      "tool_guess": null
+    },
+    "roi": [
+      716,
+      342,
+      970,
+      1206
+    ],
+    "frame_size": [
+      2388,
+      1668
+    ]
+  },
+  "stats": {
+    "cuts_per_min": 25.2,
+    "mean_shot_s": 2.04,
+    "median_shot_s": 0.83,
+    "cuts_on_onset_pct": 50.0,
+    "median_cut_to_onset_s": 0.005
+  },
+  "saved": "2026-11-29",
+  "transitions_added": [
+    "apple-widgets-launch-apple-widgets-launch-t01",
+    "apple-widgets-launch-apple-widgets-launch-t02",
+    "apple-widgets-launch-apple-widgets-launch-t03",
+    "apple-widgets-launch-apple-widgets-launch-t04",
+    "apple-widgets-launch-apple-widgets-launch-t05"
+  ],
+  "transitions_same_as": [
+    {
+      "draft": "apple-widgets-launch-t06",
+      "t": 11.771,
+      "same_as": "motion-showvideo-dock-arrive-magnify",
+      "distance": 0.3
+    }
+  ],
+  "rebuild_notes": [],
+  "shareable": false
+}

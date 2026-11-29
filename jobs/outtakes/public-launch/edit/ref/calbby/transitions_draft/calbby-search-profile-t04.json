@@ -1,0 +1,96 @@
+{
+ "id": "calbby-search-profile-t04",
+ "name": "calbby-search-profile Transition 4 @ 4.46s",
+ "family": "cut",
+ "summary": "Automatisch gemessen bei 4.46 s: cut, Blur-Dip 1.02, Pan max 3.5 px/f.",
+ "styles": [],
+ "duration_s": 1.945,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.654,
+   "dur_s": 1.291,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.408,
+     1.464,
+     0.0,
+     0.849
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     46.894
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.551,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.998,
+     1.303,
+     0.266,
+     0.0
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -33.411
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.551,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.423,
+     0.322,
+     0.386,
+     1.177
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -27.522
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "none",
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 58.098,
+  "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+  "raw": "{\"family_guess\": \"cut\", \"blur_dip\": 1.02, \"max_pan_px_per_f\": 3.5, \"max_zoom_log_per_f\": 0.0, \"flash\": false, \"exit_vel_px_f\": 1.8, \"entry_vel_px_f\": 0.2, \"dip_to_black\": false}"
+ },
+ "rules": [],
+ "pitfalls": [
+  "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "calbby-search-profile"
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "apple-widgets-launch-apple-widgets-launch-t03",
+  "name": "apple-widgets-launch Transition 3 @ 1.83s",
+  "family": "whip",
+  "summary": "Automatisch gemessen bei 1.83 s: whip, Blur-Dip 0.53, Pan max 362.8 px/f.",
+  "styles": [],
+  "duration_s": 1.634,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0.734,
+      "dur_s": 0.083,
+      "curve": {
+        "type": "bezier",
+        "params": [
+          1.0,
+          0.07,
+          0.724,
+          0.734
+        ]
+      },
+      "props": {
+        "y": [
+          0.0,
+          726.34
+        ]
+      }
+    },
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0.0,
+      "dur_s": 0.25,
+      "curve": {
+        "type": "bezier",
+        "params": [
+          0.25,
+          0.329,
+          0.129,
+          1.016
+        ]
+      },
+      "props": {
+        "y": [
+          0.0,
+          -1344.945
+        ]
+      }
+    },
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0.834,
+      "dur_s": 0.8,
+      "curve": {
+        "type": "bezier",
+        "params": [
+          0.082,
+          1.474,
+          0.0,
+          0.887
+        ]
+      },
+      "props": {
+        "y": [
+          0.0,
+          636.035
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "motion_blur": {
+    "type": "directional",
+    "follows_velocity": true
+  },
+  "sfx": [],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 59.979,
+    "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+    "raw": "{\"family_guess\": \"whip\", \"blur_dip\": 0.53, \"max_pan_px_per_f\": 362.8, \"max_zoom_log_per_f\": 0.0104, \"flash\": false, \"exit_vel_px_f\": 362.8, \"entry_vel_px_f\": 232.4, \"dip_to_black\": false}"
+  },
+  "rules": [],
+  "pitfalls": [
+    "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+  ],
+  "verdict": "untested",
+  "source": {
+    "kind": "reference-replica",
+    "ref": "apple-widgets-launch",
+    "style": "apple-widgets-launch"
+  },
+  "shareable": false,
+  "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}

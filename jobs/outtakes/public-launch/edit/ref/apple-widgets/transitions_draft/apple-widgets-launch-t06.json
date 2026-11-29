@@ -1,0 +1,102 @@
+{
+ "id": "apple-widgets-launch-t06",
+ "name": "apple-widgets-launch Transition 6 @ 11.77s",
+ "family": "push",
+ "summary": "Automatisch gemessen bei 11.77 s: push, Blur-Dip 0.35, Pan max 17.1 px/f.",
+ "styles": [],
+ "duration_s": 2.033,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 1.034,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.746,
+     0.809,
+     0.0,
+     1.087
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -4.049
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.233,
+   "dur_s": 0.267,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.411,
+     -0.194,
+     0.029,
+     0.77
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     52.898
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.233,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.171,
+     -0.037,
+     0.0,
+     0.981
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -94.853
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "unknown",
+   "anchor": "start",
+   "offset_s": 0.023
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 59.979,
+  "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+  "raw": "{\"family_guess\": \"push\", \"blur_dip\": 0.35, \"max_pan_px_per_f\": 17.1, \"max_zoom_log_per_f\": 0.022, \"flash\": false, \"exit_vel_px_f\": 2.5, \"entry_vel_px_f\": 0.8, \"dip_to_black\": false}"
+ },
+ "rules": [],
+ "pitfalls": [
+  "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "apple-widgets-launch"
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}

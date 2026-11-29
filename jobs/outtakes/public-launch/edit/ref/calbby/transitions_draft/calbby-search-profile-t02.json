@@ -1,0 +1,102 @@
+{
+ "id": "calbby-search-profile-t02",
+ "name": "calbby-search-profile Transition 2 @ 3.10s",
+ "family": "light-burst",
+ "summary": "Automatisch gemessen bei 3.10 s: light-burst, Blur-Dip 0.43, Pan max 8.1 px/f.",
+ "styles": [],
+ "duration_s": 2.443,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.809,
+   "dur_s": 1.377,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     1.0,
+     0.731,
+     0.419,
+     0.772
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -162.072
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 1.239,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     1.0,
+     1.5,
+     0.261,
+     0.37
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -73.768
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 2.082,
+   "dur_s": 0.361,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.732,
+     0.985,
+     0.0,
+     0.661
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -20.208
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "unknown",
+   "anchor": "start",
+   "offset_s": 0.008
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 58.098,
+  "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+  "raw": "{\"family_guess\": \"light-burst\", \"blur_dip\": 0.43, \"max_pan_px_per_f\": 8.1, \"max_zoom_log_per_f\": 0.0157, \"flash\": true, \"exit_vel_px_f\": 8.1, \"entry_vel_px_f\": 0.1, \"dip_to_black\": false}"
+ },
+ "rules": [],
+ "pitfalls": [
+  "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "calbby-search-profile"
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "calbby-search-profile",
+  "title": "calbby search-to-profile (user reference r01)",
+  "tags": [
+    "9x16",
+    "profile",
+    "search",
+    "service"
+  ],
+  "source": "/root/.claude/uploads/8e4b6730-cb35-51ff-92e1-6d538a53c653/063dd05e-ScreenRecording_11-24-2026_12-49-19_1.mp4",
+  "meta": {
+    "fps": 58.09781273040059,
+    "width": 924,
+    "height": 952,
+    "rotation": 0,
+    "duration_s": 13.572699,
+    "frames_est": 789,
+    "has_audio": true,
+    "codec": "hevc",
+    "made_with": {
+      "tags": {
+        "major_brand": "mp42",
+        "creation_time": "2026-11-24T04:49:19.000000Z",
+        "handler_name": "Core Media Video",
+        "vendor_id": "[0][0][0][0]"
+      },
+      "tool_guess": null
+    },
+    "roi": [
+      731,
+      357,
+      924,
+      952
+    ],
+    "frame_size": [
+      2388,
+      1668
+    ],
+    "carrier_removed": true
+  },
+  "stats": {
+    "cuts_per_min": 38.6,
+    "mean_shot_s": 1.4,
+    "median_shot_s": 1.53,
+    "cuts_on_onset_pct": 33.0,
+    "median_cut_to_onset_s": 0.082
+  },
+  "saved": "2026-11-29",
+  "transitions_added": [
+    "calbby-search-profile-calbby-search-profile-t01",
+    "calbby-search-profile-calbby-search-profile-t02",
+    "calbby-search-profile-calbby-search-profile-t03",
+    "calbby-search-profile-calbby-search-profile-t04",
+    "calbby-search-profile-calbby-search-profile-t05",
+    "calbby-search-profile-calbby-search-profile-t06",
+    "calbby-search-profile-calbby-search-profile-t10"
+  ],
+  "transitions_same_as": [
+    {
+      "draft": "calbby-search-profile-t07",
+      "t": 8.778,
+      "same_as": "director-showvideo-2-log-zoom-into-display",
+      "distance": 0.26
+    },
+    {
+      "draft": "calbby-search-profile-t08",
+      "t": 9.966,
+      "same_as": "blur-cut-scale-settle",
+      "distance": 0.26
+    },
+    {
+      "draft": "calbby-search-profile-t09",
+      "t": 10.809,
+      "same_as": "director-showcase-monitor-zoom-through",
+      "distance": 0.09
+    }
+  ],
+  "rebuild_notes": [],
+  "shareable": false
+}

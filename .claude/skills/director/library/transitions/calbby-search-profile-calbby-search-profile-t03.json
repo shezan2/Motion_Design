@@ -1,0 +1,97 @@
+{
+  "id": "calbby-search-profile-calbby-search-profile-t03",
+  "name": "calbby-search-profile Transition 3 @ 3.74s",
+  "family": "cut",
+  "summary": "Automatisch gemessen bei 3.74 s: cut, Blur-Dip 0.97, Pan max 2.2 px/f.",
+  "styles": [],
+  "duration_s": 2.358,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0.0,
+      "dur_s": 1.377,
+      "curve": {
+        "type": "bezier",
+        "params": [
+          1.0,
+          0.731,
+          0.419,
+          0.772
+        ]
+      },
+      "props": {
+        "x": [
+          0.0,
+          -162.072
+        ]
+      }
+    },
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 1.807,
+      "dur_s": 0.551,
+      "curve": {
+        "type": "bezier",
+        "params": [
+          0.998,
+          1.303,
+          0.266,
+          0.0
+        ]
+      },
+      "props": {
+        "x": [
+          0.0,
+          -33.411
+        ]
+      }
+    },
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 1.273,
+      "dur_s": 0.361,
+      "curve": {
+        "type": "bezier",
+        "params": [
+          0.732,
+          0.985,
+          0.0,
+          0.661
+        ]
+      },
+      "props": {
+        "x": [
+          0.0,
+          -20.208
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "motion_blur": {
+    "type": "none",
+    "follows_velocity": false
+  },
+  "sfx": [],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 58.098,
+    "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+    "raw": "{\"family_guess\": \"cut\", \"blur_dip\": 0.97, \"max_pan_px_per_f\": 2.2, \"max_zoom_log_per_f\": 0.0, \"flash\": false, \"exit_vel_px_f\": 1.3, \"entry_vel_px_f\": 2.2, \"dip_to_black\": false}"
+  },
+  "rules": [],
+  "pitfalls": [
+    "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+  ],
+  "verdict": "untested",
+  "source": {
+    "kind": "reference-replica",
+    "ref": "calbby-search-profile",
+    "style": "calbby-search-profile"
+  },
+  "shareable": false,
+  "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}
