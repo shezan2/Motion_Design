@@ -1,6 +1,6 @@
 """Sound for the Outtakes public launch film: Epidemic Sound effects only (no music), placed on the film's own timeline.
 Every whoosh puts its PEAK on the fastest frame of its move; taps and chimes put their onset on the event frame.
-The end: one beat drop on the OUTTAKES lock (f814), then silence (last 0.4 s below -60 dB). Room tone stops before the lock.
+The end: one beat drop on the OUTTAKES lock (f986), then silence (last 0.45 s digital silence). Room tone stops before the lock.
 
     python3 edit/sfx/mix.py   -> edit/sfx/sfx_raw.wav, edit/cues.json (the cue table)
 Loudness (two-pass to -14 LUFS, -1.5 dBTP) is done by the export step.
@@ -14,7 +14,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 SR, FPS = 48000, 30
-DUR = float(os.environ.get('OT_DUR', '30'))    # the voiceover version runs 31 s
+DUR = float(os.environ.get('OT_DUR', '35.4'))  # the SFX cut runs 35.4 s, the voiceover cut 36.8 s
 VO = os.environ.get('OT_VO') == '1'           # VO version: no room-tone bed under the voice (user rule)
 N = int(SR * DUR)
 
@@ -89,40 +89,47 @@ for k, fr in enumerate([114, 120, 126]):                       # the flicks: tig
     whoosh(fr, -11, 1.45 + 0.08 * k, (-1) ** k * 0.3, "reel flick")
 whoosh(137, -8, 0.9, 0, "reel lands on WHATEVER YOU PLAY")
 place("tap", f(141), -10, 0.7, 0, what="statement settles")
-# --- search
-whoosh(200, -9, 0.9, 0, "header shrinks, search bar rises")
+# --- search (timeline with the selling-point slot, 29 Nov)
+whoosh(202, -9, 0.9, 0, "the statement leaves up, the search bar rises")
+for k, fr in enumerate([206, 306, 451, 551, 624, 814]):        # one quiet tick per selling point, on the seam of its roll (t0+6, fastest frame);
+    place("tap", f(fr), -13, [1.15, 0.95, 1.1, 0.92, 1.18, 1.0][k], (-1) ** k * 0.2, what="selling point rolls in")   # 686 and 895 ride on other hits
+for k, fr in enumerate([210, 214, 218]):                       # EVERY SPORT. ONE PLACE.: the sport chips pop in under the bar
+    place("key", f(fr), -15, [1.35, 1.5, 1.62][k], (-1) ** k * 0.25, what="sport chips pop in")
 for k in range(8):                                             # one quiet key per typed letter
     place("key", f(222 + 2.6 * (k + 1)), -9, [1.0, 1.06, 0.96, 1.03, 0.98, 1.08, 0.95, 1.02][k], 0.1, what="typing")
+place("tap", f(243), -8, 1.2, -0.1, what="Football chip picked (the last letter)")
 place("tap", f(244), -8, 1.25, 0.2, what="search button appears")
 place("tap", f(252), -3, 1.0, 0.2, what="search pressed")
 whoosh(262, -10, 1.0, 0, "results rise")
-whoosh(306, -6, 1.15, 0, "list scroll")
-whoosh(338, -14, 1.3, 0.3, "card carousel slide")
-place("tap", f(348), -2, 1.0, 0.1, what="tap AJ shotzs")
-whoosh(361, -7, 0.85, 0, "card morphs into the profile")
-whoosh(410, -14, 1.3, -0.3, "profile carousel slide")
-place("tap", f(446), -2, 1.0, 0, what="tap See packages")
-whoosh(462, -8, 0.95, 0, "booking sheet rises")
-place("tap", f(500), -3, 1.0, 0.25, what="tap Sat 12")
-place("tap", f(522), -2, 0.95, 0, what="tap Book")
-whoosh(525, -15, 1.5, 0, "request sent")
-place("chime", f(550), -1, 1.0, 0, fout=0.3, what="AJ shotzs accepted")
-place("tap", f(570), -2, 0.95, 0, what="tap Pay")
-place("chime", f(573), -3, 1.12, 0, fout=0.3, what="booked")
+whoosh(336, -6, 1.15, 0, "list scroll")
+whoosh(401, -14, 1.3, 0.3, "card carousel slide")
+place("tap", f(412), -2, 1.0, 0.1, what="tap AJ shotzs")
+whoosh(425, -7, 0.85, 0, "card morphs into the profile")
+whoosh(477, -14, 1.3, -0.3, "profile carousel slide")
+place("tap", f(525), -2, 1.0, 0, what="tap See packages")
+whoosh(541, -8, 0.95, 0, "booking sheet rises")
+for k, fr in enumerate([557, 565, 573]):                       # SEE WHO'S FREE.: the free days light up on the calendar
+    place("key", f(fr), -16, [1.3, 1.42, 1.55][k], (-1) ** k * 0.15, what="free days light up")
+place("tap", f(590), -3, 1.0, 0.25, what="tap Sat 12")
+place("tap", f(612), -2, 0.95, 0, what="tap Book")
+whoosh(615, -15, 1.5, 0, "request sent")
+place("chime", f(660), -1, 1.0, 0, fout=0.3, what="AJ shotzs accepted")
+place("tap", f(684), -2, 0.95, 0, what="tap Pay")
+place("chime", f(687), -3, 1.12, 0, fout=0.3, what="booked, secure payment")
 # --- match day
-whoosh(620, -3.5, 1.0, 0, "push up into match day", big=True)
-place("crowd", f(600), -7, 1.0, 0, src=(8.0, 13.6), fin=0.6, fout=0.7, what="stadium crowd under match day (cheer peaks as the photo lands)")
-whoosh(673, -6, 1.06, 0, "push left to the delivered photo", big=True)
-place("shutter", f(686), -2, 1.0, 0, src=(0.33, None), what="the photo lands: Your photos are in")
-whoosh(759, -9, 0.9, 0, "the photo zooms out into the grid")
-for k, fr in enumerate([762, 765, 768, 771, 774]):             # every second tile: a shutter, varied
+whoosh(754, -3.5, 1.0, 0, "push up into match day", big=True)
+place("crowd", f(734), -7, 1.0, 0, src=(8.0, 13.6), fin=0.6, fout=0.7, what="stadium crowd under match day (cheer peaks as the photo lands)")
+whoosh(813, -6, 1.06, 0, "push left to the delivered photo", big=True)
+place("shutter", f(826), -2, 1.0, 0, src=(0.33, None), what="the photo lands: Your photos are in")
+whoosh(897, -9, 0.9, 0, "the photo zooms out into the grid")
+for k, fr in enumerate([900, 903, 906, 909, 912]):             # every second tile: a shutter, varied
     place("shutter", f(fr), -12, [0.9, 1.15, 1.0, 1.3, 1.08][k], (-1) ** k * 0.35, src=(0.33, None), what="grid tile")
-whoosh(802, -6, 0.8, 0, "grid folds into the wordmark")
+whoosh(974, -6, 0.8, 0, "grid folds into the wordmark")
 # --- the end: one beat drop on the lock, then silence
-place("boom", f(814), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.35), what="BEAT DROP on the OUTTAKES lock")
+place("boom", f(986), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.35), what="BEAT DROP on the OUTTAKES lock")
 # room tone glue, gone before the lock (nothing under the final card but the drop)
 if not VO:
-    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 37.1), fin=0.3, fout=0.5, what="room tone bed")
+    place("roomtone", 0.0, 4.0, 1.0, 0, src=(10.0, 42.6), fin=0.3, fout=0.5, what="room tone bed")
 
 mix[int((DUR - 0.45) * SR):] = 0.0                              # last 0.45 s: true silence
 peak = np.abs(mix).max()
@@ -131,4 +138,4 @@ with wave.open(str(HERE / ("sfx_raw_vo.wav" if VO else "sfx_raw.wav")), "wb") as
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
 (HERE.parent / ("cues_vo.json" if VO else "cues.json")).write_text(json.dumps({"fps": FPS, "duration_s": DUR, "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
-print(f"{len(cues)} cues, raw peak normalised; wrote sfx_raw.wav and ../cues.json")
+print(f"{len(cues)} cues, raw peak normalised; wrote {'sfx_raw_vo.wav and ../cues_vo.json' if VO else 'sfx_raw.wav and ../cues.json'} ({DUR} s)")

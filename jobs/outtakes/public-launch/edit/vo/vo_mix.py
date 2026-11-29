@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SR, DUR = 48000, 31.0
+SR, DUR = 48000, 36.8          # the selling-points cut with voiceover
 N = int(SR * DUR)
 
 
@@ -30,13 +30,13 @@ sfx = np.pad(sfx, ((0, max(0, N - len(sfx))), (0, 0)))[:N]
 PHRASES = [
     (0.95, 1.92, 4.72, "Whatever you play,"),                       # the reel lands on the statement (f141)
     (2.39, 3.66, 6.75, "find a photographer for it."),              # the search bar rises, Football is typed
-    (4.09, 4.76, 12.30, "See their work."),                        # AJ shotzs' profile opens, the shots come in
-    (5.30, 6.07, 13.42, "See their price."),                       # Football from S$65
-    (6.55, 8.89, 16.20, "Pick your date, and pay once they accept."),  # tap Sat 12; 'pay once they accept' under the statement
-    (9.55, 10.77, 20.90, "Then just play."),                        # the push into match day
-    (11.21, 12.69, 22.95, "Your photos come to you."),             # the delivered photo lands (f686)
-    (13.49, 13.89, 27.25, "Outtakes."),                             # right after the beat drop on the lock (f814)
-    (14.60, 17.32, 27.85, "Find a photographer at outtakes dot S G."),  # the CTA and the URL
+    (4.09, 4.76, 10.30, "See their work."),                        # the real photographer cards, REAL PORTFOLIOS.
+    (5.30, 6.07, 15.00, "See their price."),                       # AJ's profile, CLEAR PRICES UPFRONT.
+    (6.55, 8.89, 19.50, "Pick your date, and pay once they accept."),  # tap Sat 12 (f590); PAY ONCE THEY ACCEPT. (f618)
+    (9.55, 10.77, 25.20, "Then just play."),                        # the push into match day (f740-768)
+    (11.21, 12.69, 27.20, "Your photos come to you."),             # PHOTOS DELIVERED. (f808), the photo lands (f826)
+    (13.49, 13.89, 32.99, "Outtakes."),                             # right after the beat drop on the lock (f986)
+    (14.60, 17.32, 33.60, "Find a photographer at outtakes dot S G."),  # the CTA and the URL
 ]
 PAD0, PAD1, F0, F1 = 0.04, 0.07, 0.015, 0.045
 

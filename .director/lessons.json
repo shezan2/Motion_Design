@@ -310,6 +310,27 @@
    "status": "active",
    "created": "2026-11-29T06:04:18+00:00",
    "updated": "2026-11-29T06:04:18+00:00"
+  },
+  {
+   "id": "L0016",
+   "type": "preference",
+   "rule": "Product and launch films spell out the client's confirmed selling points as short bold lines on screen, each on the beat that proves it (search -> every sport, cards -> real portfolios, price -> clear prices ...); showing the flow alone is not enough.",
+   "why": "needs more of our selling points",
+   "check": "every selling point the client confirmed appears as an on-screen line for at least its reading time (0.3 s per word + 0.6 s), on the beat that shows it",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-11-29",
+     "project": "public-launch"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T08:26:05+00:00",
+   "updated": "2026-11-29T08:26:05+00:00"
   }
  ]
 }

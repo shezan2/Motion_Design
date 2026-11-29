@@ -35,10 +35,22 @@
   const DATE = 'Sat 12 Dec';                      // the example booking date, defined once
   let E = null;                                   // env
   // the timeline (frames @30). Holds follow the reading rule: 0.3 s per word + 0.6 s.
-  const T = { header: 186, bar: 196, type: 222, go: 244, press: 252, results: 256, scroll: 300, carousel: 332, tapCard: 348,
-              morph: 352, profIn: 366, profSwipe: 404, tapPkg: 446, sheet: 456, tapDay: 500, tapBook: 522, payLine: 530,
-              accepted: 550, tapPay: 570, whip: 606, match: 634, cardIn: 660, chip: 684, grid: 742, collapse: 786, mark: 796,
-              lock: 814, cta: 820, url: 830 };
+  const T = { header: 186, bar: 196, type: 222, go: 244, press: 252, results: 256, scroll: 330, carousel: 395, tapCard: 412,
+              morph: 416, profIn: 430, profSwipe: 470, tapPkg: 525, sheet: 535, tapDay: 590, tapBook: 612,
+              accepted: 660, tapPay: 684, whip: 740, match: 768, cardIn: 800, chip: 824, grid: 880, collapse: 958, mark: 968,
+              lock: 986, cta: 992, url: 1002 };
+  // the selling points (user, 29 Nov: all eight, as bold lines on screen). [frame, parts [text, keyword?], scheme]
+  const BAND = [
+    [200, [['EVERY SPORT. ', 0], ['ONE PLACE.', 1]], 'light'],
+    [300, [['REAL ', 0], ['PORTFOLIOS.', 1]], 'light'],
+    [445, [['CLEAR PRICES ', 0], ['UPFRONT.', 1]], 'light'],
+    [545, [["SEE WHO'S ", 0], ['FREE.', 1]], 'dim'],
+    [618, [['PAY ONCE ', 0], ['THEY ACCEPT.', 1]], 'dim'],
+    [686, [['SECURE ', 1], ['PAYMENTS.', 0]], 'dim'],
+    [808, [['PHOTOS ', 0], ['DELIVERED.', 1]], 'dark'],
+    [895, [['GET ', 0], ['FEATURED.', 1]], 'dark'],
+  ];
+  const BAND_OUT = 950, BAND_Y = 335;
   const F = (t) => t * FPS;
   const prog = (f, a, d) => C.clamp((f - a) / d);
   const font = (fam, px) => `${px}px "${fam}"`;
@@ -230,14 +242,51 @@
     const drift = 0.7 * C.clamp(f - (T.results + 26), 0, T.morph + 22 - (T.results + 26));   // the list is already moving before the flick
     return -drift - amt * SCR(prog(f, T.scroll, 30));
   }
+  const SPORTS = ['Football', 'Floorball', 'Basketball', 'Volleyball', 'Rugby', 'Badminton', 'Padel', 'Sepak takraw', 'Silat', '+ more'];
+  function drawChips(ctx, f, by) {
+    // EVERY SPORT. ONE PLACE.: sport suggestions pop in under the bar; each letter typed rules chips out until only Football is left
+    const typed = 'football';
+    ctx.save(); ctx.font = font('OT Body Medium', 34); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    const rows = []; let row = [], rw = 0;
+    for (const sp of SPORTS) {
+      const w = ctx.measureText(sp).width + 60;
+      if (row.length && rw + 16 + w > 760) { rows.push({ row, rw }); row = []; rw = 0; }
+      rw += (row.length ? 16 : 0) + w; row.push({ sp, w });
+    }
+    rows.push({ row, rw });
+    const out = C.easeInCubic(prog(f, T.press + 2, 10));            // they clear as the results come up
+    let k = 0;
+    rows.forEach(({ row, rw }, ri) => {
+      let x = 535 - rw / 2; const cy = by + 160 + ri * 92 - 70 * out;
+      for (const { sp, w } of row) {
+        const u = prog(f, T.bar + 10 + k * 1.6, 14), sc = 0.6 + 0.4 * SET15(u);
+        let miss = 0; const sl = sp.toLowerCase(); while (miss < typed.length && sl[miss] === typed[miss]) miss++;
+        const isPick = miss === typed.length;
+        const dimU = isPick ? 0 : C.easeOutCubic(prog(f, T.type + 2.6 * (miss + 1), 6));   // the letter that rules it out
+        const pick = isPick ? C.SETTLE(prog(f, T.type + 2.6 * typed.length, 12)) : 0;
+        const a = C.clamp(u * 3) * (1 - 0.74 * dimU) * (1 - out);
+        if (a > 0.01) {
+          const cx = x + w / 2, z = sc * (1 + 0.06 * pick);
+          ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+          shadow(ctx, 16, 6, 0.07); ctx.fillStyle = COL.white; rr(ctx, x, cy - 36, w, 72, 36); ctx.fill(); noShadow(ctx);
+          if (pick > 0) { ctx.globalAlpha = a * C.clamp(pick); ctx.fillStyle = COL.green; rr(ctx, x, cy - 36, w, 72, 36); ctx.fill(); ctx.globalAlpha = a; }
+          ctx.fillStyle = COL.ink; ctx.fillText(sp, cx, cy + 2);
+          ctx.restore();
+        }
+        x += w + 16; k++;
+      }
+    });
+    ctx.restore();
+  }
   function drawSearch(ctx, f) {
     if (f < T.header || f > T.morph + 30) return;
     const sy = scrollY(f);
-    // header: the reel's last stop shrinks into a title
-    const hu = C.easeInOutCubic(prog(f, T.header, 26));
-    const spr = E.cache.reel[8];
-    const hx = mix(REEL_X, 540, hu), hy = mix(y8(f), 330, hu) + sy, hs = mix(creep(f), 0.46, hu);
-    if (f <= T.scroll + 32) smear(ctx, spr, hx, hy, hs, 0, 0, 1);
+    // the reel's last stop leaves upwards (ease-in, with motion blur); the selling-point slot takes over
+    const hu = C.easeInCubic(prog(f, T.header, 20));
+    if (hu < 1) {
+      const vy = 1300 * (C.easeInCubic(prog(f + 0.5, T.header, 20)) - C.easeInCubic(prog(f - 0.5, T.header, 20)));
+      smear(ctx, E.cache.reel[8], REEL_X, y8(f) - 1300 * hu, creep(f), 0, -vy * 0.5, 1);
+    }
     // the search bar: rises with a spring that starts at speed
     const bu = prog(f, T.bar, 26), by = mix(2050, 560, SET15(bu)) + sy;
     if (f >= T.bar) {
@@ -255,11 +304,14 @@
       if (f > T.bar + 14 && f < T.go + 4 && (nT < typed.length || Math.floor(f / 8) % 2 === 0)) { ctx.fillStyle = COL.greenText; ctx.fillRect(238 + tw, by - 26, 4, 54); }
       // green search button on the right
       const gb = C.SETTLE(prog(f, T.go, 12));
-      ctx.fillStyle = COL.green; ctx.beginPath(); ctx.arc(BAR.x + BAR.w - 62, by, 44 * gb, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = COL.ink; ctx.lineWidth = 5 * gb; ctx.beginPath(); ctx.arc(BAR.x + BAR.w - 66, by - 4, 14 * gb, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(BAR.x + BAR.w - 56, by + 6); ctx.lineTo(BAR.x + BAR.w - 46, by + 16); ctx.stroke();
+      if (gb > 0.001) {                     // (a 0 line width is ignored by canvas, so nothing is drawn before the button appears)
+        ctx.fillStyle = COL.green; ctx.beginPath(); ctx.arc(BAR.x + BAR.w - 62, by, 44 * gb, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = COL.ink; ctx.lineWidth = 5 * gb; ctx.beginPath(); ctx.arc(BAR.x + BAR.w - 66, by - 4, 14 * gb, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(BAR.x + BAR.w - 66 + 10 * gb, by - 4 + 10 * gb); ctx.lineTo(BAR.x + BAR.w - 66 + 20 * gb, by - 4 + 20 * gb); ctx.stroke();
+      }
       ctx.restore();
     }
+    if (f >= T.bar + 10 && f < T.results + 14) drawChips(ctx, f, by);
     // results
         for (let i = 0; i < 3; i++) {
       const t0 = T.results + i * 4;
@@ -293,17 +345,17 @@
   function drawProfile(ctx, f, m, y0) {
     const k0 = LIST_W / 741;
     // container morph: card rect -> profile rect
-    const X = mix(LIST_X, 110, m), Y = mix(y0, 250, m), Wd = mix(LIST_W, 820, m), Ht = mix(656 * k0, 1270, m);   // inside the safe zone
+    const X = mix(LIST_X, 110, m), Y = mix(y0, 430, m), Wd = mix(LIST_W, 820, m), Ht = mix(656 * k0, 1100, m);   // under the selling-point slot, inside the safe zone
     const exitU = C.easeInCubic(prog(f, T.sheet, 20));  // when the sheet rises the profile recedes
-    const dim = 0.35 * C.easeOutCubic(prog(f, T.sheet, 18));
+    const dim = 0.55 * C.easeOutCubic(prog(f, T.sheet, 18));   // dark enough for white lines in the slot
     const sc = 1 - 0.06 * C.easeOutCubic(prog(f, T.sheet, 22));
     ctx.save(); ctx.translate(540, 960); ctx.scale(sc, sc); ctx.translate(-540, -960);
     shadow(ctx, 50, 22, 0.12); ctx.fillStyle = COL.card; rr(ctx, X, Y, Wd, Ht, mix(30 * k0, 40, m)); ctx.fill(); noShadow(ctx);
-    const px = X + mix(20 * k0, 24, m), py = Y + mix(25 * k0, 24, m), pw = Wd - 2 * mix(20 * k0, 24, m), ph = mix(462 * k0, 520, m);
+    const px = X + mix(20 * k0, 24, m), py = Y + mix(25 * k0, 24, m), pw = Wd - 2 * mix(20 * k0, 24, m), ph = mix(462 * k0, 400, m);
     ctx.save(); rr(ctx, px, py, pw, ph, mix(24 * k0, 30, m)); ctx.clip();
     const car = 1 + C.MORPH(prog(f, T.profSwipe, 14)); // profile carousel continues from the card's photo
     const keys = PRO.carousel;
-    for (let i = 0; i < 3; i++) { const ox = (i - car) * pw; if (Math.abs(ox) < pw) photo(ctx, keys[i], px + ox, py, pw, ph, 1.0 + 0.03 * prog(f, T.profIn, 90)); }
+    for (let i = 0; i < 3; i++) { const ox = (i - car) * pw; if (Math.abs(ox) < pw) photo(ctx, keys[i], px + ox, py, pw, ph, 1.0 + 0.07 * prog(f, T.profIn, 120)); }
     ctx.restore();
     for (let i = 0; i < 5; i++) {
       ctx.fillStyle = i === Math.round(car) ? '#fff' : 'rgba(255,255,255,0.55)';
@@ -321,33 +373,33 @@
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     ctx.globalAlpha = in_(3); ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 58); ctx.fillText(PRO.name, X + 196, ay + 58 + lift(3));
     ctx.globalAlpha = in_(5); ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 30); ctx.fillText('Sports photographer · Singapore', X + 198, ay + 98 + lift(5));
-    let cx = X + 36; const chipsY = ay + 138 + lift(8);
+    let cx = X + 36; const chipsY = ay + 132 + lift(8);
     ctx.globalAlpha = in_(8);
     [['Football', true], ['Basketball', false], ['Rugby', false]].forEach(([t, on]) => {
       ctx.font = font('OT Body Medium', 32); const tw = ctx.measureText(t).width + 56;
       ctx.fillStyle = on ? COL.green : 'transparent'; ctx.strokeStyle = on ? COL.green : COL.line; ctx.lineWidth = 3;
-      rr(ctx, cx, chipsY, tw, 68, 34); if (on) ctx.fill(); ctx.stroke();
-      ctx.fillStyle = COL.ink; ctx.textBaseline = 'middle'; ctx.fillText(t, cx + 28, chipsY + 36); ctx.textBaseline = 'alphabetic';
+      rr(ctx, cx, chipsY, tw, 64, 32); if (on) ctx.fill(); ctx.stroke();
+      ctx.fillStyle = COL.ink; ctx.textBaseline = 'middle'; ctx.fillText(t, cx + 28, chipsY + 34); ctx.textBaseline = 'alphabetic';
       cx += tw + 16;
     });
     ctx.globalAlpha = in_(11);
-    const pY = ay + 318 + lift(11);
+    const pY = ay + 314 + lift(11);
     ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 30); ctx.fillText(PRO.pl, X + 36, pY - 66);
-    ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 84); ctx.fillText(PRO.price, X + 36, pY + 10);
+    ctx.fillStyle = COL.ink; ctx.font = font('OT Display', 80); ctx.fillText(PRO.price, X + 36, pY + 4);
     // portfolio strip: three of their shots
     ctx.globalAlpha = in_(13);
-    const thY = ay + 352 + lift(13), thW = (Wd - 72 - 2 * 16) / 3, thH = 170;
+    const thY = ay + 336 + lift(13), thW = (Wd - 72 - 2 * 16) / 3, thH = 150;
     PRO.strip.forEach((key, i) => {
       ctx.save(); rr(ctx, X + 36 + i * (thW + 16), thY, thW, thH, 18); ctx.clip();
-      photo(ctx, key, X + 36 + i * (thW + 16), thY, thW, thH, 1.0); ctx.restore();
+      photo(ctx, key, X + 36 + i * (thW + 16), thY, thW, thH, 1.0 + 0.06 * prog(f, T.profIn + 13, 110)); ctx.restore();
     });
     // See packages
-    const bY = Y + Ht - 136, bp = pressScale(f, T.tapPkg);
+    const bY = Y + Ht - 126, bp = pressScale(f, T.tapPkg);
     ctx.globalAlpha = in_(14);
     ctx.save(); ctx.translate(X + Wd / 2, bY + 52); ctx.scale(bp, bp); ctx.translate(-(X + Wd / 2), -(bY + 52));
-    ctx.fillStyle = COL.green; rr(ctx, X + 36, bY, Wd - 72, 104, 52); ctx.fill();
+    ctx.fillStyle = COL.green; rr(ctx, X + 36, bY, Wd - 72, 100, 50); ctx.fill();
     ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('See packages', X + Wd / 2, bY + 54); ctx.restore();
+    ctx.fillText('See packages', X + Wd / 2, bY + 52); ctx.restore();
     ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     if (dim > 0) { ctx.fillStyle = `rgba(15,15,17,${dim})`; ctx.fillRect(-100, -100, W + 200, H + 200); }
     ctx.restore();
@@ -355,6 +407,7 @@
   }
 
   // ------------------------------------------------------------------ booking sheet (f446-616)
+  const FREE = [5, 6, 9, 12, 13, 16, 19, 20, 23, 26, 27];   // example free days (Saturdays and Sundays plus a few evenings)
   function drawSheet(ctx, f) {
     if (f < T.sheet || f > T.match) return;
     const su = prog(f, T.sheet, 32);
@@ -376,6 +429,17 @@
       const cx = gx + col * cw + cw / 2, cy = gy + 56 + row * ch;
       if (d === 12 && sel > 0) { ctx.fillStyle = COL.green; ctx.beginPath(); ctx.arc(cx, cy - 11, 38 * sel, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = COL.ink; ctx.font = font(d === 12 && sel > 0.5 ? 'OT Body Medium' : 'OT Body', 34); ctx.fillText(String(d), cx, cy);
+      const fi = FREE.indexOf(d);
+      if (fi >= 0) {
+        const du = C.SETTLE(prog(f, T.sheet + 22 + fi * 2, 10)) * (d === 12 ? 1 - C.clamp(sel * 2) : 1);
+        if (du > 0) { ctx.fillStyle = COL.greenText; ctx.beginPath(); ctx.arc(cx, cy + 20, 6 * du, 0, Math.PI * 2); ctx.fill(); }
+      }
+    }
+    const lg = C.easeOutCubic(prog(f, T.sheet + 22, 12));          // legend: what the dots mean
+    if (lg > 0) {
+      ctx.globalAlpha = lg; ctx.font = font('OT Body Medium', 28); ctx.textAlign = 'right'; ctx.fillStyle = COL.grey;
+      ctx.fillText('Free', 930, top + 220); const lw = ctx.measureText('Free').width;
+      ctx.fillStyle = COL.greenText; ctx.beginPath(); ctx.arc(930 - lw - 18, top + 210, 7, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
     }
     ctx.textAlign = 'left';
     // status row (accepted)
@@ -399,13 +463,26 @@
     const bp = Math.min(pressScale(f, T.tapBook), pressScale(f, T.tapPay));
     ctx.save(); ctx.translate(535, by + 56); ctx.scale(bp, bp); ctx.translate(-535, -(by + 56));
     ctx.fillStyle = bg; rr(ctx, 140, by, 790, 112, 56); ctx.fill();
+    if (f >= T.tapBook + 2 && f < T.accepted + 4) {                 // waiting for the photographer: a sheen sweeps the button
+      const ph = ((f - T.tapBook - 2) / 24) % 1, sx = -60 + ph * 1190;
+      ctx.save(); rr(ctx, 140, by, 790, 112, 56); ctx.clip();
+      const g = ctx.createLinearGradient(sx - 160, 0, sx + 160, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(140, by, 790, 112); ctx.restore();
+    }
     ctx.fillStyle = fg; ctx.font = font('OT Body Medium', 42); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, 535, by + 58); ctx.restore();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const sec = C.easeOutCubic(prog(f, T.accepted + 4, 12));      // 'Secure payment' under the Pay / Booked button
+    if (sec > 0) {
+      ctx.globalAlpha = sec; const ly = by + 150;
+      ctx.strokeStyle = COL.grey; ctx.lineWidth = 3; ctx.fillStyle = COL.grey;
+      rr(ctx, 418, ly - 8, 26, 22, 5); ctx.fill();
+      ctx.beginPath(); ctx.arc(431, ly - 10, 8, Math.PI, 0); ctx.stroke();
+      ctx.font = font('OT Body Medium', 28); ctx.textBaseline = 'middle'; ctx.fillText('Secure payment', 456, ly + 3);
+      ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
+    }
     ctx.restore();
-    // the site's own promise, on the dimmed profile
-    const st = C.smoothstep(prog(f, T.payLine, 14)) * (1 - C.smoothstep(prog(f, T.whip - 8, 10)));
-    if (st > 0) smear(ctx, E.cache.payLine, 540, 400 - (1 - st) * 30, 1, 0, 0, st);
   }
 
   // ------------------------------------------------------------------ match day (f598-775) and the end (f775-900)
@@ -423,12 +500,12 @@
     if (f >= T.cardIn) {
       const xIn = 1300 * (1 - C.easeInOutCubic(prog(f, T.cardIn, 26)));
       const g = C.easeInOutCubic(prog(f, T.grid, 34));
-      const cw = mix(900, TW, g), chh = mix(1200, TH, g), cx = mix(540, GX + TW + GAP + TW / 2, g) + xIn, cy = mix(905, GY + TH + GAP + TH / 2, g);
+      const cw = mix(780, TW, g), chh = mix(1040, TH, g), cx = mix(540, GX + TW + GAP + TW / 2, g) + xIn, cy = mix(965, GY + TH + GAP + TH / 2, g);
       // the other tiles fly in around it
       if (g > 0) drawGrid(ctx, f, g, true);
       ctx.save(); shadow(ctx, 60, 30, 0.45); ctx.fillStyle = '#000'; rr(ctx, cx - cw / 2, cy - chh / 2, cw, chh, mix(36, 22, g)); ctx.fill(); noShadow(ctx);
       rr(ctx, cx - cw / 2, cy - chh / 2, cw, chh, mix(36, 22, g)); ctx.clip();
-      photo(ctx, PRO.delivered, cx - cw / 2, cy - chh / 2, cw, chh, 1.0 + 0.05 * prog(f, T.cardIn + 14, 110));   // keeps pushing in until the grid takes over
+      photo(ctx, PRO.delivered, cx - cw / 2, cy - chh / 2, cw, chh, 1.0 + 0.10 * prog(f, T.cardIn + 14, 110));   // keeps pushing in until the grid takes over
       ctx.restore();
       const ch_ = C.easeOutCubic(prog(f, T.chip, 12)) * (1 - prog(f, T.grid, 8));
       if (ch_ > 0) {
@@ -510,6 +587,67 @@
     }
   }
 
+  // ------------------------------------------------------------------ the selling-point slot
+  function bandSprite(parts, scheme) {
+    // one line of OT Wordmark; the keyword is ink on a green highlight on light grounds, green text on dark ones
+    const [m] = canvasOf(4, 4); const mx = m.getContext('2d');
+    let px = 96; mx.font = font('OT Wordmark', px);
+    const width = () => parts.reduce((w, [t]) => w + mx.measureText(t).width, 0);
+    while (px > 40 && width() > 780) { px -= 2; mx.font = font('OT Wordmark', px); }
+    const pad = 22, w = width() + pad * 2 + 24, h = px * 1.15 + pad * 2;
+    const [c, x] = canvasOf(w, h); x.font = font('OT Wordmark', px); x.textBaseline = 'alphabetic';
+    let xx = pad; const base = pad + px * 0.86;
+    for (const [t, key] of parts) {
+      const tw = x.measureText(t.trimEnd()).width, adv = x.measureText(t).width;
+      if (key && scheme === 'light') {
+        x.fillStyle = COL.green; rr(x, xx - 8, base - px * 0.78, tw + 22, px * 0.92, 10); x.fill();
+      }
+      x.fillStyle = scheme === 'light' ? COL.ink : (key ? COL.green : '#ffffff');
+      x.fillText(t, xx, base); xx += adv;
+    }
+    return { c, w, h };
+  }
+  function drawBand(ctx, f) {
+    if (f < BAND[0][0] || f > BAND_OUT + 14) return;
+    ctx.save(); ctx.setTransform(E.scale, 0, 0, E.scale, 0, 0);
+    // sticky header: the list and the profile slide under the slot like an app header
+    const back = prog(f, T.bar, 10) * (1 - prog(f, T.sheet, 10));
+    if (back > 0) {
+      const gr = ctx.createLinearGradient(0, 400, 0, 470);
+      gr.addColorStop(0, `rgba(229,233,236,${back})`); gr.addColorStop(1, 'rgba(229,233,236,0)');
+      ctx.fillStyle = `rgba(229,233,236,${back})`; ctx.fillRect(0, 0, W, 400); ctx.fillStyle = gr; ctx.fillRect(0, 400, W, 70);
+    }
+    // a dark scrim over the photo grid so the last points read
+    const scrim = prog(f, T.grid + 6, 14) * (1 - prog(f, T.collapse - 4, 10));
+    if (scrim > 0) {
+      const gr = ctx.createLinearGradient(0, 0, 0, 560);
+      gr.addColorStop(0, `rgba(15,15,17,${0.92 * scrim})`); gr.addColorStop(0.75, `rgba(15,15,17,${0.75 * scrim})`); gr.addColorStop(1, 'rgba(15,15,17,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, W, 560);
+    }
+    ctx.beginPath(); ctx.rect(0, 262, W, 150); ctx.clip();            // the slot: lines roll through it like the reel
+    const roll = 12, dist = 124;
+    const draw = (k, dy, vy, a, sc) => { const spr = E.cache.band[k]; smear(ctx, spr, 525, BAND_Y + dy, sc, 0, vy, a); };
+    const breathe = (k) => 1 + 0.025 * prog(f, BAND[k][0], 120);            // each line keeps growing a little while it holds
+    for (let k = 0; k < BAND.length; k++) {
+      const t0 = BAND[k][0], next = k + 1 < BAND.length ? BAND[k + 1][0] : BAND_OUT;
+      if (f < t0 || f > next + roll) continue;
+      // one reel motion: the outgoing and the incoming line ride the same curve, always exactly one slot apart,
+      // so they never overlap; the speed peaks at the seam (mid-move), like the opening reel
+      const pos = (g) => (g < next ? dist * (1 - C.easeInOutCubic(prog(g, t0, roll))) : -dist * C.easeInOutCubic(prog(g, next, roll)));
+      const dy = pos(f), vy = pos(f + 0.5) - pos(f - 0.5);
+      const s = C.clamp((Math.abs(dy) / dist - 0.35) / 0.65), a = 1 - s * s * (3 - 2 * s);   // soft edge at the slot's rim
+      draw(k, dy, vy * 0.5, a, breathe(k));
+    }
+    let i = -1; for (let k = 0; k < BAND.length; k++) if (f >= BAND[k][0]) i = k;
+    if (i === BAND.length - 1 && f >= T.grid) {                        // the real feature's name under GET FEATURED.
+      ctx.restore(); ctx.save(); ctx.setTransform(E.scale, 0, 0, E.scale, 0, 0);
+      const la = C.easeOutCubic(prog(f, BAND[i][0] + 6, 12)) * (1 - prog(f, BAND_OUT, 10));
+      if (la > 0) { ctx.globalAlpha = la * 0.85; ctx.fillStyle = '#ffffff'; ctx.font = font('OT Label', 28); ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle'; ctx.fillText('PHOTOS OF THE WEEK', 525, 432); }
+    }
+    ctx.restore();
+  }
+
   // ------------------------------------------------------------------ frame
   function ground(ctx, f) {
     ctx.fillStyle = COL.ground; ctx.fillRect(0, 0, W, H);
@@ -525,7 +663,7 @@
       buildReel();
       E.cache.reel = REEL.map(([t, k], i) => photoWord(t, k, 880, i < 5 ? 370 : 320));
       E.cache.reel.push(textSprite([[['WHATEVER', COL.ink]], [['YOU ', COL.ink], ['PLAY,', COL.greenText]]], 236, 'OT Wordmark', COL.ink, 30, 0.9));
-      E.cache.payLine = textSprite([[['PAY ONCE ', '#ffffff'], ['THEY ACCEPT.', COL.green]]], 86, 'OT Wordmark', '#fff', 20);
+      E.cache.band = BAND.map(([fr, parts, sch]) => bandSprite(parts, sch));
       E.cache.wordmark = textSprite([[['OUTTAKES', '#ffffff']]], 250, 'OT Wordmark', '#fff', 30);
       const [g, gx] = canvasOf(256 / E.scale, 256 / E.scale);
       const gd = gx.getImageData(0, 0, g.width, g.height);
@@ -538,7 +676,7 @@
       if (f < T.match) {
         // the push into match day: the whole booking page goes up and the match shot comes up right behind it
         const pu = C.easeInOutCubic(prog(f, T.whip, T.match - T.whip));
-        const cam = 1 + 0.028 * prog(f, T.header, 170) + 0.024 * prog(f, T.morph, 104) + 0.03 * prog(f, T.sheet, 150) + 0.012 * prog(f, T.sheet + 150, 60);   // slow creep, never a dead hold
+        const cam = 1 + 0.035 * prog(f, T.header, 230) + 0.03 * prog(f, T.morph, 119) + 0.035 * prog(f, T.sheet, 205);   // slow creep through every reading hold, never a dead hold
         ctx.save(); ctx.translate(0, -H * pu); ctx.translate(540, 960); ctx.scale(cam, cam); ctx.translate(-540, -960);
         ground(ctx, f);
         if (f < T.header + 30) drawReel(ctx, f);
@@ -546,7 +684,7 @@
         drawSuki(ctx, f);
         drawSheet(ctx, f);
         touch(ctx, f, [T.tapCard - 18, T.tapCard - 3, 1000, 1700, 660, 1040], T.tapCard);
-        touch(ctx, f, [T.tapPkg - 18, T.tapPkg - 3, 960, 1800, 560, 1434], T.tapPkg);
+        touch(ctx, f, [T.tapPkg - 18, T.tapPkg - 3, 960, 1800, 560, 1454], T.tapPkg);
         touch(ctx, f, [T.tapDay - 16, T.tapDay - 2, 980, 1700, 745, 916], T.tapDay);
         touch(ctx, f, [T.tapBook - 14, T.tapBook - 2, 800, 1100, 540, 1384], T.tapBook);
         touch(ctx, f, [T.tapPay - 12, T.tapPay - 2, 880, 1700, 600, 1384], T.tapPay);
@@ -555,6 +693,7 @@
       }
       drawMatch(ctx, f);
       drawEnd(ctx, f);
+      drawBand(ctx, f);
       grain(ctx, Math.floor(f), f < T.match ? 0.05 : 0.07);
     },
   });
