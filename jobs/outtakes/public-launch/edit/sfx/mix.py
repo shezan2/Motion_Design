@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 SR, FPS = 48000, 30
 DUR = float(os.environ.get('OT_DUR', '38.533'))  # the SFX cut runs 38.53 s (1156 f), the voiceover cut 40.0 s
 VO = os.environ.get('OT_VO') == '1'           # VO version: no room-tone bed under the voice (user rule)
+NOBED = os.environ.get('OT_NOBED') == '1'     # measurement stem: every cue, no room tone (edit/check_sync_direct.py)
 N = int(SR * DUR)
 
 
@@ -138,7 +139,9 @@ whoosh(974 + OFF, -6, 0.8, 0, "grid folds into the wordmark")
 # --- the end: one beat drop on the lock, then silence
 place("boom", f(986 + OFF), -2.5, 1.0, 0, fin=0.002, fout=0.9, src=(0, 2.05), what="BEAT DROP on the OUTTAKES lock")   # fully faded by 38.0 s, before the silence
 # room tone glue, gone before the lock (nothing under the final card but the drop)
-if not VO:
+if NOBED:
+    pass
+elif not VO:
     place("roomtone", 0.0, 4.0, 1.0, 0, src=(6.6, 42.5), fin=0.3, fout=0.5, anchor="start", what="room tone bed")   # 0-35.9 s, ends before the lock (36.0 s)
 else:                                                          # VO cut: room tone only under act 1, gone before the first word (7.3 s)
     place("roomtone", 0.0, 4.0, 1.0, 0, src=(6.6, 13.4), fin=0.3, fout=0.6, anchor="start", what="room tone under act 1 (no voice there)")
@@ -146,8 +149,9 @@ else:                                                          # VO cut: room to
 mix[int((DUR - 0.45) * SR):] = 0.0                              # last 0.45 s: true silence
 peak = np.abs(mix).max()
 mix *= 0.89 / max(peak, 1e-6)
-with wave.open(str(HERE / ("sfx_raw_vo.wav" if VO else "sfx_raw.wav")), "wb") as w:
+with wave.open(str(HERE / ("sfx_raw_nobed.wav" if NOBED else "sfx_raw_vo.wav" if VO else "sfx_raw.wav")), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-(HERE.parent / ("cues_vo.json" if VO else "cues.json")).write_text(json.dumps({"fps": FPS, "duration_s": DUR, "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
-print(f"{len(cues)} cues, raw peak normalised; wrote {'sfx_raw_vo.wav and ../cues_vo.json' if VO else 'sfx_raw.wav and ../cues.json'} ({DUR} s)")
+if not NOBED:
+    (HERE.parent / ("cues_vo.json" if VO else "cues.json")).write_text(json.dumps({"fps": FPS, "duration_s": DUR, "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
+print(f"{len(cues)} cues, raw peak normalised; wrote {'sfx_raw_nobed.wav (measurement stem)' if NOBED else 'sfx_raw_vo.wav and ../cues_vo.json' if VO else 'sfx_raw.wav and ../cues.json'} ({DUR} s)")

@@ -1,0 +1,63 @@
+c02    0.033 s  ui      onset +0.82 f   the question goes out: anyone know a sports photographer for sat??
+c03    0.867 s  ui      onset +0.09 f   a reply from the team
+c04    1.267 s  ui      onset +0.08 f   a reply from the team
+c05    1.667 s  ui      onset +0.09 f   a reply from the team
+c06    2.900 s  whoosh  peak  +0.11 f   push from the team chat to the DMs
+c07    3.133 s  click   onset -1.40 f   a DM thread comes in
+c08    3.467 s  click   onset -1.48 f   a DM thread comes in
+c09    3.800 s  click   onset -1.46 f   a DM thread comes in
+c10    4.467 s  ui      onset +0.03 f   an unhelpful reply
+c11    4.933 s  ui      onset +0.06 f   an unhelpful reply
+c12    5.333 s  whoosh  peak  +0.24 f   the chat dims: STILL NO PHOTOGRAPHER.
+c13    7.400 s  whoosh  peak  -0.16 f   the problem leaves, the chat goes up, FIND EXACTLY WHAT YOU NEED. rises
+c14    7.667 s  ui      onset -1.50 f   the answer lands (first green)
+c15    9.867 s  whoosh  peak  -0.17 f   the turn statement leaves up, the search bar rises
+c16   10.000 s  click   onset -1.50 f   selling point rolls in
+c17   10.133 s  click   onset -1.40 f   sport chips pop in
+c18   10.267 s  click   onset -1.40 f   sport chips pop in
+c19   10.400 s  click   onset +0.22 f   sport chips pop in
+c20   10.620 s  click   onset +0.37 f   typing
+c21   10.707 s  click   onset +0.34 f   typing
+c22   10.793 s  click   onset +0.40 f   typing
+c23   10.880 s  click   onset +0.36 f   typing
+c24   10.967 s  click   onset +0.37 f   typing
+c25   11.053 s  click   onset +0.35 f   typing
+c26   11.140 s  click   onset +0.39 f   typing
+c27   11.227 s  click   onset +0.29 f   typing
+c28   11.233 s  click   onset +0.11 f   Football chip picked (the last letter)
+c29   11.267 s  click   onset -0.91 f   search button appears
+c30   11.533 s  click   onset +0.04 f   search pressed
+c31   11.867 s  whoosh  peak  -0.14 f   results rise
+c32   13.333 s  click   onset +0.05 f   selling point rolls in
+c33   14.333 s  whoosh  peak  -0.09 f   list scroll
+c34   16.500 s  whoosh  peak  +1.45 f   card carousel slide
+c35   16.867 s  click   onset +0.02 f   tap AJ shotzs
+c36   17.300 s  whoosh  peak  -0.16 f   card morphs into the profile
+c37   18.167 s  click   onset -0.72 f   selling point rolls in
+c38   19.033 s  whoosh  peak  +0.05 f   profile carousel slide
+c39   20.633 s  click   onset +0.04 f   tap See packages
+c40   21.167 s  whoosh  peak  -0.17 f   booking sheet rises
+c41   21.500 s  click   onset -1.50 f   selling point rolls in
+c42   21.700 s  click   onset +0.28 f   free days light up
+c43   21.967 s  click   onset +0.25 f   free days light up
+c44   22.233 s  click   onset +0.25 f   free days light up
+c45   22.800 s  click   onset +0.03 f   tap Sat 12
+c46   23.533 s  click   onset +0.05 f   tap Book
+c47   23.633 s  whoosh  peak  -2.18 f   request sent
+c48   23.933 s  click   onset +0.05 f   selling point rolls in
+c49   25.133 s  ui      onset +0.17 f   AJ shotzs accepted
+c50   25.933 s  click   onset -1.37 f   tap Pay
+c51   26.033 s  ui      onset -1.50 f   booked, secure payment
+c53   28.267 s  whoosh  peak  +0.13 f   push up into match day
+c54   30.233 s  whoosh  peak  +0.14 f   push left to the delivered photo
+c55   30.267 s  click   onset -1.44 f   selling point rolls in
+c56   30.667 s  click   onset -1.50 f   the photo lands: Your photos are in
+c57   33.033 s  whoosh  peak  -0.15 f   the photo zooms out into the grid
+c58   33.133 s  click   onset -1.49 f   grid tile
+c59   33.233 s  click   onset -1.50 f   grid tile
+c60   33.333 s  click   onset -1.50 f   grid tile
+c61   33.433 s  click   onset -1.50 f   grid tile
+c62   33.533 s  click   onset -1.50 f   grid tile
+c63   35.600 s  whoosh  peak  -0.19 f   grid folds into the wordmark
+c64   36.000 s  impact  onset +0.14 f   BEAT DROP on the OUTTAKES lock
+cues 62: within 0.5 f 40, within 1 f 43, within 2.2 f 62; median |off| 0.27 f; max 2.18 f

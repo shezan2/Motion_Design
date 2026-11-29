@@ -157,7 +157,7 @@
               out: 208, away: 210, turn: 214 };
   const GROUP = [               // [arrival frame, who ('' = you), text]; the first two are history, already there
     [-200, 'Kai', 'match confirmed, sat 4pm'], [-190, 'Ben', 'lets get proper photos this time'],
-    [-8, '', 'anyone know a sports photographer for sat??'], [26, 'Ben', 'nope'], [38, 'Kai', 'try IG?'],
+    [-4, '', 'anyone know a sports photographer for sat??'], [26, 'Ben', 'nope'], [38, 'Kai', 'try IG?'],
     [50, 'Jun', 'my cousin does weddings']];
   const TYPING = [[8, 24], [60, 76]];                     // the group's typing dots [from, to]: after the second, nobody
   const DMS = [
@@ -268,8 +268,10 @@
     const pu = C.easeInOutCubic(prog(f, P.push, 22));                 // push: the group chat goes left, the DMs follow
     const au = C.easeInOutCubic(prog(f, P.away, 32));                 // the turn: the chat goes up and away
     const z = 1 + 0.04 * prog(f, 0, P.out);                            // a slow creep while the problem builds
+    const rise = 190 * (1 - SET15(prog(f, -3, 18)));                    // frame 0: the chat is still springing up into place
+    const drift = -0.35 * Math.min(f, P.away);                          // and it keeps floating up slowly (camera alive, ~10 px/s)
     if (au < 1) {
-      ctx.save(); ctx.translate(0, -1700 * au); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
+      ctx.save(); ctx.translate(0, rise + drift - 1700 * au); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
       if (pu < 1) drawGroup(ctx, f, PX - 1100 * pu);
       if (pu > 0) drawDMs(ctx, f, PX + 1100 * (1 - pu));
       ctx.restore();
@@ -281,7 +283,7 @@
       const su = prog(f, P.stmt, 14), ou = C.easeInCubic(prog(f, P.out, 20));
       if (ou < 1) {
         const vy = 1300 * (C.easeInCubic(prog(f + 0.5, P.out, 20)) - C.easeInCubic(prog(f - 0.5, P.out, 20)));
-        const sc = (1.1 - 0.1 * SET15(su)) * (1 + 0.03 * prog(f, P.stmt + 14, 34));
+        const sc = (1.1 - 0.1 * SET15(su)) * (1 + 0.05 * prog(f, P.stmt + 8, 40));     // it keeps growing while it holds
         smear(ctx, E.cache.stProblem, 540, 900 - 1300 * ou, sc, 0, -vy * 0.5, C.clamp(su * 3));
       }
     }
