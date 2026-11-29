@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SR, DUR = 48000, 40.0          # v8: the problem act first (no voice), the voice from the turn on
+SR, DUR = 48000, 34.5          # v9: the headaches first (no voice), the v6 film faster; ends 0.48 s after the last word
 N = int(SR * DUR)
 
 
@@ -27,17 +27,22 @@ sfx = load(HERE.parent / "sfx" / "sfx_raw_vo.wav")
 sfx = np.pad(sfx, ((0, max(0, N - len(sfx))), (0, 0)))[:N]
 
 # (take start, take end, film time, text) — film times sit each phrase on its picture beat
-PHRASES = [
-    (0.95, 1.92, 7.30, "Whatever you play,"),                       # the turn: FIND EXACTLY WHAT YOU NEED. rises (f214-230)
-    (2.39, 3.66, 8.50, "find a photographer for it."),              # the turn statement holds, then the search bar rises (f290)
-    (4.09, 4.76, 13.433, "See their work."),                       # the real photographer cards, REAL PORTFOLIOS. (f394)
-    (5.30, 6.07, 18.133, "See their price."),                      # AJ's profile, CLEAR PRICES UPFRONT. (f539)
-    (6.55, 8.89, 22.633, "Pick your date, and pay once they accept."),  # tap Sat 12 (f684); PAY ONCE THEY ACCEPT. (f712)
-    (9.55, 10.77, 28.333, "Then just play."),                       # the push into match day (f834-862)
-    (11.21, 12.69, 30.333, "Your photos come to you."),            # PHOTOS DELIVERED. (f902), the photo lands (f920)
-    (13.49, 13.89, 36.123, "Outtakes."),                            # right after the beat drop on the lock (f1080)
-    (14.60, 17.32, 36.733, "Find a photographer at outtakes dot S G."),  # the CTA and the URL
+import sys
+sys.path.insert(0, str(HERE.parent))
+from warp import ns                                              # v6 seconds -> film seconds (edit/warp.py)
+PHRASES = [     # (take start, take end, film time = the v6 beat through the time map, text)
+    (0.95, 1.92, ns(4.72), "Whatever you play,"),                  # the reel lands on the statement
+    (2.39, 3.66, ns(6.75), "find a photographer for it."),         # the search bar rises, Football is typed
+    (4.09, 4.76, ns(10.30), "See their work."),                    # the real photographer cards, REAL PORTFOLIOS.
+    (5.30, 6.07, ns(15.00), "See their price."),                   # AJ's profile, CLEAR PRICES UPFRONT.
+    (6.55, 8.89, ns(19.50), "Pick your date, and pay once they accept."),  # tap Sat 12; PAY ONCE THEY ACCEPT.
+    (9.55, 10.77, ns(25.20), "Then just play."),                   # the push into match day
+    (11.21, 12.69, ns(27.20), "Your photos come to you."),         # PHOTOS DELIVERED., the photo lands
+    (13.49, 13.89, ns(32.99), "Outtakes."),                        # right after the beat drop on the lock
+    (14.60, 17.32, ns(33.60), "Find a photographer at outtakes dot S G."),  # the CTA and the URL
 ]
+for (a0, b0, t0, _), (a1, b1, t1, _) in zip(PHRASES, PHRASES[1:]):
+    assert t0 + (b0 - a0) + 0.1 < t1, f"phrases overlap at {t0:.2f} s"
 PAD0, PAD1, F0, F1 = 0.04, 0.07, 0.015, 0.045
 
 
@@ -110,5 +115,5 @@ def ts(t):
     ms = int(round(t * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 ends = [min(t + b - a + 0.25, (PHRASES[i + 1][2] - 0.05) if i + 1 < len(PHRASES) else DUR - 0.05) for i, (a, b, t, txt) in enumerate(PHRASES)]
 srt = [f"{i + 1}\n{ts(t)} --> {ts(ends[i])}\n{txt}\n" for i, (a, b, t, txt) in enumerate(PHRASES)]
-(HERE / "outtakes-launch-vo-v3.srt").write_text("\n".join(srt))
-print("captions -> outtakes-launch-vo-v3.srt")
+(HERE / "outtakes-launch-vo-v4.srt").write_text("\n".join(srt))
+print("captions -> outtakes-launch-vo-v4.srt")

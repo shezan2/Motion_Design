@@ -1,16 +1,14 @@
-/* Outtakes public launch film (clients): the problem, then the platform. Ozen Flow, built with Director.
- * 1080x1920, 30 fps, 40 s master (sound-effects cut 38.5 s). Every frame is a pure function of t (no clock, no Math.random).
+/* Outtakes public launch film (clients) — v9: the headaches first, then the v6 film, faster. Ozen Flow, built with Director.
+ * 1080x1920, 30 fps; voiceover cut 34.5 s, sound-effects cut 33.1 s. Every frame is a pure function of t.
  * Real photographers (credits in ../edit/assets.json): Sukishotz, Shutterfiq, char, AJ shotzs.
- * User, 29 Nov: "not being able to find photographers being the problem and the solution is the platform where they can
- * find exactly what they need" -> act 1 has no brand green; the green arrives with the turn.
+ * User, 29 Nov: "lets stick to the version attatched (v6) ... start off with the main headaches, no photographer, worried about
+ * payment terms, etc ... the pacing needs to be slighttttly more upbeat and faster".
  *
- *   f0-76     the team chat: "anyone know a sports photographer for sat??" -> nope / try IG? / my cousin does weddings
- *   f76-156   push to the DMs: one left on Seen (typing... then nothing), "Depends. Can we call?", "Sorry, weddings only."
- *   f156-210  the chat dims: STILL NO PHOTOGRAPHER.
- *   f210-280  the turn: the chat goes up and away, FIND EXACTLY WHAT YOU NEED. rises in, the green arrives
- *   f280-     the solution (the v7 film from the search bar on, 94 f later): search + sport chips, real cards,
- *             AJ shotzs' profile, booking, match day, the delivered photo, the grid, OUTTAKES; the 8 selling points
- *             roll through the slot, each answering a problem from act 1
+ *   f0-96    the headaches slam in on a 14 f beat (white on black, no green): NO PHOTOGRAPHER? NO REPLIES? NO CLEAR PRICES?
+ *            PAY UPFRONT?; they fly up as the light comes on and the sport reel rolls in (f88)
+ *   f88-     the v6 film through a time map (WARP): the reel x1.3, the WHATEVER YOU PLAY, hold x1.0 (reading time),
+ *            the solution x1.2 (search, cards, profile, booking, match day, delivered photo, grid), the end card x1.0.
+ *            Below, f is always the v6 frame; draw() maps the film's own frame through WARP.
  */
 (function () {
   const C = Curves;
@@ -34,13 +32,22 @@
   const IMG = {};
   const DATE = 'Sat 12 Dec';                      // the example booking date, defined once
   let E = null;                                   // env
-  // the timeline (frames @30). Holds follow the reading rule: 0.3 s per word + 0.6 s.
-  const OFF = 94;                                 // act 1 (the problem and the turn) comes first: the solution starts 94 f later
+  // the time map (user 29 Nov: slightly faster, more upbeat): film frame -> v6 frame, piecewise linear.
+  // The same numbers live in ../edit/warp.py (sound and voiceover are placed through it).
+  const REEL_IN = 88;                              // the film frame where the v6 film (its frame -10) starts
+  const SEG = [[-10, 141, 1.3], [141, 186, 1.0], [186, 980, 1.2], [980, 1400, 1.0]];   // [v6 from, v6 to, speed]
+  const WARP = [[REEL_IN, -10]];
+  for (const [a, b, sp] of SEG) { const [n0] = WARP[WARP.length - 1]; WARP.push([n0 + (b - a) / sp, b]); }
+  function warp(fn) {                              // film frame -> v6 frame
+    for (let i = 1; i < WARP.length; i++) {
+      if (fn <= WARP[i][0] || i === WARP.length - 1) { const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; return b0 + (fn - a0) * (b1 - b0) / (a1 - a0); }
+    }
+  }
+  // the timeline (frames @30, v6 frames). Holds follow the reading rule: 0.3 s per word + 0.6 s.
   const T = { header: 186, bar: 196, type: 222, go: 244, press: 252, results: 256, scroll: 330, carousel: 395, tapCard: 412,
               morph: 416, profIn: 430, profSwipe: 470, tapPkg: 525, sheet: 535, tapDay: 590, tapBook: 612,
               accepted: 660, tapPay: 684, whip: 740, match: 768, cardIn: 800, chip: 824, grid: 880, collapse: 958, mark: 968,
               lock: 986, cta: 992, url: 1002 };
-  for (const k of Object.keys(T)) T[k] += OFF;
   // the selling points (user, 29 Nov: all eight, as bold lines on screen). [frame, parts [text, keyword?], scheme]
   const BAND = [
     [200, [['EVERY SPORT. ', 0], ['ONE PLACE.', 1]], 'light'],
@@ -51,8 +58,8 @@
     [686, [['SECURE ', 1], ['PAYMENTS.', 0]], 'dim', T.whip],     // leaves with the booking page: match day runs clean ("Then just play.")
     [808, [['PHOTOS ', 0], ['DELIVERED.', 1]], 'dark'],
     [895, [['GET ', 0], ['FEATURED.', 1]], 'dark'],
-  ].map(([fr, parts, sch, out]) => [fr + OFF, parts, sch, out]);   // an explicit out frame is already on the shifted T
-  const BAND_OUT = 950 + OFF, BAND_Y = 335;
+  ];
+  const BAND_OUT = 950, BAND_Y = 335;
   const F = (t) => t * FPS;
   const prog = (f, a, d) => C.clamp((f - a) / d);
   const font = (fam, px) => `${px}px "${fam}"`;
@@ -60,6 +67,8 @@
   const SET15_ = C.settle(0.015);                 // UI landings: 1.5 % overshoot (house range 1-3 %)
   const SET15 = (u) => { const v = SET15_(u), w = C.smoothstep((u - 0.7) / 0.3); return v + (1 - v) * w; };   // lands exactly, no end snap
   const SCR = C.bezier(0.3, 0.0, 0.1, 1.0);       // flick scroll: soft start, long brake
+  const creep = (f) => 1 + 0.03 * prog(f, 141, 70);     // the statement keeps breathing while it holds
+  const y8 = (f) => 900 - 0.3 * Math.max(0, f - 141);
 
   // ------------------------------------------------------------------ drawing helpers
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); }
@@ -119,6 +128,17 @@
     });
     return { c, w, h };
   }
+  function photoWord(text, key, maxW, maxPx) {
+    const [m] = canvasOf(4, 4); const mx = m.getContext('2d');
+    let px = maxPx; mx.font = font('OT Wordmark', px);
+    while (px > 40 && mx.measureText(text).width > maxW) { px -= 4; mx.font = font('OT Wordmark', px); }
+    const spr = textSprite([[[text, '#fff']]], px, 'OT Wordmark', '#fff', 26);
+    const x = spr.c.getContext('2d'); x.save(); x.globalCompositeOperation = 'source-in';
+    photo(x, key, 0, 0, spr.w, spr.h, 1.0);
+    x.restore();
+    spr.px = px;
+    return spr;
+  }
   function glow(ctx, cx, cy, rx, ry, rgb, a) {
     ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
@@ -152,153 +172,52 @@
   }
   const pressScale = (f, tp) => 1 - 0.035 * Math.sin(Math.PI * prog(f, tp, 8));
 
-  // ------------------------------------------------------------------ act 1: the problem (f0-210) and the turn (f210-280)
-  const P = { push: 76, dm: [94, 104, 114], seen: 122, typeA: 128, ghost: 150, rep: [134, 148], dim: 156, stmt: 160,
-              out: 208, away: 210, turn: 214 };
-  const GROUP = [               // [arrival frame, who ('' = you), text]; the first two are history, already there
-    [-200, 'Kai', 'match confirmed, sat 4pm'], [-190, 'Ben', 'lets get proper photos this time'],
-    [-4, '', 'anyone know a sports photographer for sat??'], [26, 'Ben', 'nope'], [38, 'Kai', 'try IG?'],
-    [50, 'Jun', 'my cousin does weddings']];
-  const TYPING = [[8, 24], [60, 76]];                     // the group's typing dots [from, to]: after the second, nobody
-  const DMS = [
-    { name: 'Photographer from IG', ini: 'P', col: '#c3cad0', when: '2d', out: 'Hi! Are you free Sat 12 Dec? Football match.' },
-    { name: 'Sports studio', ini: 'S', col: '#d3cdc4', when: '1d', out: 'How much for 2 hours?', reply: 'Depends. Can we call?' },
-    { name: "Jun's cousin", ini: 'J', col: '#c9d3c6', when: '5h', out: 'Do you shoot football?', reply: 'Sorry, weddings only.' },
-  ];
-  const PX = 110, PW = 820, PY = 300, PH = 1200, BUB = 38, CHAT_IN = '#eef0f2';
-  const yT = (f) => 900 - 0.3 * Math.max(0, f - (P.turn + 16));          // the turn statement drifts up while it holds
-  const creepT = (f) => 1 + 0.03 * prog(f, P.turn + 16, 66);
-  function wrap(ctx, text, maxW) {
-    const out = []; let line = '';
-    for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (line && ctx.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; }
-    if (line) out.push(line);
-    return out;
+  // ------------------------------------------------------------------ the reel (f0-200)
+  const REEL = [['FOOTBALL', 'footballNight'], ['FLOORBALL', 'huddle'], ['BASKETBALL', 'basket'], ['VOLLEYBALL', 'volley'],
+                ['RUGBY', 'rugby'], ['PADEL', 'padel'], ['SEPAK TAKRAW', 'sepak'], ['SILAT', 'silat']];
+  const SP = 540, REEL_X = 500, REEL_Y = 900;
+  let reelR = null;
+  function buildReel() {
+    const pts = [[-10, -1.25], [0, -0.40]];             // v9: the first sport rises in from below as the headaches leave
+    for (let i = 0; i < 5; i++) { const c = 11 + 22 * i; pts.push([c - 4, i - 0.03], [c + 4, i + 0.03]); }
+    pts.push([117, 5], [123, 6], [129, 7], [141, 8], [240, 8]);
+    reelR = C.pchip(pts);
   }
-  function bubbleSize(ctx, text, maxW) {
-    ctx.font = font('OT Body', BUB); const lines = wrap(ctx, text, maxW - 56);
-    return { lines, w: Math.max(...lines.map((l) => ctx.measureText(l).width)) + 56, h: lines.length * BUB * 1.3 + 34 };
-  }
-  function bubble(ctx, x, y, text, mine, maxW) {          // x: left edge (theirs) or right edge (mine); y: top
-    const b = bubbleSize(ctx, text, maxW), bx = mine ? x - b.w : x;
-    ctx.fillStyle = mine ? COL.ink : CHAT_IN;
-    ctx.beginPath(); ctx.roundRect(bx, y, b.w, b.h, mine ? [32, 32, 8, 32] : [32, 32, 32, 8]); ctx.fill();
-    ctx.fillStyle = mine ? '#ffffff' : COL.ink; ctx.font = font('OT Body', BUB); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    b.lines.forEach((l, i) => ctx.fillText(l, bx + 28, y + 17 + BUB * 0.98 + i * BUB * 1.3));
-    return b;
-  }
-  function typingDots(ctx, x, y, f) {                     // three dots bouncing in an incoming bubble
-    ctx.fillStyle = CHAT_IN; ctx.beginPath(); ctx.roundRect(x, y, 116, 68, [32, 32, 32, 8]); ctx.fill();
-    for (let i = 0; i < 3; i++) {
-      const b = Math.max(0, Math.sin(f * 0.42 - i * 0.9));
-      ctx.fillStyle = `rgba(107,112,118,${0.45 + 0.4 * b})`; ctx.beginPath(); ctx.arc(x + 34 + i * 24, y + 36 - 7 * b, 7, 0, Math.PI * 2); ctx.fill();
+  function drawReel(ctx, f) {
+    const R = reelR(f), v = (reelR(f + 0.5) - reelR(f - 0.5)) * SP;     // px per frame, upward
+    const settle = f > 141 ? -16 * Math.exp(-(f - 141) / 5) * Math.sin((f - 141) / 2.4) : 0;
+    for (let i = 0; i < E.cache.reel.length; i++) {
+      const d = i - R; if (Math.abs(d) > 1.7) continue;
+      const spr = E.cache.reel[i];
+      const a = Math.abs(d) < 0.16 ? 1 : C.clamp(1 - (Math.abs(d) - 0.16) * 1.05) ** 2.2;
+      const sc = (1 - 0.12 * Math.min(1, Math.abs(d))) * (i === 8 ? creep(f) : 1);
+      let y = (i === 8 ? y8(f) : REEL_Y) + d * SP + (i === 8 ? settle : 0);
+      if (i === 8 && f > T.header) continue;               // the statement is drawn by the header after f175
+      smear(ctx, spr, REEL_X, y, sc, 0, -v * 0.5, a);
     }
   }
-  function avatar(ctx, cx, cy, r, ini, col) {
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#4a4f55'; ctx.font = font('OT Body Medium', r * 0.9); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(ini, cx, cy + 2); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  }
-  function chatPanel(ctx, x, title, sub) {                 // the card the chat lives in, with its header
-    shadow(ctx, 50, 18, 0.10); ctx.fillStyle = COL.white; rr(ctx, x, PY, PW, PH, 44); ctx.fill(); noShadow(ctx);
-    ctx.strokeStyle = COL.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(x + 58, PY + 52); ctx.lineTo(x + 40, PY + 70); ctx.lineTo(x + 58, PY + 88); ctx.stroke();
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 40); ctx.fillText(title, x + (sub ? 214 : 88), PY + (sub ? 66 : 84));
-    if (sub) { ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 27); ctx.fillText(sub, x + 214, PY + 104); }
-    ctx.fillStyle = COL.line; ctx.fillRect(x + 30, PY + 138, PW - 60, 2);
-  }
-  function drawGroup(ctx, f, x) {
-    chatPanel(ctx, x, 'Saturday match', 'Ben, Kai, Jun, you');
-    [['B', '#c3cad0'], ['K', '#d3cdc4'], ['J', '#c9d3c6']].forEach(([ini, col], i) => avatar(ctx, x + 112 + i * 30, PY + 70, 29, ini, col));
-    const items = GROUP.map(([a, who, text]) => ({ a, d: 1e9, who, text })).concat(TYPING.map(([a, d]) => ({ a, d, typing: true })));
-    items.sort((p, q) => p.a - q.a);
-    const maxW = 620, gap = 18;
-    const size = items.map((it) => (it.typing ? { h: 68 } : bubbleSize(ctx, it.text, maxW)));
-    const e = items.map((it) => C.easeOutCubic(prog(f, it.a, 10)) * (1 - C.easeInOutCubic(prog(f, it.d, 6))));
-    const hOf = (i) => (size[i].h + (items[i].who ? 36 : 0) + gap) * e[i];
-    let y = PY + 176;                                   // a short thread: it starts under the header and grows down
-    ctx.save(); ctx.beginPath(); ctx.rect(x, PY + 142, PW, PH - 142); ctx.clip();
-    items.forEach((it, i) => {
-      const h = hOf(i);
-      if (e[i] > 0.001) {
-        const u = prog(f, it.a, 12), sc = 0.9 + 0.1 * SET15(u), al = C.clamp(u * 3) * (1 - prog(f, it.d, 4));
-        const mine = !it.who && !it.typing, ox = mine ? x + PW - 40 : x + 40;
-        ctx.save(); ctx.globalAlpha = al; ctx.translate(ox, y + h); ctx.scale(sc, sc); ctx.translate(-ox, -(y + h));
-        let yy = y;
-        if (it.who) { ctx.fillStyle = COL.grey; ctx.font = font('OT Body Medium', 26); ctx.textAlign = 'left'; ctx.fillText(it.who, x + 48, yy + 26); yy += 36; }
-        if (it.typing) typingDots(ctx, x + 40, yy, f); else bubble(ctx, ox, yy, it.text, mine, maxW);
-        ctx.restore();
-      }
-      y += h;
+
+  // ------------------------------------------------------------------ act 1: the headaches (film frames 0-96)
+  const HEAD = [['NO PHOTOGRAPHER?', -3], ['NO REPLIES?', 11], ['NO CLEAR PRICES?', 25], ['PAY UPFRONT?', 39]];   // frame 0 is mid-slam
+  const H_OUT = 80;                                // the stack flies up; the light comes on as the first sport rolls in
+  function drawHeadaches(ctx, fn) {
+    const flip = C.smoothstep(prog(fn, REEL_IN, 8));
+    if (flip < 1) {
+      ctx.save(); ctx.globalAlpha = 1 - flip; ctx.fillStyle = COL.dark; ctx.fillRect(0, 0, W, H);
+      glow(ctx, 540, 960, 760, 900, '255,255,255', 0.06); ctx.restore();
+    }
+    const ou = C.easeInCubic(prog(fn, H_OUT, 16)), lift = -1400 * ou;
+    const vy = -1400 * (C.easeInCubic(prog(fn + 0.5, H_OUT, 16)) - C.easeInCubic(prog(fn - 0.5, H_OUT, 16)));
+    const z = 1 + 0.02 * prog(fn, 0, H_OUT);                         // a slow push while they pile up (kept inside the safe width)
+    HEAD.forEach(([txt, t0], i) => {
+      if (fn < t0) return;
+      const u = prog(fn, t0, 7), sc = (1.55 - 0.55 * C.easeOutCubic(u)) * z;   // slams in: big and fast, lands expo-out
+      const next = i + 1 < HEAD.length ? HEAD[i + 1][1] : 1e9;
+      const step = 1 - 0.5 * C.easeOutCubic(prog(fn, next, 6));       // older lines step back when the next one lands
+      const a = C.clamp(u * 3) * step * (1 - C.clamp((ou - 0.6) / 0.4));
+      const y = 960 + ((i - 1.5) * 150) * z + lift;
+      smear(ctx, E.cache.head[i], 525, y, sc, 0, vy * 0.5, a);        // the slot's centre line: right edge stays inside 930
     });
-    ctx.restore();
-  }
-  function drawDMs(ctx, f, x) {
-    chatPanel(ctx, x, 'Messages', '');
-    DMS.forEach((d, k) => {
-      const u = prog(f, P.dm[k], 14);
-      if (u <= 0) return;
-      const a0 = C.clamp(u * 3), y0 = PY + 172 + k * 336 + (1 - SET15(u)) * 60;
-      ctx.save(); ctx.globalAlpha = a0;
-      if (k) { ctx.fillStyle = COL.line; ctx.fillRect(x + 30, y0 - 20, PW - 60, 2); }
-      avatar(ctx, x + 74, y0 + 30, 30, d.ini, d.col);
-      ctx.fillStyle = COL.ink; ctx.font = font('OT Body Medium', 32); ctx.textAlign = 'left'; ctx.fillText(d.name, x + 124, y0 + 42);
-      ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 26); ctx.textAlign = 'right'; ctx.fillText(d.when, x + PW - 40, y0 + 42); ctx.textAlign = 'left';
-      const b = bubble(ctx, x + PW - 40, y0 + 78, d.out, true, 580);
-      const ry = y0 + 78 + b.h + 12;
-      if (d.reply) {                                     // a reply that does not help
-        const ru = prog(f, P.rep[k - 1], 12);
-        if (ru > 0) {
-          const sc = 0.9 + 0.1 * SET15(ru);
-          ctx.save(); ctx.globalAlpha = a0 * C.clamp(ru * 3); ctx.translate(x + 40, ry + 80); ctx.scale(sc, sc); ctx.translate(-(x + 40), -(ry + 80));
-          bubble(ctx, x + 40, ry, d.reply, false, 580); ctx.restore();
-        }
-      } else {                                           // Seen, typing... then nothing
-        const su = prog(f, P.seen, 6);
-        if (su > 0) { ctx.globalAlpha = a0 * su; ctx.fillStyle = COL.grey; ctx.font = font('OT Body', 26); ctx.textAlign = 'right'; ctx.fillText('Seen', x + PW - 46, ry + 24); ctx.textAlign = 'left'; ctx.globalAlpha = a0; }
-        const tu = prog(f, P.typeA, 6) * (1 - prog(f, P.ghost, 6));
-        if (tu > 0) { ctx.save(); ctx.globalAlpha = a0 * tu; typingDots(ctx, x + 40, ry + 36, f); ctx.restore(); }
-      }
-      ctx.restore();
-    });
-  }
-  function drawProblem(ctx, f) {
-    if (f >= T.header) return;
-    const pu = C.easeInOutCubic(prog(f, P.push, 22));                 // push: the group chat goes left, the DMs follow
-    const au = C.easeInOutCubic(prog(f, P.away, 32));                 // the turn: the chat goes up and away
-    const z = 1 + 0.04 * prog(f, 0, P.out);                            // a slow creep while the problem builds
-    const rise = 190 * (1 - SET15(prog(f, -3, 18)));                    // frame 0: the chat is still springing up into place
-    const drift = -0.35 * Math.min(f, P.away);                          // and it keeps floating up slowly (camera alive, ~10 px/s)
-    if (au < 1) {
-      ctx.save(); ctx.translate(0, rise + drift - 1700 * au); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
-      if (pu < 1) drawGroup(ctx, f, PX - 1100 * pu);
-      if (pu > 0) drawDMs(ctx, f, PX + 1100 * (1 - pu));
-      ctx.restore();
-    }
-    // STILL NO PHOTOGRAPHER.: the chat dims and the line lands; at the turn it leaves upwards and the light comes back
-    const dim = 0.8 * C.easeOutCubic(prog(f, P.dim, 10)) * (1 - C.easeInOutCubic(prog(f, P.out, 12)));
-    if (dim > 0) { ctx.fillStyle = `rgba(15,15,17,${dim})`; ctx.fillRect(-100, -100, W + 200, H + 200); }
-    if (f >= P.stmt) {
-      const su = prog(f, P.stmt, 14), ou = C.easeInCubic(prog(f, P.out, 20));
-      if (ou < 1) {
-        const vy = 1300 * (C.easeInCubic(prog(f + 0.5, P.out, 20)) - C.easeInCubic(prog(f - 0.5, P.out, 20)));
-        const sc = (1.1 - 0.1 * SET15(su)) * (1 + 0.05 * prog(f, P.stmt + 8, 40));     // it keeps growing while it holds
-        smear(ctx, E.cache.stProblem, 540, 900 - 1300 * ou, sc, 0, -vy * 0.5, C.clamp(su * 3));
-      }
-    }
-    // FIND EXACTLY WHAT YOU NEED.: rises in behind the chat; the header (drawSearch) takes it up and away from T.header
-    if (f >= P.turn) {
-      const tu = prog(f, P.turn, 16), lift = 300 * (1 - SET15(tu));
-      const vy = 300 * (SET15(prog(f + 0.5, P.turn, 16)) - SET15(prog(f - 0.5, P.turn, 16)));
-      smear(ctx, E.cache.stTurn, 540, yT(f) + lift, creepT(f), 0, -vy * 0.5, C.clamp(tu * 2.5));
-    }
-  }
-  function statementPx(texts, maxW, maxPx) {              // one size for both statements: the widest line fits maxW
-    const [m] = canvasOf(4, 4); const mx = m.getContext('2d'); let px = maxPx;
-    const wid = () => { mx.font = font('OT Wordmark', px); return Math.max(...texts.map((t) => mx.measureText(t).width)); };
-    while (px > 60 && wid() > maxW) px -= 4;
-    return px;
   }
 
   // ------------------------------------------------------------------ cards
@@ -397,11 +316,11 @@
   function drawSearch(ctx, f) {
     if (f < T.header || f > T.morph + 30) return;
     const sy = scrollY(f);
-    // the turn statement leaves upwards (ease-in, with motion blur); the selling-point slot takes over
+    // the reel's last stop leaves upwards (ease-in, with motion blur); the selling-point slot takes over
     const hu = C.easeInCubic(prog(f, T.header, 20));
     if (hu < 1) {
       const vy = 1300 * (C.easeInCubic(prog(f + 0.5, T.header, 20)) - C.easeInCubic(prog(f - 0.5, T.header, 20)));
-      smear(ctx, E.cache.stTurn, 540, yT(f) - 1300 * hu, creepT(f), 0, -vy * 0.5, 1);
+      smear(ctx, E.cache.reel[8], REEL_X, y8(f) - 1300 * hu, creep(f), 0, -vy * 0.5, 1);
     }
     // the search bar: rises with a spring that starts at speed
     const bu = prog(f, T.bar, 26), by = mix(2050, 560, SET15(bu)) + sy;
@@ -673,7 +592,7 @@
     glow(ctx, 540, 2050 - 60 * prog(f, T.lock, 86), 1100, 640, '75,255,44', 0.30 + 0.06 * Math.exp(-Math.max(0, f - T.lock) / 10) + 0.03 * prog(f, T.lock + 10, 70));
     if (f < T.lock) drawGrid(ctx, f, 1, false);
     const wu = prog(f, T.mark, 18), lock = f >= T.lock;
-    const sc = lock ? 1 + 0.02 * Math.exp(-(f - T.lock) / 6) * Math.cos((f - T.lock) / 2.2) + 0.05 * prog(f, T.lock + 4, Math.max(86, E.duration * FPS - T.lock - 4)) : mix(1.25, 1.0, C.easeOutCubic(wu));
+    const sc = lock ? 1 + 0.02 * Math.exp(-(f - T.lock) / 6) * Math.cos((f - T.lock) / 2.2) + 0.05 * prog(f, T.lock + 4, Math.max(86, warp(E.duration * FPS) - T.lock - 4)) : mix(1.25, 1.0, C.easeOutCubic(wu));
     const blur = lock ? 0 : 20 * (1 - C.easeOutCubic(wu));
     const a = C.easeOutCubic(prog(f, T.mark, 10));
     if (a > 0) {
@@ -740,7 +659,7 @@
       gr.addColorStop(0, `rgba(15,15,17,${0.92 * scrim})`); gr.addColorStop(0.75, `rgba(15,15,17,${0.75 * scrim})`); gr.addColorStop(1, 'rgba(15,15,17,0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, W, 560);
     }
-    ctx.beginPath(); ctx.rect(0, 262, W, 150); ctx.clip();            // the slot: lines roll through it like a reel
+    ctx.beginPath(); ctx.rect(0, 262, W, 150); ctx.clip();            // the slot: lines roll through it like the reel
     const roll = 12, dist = 124;
     const draw = (k, dy, vy, a, sc) => { const spr = E.cache.band[k]; smear(ctx, spr, 525, BAND_Y + dy, sc, 0, vy, a); };
     const breathe = (k) => 1 + 0.025 * prog(f, BAND[k][0], 120);            // each line keeps growing a little while it holds
@@ -748,7 +667,7 @@
       const t0 = BAND[k][0], next = BAND[k][3] !== undefined ? BAND[k][3] : (k + 1 < BAND.length ? BAND[k + 1][0] : BAND_OUT);
       if (f < t0 || f > next + roll) continue;
       // one reel motion: the outgoing and the incoming line ride the same curve, always exactly one slot apart,
-      // so they never overlap; the speed peaks at the seam (mid-move)
+      // so they never overlap; the speed peaks at the seam (mid-move), like the opening reel
       const pos = (g) => (g < next ? dist * (1 - C.easeInOutCubic(prog(g, t0, roll))) : -dist * C.easeInOutCubic(prog(g, next, roll)));
       const dy = pos(f), vy = pos(f + 0.5) - pos(f - 0.5);
       const s = C.clamp((Math.abs(dy) / dist - 0.35) / 0.65), a = 1 - s * s * (3 - 2 * s);   // soft edge at the slot's rim
@@ -768,8 +687,6 @@
   function ground(ctx, f) {
     ctx.fillStyle = COL.ground; ctx.fillRect(0, 0, W, H);
     glow(ctx, 540, 2000, 1000, 560, '255,255,255', 0.6);
-    const tb = 0.10 * C.easeOutCubic(prog(f, P.turn, 30)) * (1 - prog(f, T.bar, 50));       // the turn: the green blooms
-    if (tb > 0) glow(ctx, 540, 1050, 620, 700, '75,255,44', tb);
     if (f > T.bar) glow(ctx, 540, 1150 - 120 * prog(f, T.bar, 160), 620, 700, '75,255,44', 0.10 * prog(f, T.bar, 50) * (1 - prog(f, T.sheet, 30)));
   }
 
@@ -778,10 +695,14 @@
       E = env;
       const load = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('image failed: ' + src)); im.src = src; });
       await Promise.all(Object.entries(FILES).map(async ([k, v]) => { IMG[k] = await load(v); }));
-      const stPx = statementPx(['STILL NO', 'PHOTOGRAPHER.', 'FIND EXACTLY', 'WHAT YOU NEED.'], 860, 220);
-      E.cache.stProblem = textSprite([[['STILL NO', '#ffffff']], [['PHOTOGRAPHER.', '#ffffff']]], stPx, 'OT Wordmark', '#ffffff', 30, 0.9);
-      E.cache.stTurn = textSprite([[['FIND ', COL.ink], ['EXACTLY', COL.greenText]], [['WHAT YOU NEED.', COL.ink]]], stPx, 'OT Wordmark', COL.ink, 30, 0.9);
+      buildReel();
+      E.cache.reel = REEL.map(([t, k], i) => photoWord(t, k, 880, i < 5 ? 370 : 320));
+      E.cache.reel.push(textSprite([[['WHATEVER', COL.ink]], [['YOU ', COL.ink], ['PLAY,', COL.greenText]]], 236, 'OT Wordmark', COL.ink, 30, 0.9));
       E.cache.band = BAND.map(([fr, parts, sch]) => bandSprite(parts, sch));
+      { const [m] = canvasOf(4, 4); const mx = m.getContext('2d'); let px = 150;     // one size: the widest headache fits 790 px (safe zone)
+        const wid = () => { mx.font = font('OT Wordmark', px); return Math.max(...HEAD.map(([t]) => mx.measureText(t).width)); };
+        while (px > 60 && wid() > 790) px -= 2;
+        E.cache.head = HEAD.map(([t]) => textSprite([[[t, '#ffffff']]], px, 'OT Wordmark', '#ffffff', 26)); }
       E.cache.wordmark = textSprite([[['OUTTAKES', '#ffffff']]], 250, 'OT Wordmark', '#fff', 30);
       const [g, gx] = canvasOf(256 / E.scale, 256 / E.scale);
       const gd = gx.getImageData(0, 0, g.width, g.height);
@@ -789,15 +710,17 @@
       gx.putImageData(gd, 0, 0); E.cache.grain = g;
     },
     draw(ctx, t, env) {
-      const f = Math.round(F(t) * 1000) / 1000;
+      const fn = Math.round(F(t) * 1000) / 1000;             // the film's own frame
       ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
+      if (fn < REEL_IN) { drawHeadaches(ctx, fn); grain(ctx, Math.floor(fn), 0.07); return; }
+      const f = Math.round(warp(fn) * 1000) / 1000;         // the v6 frame, faster
       if (f < T.match) {
         // the push into match day: the whole booking page goes up and the match shot comes up right behind it
         const pu = C.easeInOutCubic(prog(f, T.whip, T.match - T.whip));
         const cam = 1 + 0.035 * prog(f, T.header, 230) + 0.03 * prog(f, T.morph, 119) + 0.035 * prog(f, T.sheet, 205);   // slow creep through every reading hold, never a dead hold
         ctx.save(); ctx.translate(0, -H * pu); ctx.translate(540, 960); ctx.scale(cam, cam); ctx.translate(-540, -960);
         ground(ctx, f);
-        if (f < T.header) drawProblem(ctx, f);
+        if (f < T.header + 30) drawReel(ctx, f);
         drawSearch(ctx, f);
         drawSuki(ctx, f);
         drawSheet(ctx, f);
@@ -812,7 +735,8 @@
       drawMatch(ctx, f);
       drawEnd(ctx, f);
       drawBand(ctx, f);
-      grain(ctx, Math.floor(f), f < T.match ? 0.05 : 0.07);
+      if (fn < REEL_IN + 16) drawHeadaches(ctx, fn);         // the stack's exit and the dark lifting over the reel's first frames
+      grain(ctx, Math.floor(fn), f < T.match ? 0.05 : 0.07);
     },
   });
 })();

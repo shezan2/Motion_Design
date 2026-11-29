@@ -354,6 +354,29 @@
    "status": "active",
    "created": "2026-11-29T09:44:03+00:00",
    "updated": "2026-11-29T09:44:03+00:00"
+  },
+  {
+   "id": "L0018",
+   "type": "preference",
+   "rule": "Outtakes client films open on the client's main headaches as fast, punchy lines on a beat (no photographer, payment worries, no replies, unclear prices), about 3 s, not a slow scene; the whole film runs upbeat (the v6 cut about 15-20 % faster), reading holds kept",
+   "why": "user, 29 Nov, after v7 (chat scene): 'lets stick to the version attatched ... start off with the main headaches, no photographer, worried about payment terms, etc, the pacing needs to be slighttttly more upbeat and faster'",
+   "check": "act 1 <= 4 s with a new line at least every 0.6 s; the solution beats about 15-20 % shorter than v6; every statement still holds its reading time",
+   "scope": {
+    "kinds": [],
+    "channels": [
+     "outtakes"
+    ]
+   },
+   "sources": [
+    {
+     "date": "2026-11-29",
+     "project": "public-launch"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-11-29T12:34:34+00:00",
+   "updated": "2026-11-29T12:34:34+00:00"
   }
  ]
 }

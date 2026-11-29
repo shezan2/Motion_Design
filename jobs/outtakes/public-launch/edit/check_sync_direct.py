@@ -16,13 +16,18 @@ x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(
 env = lambda win: np.sqrt(np.convolve(x ** 2, np.ones(int(win * sr)) / int(win * sr), mode="same"))
 e10, e1 = env(0.010), env(0.001)
 rows = []
-for c in json.loads((HERE / "cues_director.json").read_text())["cues"]:
+cues = json.loads((HERE / "cues_director.json").read_text())["cues"]
+ts = sorted(c["t_s"] for c in cues)
+for c in cues:
     t = c["t_s"]
+    # each window stops halfway to the nearest other cue, so a neighbour's hit is not measured as this one
+    prev = max([x for x in ts if x < t - 1e-6], default=-1.0); nxt = min([x for x in ts if x > t + 1e-6], default=1e9)
+    lo, hi = max(prev + (t - prev) / 2, t - (0.15 if c["kind"] == "whoosh" else 0.05)), min(t + (nxt - t) / 2, t + (0.15 if c["kind"] == "whoosh" else 0.12))
+    a, b = max(0, int(lo * sr)), int(hi * sr)
     if c["kind"] == "whoosh":
-        a, b = max(0, int((t - 0.15) * sr)), int((t + 0.15) * sr); m = (a + int(np.argmax(e10[a:b]))) / sr
+        m = (a + int(np.argmax(e10[a:b]))) / sr
     else:
-        a, b = max(0, int((t - 0.05) * sr)), int((t + 0.12) * sr); seg = e1[a:b]
-        m = (a + int(np.argmax(seg > 0.3 * seg.max()))) / sr
+        seg = e1[a:b]; m = (a + int(np.argmax(seg > 0.3 * seg.max()))) / sr
     off = (m - t) * 30; rows.append(off)
     print(f"{c['id']}  {t:7.3f} s  {c['kind']:7s} {'peak ' if c['kind'] == 'whoosh' else 'onset'} {off:+5.2f} f   {c['why']}")
 o = np.abs(np.array(rows))

@@ -1,646 +1,656 @@
 {
  "fps": 30,
- "duration_s": 40.0,
+ "duration_s": 34.5,
  "cues": [
-  {
-   "t": 0.0,
-   "frame": 0.0,
-   "sound": "roomtone",
-   "gain_db": 4.0,
-   "rate": 1.0,
-   "anchor": "start",
-   "what": "room tone under act 1 (no voice there)",
-   "end_s": 6.8
-  },
   {
    "t": 0.033,
    "frame": 1.0,
-   "sound": "msg_send",
+   "sound": "slam",
    "gain_db": -5,
    "rate": 1.0,
    "anchor": "onset",
-   "what": "the question goes out: anyone know a sports photographer for sat??",
-   "end_s": 0.473
+   "what": "a headache slams in",
+   "end_s": 0.653
   },
   {
-   "t": 0.867,
-   "frame": 26.0,
-   "sound": "msg_pop",
-   "gain_db": -8,
-   "rate": 1.0,
+   "t": 0.5,
+   "frame": 15.0,
+   "sound": "slam",
+   "gain_db": -5,
+   "rate": 1.04,
    "anchor": "onset",
-   "what": "a reply from the team",
-   "end_s": 1.017
+   "what": "a headache slams in",
+   "end_s": 1.096
   },
   {
-   "t": 1.267,
-   "frame": 38.0,
-   "sound": "msg_pop",
-   "gain_db": -8,
-   "rate": 1.08,
+   "t": 0.967,
+   "frame": 29.0,
+   "sound": "slam",
+   "gain_db": -5,
+   "rate": 0.97,
    "anchor": "onset",
-   "what": "a reply from the team",
-   "end_s": 1.406
+   "what": "a headache slams in",
+   "end_s": 1.606
   },
   {
-   "t": 1.667,
-   "frame": 50.0,
-   "sound": "msg_pop",
-   "gain_db": -8,
-   "rate": 0.94,
+   "t": 1.433,
+   "frame": 43.0,
+   "sound": "slam",
+   "gain_db": -5,
+   "rate": 1.12,
    "anchor": "onset",
-   "what": "a reply from the team",
-   "end_s": 1.826
+   "what": "a headache slams in",
+   "end_s": 1.987
   },
   {
-   "t": 2.9,
-   "frame": 87.0,
-   "sound": "whoosh_big",
-   "gain_db": -8,
+   "t": 3.067,
+   "frame": 92.0,
+   "sound": "whoosh_airy",
+   "gain_db": -6,
    "rate": 1.1,
    "anchor": "peak",
-   "what": "push from the team chat to the DMs",
-   "end_s": 5.517
+   "what": "the headaches fly up, the light comes on, the first sport rolls in",
+   "end_s": 4.507
   },
   {
-   "t": 3.133,
-   "frame": 94.0,
-   "sound": "tap",
-   "gain_db": -14,
-   "rate": 1.15,
-   "anchor": "onset",
-   "what": "a DM thread comes in",
-   "end_s": 3.286
-  },
-  {
-   "t": 3.467,
-   "frame": 104.0,
-   "sound": "tap",
-   "gain_db": -14,
-   "rate": 1.25,
-   "anchor": "onset",
-   "what": "a DM thread comes in",
-   "end_s": 3.608
-  },
-  {
-   "t": 3.8,
-   "frame": 114.0,
-   "sound": "tap",
-   "gain_db": -14,
-   "rate": 1.35,
-   "anchor": "onset",
-   "what": "a DM thread comes in",
-   "end_s": 3.93
-  },
-  {
-   "t": 4.467,
-   "frame": 134.0,
-   "sound": "msg_dull",
-   "gain_db": -6,
-   "rate": 0.95,
-   "anchor": "onset",
-   "what": "an unhelpful reply",
-   "end_s": 4.765
-  },
-  {
-   "t": 4.933,
-   "frame": 148.0,
-   "sound": "msg_dull",
-   "gain_db": -6,
-   "rate": 0.88,
-   "anchor": "onset",
-   "what": "an unhelpful reply",
-   "end_s": 5.255
-  },
-  {
-   "t": 5.333,
-   "frame": 160.0,
-   "sound": "whoosh_big",
+   "t": 3.292,
+   "frame": 98.8,
+   "sound": "whoosh_airy",
    "gain_db": -9,
-   "rate": 0.75,
+   "rate": 0.95,
    "anchor": "peak",
-   "what": "the chat dims: STILL NO PHOTOGRAPHER.",
-   "end_s": 9.171
+   "what": "reel seam 0",
+   "end_s": 4.96
   },
   {
-   "t": 7.4,
-   "frame": 222.0,
+   "t": 3.754,
+   "frame": 112.6,
    "sound": "whoosh_airy",
    "gain_db": -7,
-   "rate": 0.95,
+   "rate": 1.06,
    "anchor": "peak",
-   "what": "the problem leaves, the chat goes up, FIND EXACTLY WHAT YOU NEED. rises",
-   "end_s": 9.068
+   "what": "reel seam 1",
+   "end_s": 5.249
   },
   {
-   "t": 7.667,
-   "frame": 230.0,
-   "sound": "chime",
+   "t": 4.318,
+   "frame": 129.5,
+   "sound": "whoosh_airy",
+   "gain_db": -7,
+   "rate": 0.98,
+   "anchor": "peak",
+   "what": "reel seam 2",
+   "end_s": 5.935
+  },
+  {
+   "t": 4.882,
+   "frame": 146.5,
+   "sound": "whoosh_airy",
+   "gain_db": -7,
+   "rate": 1.1,
+   "anchor": "peak",
+   "what": "reel seam 3",
+   "end_s": 6.322
+  },
+  {
+   "t": 5.446,
+   "frame": 163.4,
+   "sound": "whoosh_airy",
+   "gain_db": -7,
+   "rate": 1.02,
+   "anchor": "peak",
+   "what": "reel seam 4",
+   "end_s": 6.999
+  },
+  {
+   "t": 6.113,
+   "frame": 183.4,
+   "sound": "whoosh_airy",
+   "gain_db": -11,
+   "rate": 1.45,
+   "anchor": "peak",
+   "what": "reel flick",
+   "end_s": 7.205
+  },
+  {
+   "t": 6.267,
+   "frame": 188.0,
+   "sound": "whoosh_airy",
+   "gain_db": -11,
+   "rate": 1.53,
+   "anchor": "peak",
+   "what": "reel flick",
+   "end_s": 7.302
+  },
+  {
+   "t": 6.421,
+   "frame": 192.6,
+   "sound": "whoosh_airy",
+   "gain_db": -11,
+   "rate": 1.6099999999999999,
+   "anchor": "peak",
+   "what": "reel flick",
+   "end_s": 7.405
+  },
+  {
+   "t": 6.703,
+   "frame": 201.1,
+   "sound": "whoosh_airy",
    "gain_db": -8,
    "rate": 0.9,
-   "anchor": "onset",
-   "what": "the answer lands (first green)",
-   "end_s": 9.872
+   "anchor": "peak",
+   "what": "reel lands on WHATEVER YOU PLAY",
+   "end_s": 8.463
   },
   {
-   "t": 9.867,
-   "frame": 296.0,
+   "t": 6.805,
+   "frame": 204.2,
+   "sound": "tap",
+   "gain_db": -10,
+   "rate": 0.7,
+   "anchor": "onset",
+   "what": "statement settles",
+   "end_s": 7.057
+  },
+  {
+   "t": 8.75,
+   "frame": 262.5,
    "sound": "whoosh_airy",
    "gain_db": -9,
    "rate": 0.9,
    "anchor": "peak",
-   "what": "the turn statement leaves up, the search bar rises",
-   "end_s": 11.627
+   "what": "the statement leaves up, the search bar rises",
+   "end_s": 10.51
   },
   {
-   "t": 10.0,
-   "frame": 300.0,
+   "t": 8.861,
+   "frame": 265.8,
    "sound": "tap",
    "gain_db": -13,
    "rate": 1.15,
    "anchor": "onset",
    "what": "selling point rolls in",
-   "end_s": 10.153
+   "end_s": 9.014
   },
   {
-   "t": 10.133,
-   "frame": 304.0,
+   "t": 8.972,
+   "frame": 269.2,
    "sound": "key",
    "gain_db": -15,
    "rate": 1.35,
    "anchor": "onset",
    "what": "sport chips pop in",
-   "end_s": 10.273
+   "end_s": 9.111
   },
   {
-   "t": 10.267,
-   "frame": 308.0,
+   "t": 9.083,
+   "frame": 272.5,
    "sound": "key",
    "gain_db": -15,
    "rate": 1.5,
    "anchor": "onset",
    "what": "sport chips pop in",
-   "end_s": 10.392
+   "end_s": 9.208
   },
   {
-   "t": 10.4,
-   "frame": 312.0,
+   "t": 9.194,
+   "frame": 275.8,
    "sound": "key",
    "gain_db": -15,
    "rate": 1.62,
    "anchor": "onset",
    "what": "sport chips pop in",
-   "end_s": 10.516
+   "end_s": 9.31
   },
   {
-   "t": 10.62,
-   "frame": 318.6,
+   "t": 9.377,
+   "frame": 281.3,
    "sound": "key",
    "gain_db": -9,
    "rate": 1.0,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 10.808
+   "end_s": 9.566
   },
   {
-   "t": 10.707,
-   "frame": 321.2,
+   "t": 9.45,
+   "frame": 283.5,
    "sound": "key",
    "gain_db": -9,
    "rate": 1.06,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 10.884
+   "end_s": 9.627
   },
   {
-   "t": 10.793,
-   "frame": 323.8,
+   "t": 9.522,
+   "frame": 285.7,
    "sound": "key",
    "gain_db": -9,
    "rate": 0.96,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 10.989
+   "end_s": 9.718
   },
   {
-   "t": 10.88,
-   "frame": 326.4,
+   "t": 9.594,
+   "frame": 287.8,
    "sound": "key",
    "gain_db": -9,
    "rate": 1.03,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 11.063
+   "end_s": 9.777
   },
   {
-   "t": 10.967,
-   "frame": 329.0,
+   "t": 9.666,
+   "frame": 290.0,
    "sound": "key",
    "gain_db": -9,
    "rate": 0.98,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 11.159
+   "end_s": 9.858
   },
   {
-   "t": 11.053,
-   "frame": 331.6,
+   "t": 9.738,
+   "frame": 292.2,
    "sound": "key",
    "gain_db": -9,
    "rate": 1.08,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 11.228
+   "end_s": 9.913
   },
   {
-   "t": 11.14,
-   "frame": 334.2,
+   "t": 9.811,
+   "frame": 294.3,
    "sound": "key",
    "gain_db": -9,
    "rate": 0.95,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 11.338
+   "end_s": 10.009
   },
   {
-   "t": 11.227,
-   "frame": 336.8,
+   "t": 9.883,
+   "frame": 296.5,
    "sound": "key",
    "gain_db": -9,
    "rate": 1.02,
    "anchor": "onset",
    "what": "typing",
-   "end_s": 11.411
+   "end_s": 10.067
   },
   {
-   "t": 11.233,
-   "frame": 337.0,
+   "t": 9.888,
+   "frame": 296.7,
    "sound": "tap",
    "gain_db": -8,
    "rate": 1.2,
    "anchor": "onset",
    "what": "Football chip picked (the last letter)",
-   "end_s": 11.38
+   "end_s": 10.035
   },
   {
-   "t": 11.267,
-   "frame": 338.0,
+   "t": 9.916,
+   "frame": 297.5,
    "sound": "tap",
    "gain_db": -8,
    "rate": 1.25,
    "anchor": "onset",
    "what": "search button appears",
-   "end_s": 11.408
+   "end_s": 10.057
   },
   {
-   "t": 11.533,
-   "frame": 346.0,
+   "t": 10.138,
+   "frame": 304.2,
    "sound": "tap",
    "gain_db": -3,
    "rate": 1.0,
    "anchor": "onset",
    "what": "search pressed",
-   "end_s": 11.709
+   "end_s": 10.315
   },
   {
-   "t": 11.867,
-   "frame": 356.0,
+   "t": 10.416,
+   "frame": 312.5,
    "sound": "whoosh_airy",
    "gain_db": -10,
    "rate": 1.0,
    "anchor": "peak",
    "what": "results rise",
-   "end_s": 13.451
+   "end_s": 12.001
   },
   {
-   "t": 13.333,
-   "frame": 400.0,
+   "t": 11.638,
+   "frame": 349.2,
    "sound": "tap",
    "gain_db": -13,
    "rate": 0.95,
    "anchor": "onset",
    "what": "selling point rolls in",
-   "end_s": 13.519
+   "end_s": 11.824
   },
   {
-   "t": 14.333,
-   "frame": 430.0,
+   "t": 12.472,
+   "frame": 374.2,
    "sound": "whoosh_airy",
    "gain_db": -6,
    "rate": 1.15,
    "anchor": "peak",
    "what": "list scroll",
-   "end_s": 15.711
+   "end_s": 13.85
   },
   {
-   "t": 16.5,
-   "frame": 495.0,
+   "t": 14.277,
+   "frame": 428.3,
    "sound": "whoosh_airy",
    "gain_db": -14,
    "rate": 1.3,
    "anchor": "peak",
    "what": "card carousel slide",
-   "end_s": 17.719
+   "end_s": 15.496
   },
   {
-   "t": 16.867,
-   "frame": 506.0,
+   "t": 14.583,
+   "frame": 437.5,
    "sound": "tap",
    "gain_db": -2,
    "rate": 1.0,
    "anchor": "onset",
    "what": "tap AJ shotzs",
-   "end_s": 17.043
+   "end_s": 14.759
   },
   {
-   "t": 17.3,
-   "frame": 519.0,
+   "t": 14.944,
+   "frame": 448.3,
    "sound": "whoosh_airy",
    "gain_db": -7,
    "rate": 0.85,
    "anchor": "peak",
    "what": "card morphs into the profile",
-   "end_s": 19.164
+   "end_s": 16.808
   },
   {
-   "t": 18.167,
-   "frame": 545.0,
+   "t": 15.666,
+   "frame": 470.0,
    "sound": "tap",
    "gain_db": -13,
    "rate": 1.1,
    "anchor": "onset",
    "what": "selling point rolls in",
-   "end_s": 18.327
+   "end_s": 15.826
   },
   {
-   "t": 19.033,
-   "frame": 571.0,
+   "t": 16.388,
+   "frame": 491.7,
    "sound": "whoosh_airy",
    "gain_db": -14,
    "rate": 1.3,
    "anchor": "peak",
    "what": "profile carousel slide",
-   "end_s": 20.252
+   "end_s": 17.607
   },
   {
-   "t": 20.633,
-   "frame": 619.0,
+   "t": 17.722,
+   "frame": 531.7,
    "sound": "tap",
    "gain_db": -2,
    "rate": 1.0,
    "anchor": "onset",
    "what": "tap See packages",
-   "end_s": 20.809
+   "end_s": 17.898
   },
   {
-   "t": 21.167,
-   "frame": 635.0,
+   "t": 18.166,
+   "frame": 545.0,
    "sound": "whoosh_airy",
    "gain_db": -8,
    "rate": 0.95,
    "anchor": "peak",
    "what": "booking sheet rises",
-   "end_s": 22.834
+   "end_s": 19.834
   },
   {
-   "t": 21.5,
-   "frame": 645.0,
+   "t": 18.444,
+   "frame": 553.3,
    "sound": "tap",
    "gain_db": -13,
    "rate": 0.92,
    "anchor": "onset",
    "what": "selling point rolls in",
-   "end_s": 21.691
+   "end_s": 18.635
   },
   {
-   "t": 21.7,
-   "frame": 651.0,
+   "t": 18.611,
+   "frame": 558.3,
    "sound": "key",
    "gain_db": -16,
    "rate": 1.3,
    "anchor": "onset",
    "what": "free days light up",
-   "end_s": 21.845
+   "end_s": 18.755
   },
   {
-   "t": 21.967,
-   "frame": 659.0,
+   "t": 18.833,
+   "frame": 565.0,
    "sound": "key",
    "gain_db": -16,
    "rate": 1.42,
    "anchor": "onset",
    "what": "free days light up",
-   "end_s": 22.099
+   "end_s": 18.965
   },
   {
-   "t": 22.233,
-   "frame": 667.0,
+   "t": 19.055,
+   "frame": 571.7,
    "sound": "key",
    "gain_db": -16,
    "rate": 1.55,
    "anchor": "onset",
    "what": "free days light up",
-   "end_s": 22.355
+   "end_s": 19.177
   },
   {
-   "t": 22.8,
-   "frame": 684.0,
+   "t": 19.527,
+   "frame": 585.8,
    "sound": "tap",
    "gain_db": -3,
    "rate": 1.0,
    "anchor": "onset",
    "what": "tap Sat 12",
-   "end_s": 22.976
+   "end_s": 19.703
   },
   {
-   "t": 23.533,
-   "frame": 706.0,
+   "t": 20.138,
+   "frame": 604.2,
    "sound": "tap",
    "gain_db": -2,
    "rate": 0.95,
    "anchor": "onset",
    "what": "tap Book",
-   "end_s": 23.719
+   "end_s": 20.324
   },
   {
-   "t": 23.633,
-   "frame": 709.0,
+   "t": 20.222,
+   "frame": 606.7,
    "sound": "whoosh_airy",
    "gain_db": -15,
    "rate": 1.5,
    "anchor": "peak",
    "what": "request sent",
-   "end_s": 24.69
+   "end_s": 21.278
   },
   {
-   "t": 23.933,
-   "frame": 718.0,
+   "t": 20.472,
+   "frame": 614.2,
    "sound": "tap",
    "gain_db": -13,
    "rate": 1.18,
    "anchor": "onset",
    "what": "selling point rolls in",
-   "end_s": 24.083
+   "end_s": 20.621
   },
   {
-   "t": 25.133,
-   "frame": 754.0,
+   "t": 21.472,
+   "frame": 644.2,
    "sound": "chime",
    "gain_db": -1,
    "rate": 1.0,
    "anchor": "onset",
    "what": "AJ shotzs accepted",
-   "end_s": 27.118
+   "end_s": 23.456
   },
   {
-   "t": 25.933,
-   "frame": 778.0,
+   "t": 22.138,
+   "frame": 664.2,
    "sound": "tap",
    "gain_db": -2,
    "rate": 0.95,
    "anchor": "onset",
    "what": "tap Pay",
-   "end_s": 26.119
+   "end_s": 22.324
   },
   {
-   "t": 26.033,
-   "frame": 781.0,
+   "t": 22.222,
+   "frame": 666.7,
    "sound": "chime",
    "gain_db": -3,
    "rate": 1.12,
    "anchor": "onset",
    "what": "booked, secure payment",
-   "end_s": 27.805
+   "end_s": 23.994
   },
   {
-   "t": 27.6,
-   "frame": 828.0,
+   "t": 23.527,
+   "frame": 705.8,
    "sound": "crowd",
    "gain_db": -7,
    "rate": 1.0,
    "anchor": "start",
    "what": "stadium crowd under match day (cheer peaks as the photo lands)",
-   "end_s": 33.2
+   "end_s": 29.127
   },
   {
-   "t": 28.267,
-   "frame": 848.0,
+   "t": 24.083,
+   "frame": 722.5,
    "sound": "whoosh_big",
    "gain_db": -3.5,
    "rate": 1.0,
    "anchor": "peak",
    "what": "push up into match day",
-   "end_s": 31.145
+   "end_s": 26.961
   },
   {
-   "t": 30.233,
-   "frame": 907.0,
+   "t": 25.722,
+   "frame": 771.7,
    "sound": "whoosh_big",
    "gain_db": -6,
    "rate": 1.06,
    "anchor": "peak",
    "what": "push left to the delivered photo",
-   "end_s": 32.949
+   "end_s": 28.437
   },
   {
-   "t": 30.267,
-   "frame": 908.0,
+   "t": 25.75,
+   "frame": 772.5,
    "sound": "tap",
    "gain_db": -13,
    "rate": 1.0,
    "anchor": "onset",
    "what": "selling point rolls in",
-   "end_s": 30.443
+   "end_s": 25.926
   },
   {
-   "t": 30.667,
-   "frame": 920.0,
+   "t": 26.083,
+   "frame": 782.5,
    "sound": "shutter",
    "gain_db": -2,
    "rate": 1.0,
    "anchor": "onset",
    "what": "the photo lands: Your photos are in",
-   "end_s": 31.113
+   "end_s": 26.529
   },
   {
-   "t": 33.033,
-   "frame": 991.0,
+   "t": 28.055,
+   "frame": 841.7,
    "sound": "whoosh_airy",
    "gain_db": -9,
    "rate": 0.9,
    "anchor": "peak",
    "what": "the photo zooms out into the grid",
-   "end_s": 34.794
+   "end_s": 29.816
   },
   {
-   "t": 33.133,
-   "frame": 994.0,
+   "t": 28.138,
+   "frame": 844.2,
    "sound": "shutter",
    "gain_db": -12,
    "rate": 0.9,
    "anchor": "onset",
    "what": "grid tile",
-   "end_s": 33.629
+   "end_s": 28.634
   },
   {
-   "t": 33.233,
-   "frame": 997.0,
+   "t": 28.222,
+   "frame": 846.7,
    "sound": "shutter",
    "gain_db": -12,
    "rate": 1.15,
    "anchor": "onset",
    "what": "grid tile",
-   "end_s": 33.621
+   "end_s": 28.609
   },
   {
-   "t": 33.333,
-   "frame": 1000.0,
+   "t": 28.305,
+   "frame": 849.2,
    "sound": "shutter",
    "gain_db": -12,
    "rate": 1.0,
    "anchor": "onset",
    "what": "grid tile",
-   "end_s": 33.779
+   "end_s": 28.751
   },
   {
-   "t": 33.433,
-   "frame": 1003.0,
+   "t": 28.388,
+   "frame": 851.7,
    "sound": "shutter",
    "gain_db": -12,
    "rate": 1.3,
    "anchor": "onset",
    "what": "grid tile",
-   "end_s": 33.776
+   "end_s": 28.731
   },
   {
-   "t": 33.533,
-   "frame": 1006.0,
+   "t": 28.472,
+   "frame": 854.2,
    "sound": "shutter",
    "gain_db": -12,
    "rate": 1.08,
    "anchor": "onset",
    "what": "grid tile",
-   "end_s": 33.946
+   "end_s": 28.885
   },
   {
-   "t": 35.6,
-   "frame": 1068.0,
+   "t": 30.194,
+   "frame": 905.8,
    "sound": "whoosh_airy",
    "gain_db": -6,
    "rate": 0.8,
    "anchor": "peak",
    "what": "grid folds into the wordmark",
-   "end_s": 37.58
+   "end_s": 32.174
   },
   {
-   "t": 36.0,
-   "frame": 1080.0,
+   "t": 30.561,
+   "frame": 916.8,
    "sound": "boom",
    "gain_db": -2.5,
    "rate": 1.0,
    "anchor": "onset",
    "what": "BEAT DROP on the OUTTAKES lock",
-   "end_s": 38.04
+   "end_s": 32.601
   }
  ]
 }

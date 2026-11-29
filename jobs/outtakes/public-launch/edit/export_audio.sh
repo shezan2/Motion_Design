@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds both sound tracks of the launch film from the cue tables and the VO take, loudness two-pass to -14 LUFS / -1.5 dBTP.
-#   edit/sfx/sfx_mix.wav  38.53 s, sound effects only (room tone bed, beat drop, silence)
-#   edit/vo/vo_mix.wav    40.0 s, the voiceover over ducked effects (no bed under speech)
+#   edit/sfx/sfx_mix.wav  33.1 s, sound effects only (room tone bed, beat drop, silence)
+#   edit/vo/vo_mix.wav    34.5 s, the voiceover over ducked effects (no bed under speech)
 # Run from the job folder: bash edit/export_audio.sh
 set -e
 cd "$(dirname "$0")/.."
@@ -19,8 +19,8 @@ loud() {  # loud IN OUT TARGET_LUFS: two-pass loudnorm, a peak limiter, then pas
   echo "  $(basename $2): $I LUFS after $pass pass(es)"
   return 0
 }
-OT_DUR=38.533 python3 edit/sfx/mix.py
-OT_DUR=40.0 OT_VO=1 python3 edit/sfx/mix.py
+OT_DUR=33.1 python3 edit/sfx/mix.py
+OT_DUR=34.5 OT_VO=1 python3 edit/sfx/mix.py
 python3 edit/vo/vo_mix.py | grep -E "voice over|spread"
 loud edit/sfx/sfx_raw.wav edit/sfx/sfx_mix.wav -14.2
 loud edit/vo/vo_raw.wav edit/vo/vo_mix.wav -14.2
