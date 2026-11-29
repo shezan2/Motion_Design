@@ -39,7 +39,7 @@ V = {
 }
 WF = {1: "PASS — brand (Outtakes), English and style come from this request (brief.md)",
       2: "PASS — contact sheets of both references (edit/ref/*/shots.jpg) and of every own render",
-      3: "PASS — two worked-out directions, A picked by the user; on 29 Nov the user set the problem -> solution direction (L0017); storyboard + animatic approved for act 2",
+      3: "accepted deviation — the problem -> solution direction is the user's own (29 Nov, L0017); act 1 went from engine stills straight into this preview (fast track), so this preview is where the user approves it; act 2 keeps the approved storyboard + animatic",
       4: "PASS — storyboard.html with a real engine still per scene, sent to the user",
       5: "PASS — the concept page held only rendered frames of this film, each with text",
       6: "accepted deviation — no shipped showcase block fits a booking-flow film, so it was built in the html engine with library curves (SETTLE, MORPH, pchip); render vs reference sheet: premium check",
