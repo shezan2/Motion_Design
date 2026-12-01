@@ -53,12 +53,12 @@
    ]
   },
   "design": {
-   "at": "2026-12-01T14:44:07+00:00",
-   "note": "user approved the look on the same board; style frame edit/storyboard/S04.jpg",
+   "at": "2026-12-01T15:22:26+00:00",
+   "note": "user approved preview v05 showing this end ground ('Approve, deliver it (Recommended)'); end_ground re-written as its file path, no visual change",
    "status": "approved",
    "by": "root",
    "file": "edit/.director/style.lock.json",
-   "sha256": "642b85d527c550c4c7b04aa43de6c030013b1d7cfd86198c9988e3998316d043",
+   "sha256": "2278b012c2435cf4f2e08bbe5251ed1898e485479e751c252bbc0fe62a3880b1",
    "history": [
     {
      "at": "2026-12-01T14:44:07+00:00",
@@ -67,6 +67,14 @@
      "by": "root",
      "file": "edit/.director/style.lock.json",
      "sha256": "642b85d527c550c4c7b04aa43de6c030013b1d7cfd86198c9988e3998316d043"
+    },
+    {
+     "at": "2026-12-01T15:22:26+00:00",
+     "note": "user approved preview v05 showing this end ground ('Approve, deliver it (Recommended)'); end_ground re-written as its file path, no visual change",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/.director/style.lock.json",
+     "sha256": "2278b012c2435cf4f2e08bbe5251ed1898e485479e751c252bbc0fe62a3880b1"
     }
    ]
   },
@@ -101,19 +109,55 @@
    ]
   },
   "rough": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-01T15:21:13+00:00",
+   "note": "pure motion-graphics asset: no footage rawcut; the full render went through preview",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-12-01T15:21:13+00:00",
+     "note": "pure motion-graphics asset: no footage rawcut; the full render went through preview",
+     "status": "skipped"
+    }
+   ]
   },
   "preview": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-01T15:21:13+00:00",
+   "note": "user: 'Approve, deliver it (Recommended)' on preview v05 (9:16, 16:9, 1:1)",
+   "status": "approved",
+   "by": "root",
+   "file": "preview/v05",
+   "sha256": "b81d8c519dd396f0b72bdfe34dc707408f3e3d8575ce6879b33efdce20f9b0ee",
+   "history": [
+    {
+     "at": "2026-12-01T15:21:13+00:00",
+     "note": "user: 'Approve, deliver it (Recommended)' on preview v05 (9:16, 16:9, 1:1)",
+     "status": "approved",
+     "by": "root",
+     "file": "preview/v05",
+     "sha256": "b81d8c519dd396f0b72bdfe34dc707408f3e3d8575ce6879b33efdce20f9b0ee"
+    }
+   ]
   },
   "final": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-01T15:23:51+00:00",
+   "note": "user: 'Approve, deliver it (Recommended)'; delivered final/client (9:16, 16:9, 1:1, covers, NOTE.md); assets verify green",
+   "status": "approved",
+   "by": "root",
+   "file": "final/ozen-logo-sting_1x1_final.mp4",
+   "sha256": "5fec3093e58f8fbdc748f10abc6ca5ee9f23679715b11e4d86094c2e2ca2c0a8",
+   "history": [
+    {
+     "at": "2026-12-01T15:23:51+00:00",
+     "note": "user: 'Approve, deliver it (Recommended)'; delivered final/client (9:16, 16:9, 1:1, covers, NOTE.md); assets verify green",
+     "status": "approved",
+     "by": "root",
+     "file": "final/ozen-logo-sting_1x1_final.mp4",
+     "sha256": "5fec3093e58f8fbdc748f10abc6ca5ee9f23679715b11e4d86094c2e2ca2c0a8"
+    }
+   ]
   }
  },
  "todo": [],
  "next": null,
- "updated": "2026-12-01T14:44:07+00:00"
+ "updated": "2026-12-01T15:23:51+00:00"
 }

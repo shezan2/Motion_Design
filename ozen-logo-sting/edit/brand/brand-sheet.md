@@ -11,7 +11,7 @@
 | Accent | cobalt #2748c0 (also #2d56c0, #2c52bc) | CSS `--primary` |
 | Brand light | hero gradient: royal ~#2346b5, azure ~#2f7fe0, periwinkle ~#b9c6e3 | `/hero-gradient.webp`, OG image |
 | Rate-card look (Ozen's own videos) | near-black navy #0a0b14-#12162e, electric-blue card, serif accent word | skill `taste.md` |
-| Fonts | Geist (sans, variable 100-900, OFL), Radley (serif 400, OFL) | `_next/static/media/*.woff2` |
+| Fonts | Geist (sans, variable 100-900, OFL), Radley (serif 400, OFL) | the site's `_next/static/media/` font files |
 | Voice | short, confident, friendly; site: "We build digital platforms" | OG image |
 
 ## Logo shapes (measured, logo px)

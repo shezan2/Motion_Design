@@ -8,7 +8,7 @@ approved direction "The Ease". Sound effects only.
 | `final/client/ozen-logo-sting-9x16-v1.mp4` | 1080x1920, Reels / TikTok / Shorts (master) |
 | `final/client/ozen-logo-sting-16x9-v1.mp4` | 1920x1080, YouTube / LinkedIn / website |
 | `final/client/ozen-logo-sting-1x1-v1.mp4` | 1080x1080, feeds |
-| `final/client/*-cover.jpg` | cover frame per format |
+| `final/client/ozen-logo-sting-9x16-v1-cover.jpg` (and the 16x9 / 1x1 covers) | cover frame per format |
 
 ## The idea
 
@@ -46,5 +46,9 @@ node render.mjs --page index-16x9.html   --out ../preview/vNN/video-16x9.mp4 --c
 node render.mjs --page index-1x1.html    --out ../preview/vNN/video-1x1.mp4  --crf 16
 node stills.mjs --page index.html --frames 0,70,119,197 --out ../preview/stills   # quick stills
 ```
-Mux the sound: `ffmpeg -i video-9x16.mp4 -i ../edit/mix_v2/mix_rt.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart out.mp4`.
+Mux the sound:
+```bash
+ffmpeg -i video-9x16.mp4 -i ../edit/mix_v2/mix_rt.wav -map 0:v -map 1:a -c:v copy \
+  -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart ozen-logo-sting-9x16-vN.mp4
+```
 `?logoOnly=1` on any page renders the logo alone at its final transform (used for the final-frame check).

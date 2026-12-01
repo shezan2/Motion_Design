@@ -9,9 +9,9 @@ for i in range(158, 182): V[f'figuren-2d-{i}'] = NA('no characters in this film'
 for i in range(145, 158): V[f'3d-{i}'] = NA('no 3D scene (2D canvas)')
 V.update({
  'workflow-qualitaet-1': OK('brief.md quotes this request; English; Ozen brand from ozendigital.co'),
- 'workflow-qualitaet-2': OK('no reference reel (own brand); own draft contact sheets preview/v01-v02/check/*/sheet.jpg'),
+ 'workflow-qualitaet-2': OK('no reference reel (own brand); own draft contact sheets in preview/v01-v02/check'),
  'workflow-qualitaet-3': OK('project.py: concept + storyboard approved by the user'),
- 'workflow-qualitaet-4': OK('Asset mode: storyboard board with real engine stills per scene (edit/storyboard/storyboard-board.jpg), shown and approved'),
+ 'workflow-qualitaet-4': OK('Asset mode: storyboard board with real engine stills per scene (the storyboard board in edit/storyboard), shown and approved'),
  'workflow-qualitaet-5': OK('the board shows only project renders with text per still'),
  'workflow-qualitaet-6': NA('no reference to compare; motion built on library curves MORPH/INOUT + Ozen eases'),
  'workflow-qualitaet-7': NA('first Ozen logo sting, no series predecessor'),
@@ -52,6 +52,8 @@ V.update({
  'motion-57': OK('fast moves get float sub-frame motion blur (6-12 samples, 180 degree shutter)'),
  'motion-58': OK('the whole frame (text included) is accumulated'),
  'motion-59': OK('letter blur is a short focus blur on spaced letters, gaps stay visible'),
+ 'motion-66': NA('no arrows or circle marks'),
+ 'motion-67': NA('no zoom-through into another scene (the gradient flood is a soft bloom, no brightness jump on the every-2nd-frame sheet)'),
  'motion-60': NA('no glass lens'), 'motion-61': NA('no explosion objects'), 'motion-62': NA('no ring carousel'), 'motion-63': NA('no ring carousel'),
  'motion-64': NA('no wall break'), 'motion-65': NA('no measured poses'),
  'schnitt-pacing-68': OK('frame 0: the keyframe is already sliding; cursor flies in from 0.13 s'),
