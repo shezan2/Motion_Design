@@ -25,7 +25,7 @@ const { chromium } = await import(pathToFileURL(path.join(ROOT, 'node_modules', 
 const browser = await chromium.launch();
 const p = await browser.newPage({ viewport: { width: 64, height: 64 } });
 p.on('pageerror', (e) => console.error('pageerror:', e.message));
-await p.goto(`http://127.0.0.1:${srv.address().port}/${page}?scale=${scale}`);
+await p.goto(`http://127.0.0.1:${srv.address().port}/${page}?scale=${scale}${args.query ? "&" + args.query : ""}`);
 const info = await p.evaluate(async () => { try { return await window.__director.ready; } catch (e) { return { error: String(e) }; } });
 if (info.error) { console.error(info.error); process.exit(2); }
 for (const f of frames) {

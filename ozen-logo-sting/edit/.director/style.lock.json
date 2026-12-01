@@ -1,4 +1,77 @@
 {
  "schema": "director.style-lock/1",
- "values": {}
+ "values": {
+  "ground": {
+   "value": "#06080f..#131a3a radial",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "ink": {
+   "value": "#ffffff",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "accent": {
+   "value": "#2748c0 / glow #3e75e2",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "end_ground": {
+   "value": "ozendigital.co hero-gradient.webp",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "font_sans": {
+   "value": "Geist 440 (site font, OFL)",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "font_accent": {
+   "value": "Radley 400 (site font, OFL)",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "logo": {
+   "value": "brand/logo/ozen-title-logo.png split into 6 exact layers, white",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "curve_drag": {
+   "value": "min-jerk",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "curve_morph": {
+   "value": "curve:MORPH",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "curve_land": {
+   "value": "Ozen softLand / snapSettle",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "curve_camera": {
+   "value": "curve:INOUT + log-zoom creep",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  },
+  "motion_blur": {
+   "value": "float sub-frame average, 180 degree shutter",
+   "status": "approved",
+   "set": "2026-12-01T14:44:07+00:00",
+   "approved": "2026-12-01T14:44:07+00:00"
+  }
+ }
 }

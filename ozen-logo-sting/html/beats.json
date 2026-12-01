@@ -4,7 +4,7 @@
  "duration_s": 6.6,
  "source": {
   "audio": null,
-  "cues": "cues.json"
+  "cues": "beat_cues.json"
  },
  "words": [],
  "beats": [
@@ -43,12 +43,12 @@
     },
     {
      "type": "custom",
-     "at_s": 0.8667,
+     "at_s": 0.8,
      "data": {
       "id": "curPark"
      },
      "anchor_word": null,
-     "at_f": 26
+     "at_f": 24
     }
    ],
    "end_s": 0.9333,
@@ -99,12 +99,12 @@
     },
     {
      "type": "custom",
-     "at_s": 1.9,
+     "at_s": 1.8667,
      "data": {
       "id": "park2"
      },
      "anchor_word": null,
-     "at_f": 57
+     "at_f": 56
     }
    ],
    "end_s": 2.0,

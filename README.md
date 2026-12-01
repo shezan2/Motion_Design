@@ -1,3 +1,10 @@
+# Motion design
+
+| Project | What it is | Length | Cuts |
+| --- | --- | --- | --- |
+| [`ozen-logo-sting`](ozen-logo-sting/) | **Ozen Digital logo sting, "The Ease"**: a cursor shapes a bezier path, the S winds into the Ö, the keyframe grows into its star, the handles land as the umlaut, ZEN joins on the site's blue gradient | 6.6 s, 30 fps | 9:16, 16:9, 1:1 |
+| Outtakes launch films (below) | Launch films for Outtakes, a sports-photographer booking platform | 47-64 s | 9:16 and 16:9 |
+
 # Outtakes launch films
 
 Motion-design launch films for **[Outtakes](https://outtakes.sg)**, a platform that helps sports photographers get found, booked and paid. The films have one job: get photographers to sign up for free and set up a profile before the platform goes live on **20 Nov 2026, 5PM SGT**.

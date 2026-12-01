@@ -138,6 +138,9 @@
     GEO = await getJSON('assets/parts/geometry.json');
     for (const key of Object.keys(PARTS)) IMG[key] = await loadImg('assets/' + PARTS[key].file);
     IMG.grad = await loadImg('assets/hero-gradient.webp');
+    // at rest the logo is drawn as ONE image (the white source): no resampling seams where Z, E and N touch
+    IMG.full = await loadImg('assets/parts/full.png');
+    PARTS.full = { x: 0, y: 0, w: 1024, h: 264 };
 
     k = L.k;
     logoTL = [L.logoC[0] - 512 * k, L.logoC[1] - 132 * k];
@@ -163,6 +166,7 @@
     const ks = ker.reduce((a, b) => a + b, 0);
     DTG.kapS = DTG.kap.map((_, j) => { let v = 0; ker.forEach((w, i) => { const jj = Math.min(DTG.kap.length - 1, Math.max(1, j + i - 15)); v += w * DTG.kap[jj]; }); return j === 0 ? 0 : v / ks; });
     TGpts = tgPts; TGcum = polyCum(tgPts);
+    T.restF = Math.max(T.revealB + 1, T.dashB + 1, T.starB + 1, ...['Z', 'E', 'N'].map((key) => T[key] + (T[key + 'Dur'] || 14)));
 
     // umlaut dashes: centre line of each parallelogram (logo px from the measured corners)
     const dashes = { dash1: [[119, 8], [175.5, 9.5]], dash2: [[213, 8], [269, 9.5]] };
@@ -275,6 +279,18 @@
     g.addColorStop(0, COL.groundIn); g.addColorStop(1, COL.groundOut);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
+    // ambient brand light: two faint cobalt hazes drifting on slow orbits (the ground lives, and it foreshadows the gradient)
+    ctx.globalCompositeOperation = 'lighter';
+    const hz = [[0.30, 0.34, 0.85, 0.11, 0.0], [0.72, 0.70, 0.95, 0.09, 2.1]];
+    for (const [hx, hy, hr, ha, ph] of hz) {
+      const cx = W * (hx + 0.06 * Math.sin(t * 0.55 + ph)), cy = H * (hy + 0.04 * Math.cos(t * 0.43 + ph));
+      const r = Math.min(W, H) * hr;
+      const hg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      hg.addColorStop(0, `rgba(39,72,192,${ha})`); hg.addColorStop(1, 'rgba(39,72,192,0)');
+      ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
     // the brand gradient floods from the star (T3: the effect becomes the ground)
     const fu = EASE.morph(pf(t, 'floodA', 'floodB'));
     if (fu > 0) {
@@ -329,14 +345,14 @@
     const cum = winding ? polyCum(wp) : ep.cum;
 
     // spacing dots: where the keyframe is on each frame of its move (the path's timing, After Effects style)
-    const dotsA = 1 - pfr(t, T.windA, T.windA + 10);
+    const dotsA = 1 - pfr(t, T.windA, T.windA + 4);           // spacing dots bow out while the curl is still slow
     if (dotsA > 0) {
       const h = ep.h;
       const tb = bz(lerp(1 / 3, 0.62, h.d1), lerp(1 / 3, 0, h.d1), lerp(2 / 3, 0.38, h.d2), lerp(2 / 3, 1, h.d2));
-      ctx.fillStyle = `rgba(255,255,255,${(0.42 * dotsA).toFixed(3)})`;
+      ctx.fillStyle = `rgba(255,255,255,${(0.58 * dotsA).toFixed(3)})`;
       for (let i = 1; i < 12; i++) {
         const p = pointAt(path, cum, tb(i / 12));
-        ctx.beginPath(); ctx.arc(p[0], p[1], px(3.4), 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(p[0], p[1], px(4.6), 0, Math.PI * 2); ctx.fill();
       }
     }
     // the path
@@ -388,7 +404,7 @@
       }
     }
     // anchors: the path's two keyframe squares, carried to the Ö terminals, gone as the stroke arrives
-    const anchorA = 1 - pfr(t, T.windA + 2, T.windA + 9);
+    const anchorA = 1 - pfr(t, T.windA - 3, T.windA + 2);   // keyframe squares bow out just before the curl
     if (anchorA > 0) {
       for (const p of [path[0], path[path.length - 1]]) {
         const r = px(7.5);
@@ -413,7 +429,7 @@
     if (f < T.windA) {
       for (let j = 5; j >= 1; j--) {
         const pj = pointAt(ep.pts, ep.cum, diamondS(t - j / FPS));
-        const a = 0.30 * (1 - j / 6);
+        const a = 0.40 * (1 - j / 6);
         ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
         diamond(ctx, pj, px(9.5 - j * 0.6)); ctx.fill();
       }
@@ -560,9 +576,16 @@
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
 
+  const LOGO_ONLY = new URLSearchParams(location.search).get('logoOnly') === '1';   // QA: final-frame contract check
+
   function drawFrame(ctx, t) {
     const cam = camera(t);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    if (LOGO_ONLY) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, env.width, env.height);
+      setCam(ctx, cam); drawPart(ctx, 'full'); return;
+    }
+    const atRest = tf(t) >= T.restF;
     drawGround(ctx, t, cam);
     // keyframe position for the glow
     const f = tf(t);
@@ -572,10 +595,11 @@
     drawGlow(ctx, t, cam, glowAt, 150);
     setCam(ctx, cam);
     const ed = drawEditor(ctx, t, cam);
-    drawMarkReveal(ctx, t, cam);
+    if (atRest) { setCam(ctx, cam); drawPart(ctx, 'full'); }
+    else drawMarkReveal(ctx, t, cam);
     setCam(ctx, cam);
     drawKeyframe(ctx, t, cam, ed);
-    drawLetters(ctx, t, cam);
+    if (!atRest) drawLetters(ctx, t, cam);
     drawLine(ctx, t, cam);
     setCam(ctx, cam);
     drawCursor(ctx, t, cam);
@@ -585,13 +609,39 @@
   // motion blur: average sub-frames in float (180 degree shutter) where things move fast
   function samplesAt(t) {
     const f = tf(t);
-    if (f < T.curGone + 2) return 6;
-    if (f >= T.glideA && f <= T.glideB + 1) return 6;
-    if (f >= T.windA - 2 && f <= T.revealB + 2) return 12;
-    if (f >= T.windA && f <= T.camB + 2) return 6;
-    if (f >= T.floodA && f <= T.floodB) return 3;
+    if (f <= T.curPark + 2) return 12;                       // keyframe dash + cursor fly-in (up to ~80 px/f)
+    if (f >= T.curOut && f <= T.curGone + 2) return 12;      // cursor exit, accelerating
+    if (f >= T.glideA && f <= T.glideB + 1) return 10;       // eased glide (peak ~57 px/f)
+    if (f >= T.windA && f <= T.windA + 12) return 40;        // wind-up: curl tips exceed 100 px/f, smooth the smear
+    if (f >= T.windA - 2 && f <= T.revealB + 2) return 16;   // reveal, handles landing
+    if (f > T.revealB + 2 && f <= T.camB + 2) return 8;      // camera pull-back, letters
+    if (f > T.camB + 2 && f <= T.floodB) return 4;           // flood front
+    if (f > T.curPark + 2 && f < T.curOut) return 6;         // drags (up to ~37 px/f)
     return 1;
   }
+
+  // ground-truth probe for QA (not used for drawing): screen positions of the moving elements at time t
+  window.__ozenProbe = (t) => {
+    const cam = camera(t), f = tf(t), hs = handleState(t);
+    const out = { f, zoom: cam.zoom, cam: [cam.cx, cam.cy] };
+    const ep = editorPath(t);
+    out.diamond = f < T.starA ? toScreen(cam, f >= T.windA ? windPts(t)[DUI.m] : pointAt(ep.pts, ep.cum, diamondS(t))) : null;
+    out.knob1 = toScreen(cam, hs.P1); out.knob2 = toScreen(cam, hs.P2);
+    out.star = toScreen(cam, starW);
+    const lt = (key) => { const f0 = T[key], dur = T[key + 'Dur'] || 14, e = EASE.softLand(pfr(t, f0, f0 + dur)); return toScreen(cam, [logoTL[0] + PARTS[key].x * k + (1 - e) * 78, logoTL[1] + PARTS[key].y * k]); };
+    out.Z = lt('Z'); out.E = lt('E'); out.N = lt('N');
+    const tipW = (() => {
+      const off = (o) => [cam.cx + o[0] / cam.zoom, cam.cy + o[1] / cam.zoom];
+      if (f < T.curIn || f > T.curGone) return null;
+      if (f < T.curPark) return arcLerp(off(L.curFrom), P1lin, minJerk(pf(t, 'curIn', 'curPark')), 0.18);
+      if (f < T.move2) return hs.P1;
+      if (f < T.park2) return arcLerp(P1fin, P2lin, minJerk(pf(t, 'move2', 'park2')), -0.22);
+      if (f < T.curOut) return hs.P2;
+      return arcLerp(P2fin, off(L.curTo), EASE.accelExit(pf(t, 'curOut', 'curGone')), 0.10);
+    })();
+    out.cursor = tipW ? toScreen(cam, tipW) : null;
+    return out;
+  };
 
   Director.scene({
     setup,

@@ -53,16 +53,52 @@
    ]
   },
   "design": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-01T14:44:07+00:00",
+   "note": "user approved the look on the same board; style frame edit/storyboard/S04.jpg",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/.director/style.lock.json",
+   "sha256": "642b85d527c550c4c7b04aa43de6c030013b1d7cfd86198c9988e3998316d043",
+   "history": [
+    {
+     "at": "2026-12-01T14:44:07+00:00",
+     "note": "user approved the look on the same board; style frame edit/storyboard/S04.jpg",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/.director/style.lock.json",
+     "sha256": "642b85d527c550c4c7b04aa43de6c030013b1d7cfd86198c9988e3998316d043"
+    }
+   ]
   },
   "storyboard": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-01T14:44:07+00:00",
+   "note": "user: 'Approve, build it (Recommended)' on the storyboard board (edit/storyboard/storyboard-board.jpg)",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/storyboard.json",
+   "sha256": "6be4572f5e87c2cb893d2ea7eb15bf1b7bc26e9bcd12927aa91f6bde21829e97",
+   "history": [
+    {
+     "at": "2026-12-01T14:44:07+00:00",
+     "note": "user: 'Approve, build it (Recommended)' on the storyboard board (edit/storyboard/storyboard-board.jpg)",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/storyboard.json",
+     "sha256": "6be4572f5e87c2cb893d2ea7eb15bf1b7bc26e9bcd12927aa91f6bde21829e97"
+    }
+   ]
   },
   "animatic": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-01T14:44:07+00:00",
+   "note": "Asset mode under 60 s: the storyboard used real engine stills and a draft render exists",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-12-01T14:44:07+00:00",
+     "note": "Asset mode under 60 s: the storyboard used real engine stills and a draft render exists",
+     "status": "skipped"
+    }
+   ]
   },
   "rough": {
    "status": "pending",
@@ -79,5 +115,5 @@
  },
  "todo": [],
  "next": null,
- "updated": "2026-12-01T14:21:06+00:00"
+ "updated": "2026-12-01T14:44:07+00:00"
 }

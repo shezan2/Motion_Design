@@ -48,8 +48,8 @@ export const BEATS: Beat[] = [
    },
    {
     "type": "custom",
-    "at": 26,
-    "atS": 0.8667,
+    "at": 24,
+    "atS": 0.8,
     "data": {
      "id": "curPark"
     }
@@ -101,8 +101,8 @@ export const BEATS: Beat[] = [
    },
    {
     "type": "custom",
-    "at": 57,
-    "atS": 1.9,
+    "at": 56,
+    "atS": 1.8667,
     "data": {
      "id": "park2"
     }
