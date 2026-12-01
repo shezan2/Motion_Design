@@ -1,0 +1,83 @@
+{
+ "schema": "director.project/1",
+ "name": "ozen-logo-sting",
+ "kind": "motion",
+ "created": "2026-12-01T14:04:13+00:00",
+ "gates": {
+  "brief": {
+   "at": "2026-12-01T14:18:10+00:00",
+   "note": "user: 'Generate an innovative and creative Ozen Digital Logo Animation' + 'use logo from ozendigital.co'",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/brief.md",
+   "sha256": "14fb341fafb642bca83e4f149d449e3d0933f5280e9fee500af93e36347559ec",
+   "history": [
+    {
+     "at": "2026-12-01T14:18:10+00:00",
+     "note": "user: 'Generate an innovative and creative Ozen Digital Logo Animation' + 'use logo from ozendigital.co'",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/brief.md",
+     "sha256": "14fb341fafb642bca83e4f149d449e3d0933f5280e9fee500af93e36347559ec"
+    }
+   ]
+  },
+  "concept": {
+   "at": "2026-12-01T14:21:06+00:00",
+   "note": "user picked 'A · The Ease (Recommended)' over 'B · Every Frame'",
+   "status": "approved",
+   "by": "root",
+   "file": "edit/concepts.json",
+   "sha256": "90c131d2422b21ba3914e61b3b086dbc348b7a7453cce127ae46ddcd97f62952",
+   "history": [
+    {
+     "at": "2026-12-01T14:21:06+00:00",
+     "note": "user picked 'A · The Ease (Recommended)' over 'B · Every Frame'",
+     "status": "approved",
+     "by": "root",
+     "file": "edit/concepts.json",
+     "sha256": "90c131d2422b21ba3914e61b3b086dbc348b7a7453cce127ae46ddcd97f62952"
+    }
+   ]
+  },
+  "script": {
+   "at": "2026-12-01T14:21:06+00:00",
+   "note": "brief: sound effects only, no voiceover",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-12-01T14:21:06+00:00",
+     "note": "brief: sound effects only, no voiceover",
+     "status": "skipped"
+    }
+   ]
+  },
+  "design": {
+   "status": "pending",
+   "history": []
+  },
+  "storyboard": {
+   "status": "pending",
+   "history": []
+  },
+  "animatic": {
+   "status": "pending",
+   "history": []
+  },
+  "rough": {
+   "status": "pending",
+   "history": []
+  },
+  "preview": {
+   "status": "pending",
+   "history": []
+  },
+  "final": {
+   "status": "pending",
+   "history": []
+  }
+ },
+ "todo": [],
+ "next": null,
+ "updated": "2026-12-01T14:21:06+00:00"
+}

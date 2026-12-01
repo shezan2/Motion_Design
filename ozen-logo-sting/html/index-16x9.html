@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozen logo sting 16x9</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas#stage { display: block; }
+  #err { position: fixed; inset: 0; color: #f66; font: 16px/1.4 monospace; padding: 24px; white-space: pre-wrap; display: none; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="err"></div>
+<!-- Every frame is a pure function of t: no requestAnimationFrame, Date or Math.random in drawing code. -->
+<script>window.__projectFile = 'project-16x9.json';</script>
+<script src="lib/curves.js"></script>
+<script src="lib/runtime.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

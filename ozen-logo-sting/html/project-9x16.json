@@ -1,0 +1,13 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "format": "9x16",
+  "platform": "reels",
+  "beats": "beats.json",
+  "transition": null,
+  "fonts": [
+    {"family": "Geist", "url": "assets/fonts/Geist-latin.woff2", "weight": "100 900", "style": "normal"},
+    {"family": "Radley", "url": "assets/fonts/Radley-latin.woff2", "weight": "400", "style": "normal"}
+  ]
+}

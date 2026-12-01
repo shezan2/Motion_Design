@@ -1,0 +1,13 @@
+# director project
+.env
+*.env
+cache/
+logs/*.log
+.DS_Store
+__pycache__/
+
+# repo hygiene
+html/node_modules/
+preview/
+edit/lessons.md
+edit/checklist.md

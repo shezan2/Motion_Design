@@ -1,0 +1,9 @@
+{"ts": "2026-12-01T14:04:13+00:00", "action": "init", "msg": "project initialised (motion)", "files": ["edit/", "edit/.director/", "edit/ref/", "cache/", "preview/", "final/", "logs/", ".gitignore", "edit/.director/state.json", "edit/.director/style.lock.json"]}
+{"ts": "2026-12-01T14:04:13+00:00", "action": "lessons-recalled", "msg": "0 lessons + 0 profile rules + 181 shipped house rules -> edit/lessons.md"}
+{"ts": "2026-12-01T14:04:18+00:00", "action": "lessons-recalled", "msg": "0 lessons + 0 profile rules + 181 shipped house rules -> edit/lessons.md"}
+{"ts": "2026-12-01T14:18:10+00:00", "action": "note", "msg": "logo taken from ozendigital.co: /ozen-title-logo.png (1024x264) and /icon.png", "reason": "user: 'use logo from ozendigital.co'; Default env allowlist got ozendigital.co + www after an approval prompt"}
+{"ts": "2026-12-01T14:18:10+00:00", "action": "note", "msg": "logo split into 6 exact white layers (O, dash1, dash2, Z, E, N); reassembly alpha-identical to source", "reason": "part-level motion without redrawing; ZEN cut along 20 degree lines through touching serifs"}
+{"ts": "2026-12-01T14:18:10+00:00", "action": "approve", "msg": "brief: user: 'Generate an innovative and creative Ozen Digital Logo Animation' + 'use logo from ozendigital.co'", "gate": "brief", "files": ["edit/brief.md"], "sha256": "14fb341fafb642bca83e4f149d449e3d0933f5280e9fee500af93e36347559ec"}
+{"ts": "2026-12-01T14:21:06+00:00", "action": "approve", "msg": "concept: user picked 'A · The Ease (Recommended)' over 'B · Every Frame'", "gate": "concept", "files": ["edit/concepts.json"], "sha256": "90c131d2422b21ba3914e61b3b086dbc348b7a7453cce127ae46ddcd97f62952"}
+{"ts": "2026-12-01T14:21:06+00:00", "action": "skip", "msg": "script: brief: sound effects only, no voiceover", "gate": "script"}
+{"ts": "2026-12-01T14:30:51+00:00", "action": "new-preview", "msg": "preview/v01"}
