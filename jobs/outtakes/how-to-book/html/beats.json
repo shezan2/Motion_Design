@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "duration_s": 20.0333,
+  "duration_s": 19.8,
   "beats": [
     {"id": "hook", "frame": 0},
     {"id": "step1", "frame": 80},

@@ -27,7 +27,7 @@
     // 4 PAY SECURELY
     checkout: 415, s4: 415, scroll: 439, tapTerms: 465, info: 469, infoEnd: 487, pay: 505, payEnd: 517, tapPay: 525,
     // end lockup: the press cuts straight to it; one beat drop on the lock, then silence (L0001)
-    end: 527, lock: 537, cta: 545, url: 551, last: 601,
+    end: 527, lock: 537, cta: 545, url: 551, last: 594,          // the end card holds <= 1.4 s after the url lands
   };
   const STEPS = [
     { n: 1, f: T.s1, title: 'FIND YOUR PHOTOGRAPHER', sub: 'Browse by sport, prices up front.' },
@@ -69,17 +69,19 @@
            [T.grid, 1194, 790, 0.88, 'lin']],
     grid: [[T.grid, 1194, 890, 0.52], [T.grid + 3, 1194, 892, 0.52, 'lin'], [T.scrollEnd, 1193, 1400, 0.98, 'SCR'],
            [T.profile, 1193, 1420, 1.05, 'lin']],
-    profile: [[T.profile, 480, 1150, 0.92], [T.swoop1, 492, 1160, 0.96, 'lin'], [T.swoop1End, 1935, 1975, 1.0, 'io', 0.36],
-              [T.swoop2, 1935, 1962, 1.06, 'lin'], [T.swoop2End, 480, 1300, 1.0, 'io', 0.4], [T.whip, 482, 1305, 1.02, 'lin']],
-    sheet: [[T.whip, 482 + PROF_DX, 1305 + PROF_DY, 1.02], [T.whipEnd, 447.5, 600, 1.006, 'io', 0.45],
-            [T.tapExtra + 4, 447.5, 610, 1.02, 'lin'], [T.tapDate - 6, 447.5, 700 + SHEET_SCROLL, 1.03, 'SCR'],
-            [T.down, 447.5, 715 + SHEET_SCROLL, 1.05, 'lin'],
-            [T.downEnd, 447.5, 1050 + FORM_Y, 1.0, 'io', 0.3], [T.checkout, 447.5, 1072 + FORM_Y, 1.05, 'lin']],
-    // the summary card fills the width (x 1350-2118); zoom >= 1.08 keeps out the When card's time field (x <= 1310)
-    checkout: [[T.checkout, 1734, 800, 1.08], [T.scroll, 1734, 808, 1.09, 'lin'], [T.tapTerms - 7, 1734, 1060 + CO_DY, 1.09, 'io'],
-               [T.info, 1734, 1064 + CO_DY, 1.10, 'lin'], [T.infoEnd, 1734, 1150 + CO_DY, 1.17, 'INOUT'],
-               [T.pay, 1734, 1152 + CO_DY, 1.17, 'lin'], [T.payEnd, 1734, 1145 + CO_DY, 1.12, 'INOUT'],
-               [T.end, 1734, 1145 + CO_DY, 1.13, 'lin']],
+    profile: [[T.profile, 480, 1150, 0.92], [T.swoop1, 492, 1160, 0.96, 'lin'], [T.swoop1End, 1960, 1975, 1.0, 'io', 0.36],
+              [T.swoop2, 1960, 1962, 1.06, 'lin'], [T.swoop2End, 480, 1300, 1.0, 'io', 0.4], [T.whip, 482, 1305, 1.02, 'lin']],
+    // the sheet's text (x 40-855) stays inside the Reels safe area (x 100-930): zoom <= 1.02, centred at x 472.5
+    sheet: [[T.whip, 482 + PROF_DX, 1305 + PROF_DY, 1.02], [T.whipEnd, 472.5, 600, 1.0, 'io', 0.45],
+            [T.tapExtra + 4, 472.5, 610, 1.01, 'lin'], [T.tapDate - 6, 472.5, 700 + SHEET_SCROLL, 1.015, 'SCR'],
+            [T.down, 472.5, 715 + SHEET_SCROLL, 1.02, 'lin'],
+            [T.downEnd, 472.5, 1050 + FORM_Y, 1.0, 'io', 0.3], [T.checkout, 472.5, 1072 + FORM_Y, 1.02, 'lin']],
+    // the summary's text (x 1390-2118) inside the Reels safe area (x 100-930): zoom 1.08-1.12, centred at x 1777;
+    // zoom >= 1.08 also keeps out the When card's time field (x <= 1310)
+    checkout: [[T.checkout, 1777, 800, 1.08], [T.scroll, 1777, 808, 1.09, 'lin'], [T.tapTerms - 7, 1777, 1060 + CO_DY, 1.09, 'io'],
+               [T.info, 1777, 1064 + CO_DY, 1.10, 'lin'], [T.infoEnd, 1776, 1146 + CO_DY, 1.12, 'INOUT'],
+               [T.pay, 1776, 1148 + CO_DY, 1.12, 'lin'], [T.payEnd, 1776, 1145 + CO_DY, 1.10, 'INOUT'],
+               [T.end, 1776, 1145 + CO_DY, 1.11, 'lin']],
   };
   const SEGS = [['home', 0, T.grid], ['grid', T.grid, T.profile], ['profile', T.profile, T.whip], ['sheet', T.whip, T.checkout],
                 ['checkout', T.checkout, T.end]];
@@ -270,7 +272,7 @@
         const slide = 895 * (1 - C.easeOutCubic(prog(f, T.whip + 1, T.whipEnd - T.whip - 2)));
         const k = cam.z, sx = PAD + w / 2 + (slide - cam.x) * k;
         x.save(); x.shadowColor = 'rgba(10,12,16,0.22)'; x.shadowBlur = 40 * k * E.scale; x.fillStyle = COL.sheet;
-        x.fillRect(sx, PAD + h / 2 + (0 - cam.y) * k, 895 * k, 1548 * k); x.restore();
+        x.fillRect(sx, PAD + h / 2 + (0 - cam.y) * k, (895 + 400) * k, 1548 * k); x.restore();
         page(x, plate('sheet', 20), cam, w, h, slide, 0);
       } else if (f < T.down) {
         const sa = sheetAt(f);
@@ -310,7 +312,9 @@
       const c0 = camAt(CAM[seg], f - 0.5), c1 = camAt(CAM[seg], f + 0.5), z = camAt(CAM[seg], f).z;
       vx = -(c1.x - c0.x) * z; vy = -(c1.y - c0.y) * z;
     }
-    const SHUTTER = 0.5, len = Math.min(2 * PAD - 10, Math.hypot(vx, vy) * SHUTTER);
+    // smear per rendered frame, in film frames: 0.5 for 30 fps previews; the 120 fps master (index120.html) uses 0.25,
+    // so its 4 averaged sub-frames join into one continuous blur
+    const SHUTTER = window.HTB_SHUTTER || 0.5, len = Math.min(2 * PAD - 10, Math.hypot(vx, vy) * SHUTTER);
     // shadow + ground plate of the card
     ctx.save();
     ctx.shadowColor = 'rgba(10,12,16,0.20)'; ctx.shadowBlur = 70 * E.scale; ctx.shadowOffsetY = 26 * E.scale;

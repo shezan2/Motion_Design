@@ -25,8 +25,22 @@
    "history": []
   },
   "animatic": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-02T07:10:03+00:00",
+   "note": "user, 2 Dec: 'go ahead' on animatic v04 (copy, storyboard and Epidemic sound downloads)",
+   "status": "approved",
+   "by": "user",
+   "file": "preview/v04",
+   "sha256": "1afb0e4b4d8c13897390cb88df9fb45ce93f467314986eec0d5ff57532ce7083",
+   "history": [
+    {
+     "at": "2026-12-02T07:10:03+00:00",
+     "note": "user, 2 Dec: 'go ahead' on animatic v04 (copy, storyboard and Epidemic sound downloads)",
+     "status": "approved",
+     "by": "user",
+     "file": "preview/v04",
+     "sha256": "1afb0e4b4d8c13897390cb88df9fb45ce93f467314986eec0d5ff57532ce7083"
+    }
+   ]
   },
   "rough": {
    "status": "pending",
@@ -43,5 +57,5 @@
  },
  "todo": [],
  "next": null,
- "updated": "2026-12-02T06:00:07+00:00"
+ "updated": "2026-12-02T07:10:03+00:00"
 }

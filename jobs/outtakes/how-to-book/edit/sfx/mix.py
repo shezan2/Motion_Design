@@ -39,13 +39,23 @@ def load(name):
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 
 
-NAMES = ["tap", "key", "tick", "pop", "whoosh", "whoosh_big", "boom"] + (["roomtone"] if SRC == "epidemic" else [])
-S = {k: load(k) for k in NAMES}
+# logical sound -> (file, rate factor, gain offset dB, trim of the file in s). The cue gains below are set for the final
+# palette (the same Epidemic family as the launch film); the synth placeholders only stand in for them.
+VOICE = {
+    "synth": {k: (k, 1.0, 0.0, None) for k in ["tap", "key", "tick", "pop", "whoosh", "whoosh_big", "boom"]},
+    "epidemic": {"tap": ("tap", 1.0, 0.0, None), "key": ("key", 1.0, 0.0, None), "tick": ("key", 1.35, -2.0, None),
+                 "pop": ("pop", 1.0, 0.0, None),
+                 "whoosh": ("whoosh_airy", 1.0, 0.0, "build"),      # the long build is cut to 0.22 s before the peak (no risers)
+                 "whoosh_big": ("whoosh_big", 1.0, 0.0, (0.40, None)), "boom": ("boom", 1.0, 0.0, (0.0, 1.4)),   # the drop decays before the last 0.45 s of silence
+                 "roomtone": ("roomtone", 1.0, 0.0, None)},
+}[SRC]
+FILES = sorted({v[0] for v in VOICE.values()})
+S = {k: load(k) for k in FILES}
 # where the anchor sits in each file (s): onset for hits, peak for whooshes. synth: the generator's own measurement;
 # epidemic: measured after download (edit/sfx/epidemic/anchors.json)
 if SRC == "synth":
     A = {}
-    for k in NAMES:
+    for k in FILES:
         qc = json.loads((HERE / SRC / f"{k}.wav.provenance.json").read_text())["qc"]
         A[k] = qc["peak_s"] if k.startswith("whoosh") else qc["onset_s"]
 else:
@@ -76,13 +86,17 @@ def fade(a, fin, fout):
     return a
 
 
-def place(name, frame, gain_db=0.0, rate=1.0, pan=0.0, src=(0, None), fin=0.003, fout=0.03, anchor=True, what=""):
+def place(name, frame, gain_db=0.0, rate=1.0, pan=0.0, src=None, fin=0.003, fout=0.03, anchor=True, what=""):
     """the file's anchor (onset or peak) sounds on `frame` (film frames); anchor=False: the segment starts there (beds)"""
-    a = S[name]
+    file, rk, gk, trim = VOICE[name]
+    rate, gain_db = rate * rk, gain_db + gk
+    a = S[file]
+    if src is None:
+        src = (A[file] - 0.22, None) if trim == "build" else (trim or (0, None))
     s0 = int(src[0] * SR)
     s1 = len(a) if src[1] is None else int(src[1] * SR)
     a = varispeed(a[s0:s1], rate)
-    ref = ((A[name] - src[0]) / rate) if anchor else 0.0
+    ref = ((A[file] - src[0]) / rate) if anchor else 0.0
     a = fade(a, fin, fout) * (10 ** (gain_db / 20))
     a = a * np.array([np.sqrt(0.5 * (1 - pan)) * 1.414, np.sqrt(0.5 * (1 + pan)) * 1.414], np.float32)
     t = frame / FPS
@@ -102,43 +116,43 @@ def whoosh(frame, gain=-8.0, rate=1.0, pan=0.0, what="", big=False):
 
 
 # ---------------------------------------------------------------- hook: the title over the live home page
-place("tick", T["w1"] + 1, -16, 1.0, -0.15, what="BOOK lands")
-place("tick", T["w3"] + 1, -17, 1.1, 0.15, what="SPORTS lands")
-place("tick", T["w4"] + 1, -16, 0.95, 0.0, what="PHOTOGRAPHER lands")
-place("pop", T["w5"] + 2, -8, 1.0, 0.0, what="IN 4 STEPS. lands on its green highlight")
+place("tick", T["w1"] + 1, -15, 1.0, -0.15, what="BOOK lands")
+place("tick", T["w3"] + 1, -16, 1.1, 0.15, what="SPORTS lands")
+place("tick", T["w4"] + 1, -15, 0.95, 0.0, what="PHOTOGRAPHER lands")
+place("pop", T["w5"] + 2, -3, 1.0, 0.0, what="IN 4 STEPS. lands on its green highlight")
 whoosh(T["morph"] + 0.4 * (T["morphEnd"] - T["morph"]), -9, 0.9, 0.0, "the home page grows into the step card")
 # ---------------------------------------------------------------- 1 FIND YOUR PHOTOGRAPHER
-place("pop", T["s1"] + 1, -11, 1.15, 0.0, what="the green step circle pops in")
+place("pop", T["s1"] + 1, -7, 1.15, 0.0, what="the green step circle pops in")
 place("tick", T["s1"] + 2 + 6, -13, 1.0, 0.0, what="step 1 title rolls in")
-place("tap", T["tapLook"], -4, 1.0, 0.0, what="tap Look for Photographer")
+place("tap", T["tapLook"], -2.5, 1.0, 0.0, what="tap Look for Photographer")
 whoosh(T["grid"] + 3 + 0.2 * (T["scrollEnd"] - T["grid"] - 3), -11, 1.1, 0.0, "the list scrolls to Kellehershotz")
-place("tap", T["tapCard"], -4, 0.95, 0.05, what="tap Kellehershotz")
+place("tap", T["tapCard"], -2.5, 0.95, 0.05, what="tap Kellehershotz")
 # ---------------------------------------------------------------- 2 CHECK THEIR PROFILE
 place("tick", T["s2"] + 2 + 6, -13, 1.06, 0.0, what="step 2 title rolls in")
 whoosh((T["swoop1"] + T["swoop1End"]) / 2, -8, 1.0, 0.25, "swoop to the free dates")
 whoosh((T["swoop2"] + T["swoop2End"]) / 2, -8, 1.08, -0.25, "swoop back to Book")
-place("tap", T["tapBook"], -4, 1.0, -0.1, what="tap Book Kellehershotz")
+place("tap", T["tapBook"], -2.5, 1.0, -0.1, what="tap Book Kellehershotz")
 # ---------------------------------------------------------------- 3 PICK A PACKAGE AND DATE
 whoosh((T["whip"] + T["whipEnd"]) / 2, -6, 0.95, 0.3, "the order sheet slides in, the camera follows", big=True)
 place("tick", T["s3"] + 2 + 6, -14, 1.12, 0.0, what="step 3 title rolls in")
-place("tap", T["tapExtra"], -5, 1.1, -0.2, what="tick the extra (+S$5)")
+place("tap", T["tapExtra"], -3.5, 1.1, -0.2, what="tick the extra (+S$5)")
 whoosh(T["tapExtra"] + 4 + 0.2 * (T["tapDate"] - 6 - T["tapExtra"] - 4), -15, 1.2, 0.0, "the sheet scrolls to the dates")
-place("tap", T["tapDate"], -4, 1.05, 0.2, what="pick Sun 6 Dec")
+place("tap", T["tapDate"], -2.5, 1.05, 0.2, what="pick Sun 6 Dec")
 whoosh((T["down"] + T["downEnd"]) / 2, -8, 1.05, 0.0, "scroll down to the place")
 for k, kf in enumerate(KEYS):                                    # one key per letter the recording types
-    place("key", T["downEnd"] + (kf - 1) / 2, -11, [1.0, 1.06, 0.96, 1.03, 0.98, 1.08, 0.95, 1.02][k % 8], 0.1, what="typing North Vista Sec")
-place("tap", T["tapContinue"], -4, 0.95, 0.0, what="tap Continue")
+    place("key", T["downEnd"] + (kf - 1) / 2, -9, [1.0, 1.06, 0.96, 1.03, 0.98, 1.08, 0.95, 1.02][k % 8], 0.1, what="typing North Vista Sec")
+place("tap", T["tapContinue"], -2.5, 0.95, 0.0, what="tap Continue")
 # ---------------------------------------------------------------- 4 PAY SECURELY
 place("tick", T["s4"] + 2 + 6, -13, 1.18, 0.0, what="step 4 title rolls in")
 whoosh((T["scroll"] + T["tapTerms"] - 7) / 2, -12, 1.15, 0.0, "the checkout scrolls to the terms")
-place("tap", T["tapTerms"], -5, 1.1, -0.25, what="tick the terms")
+place("tap", T["tapTerms"], -3.5, 1.1, -0.25, what="tick the terms")
 whoosh(T["info"] + 6 + 4.5, -20, 1.6, 0.2, "the marker sweeps under 'holds your payment'")
-place("tap", T["tapPay"], -3, 0.9, 0.0, what="press Pay S$65 (press and cut)")
+place("tap", T["tapPay"], -1.5, 0.9, 0.0, what="press Pay S$65 (press and cut)")
 # ---------------------------------------------------------------- the end: one beat drop on the lock, then silence
 whoosh(T["end"] + 3, -10, 0.85, 0.0, "the wordmark resolves out of the cut")
-place("boom", T["lock"], -2, 1.0, 0.0, fin=0.002, fout=0.9, what="BEAT DROP on the OUTTAKES lock")
-if "roomtone" in S:                                              # a quiet bed under the steps, gone before the lock
-    place("roomtone", 0, -6, 1.0, 0.0, src=(0.0, T["lock"] / FPS - 0.2), fin=0.25, fout=0.35, anchor=False, what="room tone bed")
+place("boom", T["lock"], -2.5, 1.0, 0.0, fin=0.002, fout=0.8, what="BEAT DROP on the OUTTAKES lock")
+if "roomtone" in VOICE:                                              # a quiet bed under the steps, gone before the lock
+    place("roomtone", 0, -3.0, 1.0, 0.0, src=(10.0, 10.0 + T["lock"] / FPS - 0.2), fin=0.25, fout=0.35, anchor=False, what="room tone bed")
 
 mix[int((DUR - 0.45) * SR):] = 0.0                               # last 0.45 s: true silence
 peak = np.abs(mix).max()

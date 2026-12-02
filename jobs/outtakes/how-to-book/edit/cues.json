@@ -1,23 +1,32 @@
 {
  "fps": 30,
- "duration_s": 20.0333,
- "source": "synth",
+ "duration_s": 19.8,
+ "source": "epidemic",
  "cues": [
   {
    "t": -0.067,
    "frame": -2.0,
    "sound": "tick",
-   "gain_db": -16,
-   "rate": 1.0,
+   "gain_db": -17.0,
+   "rate": 1.35,
    "anchor": "onset",
    "what": "BOOK lands"
+  },
+  {
+   "t": 0.0,
+   "frame": 0,
+   "sound": "roomtone",
+   "gain_db": -3.0,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "room tone bed"
   },
   {
    "t": 0.133,
    "frame": 4.0,
    "sound": "tick",
-   "gain_db": -17,
-   "rate": 1.1,
+   "gain_db": -18.0,
+   "rate": 1.4850000000000003,
    "anchor": "onset",
    "what": "SPORTS lands"
   },
@@ -25,8 +34,8 @@
    "t": 0.267,
    "frame": 8.0,
    "sound": "tick",
-   "gain_db": -16,
-   "rate": 0.95,
+   "gain_db": -17.0,
+   "rate": 1.2825,
    "anchor": "onset",
    "what": "PHOTOGRAPHER lands"
   },
@@ -34,7 +43,7 @@
    "t": 0.5,
    "frame": 15.0,
    "sound": "pop",
-   "gain_db": -8,
+   "gain_db": -3.0,
    "rate": 1.0,
    "anchor": "onset",
    "what": "IN 4 STEPS. lands on its green highlight"
@@ -43,7 +52,7 @@
    "t": 2.653,
    "frame": 79.6,
    "sound": "whoosh",
-   "gain_db": -9,
+   "gain_db": -9.0,
    "rate": 0.9,
    "anchor": "peak",
    "what": "the home page grows into the step card"
@@ -52,7 +61,7 @@
    "t": 2.7,
    "frame": 81.0,
    "sound": "pop",
-   "gain_db": -11,
+   "gain_db": -7.0,
    "rate": 1.15,
    "anchor": "onset",
    "what": "the green step circle pops in"
@@ -61,8 +70,8 @@
    "t": 2.933,
    "frame": 88.0,
    "sound": "tick",
-   "gain_db": -13,
-   "rate": 1.0,
+   "gain_db": -15.0,
+   "rate": 1.35,
    "anchor": "onset",
    "what": "step 1 title rolls in"
   },
@@ -70,7 +79,7 @@
    "t": 3.533,
    "frame": 106.0,
    "sound": "tap",
-   "gain_db": -4,
+   "gain_db": -2.5,
    "rate": 1.0,
    "anchor": "onset",
    "what": "tap Look for Photographer"
@@ -79,7 +88,7 @@
    "t": 3.92,
    "frame": 117.6,
    "sound": "whoosh",
-   "gain_db": -11,
+   "gain_db": -11.0,
    "rate": 1.1,
    "anchor": "peak",
    "what": "the list scrolls to Kellehershotz"
@@ -88,7 +97,7 @@
    "t": 5.867,
    "frame": 176.0,
    "sound": "tap",
-   "gain_db": -4,
+   "gain_db": -2.5,
    "rate": 0.95,
    "anchor": "onset",
    "what": "tap Kellehershotz"
@@ -97,8 +106,8 @@
    "t": 6.233,
    "frame": 187.0,
    "sound": "tick",
-   "gain_db": -13,
-   "rate": 1.06,
+   "gain_db": -15.0,
+   "rate": 1.4310000000000003,
    "anchor": "onset",
    "what": "step 2 title rolls in"
   },
@@ -106,7 +115,7 @@
    "t": 7.2,
    "frame": 216.0,
    "sound": "whoosh",
-   "gain_db": -8,
+   "gain_db": -8.0,
    "rate": 1.0,
    "anchor": "peak",
    "what": "swoop to the free dates"
@@ -115,7 +124,7 @@
    "t": 8.9,
    "frame": 267.0,
    "sound": "whoosh",
-   "gain_db": -8,
+   "gain_db": -8.0,
    "rate": 1.08,
    "anchor": "peak",
    "what": "swoop back to Book"
@@ -124,7 +133,7 @@
    "t": 9.533,
    "frame": 286.0,
    "sound": "tap",
-   "gain_db": -4,
+   "gain_db": -2.5,
    "rate": 1.0,
    "anchor": "onset",
    "what": "tap Book Kellehershotz"
@@ -133,7 +142,7 @@
    "t": 9.833,
    "frame": 295.0,
    "sound": "whoosh_big",
-   "gain_db": -6,
+   "gain_db": -6.0,
    "rate": 0.95,
    "anchor": "peak",
    "what": "the order sheet slides in, the camera follows"
@@ -142,8 +151,8 @@
    "t": 9.9,
    "frame": 297.0,
    "sound": "tick",
-   "gain_db": -14,
-   "rate": 1.12,
+   "gain_db": -16.0,
+   "rate": 1.5120000000000002,
    "anchor": "onset",
    "what": "step 3 title rolls in"
   },
@@ -151,7 +160,7 @@
    "t": 10.467,
    "frame": 314.0,
    "sound": "tap",
-   "gain_db": -5,
+   "gain_db": -3.5,
    "rate": 1.1,
    "anchor": "onset",
    "what": "tick the extra (+S$5)"
@@ -160,7 +169,7 @@
    "t": 10.733,
    "frame": 322.0,
    "sound": "whoosh",
-   "gain_db": -15,
+   "gain_db": -15.0,
    "rate": 1.2,
    "anchor": "peak",
    "what": "the sheet scrolls to the dates"
@@ -169,7 +178,7 @@
    "t": 11.467,
    "frame": 344.0,
    "sound": "tap",
-   "gain_db": -4,
+   "gain_db": -2.5,
    "rate": 1.05,
    "anchor": "onset",
    "what": "pick Sun 6 Dec"
@@ -178,7 +187,7 @@
    "t": 12.133,
    "frame": 364.0,
    "sound": "whoosh",
-   "gain_db": -8,
+   "gain_db": -8.0,
    "rate": 1.05,
    "anchor": "peak",
    "what": "scroll down to the place"
@@ -187,7 +196,7 @@
    "t": 12.517,
    "frame": 375.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 1.0,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -196,7 +205,7 @@
    "t": 12.683,
    "frame": 380.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 1.06,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -205,7 +214,7 @@
    "t": 12.883,
    "frame": 386.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 0.96,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -214,7 +223,7 @@
    "t": 12.983,
    "frame": 389.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 1.03,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -223,7 +232,7 @@
    "t": 13.05,
    "frame": 391.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 0.98,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -232,7 +241,7 @@
    "t": 13.267,
    "frame": 398.0,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 1.08,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -241,7 +250,7 @@
    "t": 13.383,
    "frame": 401.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 0.95,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -250,7 +259,7 @@
    "t": 13.45,
    "frame": 403.5,
    "sound": "key",
-   "gain_db": -11,
+   "gain_db": -9.0,
    "rate": 1.02,
    "anchor": "onset",
    "what": "typing North Vista Sec"
@@ -259,7 +268,7 @@
    "t": 13.733,
    "frame": 412.0,
    "sound": "tap",
-   "gain_db": -4,
+   "gain_db": -2.5,
    "rate": 0.95,
    "anchor": "onset",
    "what": "tap Continue"
@@ -268,8 +277,8 @@
    "t": 14.1,
    "frame": 423.0,
    "sound": "tick",
-   "gain_db": -13,
-   "rate": 1.18,
+   "gain_db": -15.0,
+   "rate": 1.593,
    "anchor": "onset",
    "what": "step 4 title rolls in"
   },
@@ -277,7 +286,7 @@
    "t": 14.95,
    "frame": 448.5,
    "sound": "whoosh",
-   "gain_db": -12,
+   "gain_db": -12.0,
    "rate": 1.15,
    "anchor": "peak",
    "what": "the checkout scrolls to the terms"
@@ -286,7 +295,7 @@
    "t": 15.5,
    "frame": 465.0,
    "sound": "tap",
-   "gain_db": -5,
+   "gain_db": -3.5,
    "rate": 1.1,
    "anchor": "onset",
    "what": "tick the terms"
@@ -295,7 +304,7 @@
    "t": 15.983,
    "frame": 479.5,
    "sound": "whoosh",
-   "gain_db": -20,
+   "gain_db": -20.0,
    "rate": 1.6,
    "anchor": "peak",
    "what": "the marker sweeps under 'holds your payment'"
@@ -304,7 +313,7 @@
    "t": 17.5,
    "frame": 525.0,
    "sound": "tap",
-   "gain_db": -3,
+   "gain_db": -1.5,
    "rate": 0.9,
    "anchor": "onset",
    "what": "press Pay S$65 (press and cut)"
@@ -313,7 +322,7 @@
    "t": 17.667,
    "frame": 530.0,
    "sound": "whoosh",
-   "gain_db": -10,
+   "gain_db": -10.0,
    "rate": 0.85,
    "anchor": "peak",
    "what": "the wordmark resolves out of the cut"
@@ -322,7 +331,7 @@
    "t": 17.9,
    "frame": 537.0,
    "sound": "boom",
-   "gain_db": -2,
+   "gain_db": -2.5,
    "rate": 1.0,
    "anchor": "onset",
    "what": "BEAT DROP on the OUTTAKES lock"

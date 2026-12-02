@@ -1,0 +1,263 @@
+{
+ "fps": 30,
+ "latency_frames": 0,
+ "cues": [
+  {
+   "id": "c00_tick",
+   "t_s": -0.067,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "BOOK lands"
+  },
+  {
+   "id": "c02_tick",
+   "t_s": 0.133,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "SPORTS lands"
+  },
+  {
+   "id": "c03_tick",
+   "t_s": 0.267,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "PHOTOGRAPHER lands"
+  },
+  {
+   "id": "c04_pop",
+   "t_s": 0.5,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "IN 4 STEPS. lands on its green highlight",
+   "file": "edit/sfx/epidemic/pop.wav"
+  },
+  {
+   "id": "c05_whoosh",
+   "t_s": 2.653,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the home page grows into the step card"
+  },
+  {
+   "id": "c06_pop",
+   "t_s": 2.7,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "the green step circle pops in"
+  },
+  {
+   "id": "c07_tick",
+   "t_s": 2.933,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 1 title rolls in"
+  },
+  {
+   "id": "c08_tap",
+   "t_s": 3.533,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Look for Photographer",
+   "file": "edit/sfx/epidemic/tap.wav"
+  },
+  {
+   "id": "c09_whoosh",
+   "t_s": 3.92,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the list scrolls to Kellehershotz"
+  },
+  {
+   "id": "c10_tap",
+   "t_s": 5.867,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Kellehershotz"
+  },
+  {
+   "id": "c11_tick",
+   "t_s": 6.233,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 2 title rolls in"
+  },
+  {
+   "id": "c12_whoosh",
+   "t_s": 7.2,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "swoop to the free dates"
+  },
+  {
+   "id": "c13_whoosh",
+   "t_s": 8.9,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "swoop back to Book"
+  },
+  {
+   "id": "c14_tap",
+   "t_s": 9.533,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Book Kellehershotz",
+   "file": "edit/sfx/epidemic/tap.wav"
+  },
+  {
+   "id": "c15_whoosh_big",
+   "t_s": 9.833,
+   "kind": "whoosh_big",
+   "anchor": "peak",
+   "what": "the order sheet slides in, the camera follows"
+  },
+  {
+   "id": "c16_tick",
+   "t_s": 9.9,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 3 title rolls in"
+  },
+  {
+   "id": "c17_tap",
+   "t_s": 10.467,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tick the extra (+S$5)"
+  },
+  {
+   "id": "c18_whoosh",
+   "t_s": 10.733,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the sheet scrolls to the dates"
+  },
+  {
+   "id": "c19_tap",
+   "t_s": 11.467,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "pick Sun 6 Dec"
+  },
+  {
+   "id": "c20_whoosh",
+   "t_s": 12.133,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "scroll down to the place"
+  },
+  {
+   "id": "c21_key",
+   "t_s": 12.517,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec",
+   "file": "edit/sfx/epidemic/key.wav"
+  },
+  {
+   "id": "c22_key",
+   "t_s": 12.683,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c23_key",
+   "t_s": 12.883,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c24_key",
+   "t_s": 12.983,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c25_key",
+   "t_s": 13.05,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c26_key",
+   "t_s": 13.267,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c27_key",
+   "t_s": 13.383,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c28_key",
+   "t_s": 13.45,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "typing North Vista Sec"
+  },
+  {
+   "id": "c29_tap",
+   "t_s": 13.733,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Continue"
+  },
+  {
+   "id": "c30_tick",
+   "t_s": 14.1,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 4 title rolls in"
+  },
+  {
+   "id": "c31_whoosh",
+   "t_s": 14.95,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the checkout scrolls to the terms"
+  },
+  {
+   "id": "c32_tap",
+   "t_s": 15.5,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tick the terms"
+  },
+  {
+   "id": "c33_whoosh",
+   "t_s": 15.983,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the marker sweeps under 'holds your payment'"
+  },
+  {
+   "id": "c34_tap",
+   "t_s": 17.5,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "press Pay S$65 (press and cut)"
+  },
+  {
+   "id": "c35_whoosh",
+   "t_s": 17.667,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the wordmark resolves out of the cut"
+  },
+  {
+   "id": "c36_boom",
+   "t_s": 17.9,
+   "kind": "boom",
+   "anchor": "onset",
+   "what": "BEAT DROP on the OUTTAKES lock",
+   "file": "edit/sfx/epidemic/boom.wav"
+  }
+ ]
+}
