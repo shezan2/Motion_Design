@@ -1,0 +1,29 @@
+{
+ "id": "grafik-in-plattform-deadzone",
+ "date": "2026-07-21",
+ "project": "own project",
+ "category": "safe-zone",
+ "quote": "",
+ "symptom": "Hook, Liste und CTA liegen unter Reels-Header, Username-Zeile oder Action-Buttons.",
+ "diagnosis": "Layout ohne Plattform-Deadzones gebaut.",
+ "measurable": [
+  {
+   "metric": "text_graphic_top_px (1080x1920)",
+   "bad": "<270",
+   "good": ">=270"
+  },
+  {
+   "metric": "text_graphic_bottom_px",
+   "bad": ">1530",
+   "good": "<=1530"
+  },
+  {
+   "metric": "text_graphic_right_px (mittlere Höhe)",
+   "bad": ">930",
+   "good": "<=930"
+  }
+ ],
+ "fix": "Board ab y=272, Captions y=1470, CTA schmaler und höher.",
+ "rule": "Lesbare Elemente in 9:16 bleiben in top>=270, bottom<=1530, right<=930; Video darf darunter laufen.",
+ "shareable": true
+}

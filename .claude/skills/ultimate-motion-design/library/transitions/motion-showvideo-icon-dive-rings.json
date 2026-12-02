@@ -1,0 +1,329 @@
+{
+ "id": "motion-showvideo-icon-dive-rings",
+ "name": "Kamera taucht ins geklickte Icon, Ringe brechen auf und ziehen sich ums Handy zusammen",
+ "family": "zoom-through",
+ "summary": "Nach dem Klick auf das Claude-Icon faehrt die Kamera ease-in (kubisch, kein Federn) in 10,5 f auf das Icon (Zoom x2,8). 4 f vor dem Schnitt brechen aus dem Icon vier Ringe auf (Durchmesser 90 -> 5700 px, Potenz 1,8, 5,5 f) und decken das Bild; die neue Welt (weiss) zeigt sich erst dahinter. Dann ziehen sich die Ringe nach der gemessenen emile-Tabelle in 36,5 f um das einfliegende Handy zusammen (5700 -> 0).",
+ "use_when": "Uebergang aus einer App/einem Icon in die naechste Szene (CTA, Profil). Statt hartem Schnitt auf Weiss.",
+ "styles": [
+  "macos-real-ui",
+  "motionbyemile"
+ ],
+ "duration_s": 1.5667,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.35,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     2.8
+    ]
+   }
+  },
+  {
+   "role": "carrier",
+   "target": "rings",
+   "start_s": 0.1667,
+   "dur_s": 0.1833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0909,
+      0.0134
+     ],
+     [
+      0.1818,
+      0.0465
+     ],
+     [
+      0.2727,
+      0.0965
+     ],
+     [
+      0.3636,
+      0.1619
+     ],
+     [
+      0.4545,
+      0.2419
+     ],
+     [
+      0.5455,
+      0.3359
+     ],
+     [
+      0.6364,
+      0.4433
+     ],
+     [
+      0.7273,
+      0.5637
+     ],
+     [
+      0.8182,
+      0.6968
+     ],
+     [
+      0.9091,
+      0.8424
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "d": [
+     50.62,
+     3206.25
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "rings",
+   "start_s": 0.35,
+   "dur_s": 1.2167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0137,
+      0.0902
+     ],
+     [
+      0.0411,
+      0.1733
+     ],
+     [
+      0.0685,
+      0.2474
+     ],
+     [
+      0.0959,
+      0.3228
+     ],
+     [
+      0.1233,
+      0.393
+     ],
+     [
+      0.1507,
+      0.4614
+     ],
+     [
+      0.1781,
+      0.5112
+     ],
+     [
+      0.2055,
+      0.554
+     ],
+     [
+      0.2329,
+      0.5919
+     ],
+     [
+      0.2603,
+      0.6246
+     ],
+     [
+      0.2877,
+      0.6544
+     ],
+     [
+      0.3151,
+      0.6814
+     ],
+     [
+      0.3425,
+      0.706
+     ],
+     [
+      0.3699,
+      0.7284
+     ],
+     [
+      0.3973,
+      0.7481
+     ],
+     [
+      0.4247,
+      0.767
+     ],
+     [
+      0.4521,
+      0.7839
+     ],
+     [
+      0.4795,
+      0.7986
+     ],
+     [
+      0.5068,
+      0.8133
+     ],
+     [
+      0.5342,
+      0.826
+     ],
+     [
+      0.5616,
+      0.8379
+     ],
+     [
+      0.589,
+      0.8491
+     ],
+     [
+      0.6164,
+      0.8589
+     ],
+     [
+      0.6438,
+      0.8681
+     ],
+     [
+      0.6712,
+      0.8765
+     ],
+     [
+      0.6986,
+      0.8846
+     ],
+     [
+      0.726,
+      0.8916
+     ],
+     [
+      0.7534,
+      0.8982
+     ],
+     [
+      0.7808,
+      0.9042
+     ],
+     [
+      0.8082,
+      0.9098
+     ],
+     [
+      0.8356,
+      0.9147
+     ],
+     [
+      0.863,
+      0.9193
+     ],
+     [
+      0.8904,
+      0.9232
+     ],
+     [
+      0.9178,
+      0.927
+     ],
+     [
+      0.9452,
+      0.9333
+     ],
+     [
+      0.9726,
+      0.9509
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "d": [
+     3206.25,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Ringe haben am Schnitt dieselbe Groesse (2·2850 = 5700) wie der Start der gemessenen Zusammenzieh-Tabelle; Mittelpunkt wandert in 6,5 f (eInOut) vom Icon zur Bildmitte. Ringfarben #1c2680 / #3a4ef0 / #7d8cff / #ffffff, Anteile 1 / 0,782 / 0,588 / 0,405.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh3",
+   "offset_s": 0.1667,
+   "anchor": "start",
+   "gain_db": -19
+  },
+  {
+   "kind": "slide_woosh",
+   "offset_s": 0.3,
+   "anchor": "start",
+   "gain_db": -21
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Ring-Tabelle EM_D aus dem motionbyemile-Nachbau (S5, f132,5-169) gemessen; Dive und Ring-Aufbruch gesetzt",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). z = 1 + 1,8·p01(t,P0-9,P0+1,5)³; Ringe vor dem Schnitt lerp(90,5700, p01(t,P0-4,P0+1,5)^1,8); danach EM_D(u) = 2·tab(u, 132,5:2850 ... 168:140, 169:0), u = 131 + t - P0, P0 = W10.follow-3 = 536,2. Unter-Frames 8 bei P0-4..P0+10. Video: whoosh3 17,308 s (-19), slide_woosh 17,442 s (-21)."
+ },
+ "rules": [
+  "In ein Icon fahren: ease-in, kein Federn",
+  "Hintergrund der neuen Szene erst zeigen, wenn die Ringe das Bild decken"
+ ],
+ "pitfalls": [
+  "Harter Schnitt Dock -> weisses Handy-Bild: 'die transition zum handy danach finde ich nicht gut'"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-harter-schnitt-auf-weiss"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "iconDiveZoom, ringsOpenD"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "S9DockB (z) / RingsLineEm / EM_D",
+   "lines": "1985-2033, 2040-2041, 2100-2124"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

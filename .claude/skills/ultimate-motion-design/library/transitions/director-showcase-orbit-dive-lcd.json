@@ -1,0 +1,171 @@
+{
+ "id": "director-showcase-orbit-dive-lcd",
+ "name": "Orbit um das Geraet -> Dive durchs Display in die 2D-Welt",
+ "family": "zoom-through",
+ "summary": "Waehrend das Modul ins Geraet faellt, orbitet die Kamera von hinten nach vorn (easeInOutSine); kurz nach dem Einrasten startet obendrauf ein Dive gerade auf die LCD-Mitte (Abstand log mit s^3, 0,85 s, seitlicher Versatz (1-s)^2). Bei LCD bildbreit uebernimmt die 2D-Welt mit gleicher Log-Geschwindigkeit und bremst exponentiell.",
+ "use_when": "Produkt/Geraet in 3D, dessen Display die naechste Szene zeigt (Display-Inhalt ist dieselbe Zeichenfunktion wie die 2D-Vollbildansicht).",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 1.81,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": -0.94,
+   "dur_s": 1.14,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutSine"
+   },
+   "props": {
+    "orbit_deg": [
+     167.4,
+     18.3
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.85,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "log_distance": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "camera",
+   "start_s": 0.85,
+   "dur_s": 0.96,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.2328
+     ],
+     [
+      0.1667,
+      0.4141
+     ],
+     [
+      0.25,
+      0.5553
+     ],
+     [
+      0.3333,
+      0.6652
+     ],
+     [
+      0.4167,
+      0.7509
+     ],
+     [
+      0.5,
+      0.8176
+     ],
+     [
+      0.5833,
+      0.8695
+     ],
+     [
+      0.6667,
+      0.91
+     ],
+     [
+      0.75,
+      0.9415
+     ],
+     [
+      0.8333,
+      0.966
+     ],
+     [
+      0.9167,
+      0.9851
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "log_zoom": [
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "2D-Phase startet bei Z=1 mit r0 = 3*ln(D0/DH)/(hand-dive0) und bremst exponentiell auf die Stationsrahmung (tau = ln(ZST0)/r0). Werte von DH/ZST0 haengen vom Modell ab und sind hier normiert.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "click2 (rate 0,7) + deepdry auf dem Einrasten",
+   "offset_s": -0.04,
+   "anchor": "start",
+   "gain_db": -11
+  },
+  {
+   "kind": "airy whoosh 04 (v83) / whoosh4 (v64)",
+   "offset_s": 0.7,
+   "anchor": "peak-velocity",
+   "gain_db": -16
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene4.js (pose3, cam); Start dive0 = 'skill' (26,06) + 0,04 = 26,10 s, hand = 'script' (26,42) + 0,53 = 26,95 s",
+  "raw": "orbit0 = 'down'-0.1 (25.16), orbit1 = 'skill'+0.24 (26.30), az pi-0.22 -> 0.32 rad, el 0.04 -> 0.13, d dB*creep -> D0 2.75; Dive: dd = D0*exp(-ln(D0/DH)*s^3), DH = (lcdW/2)/tanH; log_distance hier normiert 1 -> 0; 2D-Eingang tau GESCHAETZT 0.32 s (haengt an ZST[0])"
+ },
+ "rules": [
+  "Dive addiert sich auf den landenden Orbit (keine Pause zwischen Orbit und Dive)",
+  "Display-Textur und 2D-Vollbild mit derselben Malfunktion -> unsichtbare Uebergabe"
+ ],
+ "pitfalls": [
+  "2D-Eingang-tau ist geschaetzt (ZST haengt vom Layout ab)"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene4.js",
+   "symbol": "pose3 (orbit + dive) / cam2 (2D-Uebergabe)"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

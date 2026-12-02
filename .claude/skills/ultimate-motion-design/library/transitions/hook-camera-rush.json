@@ -1,0 +1,121 @@
+{
+ "id": "hook-camera-rush",
+ "name": "Hook-Kamera rauscht zurueck",
+ "family": "camera-move",
+ "summary": "Der Hook startet bei 131 % und rauscht in 20 Frames mit abnehmendem Tempo auf 100 % zurueck, dazu eine Tonnenverzerrung, die das '3D' verkauft.",
+ "use_when": "Erster Frame eines dunklen Talking-Head-Reels.",
+ "styles": [
+  "talking-head",
+  "dark-neon"
+ ],
+ "duration_s": 0.6667,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.05,
+      0.7742
+     ],
+     [
+      0.1,
+      0.6129
+     ],
+     [
+      0.15,
+      0.5161
+     ],
+     [
+      0.2,
+      0.4194
+     ],
+     [
+      0.25,
+      0.3548
+     ],
+     [
+      0.3,
+      0.2903
+     ],
+     [
+      0.35,
+      0.2258
+     ],
+     [
+      0.4,
+      0.1613
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.31
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "lens",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "barrel_k1": [
+     0.86,
+     0.02
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Props laufen von 1,0 nach 1,31 mit fallender Kurve (Wert = 1 + 0,31 x Kurve).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "1.31/1.24/1.19/1.16/1.13/1.11/1.09/1.07/1.05 (f10 laut Katalog) ... 1.0 (f20) + barrel k1 0.86 -> 0.02 [vani]; Katalog setzt 1.05 auf f10, die Reihe hat aber nur 9 Werte - hier auf f0-f8 gelegt; Verlauf k1 gesetzt"
+ },
+ "rules": [
+  "Kamera ueberschwingt nie."
+ ],
+ "pitfalls": [
+  "Messreihe und Frame-Angabe im Katalog passen nicht zusammen (9 Werte bis 'f10') - vor Einsatz nachmessen."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "vani",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

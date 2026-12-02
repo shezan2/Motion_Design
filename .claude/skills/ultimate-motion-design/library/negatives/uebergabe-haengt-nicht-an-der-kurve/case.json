@@ -1,0 +1,24 @@
+{
+ "id": "uebergabe-haengt-nicht-an-der-kurve",
+ "date": "2026-08-13",
+ "project": "own project",
+ "category": "transition",
+ "quote": "",
+ "symptom": "Das neue Element steht schon voll da, während das alte noch im Bild ist; Text steht kurz außerhalb seines Kastens; zwei Darstellungen desselben Objekts laufen mit verschiedenen Tempi.",
+ "diagnosis": "Zwei Elemente sollten EINE Bewegung sein, hatten aber nur denselben Startframe: Ausgang auf Easing.in (bewegt anfangs kaum), Eingang auf Easing.out (nach 1/4 schon ~58 %). Belege: 3 Plattformen; Geo Targeting (Marker-Text mit eigener Opacity at+4 statt am Wisch-p des Kastens); Stein v9 'Graph auf dem Bildschirm und im Bildschirm unterschiedliche Geschwindigkeiten und Winkel -> ruckartig' (2D-Kurve und 3D-Fortsetzung getrennt animiert).",
+ "measurable": [
+  {
+   "metric": "progress_mismatch_at_seam (|p_in - (1-p_out)| zur Nahtmitte)",
+   "bad": ">0,3",
+   "good": "<0,05 (Eingang direkt aus dem Ausgangsfortschritt abgeleitet)"
+  },
+  {
+   "metric": "same_object_velocity_ratio (gleiches Objekt in zwei Darstellungen)",
+   "bad": "Tempo/Winkel springen an der Übergabe",
+   "good": "eine Formel für beide Darstellungen"
+  }
+ ],
+ "fix": "Fortschritt des Ausgangs berechnen und den Eingang daran hängen (opacity = handoff, scale = interpolate(handoff)); Marker-Text per clipPath mit demselben p wie der Kasten; Graph als EINE Röhre/Formel für Bildschirm und 3D.",
+ "rule": "Was als eine Bewegung gelesen werden soll, hängt an einer gemeinsamen Fortschrittsvariable, nicht an zwei Kurven mit gleichem Startframe.",
+ "shareable": true
+}

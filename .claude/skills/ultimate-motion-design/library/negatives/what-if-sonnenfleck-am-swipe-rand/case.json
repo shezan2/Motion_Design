@@ -1,0 +1,26 @@
+{
+  "id": "what-if-sonnenfleck-am-swipe-rand",
+  "date": "2026-11-26",
+  "category": "transition",
+  "quote": "okay sieht an sich ganz smooth aus man sieht nur für eine kurze zeit die sonne hinter dem Pc weshal es kurz wie ein blitz aussieht",
+  "diagnosis": "Die Kamera reißt beim Swipe nach rechts; in den letzten Bildern vor dem Schnitt (b_0103/0104) kommt die Sonne neben dem MacBook ins Bild und blitzt.",
+  "measurable": [
+    {
+      "metric": "weiße Pixel (min RGB ≥ 245) außerhalb des Hauptobjekts in den letzten 4 Bildern vor der Naht",
+      "bad": "> 0 (Bild 103/104)",
+      "good": "0"
+    },
+    {
+      "metric": "Schnittbild",
+      "bad": "CUT 104",
+      "good": "CUT 102 (3,40 s)"
+    }
+  ],
+  "fix": "Nicht Licht oder Blender ändern (F45: „bei blender bleibt alles gleich“), sondern die nächste Szene 2 Bilder früher einsetzen.",
+  "rule": "Vor einem Swipe die Randbilder prüfen; Lösung zuerst im Schnitt, 1–3 Bilder früher (L0226).",
+  "related_transitions": [
+    "what-if-swipe-rechts-3d-zu-text"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

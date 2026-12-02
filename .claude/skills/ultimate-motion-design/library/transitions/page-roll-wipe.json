@@ -1,0 +1,194 @@
+{
+ "id": "page-roll-wipe",
+ "name": "Seiten-Roll (Kippen um Pivot unter dem Bild)",
+ "family": "other",
+ "summary": "Die Seite kippt seitlich um einen Drehpunkt 480 px unter dem Bild 90 Grad weg, die naechste rollt spiegelbildlich von der anderen Seite herein.",
+ "use_when": "Abwechslung zu Push-Wipes in einer Seiten-Folge ('vision'-Move).",
+ "styles": [
+  "editorial-light"
+ ],
+ "duration_s": 0.27,
+ "phases": [
+  {
+   "role": "out",
+   "target": "page",
+   "start_s": 0,
+   "dur_s": 0.27,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0088
+     ],
+     [
+      0.1667,
+      0.0197
+     ],
+     [
+      0.25,
+      0.0442
+     ],
+     [
+      0.3333,
+      0.0992
+     ],
+     [
+      0.4167,
+      0.2227
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5833,
+      0.7773
+     ],
+     [
+      0.6667,
+      0.9008
+     ],
+     [
+      0.75,
+      0.9558
+     ],
+     [
+      0.8333,
+      0.9803
+     ],
+     [
+      0.9167,
+      0.9912
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotate": [
+     0,
+     -90
+    ],
+    "x": [
+     0,
+     270
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "page",
+   "start_s": 0,
+   "dur_s": 0.27,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0088
+     ],
+     [
+      0.1667,
+      0.0197
+     ],
+     [
+      0.25,
+      0.0442
+     ],
+     [
+      0.3333,
+      0.0992
+     ],
+     [
+      0.4167,
+      0.2227
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5833,
+      0.7773
+     ],
+     [
+      0.6667,
+      0.9008
+     ],
+     [
+      0.75,
+      0.9558
+     ],
+     [
+      0.8333,
+      0.9803
+     ],
+     [
+      0.9167,
+      0.9912
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotate": [
+     90,
+     0
+    ],
+    "x": [
+     -270,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.27,
+ "handoff": "Pivot (540, 2400) = H*1.25; Hintergrund BG darunter.",
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "c.rotate(-90u, W/2, H*1.25); translate(W*.25u); Folgeseite rotate(90(1-u)), translate(-W*.25(1-u)); Fenster 4.28-4.55 s, 12 Subframes Blur"
+ },
+ "pitfalls": [
+  "Gleiche Expo-14-Kurve wie der Push (Spitze 4,9x Durchschnitt); pchip-Abtastung glaettet die Spitze leicht"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:wipe15.py",
+   "symbol": "compose (kind roll)",
+   "lines": "260-265"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "wipe15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grafiken-sehen-in-jedem-video-gleich-aus",
+ "date": "2026-09-29",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "Fünf identische dunkle Listenkarten hintereinander, in jedem Reel dieselben.",
+ "diagnosis": "Generische Listenkarte als Vorlage: jeder Beat passt hinein, also bekam jeder Beat sie. Frühere starke Reels hatten 6-9 eigene Grafik-Komponenten pro Video.",
+ "measurable": [
+  {
+   "metric": "distinct_graphic_forms_per_video",
+   "bad": "1",
+   "good": ">= Anzahl Beat-Typen (typisch 4-9)"
+  },
+  {
+   "metric": "same_container_repeats",
+   "bad": ">=3 hintereinander",
+   "good": "<=2"
+  }
+ ],
+ "fix": "Form aus der Behauptung des Beats ableiten: Zitat -> Kommentarblatt, Menge -> Zähler, A wird B -> Umwandlung, zwei Preise -> Gegenüber, Aufforderung -> Composer; Listenkarte nur für echte Aufzählungen.",
+ "rule": "Die Grafikform folgt dem, was der Satz behauptet, nicht einer Vorlage. Ein Objekt, das seine Bedeutung wechselt, trägt mehr als zwei Objekte nebeneinander.",
+ "shareable": true
+}

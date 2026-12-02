@@ -1,0 +1,21 @@
+{
+  "id": "what-if-orange-ringe-hinter-handy",
+  "date": "2026-11-26",
+  "category": "color",
+  "quote": "diese orangen kreise beim handy passen halt gar nicht und machen es voll kaputt ich will das es auf weißem hintergrund ist",
+  "diagnosis": "Hinter dem CTA-Handy liefen Ringe in Akzentorange; Akzentfarbe auf Flächen konkurriert mit dem Mockup.",
+  "measurable": [
+    {
+      "metric": "Sättigung des Bildmittels hinter dem Handy",
+      "bad": "orange Ringe",
+      "good": "< 0,1 (RING_C weiß)"
+    }
+  ],
+  "fix": "Hintergrund weiß, Ringe weiß/neutral (RING_C weiß).",
+  "rule": "Flächen hinter UI-Mockups neutral, Akzentfarbe nur für Text/Marker (L0235).",
+  "related_transitions": [
+    "what-if-handy-einflug-posen"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

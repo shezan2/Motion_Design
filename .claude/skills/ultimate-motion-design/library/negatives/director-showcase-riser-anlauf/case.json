@@ -1,0 +1,26 @@
+{
+  "id": "director-showcase-riser-anlauf",
+  "date": "2026-11-09",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "Reverse-Riser (rise_rev) passte nicht",
+  "symptom": "Sounds mit hoerbarem Aufbau vor Uebergaengen (Reverse-Swoosh, Suckback, Glitch-Crescendo) wirken falsch.",
+  "diagnosis": "Aufbau > 0,25 s; Peak-Anker mit cut < Peak spielt nur den Anlauf (versteckter Riser).",
+  "measurable": [
+    {
+      "metric": "sound_buildup_s",
+      "bad": "> 0,25",
+      "good": "<= 0,25"
+    },
+    {
+      "metric": "high_tone_after_transition_s (> 4 kHz)",
+      "bad": "> 0,15",
+      "good": "<= 0,15"
+    }
+  ],
+  "fix": "Riser raus, Whooshes ab kurz vor dem Peak geschnitten (ss = peak - 0,45..0,5), Gone Fast ohne Anlauf (ss 1,05).",
+  "rule": "Keine Riser und keine Sounds mit Aufbau > 0,25 s; hohe Toene nach Uebergaengen max 0,15 s (L0055).",
+  "related_transitions": [],
+  "shareable": true,
+  "memory": "(interne Notiz)"
+}

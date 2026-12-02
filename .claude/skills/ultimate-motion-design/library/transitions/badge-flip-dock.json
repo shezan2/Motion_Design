@@ -1,0 +1,288 @@
+{
+ "id": "badge-flip-dock",
+ "name": "Badge dreht und dockt an neues Kernwort",
+ "family": "carrier",
+ "summary": "Badge 1 loest sich aus der Reihe, holt 3 Grad aus, dreht 270 Grad und fliegt ~300 px nach links oben neben das neue Kernwort; Badges 2/3 schrumpfen und blurren in 3 Frames weg.",
+ "use_when": "Aufzaehlung -> erster Punkt: die Zahl wird zum Anker des naechsten Kernworts, kein Schnitt noetig.",
+ "styles": [
+  "editorial-script",
+  "ui-badge"
+ ],
+ "duration_s": 0.9667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "badge",
+   "start_s": 0.0,
+   "dur_s": 0.9667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0345,
+      0.0817
+     ],
+     [
+      0.069,
+      0.1536
+     ],
+     [
+      0.1379,
+      0.3039
+     ],
+     [
+      0.2069,
+      0.4444
+     ],
+     [
+      0.2759,
+      0.5621
+     ],
+     [
+      0.3448,
+      0.6634
+     ],
+     [
+      0.4138,
+      0.7418
+     ],
+     [
+      0.4828,
+      0.8105
+     ],
+     [
+      0.5862,
+      0.8856
+     ],
+     [
+      0.6897,
+      0.9379
+     ],
+     [
+      0.8276,
+      0.9804
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     1437.0,
+     1131.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "badge",
+   "start_s": 0.0,
+   "dur_s": 0.9667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.069,
+      2.5
+     ],
+     [
+      0.1379,
+      4.4
+     ],
+     [
+      0.2069,
+      5.5
+     ],
+     [
+      0.2759,
+      5.8
+     ],
+     [
+      0.3448,
+      5.5
+     ],
+     [
+      0.4138,
+      5.0
+     ],
+     [
+      0.4828,
+      4.3
+     ],
+     [
+      0.5862,
+      3.4
+     ],
+     [
+      0.6897,
+      2.4
+     ],
+     [
+      0.8276,
+      1.5
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     285.0,
+     275.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "badge",
+   "start_s": 0.0,
+   "dur_s": 0.9667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0345,
+      -0.0126
+     ],
+     [
+      0.069,
+      0.1481
+     ],
+     [
+      0.1379,
+      0.3537
+     ],
+     [
+      0.2069,
+      0.5
+     ],
+     [
+      0.2759,
+      0.6133
+     ],
+     [
+      0.3448,
+      0.7
+     ],
+     [
+      0.4138,
+      0.7719
+     ],
+     [
+      0.4828,
+      0.8311
+     ],
+     [
+      0.5862,
+      0.8889
+     ],
+     [
+      0.7931,
+      0.9767
+     ],
+     [
+      0.8966,
+      0.9922
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotate": [
+     45.0,
+     315.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "badges-2-3",
+   "start_s": 0.3333,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ],
+    "scale": [
+     1,
+     0.55
+    ],
+    "blur": [
+     0,
+     15
+    ],
+    "y": [
+     0,
+     -66
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.6333,
+ "handoff": "Text und Badges 2/3 gehen, waehrend Badge 1 schon fliegt; neues Kernwort 'Direction' baut sich ab f178 (2 f nach Flugstart) Buchstabe fuer Buchstabe auf (2 f/Buchstabe).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Rotation mit Gegenbewegung -3,4 Grad am Start (f177), dann +270 Grad, Feder klingt ~10 f aus (313,6 -> 313,1 -> 315)"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Komponenten-Tracking badges.json, Winkel modulo 90 entwickelt (unwrap_b1)",
+  "raw": "y 176:1437, 177:1412, 178:1390, 180:1344, 182:1301, 184:1265, 186:1234, 188:1210, 190:1189, 193:1166, 196:1150, 200:1137, 205:1131; x 176:285, 178:260, 180:241, 182:230, 184:227, 186:230, 188:235, 190:242, 193:251, 196:261, 200:270, 205:275; Winkel 176:45, 177:41.6, 178:85, 179:115.5, 180:140.5, 182:180, 184:210.6, 186:234, 188:253.4, 190:269.4, 193:285, 196:297.8, 199:308.7, 202:312.9, 205:315; Badge 2/3 ab f186: a*(1-ke/2,6), scale 1-.45*ke/3, blur +5/f, y -22 px/f; Doku: 'dreht sich 180 Grad (Flip)', Code/Messung: 270 Grad"
+ },
+ "rules": [
+  "Ziffer waehrend des Flugs gegendrehen, damit sie lesbar bleibt (dig_ang-Korrektur 0->270)",
+  "Andocken links neben dem neuen Kernwort, Kernwort beginnt 2 f nach Flugstart"
+ ],
+ "pitfalls": [
+  "Winkel aus Tracking springt modulo 90 -> immer entwickeln (unwrap), sonst dreht der Badge rueckwaerts",
+  "Doku sagt 180 Grad, Messung ergibt 270 Grad (45 -> 315)",
+  "check.py: jump in badge.rotate (Frame 2 @60fps) - echter Befund: gemessene Rotation springt nach der Ausholbewegung 41,6 -> 85 Grad in einem Frame (43 Grad/f); fuer glatten Nachbau Anlauf ueber 2 Frames verteilen"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "unwrap_b1 / B1POS / B1ANG / badges",
+   "lines": "56-89,110-126"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "heysumanht",
+  "docs": [
+   "external:report.md",
+   "external:badges.json"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

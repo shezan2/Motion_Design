@@ -1,0 +1,21 @@
+{
+ "id": "explainer",
+ "group": "explainer",
+ "shareable": true,
+ "data_gaps": [
+  "Nur 3 von 116 Opus-Explainer-Prompts sind 9:16 – kaum Daten zu vertikalen Erklaer-Shorts",
+  "Kein Karten-/Geo-Baustein (Grenzen, Zoom Welt→Ort) vorhanden",
+  "Keine Whiteboard-Strich-Reveal-Komponente",
+  "Kein wiederverwendbares Chart-/Zaehler-Kit in Remotion",
+  "41 von 116 Opus-Explainern sind nur Post-Text ohne Prompt (prompt_partial)",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Fremde Explainer-Clips (Kurzgesagt, 3B1B) nur als Referenz, nie als Material",
+  "Kartenmaterial: Google-Earth/Maps-Attribution und Nutzungsbedingungen; OSM nur mit ODbL-Attribution",
+  "Opus-Prompts gehoeren den X-Autoren: nur zusammenfassen/zitieren mit Quelle",
+  "Schriften: Lizenz fuer Video/kommerziell pruefen"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

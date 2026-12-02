@@ -1,0 +1,61 @@
+{
+ "id": "th-pull-out-linear",
+ "name": "Talking-Head-Pull linear ueber das Segment",
+ "family": "camera-move",
+ "summary": "Zoom-out laeuft linear ueber das ganze Segment (z. B. 107 % -> 100 %) - eine gefadete Drift parkt sichtbar in der Mitte.",
+ "use_when": "Beats, die oeffnen oder entlasten: Problem, Twist.",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 3.0,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 3.0,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale": [
+     1.07,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Laenge = Segmentlaenge (hier 3,0 s angesetzt); Start und Ende fallen auf Schnitte.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Regel aus Nutzer-Feedback",
+  "raw": "OUT linear ueber das GANZE Segment, z. B. 1.07 -> 1.00"
+ },
+ "rules": [
+  "Zoom-in schnell (Punch ~9 f ease-out + kaum sichtbares Weiterkriechen), Zoom-out langsam und linear ueber das ganze Segment.",
+  "Zuordnung nach Bedeutung, nicht abwechselnd."
+ ],
+ "pitfalls": [
+  "Ein ein-/ausgeblendeter Pull bleibt in der Segmentmitte sichtbar stehen."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "the client-talking-head",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "eigene Regel"
+}

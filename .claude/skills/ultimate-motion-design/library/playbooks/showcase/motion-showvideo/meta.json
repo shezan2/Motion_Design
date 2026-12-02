@@ -1,0 +1,129 @@
+{
+ "slug": "motion-showvideo",
+ "title": "Motion Showvideo – smoothe Animationen aus Claude (Apple Liquid Glass)",
+ "kind": "showcase",
+ "format": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30,
+  "aspect": "16:9"
+ },
+ "duration": {
+  "final_s": 20.07,
+  "composition_frames": 700,
+  "final_frames": 602,
+  "vo_s": 20.054
+ },
+ "approved_version": "v31 (17.11.2026, 'ja das passt so')",
+ "final_file": "Projekte/Motion Showvideo/final/Motion_Showvideo_final.mp4 (nicht kopiert)",
+ "engines": [
+  "remotion 4.0.290",
+  "react 19.0.0",
+  "three 0.171.0 (Handy-3D)",
+  "typescript 5.5.4",
+  "ffmpeg (mix2.py)",
+  "python3"
+ ],
+ "shareable": {
+  "overall": "teilweise",
+  "yes": [
+   "code/motion/msv-motion.ts",
+   "code/sound/mix2.py",
+   "code/sound/measure_meta.py",
+   "code/sound/cues_final.json (nur Namen/Zeiten/Pegel)",
+   "code/remotion/src/projects/motion-showvideo/index.tsx und mapA.tsx (eigener Code; Assets ersetzen)",
+   "code/remotion/src/replicas/*/kit.tsx, phone3d.tsx, index.ts"
+  ],
+  "no": [
+   "Sound-Dateien (ask ai [sfx], 50 SFX pack, Vector, Epidemic Sound) - nicht kopiert",
+   "SF Pro (SFNS.ttf)",
+   "macOS-Tahoe-Wallpaper",
+   "App-Icons aus /Applications, AE.png",
+   "Instagram avatar.png/thumb.png und Profilinhalte",
+   "motionbyemile-Referenz-Ausschnitte (assets.json hier nur Stub)",
+   "Final-MP4 und VO (Nutzer-Stimme)"
+  ],
+  "data_note": "tracks_AB.json, tracks_D.json, wtracks.json, phone3d.json = eigene Messungen an fremden Videos (ref-seamless-1, ref-seamless-11, motionbyemile); nur Zahlen, Quelle nennen.",
+  "personal_text": "index.tsx enthaelt 'Good morning, Nutzer' und Instagram-Profilnachbau - vor Weitergabe ersetzen."
+ },
+ "needs": {
+  "tools": [
+   "node + npm",
+   "remotion 4.0.290",
+   "three 0.171.0 + @types/three",
+   "ffmpeg",
+   "python3"
+  ],
+  "fonts": [
+   "SF Pro (privat, Apple) - Ersatz Inter"
+  ],
+  "sound_packs": [
+   "whoosh/swoosh, tick, glass tap, reverse swoosh, airy slice, snapshot woosh - freie Ersatzquellen in sound.md"
+  ],
+  "keys": [],
+  "assets_to_replace": [
+   "ref-seamless-1/AB/SFNS.ttf",
+   "motion-showvideo/bg_tahoe.jpg",
+   "motion-showvideo/dock/<App>.png, dock/AE.png",
+   "motion-showvideo/ig/avatar.png, thumb.png"
+  ]
+ },
+ "transitions": [
+  "motion-showvideo-camera-push-residual-creep",
+  "motion-showvideo-dock-arrive-magnify",
+  "motion-showvideo-dock-drag-remove-poof",
+  "motion-showvideo-drop-push-opaque",
+  "motion-showvideo-icon-dive-rings",
+  "motion-showvideo-kinetic-letters-jump",
+  "motion-showvideo-knob-anticipate-stretch",
+  "motion-showvideo-lens-glide-two-edges",
+  "motion-showvideo-lens-iris-to-page",
+  "motion-showvideo-notif-to-spotlight-morph",
+  "motion-showvideo-phone-pnp-flyin",
+  "motion-showvideo-player-flip-to-glass-card",
+  "motion-showvideo-searchbar-to-claude-composer",
+  "motion-showvideo-swipe-exp-cut-at-peak",
+  "motion-showvideo-ui-pop-lift-3d"
+ ],
+ "negatives": [
+  "motion-showvideo-block-steht-nach-drehung",
+  "motion-showvideo-bounce-zu-stark",
+  "motion-showvideo-claude-hell",
+  "motion-showvideo-cursor-laeuft-nicht-mit",
+  "motion-showvideo-dreh-ohne-traegerobjekt",
+  "motion-showvideo-follow-zu-nah",
+  "motion-showvideo-fremde-bewegung-eins-zu-eins",
+  "motion-showvideo-ganzes-programm-statt-element",
+  "motion-showvideo-glas-zu-durchsichtig",
+  "motion-showvideo-handy-dreht-zu-weit",
+  "motion-showvideo-handy-wackelt",
+  "motion-showvideo-harter-schnitt-auf-weiss",
+  "motion-showvideo-landung-robotisch",
+  "motion-showvideo-linse-springt-hin-und-her",
+  "motion-showvideo-metapher-statt-werkzeug",
+  "motion-showvideo-regler-pixelig-im-zoom",
+  "motion-showvideo-sfx-drone-und-impacts",
+  "motion-showvideo-swipe-frueh-ausgeblendet",
+  "motion-showvideo-swipe-vollbild-wisch",
+  "motion-showvideo-tempo-an-der-naht-neu",
+  "motion-showvideo-ui-nicht-echt",
+  "motion-showvideo-vo-pausen-zu-lang",
+  "motion-showvideo-zoom-stoppt-auf-null"
+ ],
+ "sources": [
+  "<projekte>/Motion Showvideo (edit/storyboard.md, edit/.director/state.json + log.jsonl, edit/cues_v16A.json, edit/vo, final/qa/v01/report.md)",
+  "<video-editing>/remotion/src/projects/motion-showvideo + replicas/ref-seamless-1, ref-seamless-11, motionbyemile"
+ ],
+ "test": {
+  "command": "python3 -W ignore tools/check.py transitions/motion-showvideo-*.json negatives/motion-showvideo-*/case.json",
+  "date": "2026-11-27",
+  "result": "38 Dateien, 0 fehlerhaft, 0 Smooth-Warnungen; tsc der code/-Kopie: nur TS7016 (three ohne Typen)"
+ },
+ "open": [
+  "Final ist yuvj420p ohne faststart (QA) - vor Weitergabe neu muxen",
+  "swoosh_rev-Aufbau 0,46 s widerspricht L0055",
+  "measure_meta.py onset-Schwelle -30 dB ist Annahme (0-0,04 s Abweichung)",
+  "Lizenz aller SFX ungeklaert"
+ ],
+ "verdict": "approved"
+}

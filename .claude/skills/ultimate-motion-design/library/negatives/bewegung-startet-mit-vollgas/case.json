@@ -1,0 +1,35 @@
+{
+ "id": "bewegung-startet-mit-vollgas",
+ "date": "2026-10-26",
+ "project": "own project",
+ "category": "curve",
+ "quote": "",
+ "symptom": "Elemente springen im ersten Frame der Bewegung sichtbar los; der Anfang wirkt wie ein Ruck.",
+ "diagnosis": "Bewegungen liefen auf expoOut/p3out: die Geschwindigkeit ist im ersten Frame maximal (Sprung von 0 auf Spitze). Fix-Kurve LAND = cubic-bezier(0.22,0.08,0,1) hat einen weichen Anlauf und trotzdem frühe Spitze. Original-Stand: Skill Showreel/remotion/src/scenes/Hook_v1.tsx (expoOut/p3out), neu: remotion/src/motion.ts.",
+ "measurable": [
+  {
+   "metric": "velocity_first_frame / peak_velocity",
+   "bad": ">0,5 (expo-out: ~1,0)",
+   "good": "<=0,25"
+  },
+  {
+   "metric": "velocity_jump_frame0",
+   "bad": "Sprung von 0 auf >50 % der Spitze in einem Frame",
+   "good": "Anstieg über >=2 Frames"
+  }
+ ],
+ "fix": "Eigene Bezier-Kurven (LAND, INOUT, WHIP, MORPH, SWIPE) mit stetiger Geschwindigkeit an den Enden statt expo-out.",
+ "rule": "Eingangskurven dürfen früh ihre Spitze erreichen, aber nicht im ersten Frame: Geschwindigkeit muss über mindestens zwei Frames aufbauen.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Hook_v1.tsx"
+ },
+ "after": {
+  "path": "after.ts",
+  "symbol": "external:motion.ts"
+ },
+ "related_transitions": [
+  "land-settle-object"
+ ],
+ "shareable": true
+}

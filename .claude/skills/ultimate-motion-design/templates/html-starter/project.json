@@ -1,0 +1,10 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "platform": "reels",
+  "beats": "beats.json",
+  "transition": "transitions/swipe-pair-directional-blur.json",
+  "fonts": [],
+  "_fonts_example": [{"family": "Display", "url": "fonts/Display.woff2", "weight": "800", "style": "normal"}]
+}

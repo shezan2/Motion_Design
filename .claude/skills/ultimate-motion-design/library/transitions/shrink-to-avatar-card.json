@@ -1,0 +1,403 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "shrink-to-avatar-card",
+ "name": "Vollbild schrumpft zur Avatar-Karte",
+ "family": "morph",
+ "summary": "Das ganze Talking-Head-Bild schrumpft linear (-0,1 Scale pro Frame) zu einer kleinen Karte oben mittig, Eckenradius waechst mit, Unschaerfe waehrend der Fahrt; am Ende kurzes Nachfedern um 0,5.",
+ "use_when": "Wechsel vom Sprecher-Vollbild in eine Grafik-Szene, in der der Sprecher als Avatar-Karte bleibt (z. B. Liste darunter).",
+ "duration_s": 0.9667004,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene-scale",
+   "start_s": 0,
+   "dur_s": 0.9667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0345,
+      0.1984
+     ],
+     [
+      0.069,
+      0.3948
+     ],
+     [
+      0.1034,
+      0.5912
+     ],
+     [
+      0.1379,
+      0.7936
+     ],
+     [
+      0.1724,
+      0.996
+     ],
+     [
+      0.2069,
+      1.0321
+     ],
+     [
+      0.2414,
+      1.0541
+     ],
+     [
+      0.2759,
+      1.0501
+     ],
+     [
+      0.3103,
+      1.0321
+     ],
+     [
+      0.3448,
+      1.02
+     ],
+     [
+      0.3793,
+      1.0
+     ],
+     [
+      0.4138,
+      0.984
+     ],
+     [
+      0.4483,
+      0.98
+     ],
+     [
+      0.4828,
+      0.98
+     ],
+     [
+      0.5172,
+      0.986
+     ],
+     [
+      0.5517,
+      0.994
+     ],
+     [
+      0.5862,
+      0.998
+     ],
+     [
+      0.6552,
+      1.004
+     ],
+     [
+      0.7241,
+      1.004
+     ],
+     [
+      0.8621,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     0.501
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "card-top",
+   "start_s": 0,
+   "dur_s": 0.9667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0345,
+      0.1497
+     ],
+     [
+      0.069,
+      0.3534
+     ],
+     [
+      0.1034,
+      0.5613
+     ],
+     [
+      0.1379,
+      0.7609
+     ],
+     [
+      0.1724,
+      0.9667
+     ],
+     [
+      0.2069,
+      1.0437
+     ],
+     [
+      0.2414,
+      1.0686
+     ],
+     [
+      0.2759,
+      1.0686
+     ],
+     [
+      0.3103,
+      1.0478
+     ],
+     [
+      0.3448,
+      1.0229
+     ],
+     [
+      0.3793,
+      1.0
+     ],
+     [
+      0.4138,
+      0.9854
+     ],
+     [
+      0.4483,
+      0.9792
+     ],
+     [
+      0.4828,
+      0.9792
+     ],
+     [
+      0.5172,
+      0.9834
+     ],
+     [
+      0.5517,
+      0.9917
+     ],
+     [
+      0.5862,
+      1.0
+     ],
+     [
+      0.6207,
+      1.0042
+     ],
+     [
+      0.6552,
+      1.0083
+     ],
+     [
+      0.6897,
+      1.0083
+     ],
+     [
+      0.7241,
+      1.0062
+     ],
+     [
+      0.7586,
+      1.0021
+     ],
+     [
+      0.7931,
+      1.0
+     ],
+     [
+      0.8276,
+      0.9979
+     ],
+     [
+      0.8621,
+      0.9958
+     ],
+     [
+      0.8966,
+      0.9958
+     ],
+     [
+      0.931,
+      0.9979
+     ],
+     [
+      0.9655,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     481
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "corner-radius",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1429,
+      0.2182
+     ],
+     [
+      0.2857,
+      0.3273
+     ],
+     [
+      0.4286,
+      0.4727
+     ],
+     [
+      0.5714,
+      0.6
+     ],
+     [
+      0.7143,
+      0.8
+     ],
+     [
+      0.8571,
+      0.9455
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "radius": [
+     0,
+     55
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "blur-on",
+   "start_s": 0,
+   "dur_s": 0.0333,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "blur": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "blur-off",
+   "start_s": 0.1,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.25,
+      0.1667
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.75,
+      0.8
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     3,
+     0
+    ]
+   }
+  }
+ ],
+ "handoff": "Startet exakt auf dem Wort ('Late'), davor ~10 f Fast-Stillstand (Frame-Diff <0.8) als Anlauf; die Karte bleibt danach als Anker der neuen Szene stehen.",
+ "overshoot": {
+  "pct": 5.4,
+  "applies_to": "object",
+  "note": "Scale unterschiesst auf 0.474 (Ziel 0.501) und federt ueber ~20 f zurueck (+0.511 Spitze)"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 3,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "matchTemplate der statischen Pflanzenwand vs f91, Maskenkanten pro Frame",
+  "raw": "S_K f91:1, f92:0.901, f93:0.803, f94:0.705, f95:0.604, f96:0.503, f97:0.485, f98:0.474, f99:0.476, f100:0.485, f101:0.491, f102:0.501, f103:0.509, f104:0.511, f105:0.511, f106:0.508, f107:0.504, f108:0.502, f110:0.499, f112:0.499, f116:0.501, f120:0.501 | Pivot (540.5,541). Kartenkante oben T_K f91:0, f92:72, f93:170, f94:270, f95:366, f96:465, f97:502, f98:514, f99:514, f100:504, f101:492, f102:481, f103:474, f104:471, f105:471, f106:473, f107:477, f108:481, f109:483, f110:485, f111:485, f112:484, f113:482, f114:481, f115:480, f116:479, f117:479, f118:480, f119:481, f120:481. Radius f91:0, f92:12, f93:18, f94:26, f95:33, f96:44, f97:52, f98:55, Randbreite 0->10->5, Blur f91:0, f92:3, f93:3, f94:3, f95:2.5, f96:1.5, f97:0.6, f98:0. Report (pre-crop px x1.82): Hoehe 1053->924->753->581->407->330->301->295, Schritte 129/171/172/174/77/29/6 = linear in der Mitte, harter Ease-out letzte 3 f; Schaerfe 770->288."
+ },
+ "rules": [
+  "Mitte LINEAR, nur die letzten 3 f bremsen hart – kein Ease-in",
+  "Radius waechst mit der Verkleinerung, sonst wirkt es wie ein Crop",
+  "Blur nur waehrend der Bewegung"
+ ],
+ "pitfalls": [
+  "Linearer Mittelteil + harter Stopp erzeugt im Smooth-Check evtl. einen Geschwindigkeitssprung – das ist Referenzverhalten"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "S_K / L_K..B_K / RAD_K / card_geom / draw_avatar",
+   "lines": "32-100"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

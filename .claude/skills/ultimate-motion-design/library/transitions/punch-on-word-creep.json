@@ -1,0 +1,95 @@
+{
+ "id": "punch-on-word-creep",
+ "name": "Punch auf das betonte Wort ueber stetigem Kriechen",
+ "family": "punch-zoom",
+ "summary": "Die Kamera kriecht stetig vorwaerts; auf jedes betonte Wort kommt ein kurzer Punch (9/60 s, ohne Ueberschwinger), der auf das Kriechen multipliziert wird.",
+ "use_when": "Satz- und Eingabefeld-Szenen, die sonst stillstehen wuerden; Betonung von Schluesselwoertern.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.7,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.15,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.06
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.7,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.0378
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Punch und Kriechen sind getrennte Faktoren (Produkt), daher endet der Punch nie im Stillstand; zweiter Punch 42/60 s spaeter (x1,05) startet vom erreichten Wert.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera",
+  "note": "Kamera ohne Ueberschwinger"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "click",
+   "offset_s": 0,
+   "anchor": "start",
+   "gain_db": -23
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "Pill: zoom = 0.86*(1+0.0009*(gp-506))*(1+0.06*run(gp,536,9,LAND))*(1+0.05*run(gp,578,9,LAND)); Satz: (1+0.0009*(gp-214))*(1+0.05*run(451,9,LAND))*(1+0.04*run(474,9,LAND)); Kriechen 0,0009 pro 60stel = ~5,4 %/s; SFX click gp 536"
+ },
+ "rules": [
+  "Zoom-in schnell (Punch ~9 f ease-out + kaum sichtbares Weiterkriechen), Zoom-out langsam und linear ueber das ganze Segment.",
+  "Auftritt und Weiterbewegung als eine Formel bauen (Sprung mit Abklingen plus konstantes Kriechen), nie zwei Rampen hintereinander - sonst steht das Bild an der Naht.",
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie."
+ ],
+ "pitfalls": [
+  "Ruhige Stellen ohne Kriechen wirkten wie Standbild (Runde 12: 'Ruhige Stellen mit Kriechen/Punches belebt')."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "Abschnitt E zoom / Abschnitt D zs",
+   "lines": "433, 498-499"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

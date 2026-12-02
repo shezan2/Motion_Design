@@ -1,0 +1,84 @@
+{
+  "id": "what-if-pinnwand-zettel-stempel",
+  "name": "Zettel fliegen auf die Pinnwand, Nadel, dann Stempel „NO WAY.“ mit Markerkreis",
+  "family": "land",
+  "summary": "Zettel landen mit Feder (z 0,72, ω 17) aus 4,5 Einheiten Abstand, die Nadel 0,12 s danach; der Stempel kommt aus 7 Einheiten mit 1,6 -> 1,0 (z 0,62, ω 22); ein Markerkreis läuft 0,42 s ab „way“ − 0,05 mit 1,12 Umläufen.",
+  "use_when": "Gedanke/Einwand des Zuschauers als Vox-artige Pinnwand-Animation (F75).",
+  "duration_s": 1.0,
+  "phases": [
+    {
+      "role": "in",
+      "target": "note",
+      "start_s": 0,
+      "dur_s": 0.6,
+      "curve": {
+        "type": "spring",
+        "params": [
+          17,
+          0.72
+        ]
+      },
+      "props": {
+        "scale": [
+          1.3,
+          1
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "stamp",
+      "start_s": 0.4,
+      "dur_s": 0.6,
+      "curve": {
+        "type": "spring",
+        "params": [
+          22,
+          0.62
+        ]
+      },
+      "props": {
+        "scale": [
+          1.6,
+          1
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.2,
+  "overshoot": {
+    "pct": 3.8,
+    "applies_to": "object"
+  },
+  "measured": {
+    "is_measured": false,
+    "fps_source": 30,
+    "method": "Federn/Zeiten aus dem Code (px.js); die Zettel-Skala 1,3 und die Phasenabstände sind vereinfacht (im Code: z-Abstand 4,5 Welteinheiten, nicht Skala)",
+    "raw": "Zettel spring(0.72,17) z0 4.5, Nadel +0.12; Stempel spring(0.62,22) z0 7, Skala 1.6->1; Markerkreis 0.42 s ab way-0.05, 1.12 Umläufe; Kamera Kick exp(-ui/.08)*cos(55*ui); T.no 34.96, T.way 35.32"
+  },
+  "rules": [
+    "Zettel klein, Kamera nah an der Pinnwand (F77).",
+    "Rote Markierungen gerade (Memory: rote Marker nie schief) – Kreis hier ist Handschrift-Stil, bewusst."
+  ],
+  "verdict": "untested",
+  "implementation": [
+    {
+      "lang": "html",
+      "path": "playbooks/showcase/what-if/code/px_world/px.js",
+      "symbol": "notes / stamp / camAt"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F74/F75/F77 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu. Kork-Textur nicht dabei (Herkunft unklar).",
+  "negative_ids": [],
+  "styles": [
+    "what-if-showcase"
+  ]
+}

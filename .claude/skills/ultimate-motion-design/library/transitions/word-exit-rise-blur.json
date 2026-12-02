@@ -1,0 +1,102 @@
+{
+ "id": "word-exit-rise-blur",
+ "name": "Wort steigt raus, Chip fliegt in die Luecke",
+ "family": "exit",
+ "summary": "Das grosse Wort beschleunigt nach oben weg und verschwimmt; waehrenddessen fliegt der Chip auf die Stelle im naechsten Satz, wo sein Wort steht.",
+ "use_when": "Wenn ein Objekt aus der vorigen Aussage im naechsten Satz weiterlebt (Chip -> markiertes Wort).",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.4333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "EXIT"
+   },
+   "props": {
+    "y": [
+     0,
+     -157.5
+    ],
+    "blur": [
+     0,
+     5.6
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "chip",
+   "start_s": 0.0667,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "scale": [
+     1.05,
+     0.7
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.2,
+ "handoff": "Chip startet 4/60 s nach dem Wort; er landet als Wortpille im Satz und blendet in 10/60 s aus, wenn der echte Satz darunter steht.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 5.6,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1,
+   "anchor": "start",
+   "gain_db": -20
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "wOut = run(gp,394,16,EXIT): top 470-280*wOut, blur 10*wOut; toWord = run(gp,398,22,INOUT): chip -> SKILL (947,430), scale 1.05->0.7; chipO 1-run(gp,414,10,INOUT); SFX whip gp 400 (Spitze)"
+ },
+ "rules": [
+  "Abgang beschleunigt in die Naht (ease-in), nie nur Deckkraft.",
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "Abschnitt D (wOut / toWord)",
+   "lines": "436-447, 461-489"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

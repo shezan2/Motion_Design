@@ -1,0 +1,97 @@
+{
+ "styles": [
+  "3d-voxel-room",
+  "keynote-ui"
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-hero-line-land",
+ "name": "2D-Hero-Zeile landet ueber der 3D-Welt",
+ "family": "text-reveal",
+ "summary": "Kleine Zeile + grosses Akzentwort rechts neben der Voxel-Figur: jede Zeile kommt 6/60 s vor ihrem Wort aus 40 px unten, 12 % groesser und 12 px unscharf und landet in 16/60 s; der Block geht nach oben unscharf raus.",
+ "use_when": "Typo ueber einer 3D-Welt (a 3D-world creator-Kombi): scharfes 2D, eine kleine Zeile plus ein grosses Wort pro Satz.",
+ "duration_s": 0.2667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     22.5,
+     0
+    ],
+    "scale": [
+     1.12,
+     1
+    ],
+    "blur": [
+     6.75,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0,
+   "dur_s": 0.0675,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part3.tsx Hero gelesen",
+  "raw": "a = run(g, at-6, 16, LAND); y (1-a)*40, scale lerp(1.12,1,a), blur (1-a)*12, opacity clamp(a*1.6) (voll bei LAND = 0.625, u = 0.253); Ausgang o = run(g, out, 12, INOUT): y -30*o, blur 10*o, opacity 1-o; out = naechster Satz -8/60. Gross 128 px w700 ls -4, klein 50 px w600 (1920er), rechtsbuendig bei x = W-150, Farbe #FFF6EC bzw. Akzent, textShadow 0 8px 40px rgba(20,4,0,.55)."
+ },
+ "rules": [
+  "Typo bleibt 2D und scharf (keine 3D-Textgeometrie, kein Motion Blur auf Text).",
+  "Pro Satz ein neuer Block an derselben Seite, Akzentfarbe aus dem Bildinhalt (Birne gelb, 'doesn't' orange)."
+ ],
+ "pitfalls": [
+  "check.py meldet einen Geschwindigkeitssprung im ersten Frame: LAND = bezier(0.22,0.08,0,1) startet weich und beschleunigt bei 16 Frames stark; so abgenommen.",
+  "Opacity-Phase ist eine Naeherung: im Code ist sie clamp(1,6*LAND), hier als LAND ueber die verkuerzte Dauer abgebildet (geschaetzt)."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part3.tsx",
+   "symbol": "Hero"
+  }
+ ]
+}

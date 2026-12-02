@@ -1,0 +1,36 @@
+{
+ "id": "motion-showvideo-swipe-vollbild-wisch",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "transition",
+ "quote": "die swipe transition ist nicht smooth ... schau hier sekunde 9 zu 12 (ref-seamless-11)",
+ "symptom": "v19: Swipe von S04 in die 3D-Buehne als Vollbild-Wisch mit Ease-in-out.",
+ "diagnosis": "Beide Szenen fuhren den ganzen Bildweg mit Ease-in-out; am Schnitt Geschwindigkeit nahe 0 bzw. Sprung. ref-seamless bewegt dagegen nur ~200 px und schneidet bei Spitzentempo.",
+ "measurable": [
+  {
+   "metric": "Weg der alten Szene bis zum Schnitt (1920 Breite)",
+   "bad": "~1920 px",
+   "good": "~200 px, exponentiell x1,22/f"
+  },
+  {
+   "metric": "Geschwindigkeit am Schnitt alt / neu",
+   "bad": "~0 / Sprung",
+   "good": "~45 / ~57 px/f, gleiche Richtung"
+  }
+ ],
+ "fix": "outX/inX nach bd11 f305-336: raus 13 f exponentiell (-208 px), harter Schnitt, rein 300 px x0,83/f, Unter-Frames n 10 am Schnitt.",
+ "rule": "Swipe/Szenenwechsel wie ref-seamless: alte Szene driftet exponentiell beschleunigend (~200 px), harter Schnitt bei Spitzentempo mit Motion-Blur, neue Szene uebernimmt das Tempo und bremst exponentiell aus.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S5Bt (Version B, Whip 8 f) | Stand v19"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "swipeOutX / swipeInX"
+ },
+ "related_transitions": [
+  "motion-showvideo-swipe-exp-cut-at-peak"
+ ],
+ "memory": "director L0125",
+ "shareable": true
+}

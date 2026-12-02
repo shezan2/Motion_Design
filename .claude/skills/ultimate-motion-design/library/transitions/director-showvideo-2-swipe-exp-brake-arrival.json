@@ -1,0 +1,108 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [
+  {
+   "kind": "whoosh6",
+   "anchor": "peak-velocity",
+   "gain_db": -14
+  },
+  {
+   "kind": "gran_whoosh",
+   "anchor": "peak-velocity",
+   "gain_db": -20
+  }
+ ],
+ "rules": [
+  "Uebergang fuehrt die laufende Bewegung in derselben Richtung weiter (L0086).",
+  "Nie aus ruhiger Pose swipen (L0088).",
+  "Motion Blur auch auf die Schrift (L0090)."
+ ],
+ "pitfalls": [
+  "Dunkler Rand der Flaeche waehrend der Fahrt (F33).",
+  "Schrift ohne Blur im Swipe (F34)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-dunkler-rand",
+  "director-showvideo-2-text-ohne-blur"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-swipe-exp-brake-arrival",
+ "name": "Swipe auf laufender Fahrt mit exponentieller Ankunft",
+ "family": "swipe",
+ "summary": "Kamera laeuft vor dem Swipe schon nach rechts an (ur^2, dann linear), der Swipe beschleunigt (dv^2,6) und schiebt die Schrift mit 24 Unterbildern mit; drueben bremst die neue Szene exponentiell (V0 290, KD 9) und neigt sich ueber 1,25 s.",
+ "use_when": "Szenenwechsel, wenn die Kamera bereits seitlich faehrt.",
+ "duration_s": 2.4,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "pre-move",
+   "start_s": 0,
+   "dur_s": 0.47,
+   "curve": {
+    "type": "named",
+    "name": "easeInQuad"
+   }
+  },
+  {
+   "role": "camera",
+   "target": "swipe",
+   "start_s": 0.47,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.55,
+     0.0,
+     0.9,
+     0.6
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "arrival",
+   "start_s": 1.07,
+   "dur_s": 1.25,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   }
+  }
+ ],
+ "handoff": "Ankunft kriecht mit 0,22/s weiter, kein Stillstand.",
+ "motion_blur": {
+  "type": "frame-blend",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Konstanten aus scene2.js/scene3.js; Swipe-Kurve als Bezier genaehert (geschaetzt)",
+  "raw": "preMove ur^2 -> 1+2(ur-1); swipe 9.46-10.06 dv^2.6; arrive V0 290 KD 9 drift 0.22; lift 0.32 ueber 1.25 s | pre-move.from=SW1-0.15 s; pre-move.after=linear 1+2(ur-1); swipe.DV0_s=9.46; swipe.DV1_s=10.06; swipe.ease=dv^2.6 (bezier-Naeherung); swipe.SWX=24; arrival.x=-(V0/KD)e^(-KD dt)+0.22dt; arrival.V0=290; arrival.KD=9; arrival.lift=(1-eio(dt/1.25))*0.32 | Blur: Swipe NB 24, shutter 1,0, Schrift 12 Kopien; Ankunft NB 16 fuer 0,32 s"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/camera/camera_paths.js",
+   "symbol": "preMove, swipeEase, arriveX, arriveLift"
+  },
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/render/subframe_blur.js",
+   "symbol": "blurred, smearLayer"
+  }
+ ]
+}

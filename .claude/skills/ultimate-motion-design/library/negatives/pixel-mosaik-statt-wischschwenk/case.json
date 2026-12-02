@@ -1,0 +1,24 @@
+{
+ "id": "pixel-mosaik-statt-wischschwenk",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "transition",
+ "quote": "",
+ "symptom": "Szenenwechsel als bildfüllender Kachelteppich bzw. Pixel-Mosaik.",
+ "diagnosis": "Der Kachel-Aufdeck-Übergang der Referenz wurde als Hauptmittel nachgebaut (18x32 Kacheln aus Schwarz). In Bewegung liest sich das als Verpixelung, nicht als Bewegung.",
+ "measurable": [
+  {
+   "metric": "transition_device",
+   "bad": "Mosaik/Kachel-Aufdeckung über das ganze Bild",
+   "good": "Wischschwenk mit Smear (alt ~0,13 s raus, neu ~0,2 s rein), Unschärfe am Schnitt maximal"
+  },
+  {
+   "metric": "black_frames_at_seam",
+   "bad": ">=1",
+   "good": "0"
+  }
+ ],
+ "fix": "smear(): 14 gewichtete Kopien, Verschiebung + leichter Zoom; kein Schwarz, keine Kacheln. Wo möglich gar kein Schnitt, sondern Kamerafahrt.",
+ "rule": "Übergänge müssen als Bewegung gelesen werden (Smear, Whip, Durchflug), nicht als Bildstörung. Mosaik/Glitch nur als bewusster Akzent, nie als Standardnaht.",
+ "shareable": true
+}

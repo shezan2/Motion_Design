@@ -1,0 +1,132 @@
+{
+ "id": "char-bounce-text",
+ "name": "Buchstaben-Bounce mit Blur (pro Zeichen)",
+ "family": "text-reveal",
+ "summary": "Jeder Buchstabe faellt versetzt von 80 px unten ein, schiesst ueber die Grundlinie und schwingt gedaempft aus; Blur und Alpha haengen am positiven Ausschlag.",
+ "use_when": "Titel/Name im Showreel-Intro und Schluss-Wordmark (heller iOS-Look, ein gruener Akzent).",
+ "styles": [
+  "keynote-ui",
+  "ios-light"
+ ],
+ "duration_s": 0.8000003,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text-glyph",
+   "start_s": 0,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.6704
+     ],
+     [
+      0.1667,
+      1.2348
+     ],
+     [
+      0.25,
+      1.312
+     ],
+     [
+      0.3333,
+      1.1101
+     ],
+     [
+      0.4167,
+      0.9401
+     ],
+     [
+      0.5,
+      0.9168
+     ],
+     [
+      0.5833,
+      0.9776
+     ],
+     [
+      0.6667,
+      1.0288
+     ],
+     [
+      0.75,
+      1.0358
+     ],
+     [
+      0.8333,
+      1.0175
+     ],
+     [
+      0.9167,
+      1.0021
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     80,
+     0
+    ],
+    "blur": [
+     16,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Stagger 0.028-0.05 s pro Zeichen, dadurch laeuft die Welle durch das Wort; Exit pro Zeichen +0.012 s versetzt.",
+ "overshoot": {
+  "pct": 32.3,
+  "applies_to": "object",
+  "note": "Ueberschwinger nach oben ueber die Grundlinie (b<0), dort kein Blur"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 16,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte (AE-Expression 'dnyx' nachgebaut)",
+  "raw": "b=exp(-decay*t)*cos(freq*2pi*t), decay=6, freq=2.5, dy=b*Y (Y=80), blur=max(b,0)*16, alpha=clamp(1-max(b,0)*1.1); mode 'scale': sc=1-.5b; out=(t0,d): eie, alpha->0, dy-=60, blur+=18, +0.012 s/Zeichen; Intro delay .028, Ende .05/.04, 'Claude' freq 2.0 decay 7. Kurve = springLegacy(u*0.8 s,2.5,6), Endwert 1.0055 -> auf 1.0 gesetzt"
+ },
+ "rules": [
+  "Stagger 0.028-0.05 s pro Zeichen",
+  "Blur nur auf dem Weg von unten (b>0), nicht im Ueberschwinger",
+  "Leerzeichen ueberspringen, Position aus measureText des Praefixes"
+ ],
+ "pitfalls": [
+  "cos-Feder startet mit voller Geschwindigkeit (kein sanfter Anlauf) - bei grossen Y wirkt der erste Frame wie ein Sprung"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "bounce_text",
+   "lines": "49-71"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel15 (Showreel 15 s)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

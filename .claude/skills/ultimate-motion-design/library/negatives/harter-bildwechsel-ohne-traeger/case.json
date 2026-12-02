@@ -1,0 +1,37 @@
+{
+ "id": "harter-bildwechsel-ohne-traeger",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "transition",
+ "quote": "",
+ "symptom": "Eine Grafik verschwindet in einem Frame und eine neue steht da; der Blick muss neu suchen.",
+ "diagnosis": "Szenen wurden geschnitten statt verbunden. Belege: Skill Showreel r10 (Terminal -> Slop-Karte: Terminal verschwand in einem Frame); r3 (x14-Dive in die Pille + Blau-Wischer statt eines tragenden Objekts); Stein ('unterschiedliche Szenen statt 1 durchgehendes Video wie Referenz', 'am Ende eine Wand durchbrechen, dahinter die neue Szene, kein harter Cut'). Stilregel: Übergänge sollen ineinander übergehen (Morph) oder smooth sein, der Blickfokus darf nie springen. Original: Skill Showreel/cache/Hook_before_r10.tsx -> cache/Hook_before_rebuildUI.tsx (Stand nach r10).",
+ "measurable": [
+  {
+   "metric": "element_exit_frames (Frames vom vollen Bild bis unsichtbar)",
+   "bad": "<=1",
+   "good": ">=8 oder ein Objekt trägt in die nächste Szene"
+  },
+  {
+   "metric": "carrier_object_across_seam",
+   "bad": "keins",
+   "good": ">=1 Objekt (Pille, Karte, Punkt) läuft durch die Naht"
+  },
+  {
+   "metric": "focus_point_jump_px am Schnitt",
+   "bad": ">300 px",
+   "good": "<100 px"
+  }
+ ],
+ "fix": "Terminal taucht weich nach hinten weg, Chip-Text läuft in der Karte weiter; 'skill'-Pille bleibt stehen und trägt die Naht; im 3D-Projekt eine durchgehende Kamerafahrt mit Durchbruch in die nächste Szene.",
+ "rule": "Grafik-zu-Grafik nie hart schneiden: ein Objekt trägt die Naht (Morph, Push-through-Z, Swipe, Durchbruch), und der Blickpunkt bleibt an derselben Stelle.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Hook_before_r10.tsx"
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Hook_before_rebuildUI.tsx"
+ },
+ "shareable": true
+}

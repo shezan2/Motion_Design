@@ -1,0 +1,205 @@
+{
+ "id": "director-showcase-megaphone-zoom-through",
+ "name": "Zoom-through durchs Megafon in die naechste 3D-Welt",
+ "family": "zoom-through",
+ "summary": "Gleiche Mechanik wie der Monitor: Log-Zoom 1,14x -> 14x mit kubischem Ease-in in 0,35 s, Bildmitte gleitet (easeInOutCubic) auf die gemessene Trichteroeffnung; in der Oeffnung ist die naechste Szene schon sichtbar (Kreis-Clip waechst easeOutCubic in 0,18 s). Die 3D-Kamera der naechsten Szene uebernimmt mit Abstand x1,25 und faengt exponentiell (tau 0,1 s) auf.",
+ "use_when": "Uebergang aus einem Video/Plate in die naechste Welt durch eine Oeffnung im Bild (Megafon, Tuer, Linse), auf einem Schrei/Akzent.",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 0.85,
+ "phases": [
+  {
+   "role": "out",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.35,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "log_zoom": [
+     0.1294,
+     2.6391
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.35,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     1
+    ],
+    "y": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "mask",
+   "start_s": 0.02,
+   "dur_s": 0.18,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "radius": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "camera",
+   "start_s": 0.35,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.3431
+     ],
+     [
+      0.1667,
+      0.5692
+     ],
+     [
+      0.25,
+      0.7183
+     ],
+     [
+      0.3333,
+      0.8166
+     ],
+     [
+      0.4167,
+      0.8814
+     ],
+     [
+      0.5,
+      0.9241
+     ],
+     [
+      0.5833,
+      0.9523
+     ],
+     [
+      0.6667,
+      0.9709
+     ],
+     [
+      0.75,
+      0.9831
+     ],
+     [
+      0.8333,
+      0.9912
+     ],
+     [
+      0.9167,
+      0.9965
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "distance": [
+     1.25,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Die Board-Kamera fliegt schon VOR zoomEnd (saturierende Exponentialform, C1-stetig an 6,90 s), damit in der Trichteroeffnung kein Standbild entsteht (Nutzer 08.11.).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "'Cut!' durchs Megafon (ElevenLabs, v83 X4)",
+   "offset_s": 0.08,
+   "anchor": "peak-velocity",
+   "gain_db": -21
+  },
+  {
+   "kind": "slide woosh (v64 Slide Woosh / v83 Vector Slide Appear)",
+   "offset_s": 0.25,
+   "anchor": "peak-velocity",
+   "gain_db": -16
+  },
+  {
+   "kind": "impact dark (cut 2,4, fo 0,6)",
+   "offset_s": 0.32,
+   "anchor": "land",
+   "gain_db": -15
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene.js (drawStudio) und vox3d.js (draw, zoomEnd); Start 6,55 s",
+  "raw": "ZS 6.55, ZE 6.90, ZEND 14, e=pz^3, m=easeInOutCubic; Kriechen vorher z = 1.10*(1+0.04*(1-cos(pi/2*p))) -> 1.138 bei 6.55; Glocke gemessen in Kling-Frames 137/139/141: (0.555,0.60) (0.51,0.50) (0.49,0.47) als Bildanteil, Oeffnung BELL_R 0.055 W; Board: d = 9.5*(1+0.25*kk), kk=exp(-(t-6.9)/0.1)"
+ },
+ "rules": [
+  "Vor dem Megafon kein Standbild: das Kriechen bremst nicht auf 0, sondern beschleunigt direkt in den Zoom (Nutzer 08.11. (5))",
+  "Oeffnungs-Mitte an echten Frames messen, nicht schaetzen",
+  "Naechste Szene hinter der Oeffnung im selben Zoom zeichnen (eine durchgehende Bewegung)"
+ ],
+ "pitfalls": [
+  "Wenn die 3D-Kamera erst ab zoomEnd startet, steht das Bild in der Oeffnung kurz still"
+ ],
+ "negative_ids": [
+  "director-showcase-zoom-bleibt-stehen"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene.js",
+   "symbol": "drawStudio / bell"
+  },
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/vox3d.js",
+   "symbol": "draw (Board-Kamera, kz/kk)"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

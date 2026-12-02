@@ -1,0 +1,66 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [],
+ "rules": [],
+ "pitfalls": [],
+ "negative_ids": [],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-button-fill-spring",
+ "name": "Flaeche springt aus einem Play-Knopf",
+ "family": "mask-reveal",
+ "summary": "Eine orange Flaeche waechst federnd aus dem Play-Knopf: r = 26 + spr(dt, 0,62, 13)*2300, Start 44,56 s.",
+ "use_when": "Ein UI-Knopf loest den Wechsel in die naechste Farbe/Szene aus.",
+ "duration_s": 0.6,
+ "phases": [
+  {
+   "role": "in",
+   "target": "fill",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "spring",
+    "params": [
+     13,
+     0.62
+    ]
+   },
+   "props": {
+    "r_px": [
+     26,
+     2326
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 8.4,
+  "applies_to": "object",
+  "note": "aus Feder z 0,62 berechnet"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "scene12.js / reveals_2d.js",
+  "raw": "r0 26, rMax 2300, z 0.62, om 13, TO 44.56"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/fx/reveals_2d.js",
+   "symbol": "buttonFill"
+  }
+ ]
+}

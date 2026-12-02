@@ -1,0 +1,19 @@
+{
+ "id": "render-ohne-freigabe",
+ "date": "2026-07-13",
+ "project": "own project",
+ "category": "other",
+ "quote": "",
+ "symptom": "Finale Renders laufen, bevor der Stand gesehen wurde; Minuten verloren.",
+ "diagnosis": "Render direkt nach Änderung gestartet.",
+ "measurable": [
+  {
+   "metric": "final_render_without_explicit_go",
+   "bad": "ja",
+   "good": "nein"
+  }
+ ],
+ "fix": "Änderung im Studio oder als Einzelstill zeigen, auf ausdrückliches 'render' warten; echten Exit-Code prüfen.",
+ "rule": "Finale Renders nur auf ausdrückliche Freigabe; iterieren in der Live-Vorschau.",
+ "shareable": true
+}

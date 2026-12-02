@@ -1,0 +1,129 @@
+{
+  "id": "what-if-flug-aus-weiss-zum-laptop",
+  "name": "Aus dem Weiß auf ein winziges Objekt zufliegen, Zoom-Blur am Rand",
+  "family": "zoom-through",
+  "summary": "Nach Weiß taucht die Welt auf; das Objekt startet bei 3,5 % Größe und wächst log-exponentiell (tau 0,21 s) auf 100 %, der Hintergrund nur mit e^(0,2·L) (Parallaxe), Dunst 0,55·(1−λ)², Radial-Blur am Rand proportional zur Fluggeschwindigkeit, Weiß blendet in 0,18 s aus.",
+  "use_when": "Rückkehr aus einem Vollbild-Video/Weiß zur Szene mit dem Gerät.",
+  "duration_s": 1.0,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0,
+      "dur_s": 1.0,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.05,
+            0.2119
+          ],
+          [
+            0.1,
+            0.3789
+          ],
+          [
+            0.21,
+            0.6321
+          ],
+          [
+            0.35,
+            0.8111
+          ],
+          [
+            0.5,
+            0.9075
+          ],
+          [
+            0.7,
+            0.9643
+          ],
+          [
+            0.9,
+            0.9862
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "props": {
+        "scale": [
+          0.035,
+          1
+        ]
+      }
+    },
+    {
+      "role": "overlay",
+      "target": "white",
+      "start_s": 0,
+      "dur_s": 0.18,
+      "curve": {
+        "type": "named",
+        "name": "SETTLE_SOFT"
+      },
+      "props": {
+        "opacity": [
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.18,
+  "motion_blur": {
+    "type": "zoom",
+    "max_px": 0,
+    "follows_velocity": true
+  },
+  "sfx": [
+    {
+      "kind": "whoosh",
+      "offset_s": 0.06,
+      "anchor": "peak-velocity",
+      "gain_db": -14
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (scene3_end.py); scale-Kurve = Anteil des Log-Wegs 1-e^(-u/0,21) (im Log-Raum, nicht linear in scale)",
+    "raw": "L = log(LAM0=0.035)*exp(-u/FTAU=0.21) (F79: vorher 0.30); bg exp(BETA=0.2*L); haze 0.55*(1-lam)^2; ks = 0.55*|L|/FTAU/FPS, NS 14, Maske clip((r-.18)/.9)^1.3; Weiß 1-SOFT(P(t,TW,.18)), TW = 29,73"
+  },
+  "rules": [
+    "Wir fliegen, nicht das Objekt kommt: Zoom-Blur am Rand (F70).",
+    "Pause davor und Flugdauer kurz (F79)."
+  ],
+  "pitfalls": [
+    "Kurve ist im Log-Raum definiert; als lineare scale-Kurve gelesen beginnt sie zu langsam."
+  ],
+  "verdict": "untested",
+  "negative_ids": [
+    "what-if-flug-ohne-randblur"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/flights.py",
+      "symbol": "fly_to_object"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F69/F70/F79 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

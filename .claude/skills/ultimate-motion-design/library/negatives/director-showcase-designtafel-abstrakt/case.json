@@ -1,0 +1,26 @@
+{
+  "id": "director-showcase-designtafel-abstrakt",
+  "date": "2026-11-06",
+  "project": "Director Showcase",
+  "category": "graphic-choice",
+  "quote": "okay die html datei sagt mir nichts ich sehe da absolut keine design du zeigst mir da irgendwelche mies schlechten übergänge sagst mir null was du da machst also das ist grotten schlecht",
+  "symptom": "Design-Auswahl als HTML-Tafel: Farbfelder, Platzhalter-Kaestchen mit 'A' als Transition-Demo, keine Erklaerung.",
+  "diagnosis": "Abstrakte Tafel statt echter Szenen dieses Videos; Uebergaenge als generische Platzhalter-Animation.",
+  "measurable": [
+    {
+      "metric": "gerenderte Szenen dieses Videos pro Look",
+      "bad": "0 (nur Farbfelder/Platzhalter)",
+      "good": ">= 2-3, gross nebeneinander"
+    },
+    {
+      "metric": "Erklaertext pro Szene (Deutsch)",
+      "bad": "keiner",
+      "good": "1-2 Saetze: was man sieht, was sich wie bewegt"
+    }
+  ],
+  "fix": "Pro Look echte Renders (Blender-Stills Look A/B, Hook-Clip v03b) gezeigt; Nutzer waehlte Look A.",
+  "rule": "Design nie als abstrakte Tafel zeigen: pro Look 2-3 echte gerenderte Szenen DIESES Videos mit kurzer Beschreibung; Uebergaenge nur als echte Render-Clips im Look (Lesson L0048).",
+  "related_transitions": [],
+  "shareable": true,
+  "memory": "(interne Notiz)"
+}

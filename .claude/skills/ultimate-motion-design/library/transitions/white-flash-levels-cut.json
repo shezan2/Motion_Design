@@ -1,0 +1,119 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "white-flash-levels-cut",
+ "name": "Weisser Flash-Schnitt (Levels A + B*Bild)",
+ "family": "light-burst",
+ "summary": "Harter Schnitt in fast reines Weiss (Offset 250, Bild-Anteil 0,5 %), das in 4 Frames ueber Levels (out = A + B*Bild) wieder auf das neue Bild abklingt.",
+ "use_when": "Szenenwechsel B-Roll -> Sprecher mit Energie; meist kombiniert mit dem Zoom-out-Return.",
+ "duration_s": 0.1333,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "flash-offset",
+   "start_s": 0,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.25,
+      0.0727
+     ],
+     [
+      0.5,
+      0.2632
+     ],
+     [
+      0.75,
+      0.7616
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "offset": [
+     250.4,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "image-gain",
+   "start_s": 0,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.0291
+     ],
+     [
+      0.5,
+      0.1437
+     ],
+     [
+      0.75,
+      0.5055
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "gain": [
+     0.005,
+     1.0
+    ]
+   }
+  }
+ ],
+ "handoff": "Sofortiger Attack (1 Frame), Abklingen 3-4 Frames; das neue Bild liegt schon unter dem Flash.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Levels-Fit pro Frame",
+  "raw": "FL_A f349:0, f350:250.4, f351:232.2, f352:184.5, f353:59.7, f354:0; FL_B 349:1, 350:.005, 351:.034, 352:.148, 353:.508, 354:1. Report: Luma 109->251->237->204->120->111 (sofortiger Attack, 3 f Abfall)."
+ },
+ "rules": [
+  "Attack in 1 Frame, Abklingen nicht linear (erst langsam, dann schnell)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "FL_A / FL_B / flash_paint",
+   "lines": "232-241"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

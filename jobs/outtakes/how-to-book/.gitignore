@@ -1,0 +1,18 @@
+# director project
+.env
+*.env
+cache/
+logs/*.log
+.DS_Store
+__pycache__/
+html/plates/
+html/out/
+html/node_modules/
+*.mp4
+*.wav
+*.mp3
+edit/sfx/epidemic*/
+# working stills and preview frames show the recordings (the plates stay local too)
+edit/review/
+preview/**/*.jpg
+preview/**/*.png

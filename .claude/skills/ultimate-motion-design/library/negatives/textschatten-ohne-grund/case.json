@@ -1,0 +1,19 @@
+{
+ "id": "textschatten-ohne-grund",
+ "date": "2026-08-02",
+ "project": "own project",
+ "category": "typography",
+ "quote": "",
+ "symptom": "Weiße Captions mit Schatten auf durchgehend dunklem Hintergrund wirken unruhig/billig.",
+ "diagnosis": "Schatten per Default gesetzt, obwohl der Hintergrund hinter allen Chunks dunkel war (p90 95/255, Mittel ~30). Schatten ohne Fläche, auf die er fallen kann, wirken unplausibel.",
+ "measurable": [
+  {
+   "metric": "bg_luma_p90_behind_captions (0-255) bei weißem Text mit Schatten",
+   "bad": "<110 (Schatten unnötig)",
+   "good": "Schatten nur wenn Hintergrund stellenweise >150"
+  }
+ ],
+ "fix": "textShadow entfernt; vorher Helligkeit hinter jedem Chunk gemessen.",
+ "rule": "Text-Schatten nur, wenn der Hintergrund ihn für die Lesbarkeit braucht oder eine reale Fläche da ist; sonst weglassen.",
+ "shareable": true
+}

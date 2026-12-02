@@ -1,0 +1,18 @@
+{
+  "id": "what-if-bildschirm-letterbox",
+  "date": "2026-11-26",
+  "category": "3d",
+  "quote": "achso dann noch was das bild füllt nicht den kompletten bildschirm aus unten ist ein dicker grauer rand und links und rechts ein schwarzer dicker rand das ist zu groß",
+  "diagnosis": "Bildschirm-Textur saß nur auf der eigentlichen Displayfläche des Modells; das Kinn des MacBook-Modells und die Ränder blieben grau/schwarz.",
+  "fix": "Displayfläche übers Kinn erweitert (CHIN 0,0145 in build_scene.py), Textur in 2x-Auflösung (6048x3928), Deckglas-Spiegelung ≤ 0,01.",
+  "measurable": [
+    {
+      "metric": "Rand zwischen Bild und Gehäuse im Frontal-Render",
+      "bad": "dicker grauer Rand unten, schwarze Ränder seitlich",
+      "good": "Bild bis an den schmalen Rand"
+    }
+  ],
+  "rule": "3D-Bildschirm füllt das ganze Display, ≥ 1 Texel pro Bildpixel im engsten Ausschnitt (L0218).",
+  "project": "What If (Version B)",
+  "shareable": true
+}

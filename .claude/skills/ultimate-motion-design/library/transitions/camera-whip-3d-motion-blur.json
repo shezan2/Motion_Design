@@ -1,0 +1,88 @@
+{
+ "id": "camera-whip-3d-motion-blur",
+ "name": "3D-Kamera-Whip mit Unschaerfe-Glocke",
+ "family": "whip",
+ "summary": "Die 3D-Kamera reisst per WHIP-Kurve auf die naechste Figur (Gier -6 -> 16 Grad, Zoom 1,18 -> 1,42); das ganze Bild bekommt eine Unschaerfe, die in der Mitte des Whips am staerksten ist.",
+ "use_when": "Wechsel zwischen zwei Punkten in einer 3D-Welt auf einem Fragewort, ohne Schnitt.",
+ "styles": [
+  "3d-voxel-room"
+ ],
+ "duration_s": 0.3667,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "WHIP"
+   },
+   "props": {
+    "yaw": [
+     -6,
+     16
+    ],
+    "pitch": [
+     7,
+     6
+    ],
+    "zoom": [
+     1.18,
+     1.42
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "WHIP startet schnell und laeuft lang aus; die Kachel-Whips davor nutzen dieselbe Kurve ueber 16/60 s auf Zoom 1,95.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 5.1,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1667,
+   "anchor": "start",
+   "gain_db": -16
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "k = lerpCam(k, K3, run(g, WHAT-8, 22, WHIP)); K2 yaw -6 pitch 7 zoom 1.18 -> K3 yaw 16 pitch 6 zoom 1.42 (Pivot wandert mit); mb = 9*sin^2(pi*prog(g, WHAT-8, WHAT+12)); Kachel-Whips run(c.at-4,16,WHIP) auf zoom 1.95; SFX whip 1397.6 = WHAT+2 (Spitze)"
+ },
+ "rules": [
+  "In 3D-Welten: alte Einstellung reisst mit Bewegungsunschaerfe weg, die neue deckt sich aus Schwarz auf, Kamera faehrt nach dem Schnitt schnell ein; nie ohne Sound-Design zeigen.",
+  "Unschaerfe nur waehrend der Bewegung."
+ ],
+ "pitfalls": [
+  "Die Unschaerfe ist eine feste sin^2-Glocke ueber 20/60 s, nicht aus der Kamerageschwindigkeit abgeleitet - passt nur, solange die Glocke auf der WHIP-Spitze liegt."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Part3.tsx",
+   "symbol": "camAt / mb",
+   "lines": "48-60, 493-495"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (3D-Welt-Kombi)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

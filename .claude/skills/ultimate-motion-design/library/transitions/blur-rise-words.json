@@ -1,0 +1,73 @@
+{
+ "id": "blur-rise-words",
+ "name": "Wort-Blur-Rise",
+ "family": "text-reveal",
+ "summary": "Woerter erscheinen einzeln: 22 px von unten, Blur 18 -> 0, Alpha 0 -> 1 in 0.42 s Ease-out-Cubic.",
+ "use_when": "Untertitel, Bubble-Text, Labels unter einem Hero-Wort.",
+ "styles": [
+  "keynote-ui",
+  "ios-light"
+ ],
+ "duration_s": 0.42,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text-word",
+   "start_s": 0,
+   "dur_s": 0.42,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "y": [
+     22,
+     0
+    ],
+    "blur": [
+     18,
+     0
+    ],
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 18,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "e=eoc(prog(t,ts,ts+.42)); a=e; bl=(1-e)*18; dy=(1-e)*22; Exit: o=eie(prog(t,out0,out0+d)): a*=1-o, bl+=o*18, dy-=o*50 (d z. B. .12/.3 s). Stagger in Nutzung .06-.13 s pro Wort; Highlight-Woerter in GRN + eigener Font"
+ },
+ "rules": [
+  "Exit = easeInExpo nach oben (-50 px) mit +18 px Blur",
+  "Wort-Stagger 0.06-0.13 s"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "blur_words",
+   "lines": "73-87"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

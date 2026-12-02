@@ -1,0 +1,66 @@
+{
+  "id": "zoom-through-ui-element",
+  "name": "Zoom-through in ein UI-Element",
+  "family": "zoom-through",
+  "summary": "Die Kamera faellt in ein Icon/einen Screen, der Faktor pro Frame steigt bis 1,25 und faellt am Ende leicht; das Innere wird die naechste Szene, Bewegungsunschaerfe nur auf den letzten 2-3 Frames.",
+  "use_when": "UI-Keynote: von einem Element in seinen Inhalt; gespiegelt als Hook-Ausgang.",
+  "styles": [
+    "keynote-ui",
+    "3d-world"
+  ],
+  "duration_s": 0.8,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0,
+      "dur_s": 0.8,
+      "curve": {
+        "type": "named",
+        "name": "DIVE"
+      },
+      "props": {
+        "scale": [
+          1,
+          7.6
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "handoff": "Gespiegelte Fassung: Expo-out 2,4 -> 1,0 in 22 f, 3 f halten, gespiegeltes Ease-in 13 f raus.",
+  "overshoot": {
+    "pct": 0,
+    "applies_to": "camera"
+  },
+  "motion_blur": {
+    "type": "zoom",
+    "follows_velocity": true
+  },
+  "sfx": [],
+  "measured": {
+    "is_measured": false,
+    "fps_source": 30,
+    "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+    "raw": "Faktor pro Frame 1.01 -> 1.07 -> 1.15 -> 1.25 -> 1.13 (x7,6 in 24 f) [olafmotion, simo.dsgn]; Kurve DIVE als Naeherung gesetzt (die genaue Spur ist nur an 5 Stuetzpunkten notiert)"
+  },
+  "rules": [
+    "Was zoomen soll, muss eigene Deckkraft haben und waehrend des Wachsens sichtbar sein - was nur zugedeckt wird, zoomt nicht.",
+    "Blur nur auf den schnellsten Frames."
+  ],
+  "pitfalls": [
+    "Zwischenwerte nicht vollstaendig gemessen; vor Einsatz an der Referenz nachmessen."
+  ],
+  "verdict": "untested",
+  "negative_ids": [],
+  "implementation": [],
+  "source": {
+    "kind": "derived-rule",
+    "ref": "olafmotion + simo.dsgn",
+    "docs": [
+      "guides/technique-catalog.md"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

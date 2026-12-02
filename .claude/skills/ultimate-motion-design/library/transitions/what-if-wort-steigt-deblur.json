@@ -1,0 +1,153 @@
+{
+  "id": "what-if-wort-steigt-deblur",
+  "name": "Wort steigt 1,4 em, federt nach, wird scharf",
+  "family": "text-reveal",
+  "summary": "Jedes Wort steigt 1,4 em von unten, federt mit 8 % nach (0,55 s), ist nach 0,023 s zu 80 % sichtbar und schärft sich in ~0,2 s. Start 0,06 s vor dem gesprochenen Wort.",
+  "use_when": "Ein- bis Drei-Wort-Titel auf der Stimme (What / if / …).",
+  "duration_s": 0.55,
+  "phases": [
+    {
+      "role": "in",
+      "target": "text",
+      "start_s": 0,
+      "dur_s": 0.55,
+      "curve": {
+        "type": "named",
+        "name": "SETTLE"
+      },
+      "props": {
+        "y": [
+          94.5,
+          0
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "text",
+      "start_s": 0,
+      "dur_s": 0.25,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.092,
+            0.8
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "props": {
+        "opacity": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "text",
+      "start_s": 0,
+      "dur_s": 0.3,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.067,
+            0.2835
+          ],
+          [
+            0.133,
+            0.4866
+          ],
+          [
+            0.2,
+            0.6321
+          ],
+          [
+            0.333,
+            0.8111
+          ],
+          [
+            0.5,
+            0.9179
+          ],
+          [
+            0.667,
+            0.9643
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "props": {
+        "blur": [
+          4.5,
+          0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.2,
+  "overshoot": {
+    "pct": 8,
+    "applies_to": "object"
+  },
+  "motion_blur": {
+    "type": "gaussian",
+    "max_px": 4.5,
+    "follows_velocity": false
+  },
+  "sfx": [
+    {
+      "kind": "text-click",
+      "offset_s": 0.06,
+      "anchor": "start",
+      "gain_db": -22
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (opening.py / scene2.py rise), Größe 120 px bei 1920 -> 1080",
+    "raw": "dy = 1.4*em*(1-SETTLE(u/0.55)); a = min(1, .8*min(1,u/.023) + .2*min(1,u/.25)); blur = 8*exp(-u/.06); t0 = Wort - 0.06; 'if' 0,20 s nach 'What'; Punkte: 0,35 em, SETTLE über 0,4 s, Abstand 0,14 s"
+  },
+  "rules": [
+    "Erst „What“, dann „if“ (F11).",
+    "Wort startet 0,06 s vor dem Wortanfang in der Stimme."
+  ],
+  "verdict": "approved",
+  "negative_ids": [],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/whatif_motion.py",
+      "symbol": "rise"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer F22, F29"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

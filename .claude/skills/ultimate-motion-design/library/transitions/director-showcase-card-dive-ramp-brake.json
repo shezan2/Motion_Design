@@ -1,0 +1,188 @@
+{
+ "id": "director-showcase-card-dive-ramp-brake",
+ "name": "Dive in eine Karte (Rampe + Exponentialbremse, Feder 3,5 %)",
+ "family": "zoom-through",
+ "summary": "Die naechste Szene liegt schon auf dem Papier der Karte (Massstab 1/25). Kamera beschleunigt (Rampe a = 0,06 s), bremst exponentiell (b = 0,14 s) und zoomt dabei weiter, waehrend der Balken fuellt; federt 3,5 % ueber und setzt sich. Rotation der Karte (0,06 rad) laeuft mit auf 0.",
+ "use_when": "Hineinzoomen in ein kleines Objekt, auf dem das naechste Layout schon gedruckt ist (Karte, Datei, Zettel).",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 1.2,
+ "phases": [
+  {
+   "role": "in",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 1.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0417,
+      0.1308
+     ],
+     [
+      0.0833,
+      0.3404
+     ],
+     [
+      0.125,
+      0.5229
+     ],
+     [
+      0.1667,
+      0.6615
+     ],
+     [
+      0.2083,
+      0.7618
+     ],
+     [
+      0.25,
+      0.833
+     ],
+     [
+      0.2917,
+      0.8831
+     ],
+     [
+      0.3333,
+      0.9182
+     ],
+     [
+      0.375,
+      0.9429
+     ],
+     [
+      0.4167,
+      0.9601
+     ],
+     [
+      0.4583,
+      0.9722
+     ],
+     [
+      0.5,
+      0.9806
+     ],
+     [
+      0.5417,
+      0.9865
+     ],
+     [
+      0.5833,
+      0.9906
+     ],
+     [
+      0.625,
+      0.9935
+     ],
+     [
+      0.6667,
+      0.9956
+     ],
+     [
+      0.7083,
+      0.997
+     ],
+     [
+      0.75,
+      0.998
+     ],
+     [
+      0.7917,
+      0.9987
+     ],
+     [
+      0.8333,
+      0.9991
+     ],
+     [
+      0.875,
+      0.9995
+     ],
+     [
+      0.9167,
+      0.9997
+     ],
+     [
+      0.9583,
+      0.9999
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "log_zoom": [
+     -0.2231,
+     3.2189
+    ],
+    "rot_rad": [
+     0.06,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Kein Schnitt: das Ziel-Layout ist von Anfang an auf der Karte; ab 'cardCovers' wird nur noch die 2D-Ebene gezeichnet.",
+ "overshoot": {
+  "pct": 3.5,
+  "applies_to": "camera",
+  "note": "over = 0,035*(1-exp(-u/0,05))*exp(-(u-0,3)/0,16)*sin((u-0,3)*11) auf den Log-Fortschritt; Nutzer 09.11. abgenommen"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "drum flam low (Landung)",
+   "offset_s": 0.32,
+   "anchor": "land",
+   "gain_db": -25
+  },
+  {
+   "kind": "counter (ss 0,24, cut 0,62) auf der Zahl",
+   "offset_s": 0.5,
+   "anchor": "start",
+   "gain_db": -26
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene7.js (F7, cam7); Start z0 = 'it' (44,42) - 0,3 = 44,12 s",
+  "raw": "F7(u) = (b(1-e^{-u/b}) - ab/(a+b)(1-e^{-u(a+b)/(ab)}))/n, n=b^2/(a+b), a .06 b .14; k = CARD7.s*exp(ln(KL/CARD7.s)*(f+over)), CARD7.s 0.8, KL 25, P7 (40,96); pchip hier auf 1.2 s normiert (F7(1.2) ~ 0.9998)"
+ },
+ "rules": [
+  "Der Dive ist EINE Kamerabewegung (Nutzer 09.11.): Rampe + Bremse in einer Formel, keine zwei Kurven hintereinander"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene7.js",
+   "symbol": "F7 / cam7 / cardCovers"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

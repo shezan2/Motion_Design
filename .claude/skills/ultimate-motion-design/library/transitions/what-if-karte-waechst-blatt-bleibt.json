@@ -1,0 +1,76 @@
+{
+  "id": "what-if-karte-waechst-blatt-bleibt",
+  "name": "Karte wächst ins Vollbild, das Blatt bleibt gleich groß",
+  "family": "morph",
+  "summary": "Die Karte wächst in 0,64 s (easeInOutCubic im Log-Maßstab) über den Bildrand; das Blatt darauf behält seine Größe und gleitet zur Bildmitte; danach kriecht das Bild 5 %/s.",
+  "use_when": "Übergang von „Karte neben Text“ ins Vollbild, wenn der Inhalt lesbar bleiben soll.",
+  "duration_s": 0.64,
+  "phases": [
+    {
+      "role": "carrier",
+      "target": "card",
+      "start_s": 0,
+      "dur_s": 0.64,
+      "curve": {
+        "type": "named",
+        "name": "easeInOutCubic"
+      },
+      "props": {
+        "scale": [
+          1,
+          2.6
+        ]
+      }
+    },
+    {
+      "role": "carrier",
+      "target": "paper",
+      "start_s": 0,
+      "dur_s": 0.64,
+      "curve": {
+        "type": "named",
+        "name": "easeInOutCubic"
+      },
+      "props": {
+        "x": [
+          258.8,
+          0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.64,
+  "measured": {
+    "is_measured": false,
+    "fps_source": 30,
+    "method": "Kurve/Dauer aus dem Code (scene2.py card_zoom); die Skala 2,6 und der Blatt-Weg 1420->960 px sind Richtwerte (Karte ~790 px breit -> Vollbild), nicht gemessen",
+    "raw": "TZ0 = file - 0.02, TZD = 0.64 (F54: 0.46 abgelehnt); Log-Skala mit eioc; danach VCR = log(1.05) pro s"
+  },
+  "rules": [
+    "Karten-Zoom über 2x nie unter 0,6 s (L0230).",
+    "Bild wächst, Blatt bleibt (L0228)."
+  ],
+  "verdict": "untested",
+  "negative_ids": [
+    "what-if-karten-zoom-zu-kurz"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/card_grow.py",
+      "symbol": "grow_state / draw_card"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F54 umgesetzt, danach keine eigene Abnahme"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

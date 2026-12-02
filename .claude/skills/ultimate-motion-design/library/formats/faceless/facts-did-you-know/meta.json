@@ -1,0 +1,17 @@
+{
+ "id": "facts-did-you-know",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Kein 3D-Figuren-Workflow im Zack-D-Stil (Rigging/Animation) – nur three.js-Welten",
+  "Keine Fakten-Datenbank mit Quellen",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Fremdbilder/-clips zu Pop-Culture-Fakten = Urheberrecht",
+  "Falsche 'Fakten' (Mythen) – Quelle pflegen",
+  "Zack-D-Stil imitieren ist ok, Figuren/Assets kopieren nicht"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

@@ -1,0 +1,639 @@
+{
+ "id": "motion-showvideo-player-flip-to-glass-card",
+ "name": "Player-Fenster dreht sich 180° und landet als Milchglas-Karte (Naht-Kurve)",
+ "family": "3d-turn",
+ "summary": "Das Player-Fenster aus S02 dreht sich um die Hochachse (rotateY 0 -> 180°), wandert dabei in die Bildmitte, schrumpft auf die Karte 1360x600 und taucht im Bogen nach hinten (translateZ -520·sin(pi·k)). Die Drehung beschleunigt quadratisch 8 f bis zur Naht und laeuft dort mit derselben Geschwindigkeit als Expo-out (tau 7 f) weiter. Danach dreht die Karte abklingend weiter (+16° Y / +4° X, tau 34 f) und wird erst mit der Kamerafahrt auf den Regler wieder flach.",
+ "use_when": "Szenenwechsel, bei dem ein konkretes Objekt (Fenster, Karte, Pill) sich dreht und an seiner Zielposition der neuen Szene landet. Nie die ganze Szene drehen.",
+ "styles": [
+  "apple-liquid-glass",
+  "keynote-ui"
+ ],
+ "duration_s": 2.8667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0.0,
+   "dur_s": 1.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0233,
+      0.0057
+     ],
+     [
+      0.0465,
+      0.0228
+     ],
+     [
+      0.0698,
+      0.0514
+     ],
+     [
+      0.093,
+      0.0913
+     ],
+     [
+      0.1163,
+      0.1427
+     ],
+     [
+      0.1395,
+      0.2054
+     ],
+     [
+      0.1628,
+      0.2796
+     ],
+     [
+      0.186,
+      0.3652
+     ],
+     [
+      0.2093,
+      0.4503
+     ],
+     [
+      0.2326,
+      0.524
+     ],
+     [
+      0.2558,
+      0.588
+     ],
+     [
+      0.2791,
+      0.6434
+     ],
+     [
+      0.3023,
+      0.6914
+     ],
+     [
+      0.3256,
+      0.7331
+     ],
+     [
+      0.3488,
+      0.7692
+     ],
+     [
+      0.3721,
+      0.8005
+     ],
+     [
+      0.3953,
+      0.8276
+     ],
+     [
+      0.4186,
+      0.8511
+     ],
+     [
+      0.4419,
+      0.8715
+     ],
+     [
+      0.4651,
+      0.8892
+     ],
+     [
+      0.4884,
+      0.9045
+     ],
+     [
+      0.5116,
+      0.9178
+     ],
+     [
+      0.5349,
+      0.9293
+     ],
+     [
+      0.5581,
+      0.9393
+     ],
+     [
+      0.5814,
+      0.948
+     ],
+     [
+      0.6047,
+      0.9555
+     ],
+     [
+      0.6279,
+      0.962
+     ],
+     [
+      0.6512,
+      0.9676
+     ],
+     [
+      0.6744,
+      0.9725
+     ],
+     [
+      0.6977,
+      0.9767
+     ],
+     [
+      0.7209,
+      0.9804
+     ],
+     [
+      0.7442,
+      0.9836
+     ],
+     [
+      0.7674,
+      0.9863
+     ],
+     [
+      0.7907,
+      0.9887
+     ],
+     [
+      0.814,
+      0.9908
+     ],
+     [
+      0.8372,
+      0.9926
+     ],
+     [
+      0.8605,
+      0.9942
+     ],
+     [
+      0.8837,
+      0.9955
+     ],
+     [
+      0.907,
+      0.9967
+     ],
+     [
+      0.9302,
+      0.9977
+     ],
+     [
+      0.9535,
+      0.9986
+     ],
+     [
+      0.9767,
+      0.9993
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotY_deg": [
+     0,
+     180
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0.2667,
+   "dur_s": 1.6667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.02,
+      0.0376
+     ],
+     [
+      0.04,
+      0.0742
+     ],
+     [
+      0.06,
+      0.1097
+     ],
+     [
+      0.08,
+      0.1441
+     ],
+     [
+      0.1,
+      0.1776
+     ],
+     [
+      0.12,
+      0.21
+     ],
+     [
+      0.14,
+      0.2416
+     ],
+     [
+      0.16,
+      0.2722
+     ],
+     [
+      0.18,
+      0.302
+     ],
+     [
+      0.2,
+      0.3308
+     ],
+     [
+      0.22,
+      0.3589
+     ],
+     [
+      0.24,
+      0.3861
+     ],
+     [
+      0.26,
+      0.4125
+     ],
+     [
+      0.28,
+      0.4382
+     ],
+     [
+      0.3,
+      0.4631
+     ],
+     [
+      0.32,
+      0.4874
+     ],
+     [
+      0.34,
+      0.5109
+     ],
+     [
+      0.36,
+      0.5337
+     ],
+     [
+      0.38,
+      0.5558
+     ],
+     [
+      0.4,
+      0.5774
+     ],
+     [
+      0.42,
+      0.5983
+     ],
+     [
+      0.44,
+      0.6186
+     ],
+     [
+      0.46,
+      0.6383
+     ],
+     [
+      0.48,
+      0.6574
+     ],
+     [
+      0.5,
+      0.676
+     ],
+     [
+      0.52,
+      0.694
+     ],
+     [
+      0.54,
+      0.7115
+     ],
+     [
+      0.56,
+      0.7285
+     ],
+     [
+      0.58,
+      0.745
+     ],
+     [
+      0.6,
+      0.7611
+     ],
+     [
+      0.62,
+      0.7767
+     ],
+     [
+      0.64,
+      0.7918
+     ],
+     [
+      0.66,
+      0.8065
+     ],
+     [
+      0.68,
+      0.8207
+     ],
+     [
+      0.7,
+      0.8346
+     ],
+     [
+      0.72,
+      0.848
+     ],
+     [
+      0.74,
+      0.8611
+     ],
+     [
+      0.76,
+      0.8737
+     ],
+     [
+      0.78,
+      0.886
+     ],
+     [
+      0.8,
+      0.898
+     ],
+     [
+      0.82,
+      0.9096
+     ],
+     [
+      0.84,
+      0.9209
+     ],
+     [
+      0.86,
+      0.9318
+     ],
+     [
+      0.88,
+      0.9424
+     ],
+     [
+      0.9,
+      0.9527
+     ],
+     [
+      0.92,
+      0.9628
+     ],
+     [
+      0.94,
+      0.9725
+     ],
+     [
+      0.96,
+      0.9819
+     ],
+     [
+      0.98,
+      0.9911
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotY_drift_deg": [
+     0,
+     12.32
+    ],
+    "rotX_drift_deg": [
+     0,
+     3.08
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 1.9333,
+   "dur_s": 0.9333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0357,
+      -0.0085
+     ],
+     [
+      0.0714,
+      -0.0156
+     ],
+     [
+      0.1071,
+      -0.0202
+     ],
+     [
+      0.1429,
+      -0.0211
+     ],
+     [
+      0.1786,
+      -0.0171
+     ],
+     [
+      0.2143,
+      -0.007
+     ],
+     [
+      0.25,
+      0.0105
+     ],
+     [
+      0.2857,
+      0.0366
+     ],
+     [
+      0.3214,
+      0.0727
+     ],
+     [
+      0.3571,
+      0.12
+     ],
+     [
+      0.3929,
+      0.1801
+     ],
+     [
+      0.4286,
+      0.2541
+     ],
+     [
+      0.4643,
+      0.3435
+     ],
+     [
+      0.5,
+      0.4497
+     ],
+     [
+      0.5357,
+      0.5571
+     ],
+     [
+      0.5714,
+      0.6499
+     ],
+     [
+      0.6071,
+      0.729
+     ],
+     [
+      0.6429,
+      0.7954
+     ],
+     [
+      0.6786,
+      0.8502
+     ],
+     [
+      0.7143,
+      0.8943
+     ],
+     [
+      0.75,
+      0.9289
+     ],
+     [
+      0.7857,
+      0.955
+     ],
+     [
+      0.8214,
+      0.9739
+     ],
+     [
+      0.8571,
+      0.9866
+     ],
+     [
+      0.8929,
+      0.9943
+     ],
+     [
+      0.9286,
+      0.9983
+     ],
+     [
+      0.9643,
+      0.9998
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotY_drift_deg": [
+     12.32,
+     0
+    ],
+    "rotX_drift_deg": [
+     3.08,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Am Nahtframe (126) ist die Drehgeschwindigkeit maximal und stetig: quadratischer Anlauf 2·A1/8 = Expo-Start (1-A1)/7, A1 = 8/22. Der Player-Track (bd1 Bmain) laeuft an der Naht mit Tempo 1 weiter und bremst weich ab (drift = SA + 6·(1-e^(-(t-SA)/6))), der Hintergrund blendet ueber 7 f ins Wallpaper und wird 14 px unscharf.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none",
+  "note": "keine Feder in der Drehung; Nachlauf statt Ueberschwinger"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh2",
+   "offset_s": 0.2667,
+   "anchor": "peak-velocity",
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh5 (rate 0,92)",
+   "offset_s": 0.303,
+   "anchor": "peak-velocity",
+   "gain_db": -18
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus dem abgenommenen Code berechnet (flipP, flipDrift, VA), per Frame abgetastet",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). SA 118, SEAMF 126, TAU 7, A1 = 8/(8+2·7) = 0,364; rotY = 180·k, z = -520·sin(pi·k), Mitte 960/540 - 60·sin(pi·k); Karte 1360x600 r 54; Drift DRIFT_Y 16 / DRIFT_X 4, tau 34, flach 176-204 (eInOut). Unter-Frames n 16 bis f142, 6 bei 156-170, 12 ab 192, Shutter 0,4 f. gain_db = Ziel-Pegel (10-ms-RMS-Peak der Datei im Mix, mix2.py). Cue-Zeiten im Video: whoosh2 4,358 s, whoosh5 4,394 s."
+ },
+ "rules": [
+  "Drehung ist EINE Kurve: Ease-in bis zur Naht, dort gleiche Geschwindigkeit als Expo-out weiter (A1 = n/(n+2·tau))",
+  "Ein konkretes Objekt dreht sich und landet an der Zielposition, nie die Szene",
+  "Nach der Landung abklingend in Drehrichtung weiterdrehen, nicht stehen bleiben",
+  "Vorderseite (Player) und Rueckseite (Karte) mit backface-visibility hidden, Wechsel bei 90°"
+ ],
+ "pitfalls": [
+  "Drehung in der Bildebene (rotateZ 360°, Variante A2) wurde abgelehnt",
+  "Szene darunter eindrehen statt Objekt drehen (Karten-Variante) wurde abgelehnt"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-dreh-ohne-traegerobjekt",
+  "motion-showvideo-block-steht-nach-drehung"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "seamCurve, spinDrift"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "VA / flipP / flipDrift",
+   "lines": "380-521"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

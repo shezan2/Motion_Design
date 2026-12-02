@@ -1,0 +1,455 @@
+[
+ {
+  "rank": 1,
+  "short": "open-design-motion",
+  "url": "https://github.com/nexu-io/open-design",
+  "stars": 110414,
+  "licence": "Apache-2.0",
+  "role": "UI motion (animate, Emil Kowalski), HyperFrames design template, 22 FX video templates (glitch, light leak, liquid bg, logo outro, kinetic type, warm grain...), motion examples",
+  "guides": [
+   "design-templates/hyperframes/GUIDE.md",
+   "design-templates/motion-frames/GUIDE.md",
+   "design-templates/sprite-animation/GUIDE.md",
+   "design-templates/video-shortform/GUIDE.md",
+   "examples/motion-kinetic-motion-designer/GUIDE.md",
+   "examples/motion-product-promo/GUIDE.md",
+   "examples/motion-showreel/GUIDE.md",
+   "examples/motion-ui-morph/GUIDE.md",
+   "examples/vfx-text-cursor/GUIDE.md",
+   "skills/animate/GUIDE.md",
+   "skills/emilkowalski-motion/GUIDE.md",
+   "video-templates/frame-bold-poster/GUIDE.md",
+   "video-templates/frame-bold-signal/GUIDE.md",
+   "video-templates/frame-build-minimal/GUIDE.md",
+   "video-templates/frame-creative-voltage/GUIDE.md",
+   "video-templates/frame-data-chart-nyt/GUIDE.md",
+   "video-templates/frame-data-rollup/GUIDE.md",
+   "video-templates/frame-decision-tree/GUIDE.md",
+   "video-templates/frame-electric-studio/GUIDE.md",
+   "video-templates/frame-glitch-title/GUIDE.md",
+   "video-templates/frame-kinetic-type/GUIDE.md",
+   "video-templates/frame-light-leak-cinema/GUIDE.md",
+   "video-templates/frame-liquid-bg-hero/GUIDE.md",
+   "video-templates/frame-logo-outro/GUIDE.md",
+   "video-templates/frame-nyt-graph/GUIDE.md",
+   "video-templates/frame-pentagram-stat/GUIDE.md",
+   "video-templates/frame-play-mode/GUIDE.md",
+   "video-templates/frame-product-promo/GUIDE.md",
+   "video-templates/frame-product-promo-30s/GUIDE.md",
+   "video-templates/frame-swiss-grid/GUIDE.md",
+   "video-templates/frame-takram-organic/GUIDE.md",
+   "video-templates/frame-vignelli/GUIDE.md",
+   "video-templates/frame-warm-grain/GUIDE.md",
+   "video-templates/vfx-text-cursor/GUIDE.md"
+  ],
+  "files": 316
+ },
+ {
+  "rank": 2,
+  "short": "hyperframes",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "stars": 93430,
+  "licence": "Apache-2.0",
+  "role": "HTML-to-video engine: core skill, CLI, registry, reverse-any-video, style-sampling, remotion-to-hyperframes, media-use, figma; HeyGen house doctrine (motion-doctrine, seam-craft, cut-the-curve, oversized-cursor, captions-overlay)",
+  "guides": [
+   "house-skills/captions-overlay/GUIDE.md",
+   "house-skills/changelog-video/GUIDE.md",
+   "house-skills/cut-the-curve/GUIDE.md",
+   "house-skills/motion-doctrine/GUIDE.md",
+   "house-skills/oversized-cursor/GUIDE.md",
+   "house-skills/seam-craft/GUIDE.md",
+   "skills/figma/GUIDE.md",
+   "skills/hyperframes/GUIDE.md",
+   "skills/hyperframes-cli/GUIDE.md",
+   "skills/hyperframes-registry/GUIDE.md",
+   "skills/media-use/GUIDE.md",
+   "skills/remotion-to-hyperframes/GUIDE.md",
+   "skills/reverse-any-video/GUIDE.md",
+   "skills/slideshow/GUIDE.md",
+   "skills/style-sampling/GUIDE.md"
+  ],
+  "files": 328
+ },
+ {
+  "rank": 3,
+  "short": "video-use",
+  "url": "https://github.com/browser-use/video-use",
+  "stars": 31771,
+  "licence": "MIT",
+  "role": "conversational video editing: transcribe, cut, grade, overlay animations, subtitles; manim-video pipeline",
+  "guides": [
+   "GUIDE.md",
+   "skills/manim-video/GUIDE.md"
+  ],
+  "files": 28
+ },
+ {
+  "rank": 4,
+  "short": "video-shotcraft",
+  "url": "https://github.com/Vincentwei1021/video-shotcraft",
+  "stars": 23835,
+  "licence": "Apache-2.0",
+  "role": "cinematic product promos in Remotion from real page captures: 125 shot cards, Ink Press template, beat sync",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 250
+ },
+ {
+  "rank": 5,
+  "short": "lemo-opuscar",
+  "url": "https://github.com/lemomo-ai/lemo-opuscar",
+  "stars": 23267,
+  "licence": "MIT code; per-file licences in LICENSE + REUSE.toml",
+  "role": "film styles made in code (oil paint, ukiyo-e, newsreel, satellite briefing...); setup.sh fetches the style library",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 18
+ },
+ {
+  "rank": 6,
+  "short": "brag",
+  "url": "https://github.com/latent-spaces/brag",
+  "stars": 23026,
+  "licence": "MIT (SFX: Kenney CC0; music excluded)",
+  "role": "project or URL to a polished launch video in HyperFrames, with a measured Kenney SFX kit",
+  "guides": [
+   "brag/GUIDE.md",
+   "brag-slim/GUIDE.md"
+  ],
+  "files": 276
+ },
+ {
+  "rank": 7,
+  "short": "gsap",
+  "url": "https://github.com/greensock/gsap-skills",
+  "stars": 19341,
+  "licence": "MIT",
+  "role": "official GSAP skills: core, timeline, plugins, ScrollTrigger, utils, performance, React, frameworks",
+  "guides": [
+   "gsap-core/GUIDE.md",
+   "gsap-frameworks/GUIDE.md",
+   "gsap-performance/GUIDE.md",
+   "gsap-plugins/GUIDE.md",
+   "gsap-react/GUIDE.md",
+   "gsap-scrolltrigger/GUIDE.md",
+   "gsap-timeline/GUIDE.md",
+   "gsap-utils/GUIDE.md"
+  ],
+  "files": 11
+ },
+ {
+  "rank": 8,
+  "short": "remotion",
+  "url": "https://github.com/remotion-dev/skills",
+  "stars": 8477,
+  "licence": "no licence file (c) Remotion; private use only",
+  "role": "official Remotion skills: best practices router, markup/animation/effects, captions, render, elements, studio, upgrade, licence",
+  "guides": [
+   "remotion-best-practices/GUIDE.md",
+   "remotion-captions/GUIDE.md",
+   "remotion-create/GUIDE.md",
+   "remotion-docs/GUIDE.md",
+   "remotion-elements/GUIDE.md",
+   "remotion-interactivity/GUIDE.md",
+   "remotion-license/GUIDE.md",
+   "remotion-maps/GUIDE.md",
+   "remotion-markup/GUIDE.md",
+   "remotion-multimedia/GUIDE.md",
+   "remotion-render/GUIDE.md",
+   "remotion-saas/GUIDE.md",
+   "remotion-studio/GUIDE.md",
+   "remotion-upgrade/GUIDE.md"
+  ],
+  "files": 264
+ },
+ {
+  "rank": 9,
+  "short": "huashu-art-motion",
+  "url": "https://github.com/alchaincyf/huashu-art-motion",
+  "stars": 8018,
+  "licence": "MIT",
+  "role": "36 art styles + 16 research recipes, 9 explainer grammars, voice-led explainer engine (Chinese docs)",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 361
+ },
+ {
+  "rank": 10,
+  "short": "text-to-lottie",
+  "url": "https://github.com/diffusionstudio/lottie",
+  "stars": 5848,
+  "licence": "MIT",
+  "role": "author and fix Lottie/Bodymovin JSON for the Skia Skottie player (base of Ozen's Lottie toolkit)",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 25
+ },
+ {
+  "rank": 11,
+  "short": "threejs",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "stars": 4608,
+  "licence": "MIT",
+  "role": "13 deep three.js skills: fundamentals, animation, geometry, materials, lighting, textures, shaders, postprocessing, R3F, performance",
+  "guides": [
+   "threejs-animation/GUIDE.md",
+   "threejs-asset-pipeline/GUIDE.md",
+   "threejs-fundamentals/GUIDE.md",
+   "threejs-geometry/GUIDE.md",
+   "threejs-interaction/GUIDE.md",
+   "threejs-lighting/GUIDE.md",
+   "threejs-loaders/GUIDE.md",
+   "threejs-materials/GUIDE.md",
+   "threejs-performance/GUIDE.md",
+   "threejs-postprocessing/GUIDE.md",
+   "threejs-react-three-fiber/GUIDE.md",
+   "threejs-shaders/GUIDE.md",
+   "threejs-textures/GUIDE.md"
+  ],
+  "files": 15
+ },
+ {
+  "rank": 12,
+  "short": "lottiefiles-motion-design",
+  "url": "https://github.com/LottieFiles/motion-design-skill",
+  "stars": 3985,
+  "licence": "MIT",
+  "role": "universal motion principles: timing, easing, choreography, Disney principles, motion personality",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 20
+ },
+ {
+  "rank": 13,
+  "short": "herk-edit-kit",
+  "url": "https://github.com/nateherkai/herk-edit-kit",
+  "stars": 3295,
+  "licence": "MIT",
+  "role": "talking-head editing pipeline (cut silences/mistakes, short-form edit, storytelling) + HyperFrames motion showreel and style library",
+  "guides": [
+   "skills/cut-mistakes/GUIDE.md",
+   "skills/cut-silences/GUIDE.md",
+   "skills/edit-video/GUIDE.md",
+   "skills/gsap/GUIDE.md",
+   "skills/hyperframes/GUIDE.md",
+   "skills/hyperframes-cli/GUIDE.md",
+   "skills/hyperframes-registry/GUIDE.md",
+   "skills/hyperframes-video-beats/GUIDE.md",
+   "skills/make-a-video/GUIDE.md",
+   "skills/motion-showreel/GUIDE.md",
+   "skills/short-form-edit/GUIDE.md",
+   "skills/short-form-video/GUIDE.md",
+   "skills/style-library/GUIDE.md",
+   "skills/video-storytelling/GUIDE.md",
+   "skills/website-to-hyperframes/GUIDE.md"
+  ],
+  "files": 115
+ },
+ {
+  "rank": 14,
+  "short": "oil-motion",
+  "url": "https://github.com/oil-oil/oil-motion",
+  "stars": 3109,
+  "licence": "MIT",
+  "role": "scroll/pointer/drag-driven web animation from AI video or frame sequences: atlases, timelines, runtime (Chinese docs)",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 54
+ },
+ {
+  "rank": 15,
+  "short": "pixel2motion",
+  "url": "https://github.com/nolangz/pixel2motion",
+  "stars": 2741,
+  "licence": "MIT",
+  "role": "raster logo to clean SVG to logo animation (HTML demo, GIF, video)",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 21
+ },
+ {
+  "rank": 16,
+  "short": "motionmaxxing",
+  "url": "https://github.com/Tejashmakwana/motionmaxxing",
+  "stars": 1934,
+  "licence": "Apache-2.0 (see NOTICE)",
+  "role": "direct + build pro motion films: judgment, never-ship list, eases, seek-safe GSAP runtime, hero3d, brand capture, look.py",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 83
+ },
+ {
+  "rank": 17,
+  "short": "design-motion-principles",
+  "url": "https://github.com/kylezantos/design-motion-principles",
+  "stars": 1676,
+  "licence": "MIT",
+  "role": "UI motion audit + build (Emil Kowalski, Jakub Krehel, Jhey Tompkins techniques)",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 17
+ },
+ {
+  "rank": 18,
+  "short": "barty-motion-graphics",
+  "url": "https://github.com/Barty-Bart/motion-graphics",
+  "stars": 1621,
+  "licence": "MIT (SFX CC0, Geist OFL, Lucide ISC)",
+  "role": "explainers (default/engaging/high-energy), motion B-roll for talking heads, SAM 2 object separation, measured SFX pass with 109 CC0 sounds",
+  "guides": [
+   "explainer-default/GUIDE.md",
+   "explainer-engaging/GUIDE.md",
+   "explainer-high-energy/GUIDE.md",
+   "motion-broll/GUIDE.md",
+   "object-separation/GUIDE.md",
+   "sound-effects/GUIDE.md"
+  ],
+  "files": 150
+ },
+ {
+  "rank": 19,
+  "short": "manim",
+  "url": "https://github.com/adithya-s-k/manim_skill",
+  "stars": 1390,
+  "licence": "MIT",
+  "role": "3Blue1Brown-style math/explainer animation: composer, ManimCE best practices (ManimGL notes left out: CC BY-NC-SA)",
+  "guides": [
+   "manim-composer/GUIDE.md",
+   "manimce-best-practices/GUIDE.md"
+  ],
+  "files": 151
+ },
+ {
+  "rank": 20,
+  "short": "charlie-motion-graphics",
+  "url": "https://github.com/charlie947/motion-graphics-skills",
+  "stars": 868,
+  "licence": "MIT",
+  "role": "15 launch-grade skills: 16 premium motion effects, 3D title sequence, Apple launch film, animated chart, loop cover, milestone reveal, reference-to-motion, reel export",
+  "guides": [
+   "animated-chart/GUIDE.md",
+   "apple-launch-film/GUIDE.md",
+   "brand-intake/GUIDE.md",
+   "launch-video/GUIDE.md",
+   "loop-cover/GUIDE.md",
+   "milestone-reveal/GUIDE.md",
+   "model-showdown/GUIDE.md",
+   "motion-brief-writer/GUIDE.md",
+   "motion-effects/GUIDE.md",
+   "motion-prompt-writer/GUIDE.md",
+   "newsletter-promo/GUIDE.md",
+   "reel-export/GUIDE.md",
+   "reference-to-motion/GUIDE.md",
+   "title-sequence-3d/GUIDE.md",
+   "vox-explainer/GUIDE.md"
+  ],
+  "files": 19
+ },
+ {
+  "rank": 21,
+  "short": "fx-webgl",
+  "url": "https://github.com/iart-ai/webgl-animation-skills",
+  "stars": 74,
+  "licence": "MIT",
+  "role": "GLSL fragment shaders (noise, plasma, gradients, image transitions), particle systems, three.js hero animation",
+  "guides": [
+   "particle-system/GUIDE.md",
+   "shader-glsl/GUIDE.md",
+   "threejs-animation/GUIDE.md"
+  ],
+  "files": 12
+ },
+ {
+  "rank": 22,
+  "short": "fx-web-animation",
+  "url": "https://github.com/iart-ai/web-animation-skills",
+  "stars": 124,
+  "licence": "MIT",
+  "role": "SVG draw-on/morph, glassmorphism, ASCII animation, page transitions, micro-interactions, Lottie playback, 60fps, reduced motion",
+  "guides": [
+   "60fps-animation/GUIDE.md",
+   "accessible-animation/GUIDE.md",
+   "ascii-animation/GUIDE.md",
+   "glassmorphism/GUIDE.md",
+   "gsap-web/GUIDE.md",
+   "lottie-animation/GUIDE.md",
+   "micro-interaction/GUIDE.md",
+   "page-transition-animation/GUIDE.md",
+   "svg-animation/GUIDE.md"
+  ],
+  "files": 34
+ },
+ {
+  "rank": 23,
+  "short": "fx-kinetic-type",
+  "url": "https://github.com/iart-ai/kinetic-typography-skills",
+  "stars": 42,
+  "licence": "MIT",
+  "role": "kinetic typography: split-text reveals, staggers, beat-synced type",
+  "guides": [
+   "kinetic-typography/GUIDE.md"
+  ],
+  "files": 5
+ },
+ {
+  "rank": 24,
+  "short": "fx-generative",
+  "url": "https://github.com/anthropics/skills",
+  "stars": 202841,
+  "licence": "Apache-2.0 (LICENSE.txt per skill)",
+  "role": "generative p5.js art (flow fields, particles, seeded noise) and animated GIF loops",
+  "guides": [
+   "algorithmic-art/GUIDE.md",
+   "gif-creator/GUIDE.md"
+  ],
+  "files": 12
+ },
+ {
+  "rank": 25,
+  "short": "hyperframes-community",
+  "url": "https://github.com/heygen-com/hyperframes-community-skills",
+  "stars": 309,
+  "licence": "Apache-2.0",
+  "role": "3D-space captions around a talking head, hand-painted p5 animation, Vox collage explainer",
+  "guides": [
+   "camera-3d-captions/GUIDE.md",
+   "p5-paint-animation/GUIDE.md",
+   "vox-explainer/GUIDE.md"
+  ],
+  "files": 51
+ },
+ {
+  "rank": 26,
+  "short": "effekseer-vfx",
+  "url": "https://github.com/kanaworksai-hue/effekseer-vfx-skill",
+  "stars": 193,
+  "licence": "MIT",
+  "role": "real-time game VFX as code (Effekseer + Godot render) and an independent VFX review rubric",
+  "guides": [
+   "effekseer-vfx/GUIDE.md",
+   "vfx-review/GUIDE.md"
+  ],
+  "files": 146
+ },
+ {
+  "rank": 27,
+  "short": "promo-video",
+  "url": "https://github.com/pedronauck/skills",
+  "stars": 660,
+  "licence": "MIT",
+  "role": "Remotion promo video with AI voiceover and music; voice must match picture",
+  "guides": [
+   "GUIDE.md"
+  ],
+  "files": 7
+ }
+]

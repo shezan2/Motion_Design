@@ -1,0 +1,21 @@
+{
+  "fps": 30,
+  "duration_s": 20.0333,
+  "beats": [
+    {"id": "hook", "frame": 0},
+    {"id": "step1", "frame": 80},
+    {"id": "tap_look", "frame": 106},
+    {"id": "tap_card", "frame": 176},
+    {"id": "step2", "frame": 179},
+    {"id": "tap_book", "frame": 286},
+    {"id": "step3", "frame": 289},
+    {"id": "tap_extra", "frame": 314},
+    {"id": "tap_date", "frame": 344},
+    {"id": "tap_continue", "frame": 412},
+    {"id": "step4", "frame": 415},
+    {"id": "tap_terms", "frame": 465},
+    {"id": "tap_pay", "frame": 525},
+    {"id": "end", "frame": 527},
+    {"id": "lock", "frame": 537}
+  ]
+}

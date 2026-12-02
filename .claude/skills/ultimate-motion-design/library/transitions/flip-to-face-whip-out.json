@@ -1,0 +1,134 @@
+{
+ "id": "flip-to-face-whip-out",
+ "name": "Zubehoer flippt zur Kamera und whippt raus",
+ "family": "3d-turn",
+ "summary": "Ein zweites Objekt fliegt von links unten gross vor das Produkt, dreht sich federnd von -150 auf -8 Grad zur Kamera, haelt, kippt leicht und reisst dann mit starker Richtungsunschaerfe rechts raus.",
+ "use_when": "Ein Zubehoerteil/Feature stellt sich vor, bevor die Handlung weitergeht.",
+ "styles": [
+  "3d-product"
+ ],
+ "duration_s": 1.08,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "x": [
+     -4.5,
+     -0.15
+    ],
+    "y": [
+     -1.4,
+     0.18
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0.08,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "spring",
+    "params": [
+     9,
+     0.5
+    ]
+   },
+   "props": {
+    "rotate_y": [
+     -150,
+     -8
+    ],
+    "rotate_z": [
+     40,
+     -10
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "object",
+   "start_s": 0.4,
+   "dur_s": 0.48,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "x": [
+     -0.15,
+     0.05
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "object",
+   "start_s": 0.88,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "x": [
+     0.05,
+     5.5
+    ],
+    "y": [
+     0.22,
+     0.6
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Rein Ease-out, Halten Ease-in-out, Raus Ease-in: die Geschwindigkeit wird an jeder Grenze weitergereicht; Blur = Geschwindigkeit x 260 (max 60 px).",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "Feder auf 1,08 gedeckelt (Math.min(1.08, flip))"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 60,
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "cartAt: x track [[96,-4.5],[106,-0.15,easeOutCubic],[118,0.05,easeInOutCubic],[123,5.5,easeInCubic]]; flip = springF(f,98,25,9,0.5), ry lerp(-150,-8,min(1.08,flip)), rz lerp(40,-10,..)+2 sin; cartBlur min(60, speed*260)"
+ },
+ "rules": [
+  "Abgang schneller als Auftritt."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "cartAt",
+   "lines": "58-69, 105"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d",
+  "docs": [
+   "external:stunn3d.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

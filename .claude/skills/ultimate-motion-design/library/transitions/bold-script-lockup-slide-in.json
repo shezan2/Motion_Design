@@ -1,0 +1,379 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "bold-script-lockup-slide-in",
+ "name": "Bold+Script-Caption: Layer schrumpft, Script-Zeile gleitet ein und schreibt sich",
+ "family": "text-reveal",
+ "summary": "Fette Verlaufszeile blendet Glyph fuer Glyph ein (Stagger 0,29 f), der ganze Caption-Layer schrumpft von 1,74x auf 1 mit kleinem Kipp-Pendel; die Script-Zeile gleitet 620 px von rechts nach links ein und schreibt sich wortsynchron (~1 Glyph/Frame).",
+ "use_when": "Caption-Lockup 'fett + Schreibschrift' auf dem Sprecher, v. a. zusammen mit dem Zoom-out-Return.",
+ "duration_s": 1.1,
+ "phases": [
+  {
+   "role": "in",
+   "target": "caption-layer-scale",
+   "start_s": 0,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.037,
+      -0.0009
+     ],
+     [
+      0.0741,
+      0.0458
+     ],
+     [
+      0.1111,
+      0.1322
+     ],
+     [
+      0.1481,
+      0.2198
+     ],
+     [
+      0.1852,
+      0.3382
+     ],
+     [
+      0.2222,
+      0.4757
+     ],
+     [
+      0.2593,
+      0.6011
+     ],
+     [
+      0.2963,
+      0.6962
+     ],
+     [
+      0.3333,
+      0.766
+     ],
+     [
+      0.3704,
+      0.8171
+     ],
+     [
+      0.4074,
+      0.8559
+     ],
+     [
+      0.4444,
+      0.8852
+     ],
+     [
+      0.4815,
+      0.9091
+     ],
+     [
+      0.5185,
+      0.9275
+     ],
+     [
+      0.5556,
+      0.9433
+     ],
+     [
+      0.5926,
+      0.9552
+     ],
+     [
+      0.6296,
+      0.9654
+     ],
+     [
+      0.6667,
+      0.9732
+     ],
+     [
+      0.7037,
+      0.9811
+     ],
+     [
+      0.7407,
+      0.9866
+     ],
+     [
+      0.7778,
+      0.9909
+     ],
+     [
+      0.8148,
+      0.9936
+     ],
+     [
+      0.8519,
+      0.9961
+     ],
+     [
+      0.8889,
+      0.9993
+     ],
+     [
+      0.9259,
+      0.9999
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.74,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "script-line-x",
+   "start_s": 0.2,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.037,
+      0.0379
+     ],
+     [
+      0.0741,
+      0.075
+     ],
+     [
+      0.1111,
+      0.121
+     ],
+     [
+      0.1481,
+      0.1935
+     ],
+     [
+      0.1852,
+      0.2911
+     ],
+     [
+      0.2222,
+      0.4056
+     ],
+     [
+      0.2593,
+      0.5153
+     ],
+     [
+      0.2963,
+      0.6073
+     ],
+     [
+      0.3333,
+      0.6806
+     ],
+     [
+      0.3704,
+      0.7403
+     ],
+     [
+      0.4074,
+      0.7895
+     ],
+     [
+      0.4444,
+      0.8306
+     ],
+     [
+      0.4815,
+      0.865
+     ],
+     [
+      0.5185,
+      0.8927
+     ],
+     [
+      0.5556,
+      0.9181
+     ],
+     [
+      0.5926,
+      0.9371
+     ],
+     [
+      0.6296,
+      0.9563
+     ],
+     [
+      0.6667,
+      0.9718
+     ],
+     [
+      0.7037,
+      0.9785
+     ],
+     [
+      0.7407,
+      0.9847
+     ],
+     [
+      0.7778,
+      0.9881
+     ],
+     [
+      0.8148,
+      0.9927
+     ],
+     [
+      0.8519,
+      0.9945
+     ],
+     [
+      0.8889,
+      0.9976
+     ],
+     [
+      0.9259,
+      0.9982
+     ],
+     [
+      0.963,
+      0.9992
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     620,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "script-line-y",
+   "start_s": 0.2,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.0769,
+      0.1563
+     ],
+     [
+      0.1538,
+      0.4375
+     ],
+     [
+      0.2308,
+      0.9063
+     ],
+     [
+      0.3077,
+      1.2188
+     ],
+     [
+      0.3846,
+      1.375
+     ],
+     [
+      0.4615,
+      1.2813
+     ],
+     [
+      0.5385,
+      1.1875
+     ],
+     [
+      0.6154,
+      1.0625
+     ],
+     [
+      0.6923,
+      1.0313
+     ],
+     [
+      0.7692,
+      1.0
+     ],
+     [
+      0.8462,
+      1.025
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     -16,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 37.5,
+  "applies_to": "object",
+  "note": "Script-Zeile y: -16 -> +6 px -> 0 (Nachfedern vertikal), Layer-Rotation -5.88 deg (f5) -> +1.82 (f10) -> 0"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Layer-Affine ECC-gefittet (Anker 540,1340), Script-Offset f10-36 gemessen",
+  "raw": "XF scale f3:1.74, f4:1.7407, f5:1.7061, f6:1.6422, f7:1.5774, f8:1.4899, f9:1.3882, f10:1.2954, f11:1.2251, f12:1.1735, f13:1.1357, f14:1.107, f15:1.0853, f16:1.0676, f17:1.054, f18:1.0423, f19:1.0335, f20:1.026, f21:1.0202, f22:1.0144, f23:1.0103, f24:1.0071, f25:1.0051, f26:1.0033, f27:1.0009, f28:1.0005, f30:1.0004; rot f3 -1.5, f5 -5.88, f8 .24, f10 1.82, f13 .38, f16 -.53, f20 .09; y 1542->1596 (f6)->1340.5. SDX f9:620, f10:596.5, f11:573.5, f12:545, f13:500, f14:439.5, f15:368.5, f16:300.5, f17:243.5, f18:198, f19:161, f20:130.5, f21:105, f22:83.7, f23:66.5, f24:50.8, f25:39, f26:27.1, f27:17.5, f28:13.3, f29:9.5, f30:7.4, f31:4.5, f32:3.4, f33:1.5, f34:1.1, f35:0.5, f36:0; SDY 9:-16, 10:-13.5, 11:-9, 12:-1.5, 13:3.5, 14:6, 15:4.5, 16:3, 17:1, 18:.5, 19:0. Bold-Glyph-Fade -0.55:0, -0.3:.26, 0:.5, .4:.77, .75:.93, 1.15:1, Stagger 0.29 f. Script write-on: 'Difference' ~1 Glyph/f, 'Between' bremst (1.0,1.4,1.4,1.9,3.0,5.5 f), letztes 'n' blendet ueber 7 f."
+ },
+ "rules": [
+  "Script ueberlappt die fette Zeile um ~30 %",
+  "Schreibschrift schreibt wortsynchron, letzte Glyphe langsam auslaufen lassen"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "XF / SDX / SDY / SK / CAPT",
+   "lines": "20-52"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:captions.py",
+   "symbol": "Caption / BOLD_FADE",
+   "lines": "25-147"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

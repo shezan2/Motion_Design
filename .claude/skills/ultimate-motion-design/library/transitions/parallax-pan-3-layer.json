@@ -1,0 +1,118 @@
+{
+ "id": "parallax-pan-3-layer",
+ "name": "Parallax-Pan, 3 Ebenen, eine Kurve",
+ "family": "camera-move",
+ "summary": "Drei Ebenen fahren mit derselben Bezier-Kurve nach links, Wege 752 / 1072 / 1309 px (x1,00 / 1,43 / 1,74); tiefere Ebenen starten 0,24 / 0,88 Frames spaeter. Die riesige Silhouette auf der schnellsten Ebene schiebt sich rein.",
+ "use_when": "Weisse Seite mit mehreren Grafik-Ebenen, die eine lange Aussage (3 s) tragen; endet am naechsten Schnitt.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 3.1438,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "layer-1",
+   "start_s": 0,
+   "dur_s": 3.1108,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.368,
+     0.013,
+     0.137,
+     0.865
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -752.08
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "layer-2",
+   "start_s": 0.0078,
+   "dur_s": 3.1095,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.368,
+     0.013,
+     0.137,
+     0.865
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -1071.79
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "layer-3",
+   "start_s": 0.0289,
+   "dur_s": 3.1149,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.368,
+     0.013,
+     0.137,
+     0.865
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -1308.68
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Startet im selben Frame wie der Whip/Wipe aus dem Talking Head (whip-left-white-wipe) und endet am harten Schnitt.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "pro Ebene Start/Dauer/Weg gefittet, eine gemeinsame Bezier",
+  "raw": "PAN=bezier(.368,.013,.137,.865); L1 -752.08 ab 1018.01 / 93.323 f; L2 -1071.79 ab 1018.243 / 93.285 f; L3 -1308.68 ab 1018.877 / 93.448 f; report: x1.00/1.43/1.81 ueber 93 f, Blur 180 Grad Shutter; lessons D: x1/1.42/1.74, Start .24/.88 f spaeter"
+ },
+ "rules": [
+  "Eine Kurve fuer alle Ebenen, nur Weg und Startversatz unterschiedlich",
+  "Blur 180 Grad Shutter (halber Frameweg)"
+ ],
+ "pitfalls": [
+  "Report nennt x1,81 fuer die schnellste Ebene, Fit ergibt x1,74"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "PAN / L1 / L2 / L3",
+   "lines": "238-242"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

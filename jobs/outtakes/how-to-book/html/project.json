@@ -1,0 +1,14 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "platform": "reels",
+  "beats": "beats.json",
+  "fonts": [
+    {"family": "OT Wordmark", "url": "fonts/ot-wordmark.ttf", "weight": "400", "style": "normal"},
+    {"family": "OT Display", "url": "fonts/ot-display.ttf", "weight": "400", "style": "normal"},
+    {"family": "OT Body", "url": "fonts/ot-body.ttf", "weight": "400", "style": "normal"},
+    {"family": "OT Body Medium", "url": "fonts/ot-body-medium.ttf", "weight": "400", "style": "normal"},
+    {"family": "OT Label", "url": "fonts/ot-label.ttf", "weight": "400", "style": "normal"}
+  ]
+}

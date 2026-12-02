@@ -1,0 +1,158 @@
+{
+ "id": "director-showcase-pullback-swoop-title",
+ "name": "Pull-back aus dem Player -> perspektivischer Sturz auf den Titel -> Bogenfahrt mit getipptem Text -> Whip",
+ "family": "camera-move",
+ "summary": "Kamera zieht aus dem Video-Player auf dem Monitor zurueck ins Buero (1,35 s easeInOutCubic, log-Abstand), stuerzt dann in 0,55 s von oben perspektivisch auf die Titelzeile unter dem Player (Richtungsvektor mit Dip +sin(pi w)), landet flach, faehrt schraeg im Bogen (yaw -0,62 -> 0,32 rad) mit dem getippten Titel und whippt zum Schluss 1400 Seiten-px nach rechts (kubisch, 0,28 s).",
+ "use_when": "Selbstreferenz-Beat ('dieses Video...'), Reveal eines UI-Elements und Fahrt auf das naechste (Nachbau ref-seamless1 14-17 s).",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 3.34,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 1.35,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "log_distance": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.32,
+   "dur_s": 0.55,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "blend_to_page": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.47,
+   "dur_s": 1.59,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutSine"
+   },
+   "props": {
+    "yaw_rad": [
+     -0.62,
+     0.32
+    ],
+    "pitch_rad": [
+     0.16,
+     0.1
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "camera",
+   "start_s": 3.06,
+   "dur_s": 0.28,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     1400
+    ]
+   }
+  }
+ ],
+ "overlap_s": 1.03,
+ "handoff": "Whip endet mit Spitzentempo vx = 3*1400/0,28 = 15000 Seiten-px/s am Schnitt; die naechste Szene (Karte) kommt von rechts. Pull-back (bis 2,33 s) und Sturz-Blend (ab 1,32 s) ueberlappen 1,03 s: der Sturz startet, waehrend der Pull-back noch auslaeuft.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "granular whoosh (Pull-back)",
+   "offset_s": 0.52,
+   "anchor": "peak-velocity",
+   "gain_db": -21
+  },
+  {
+   "kind": "airy whoosh (Sturz)",
+   "offset_s": 1.52,
+   "anchor": "peak-velocity",
+   "gain_db": -17
+  },
+  {
+   "kind": "text_l3 kurz pro Wort (Tippen)",
+   "offset_s": 1.39,
+   "anchor": "start",
+   "gain_db": -22
+  },
+  {
+   "kind": "digital light whoosh (rate 1,1) auf dem Whip",
+   "offset_s": 3.28,
+   "anchor": "peak-velocity",
+   "gain_db": -15
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/vox3d.js (scene-6-Block) + scene6.js (pageCam); Start 'and' (41,00) - 0,02 = 40,98 s",
+  "raw": "Pull-back p=easeInOutCubic(1.35 s), dd = DF*exp(ln(E6.d/DF)*p)*creep, creep -5 % sine 3.3 s, E6 {ax -3, ay -1, d 42, lx -14, ly 6}, seitlich sqrt(p); Sturz sw0 = 'made'-0.12 (42.30), land = sw0+0.55, Dip-Vektor (0.05,0.4,0)*sin(pi w); Seitenkamera H = 380*(1-0.05 sine 1.4 s), fx folgt cursorSmooth (Mittel ueber 0.2 s, 8 Samples) - 150; Whip B.it-0.38 -> B.it-0.1, fx += 1400*pw^3, yaw += 0.2*pw^3; Tippen 0.11 s pro Wort"
+ },
+ "rules": [
+  "Text liegt IN der Welt (Titelzeile unter dem Player), nicht als Overlay daneben",
+  "Kamera = ein Weg: Blend im Log-Abstand, Perspektiv-Kippen nur im Sturz, flach landen, dann Follow",
+  "Sturz von OBEN (frei von den Schreibtisch-Objekten); seitlich + hoch frueh (sqrt(p)), nie durch Kopf/Haende der Figur"
+ ],
+ "pitfalls": [
+  "Statische Kamera mit Textoverlay daneben gefiel Nutzer nicht (Director Showcase, 09.11.)"
+ ],
+ "negative_ids": [
+  "director-showcase-statische-kamera-text-daneben"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/vox3d.js",
+   "symbol": "draw: scene 6 block (posO/aimO, Swoop-Blend)"
+  },
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene6.js",
+   "symbol": "pageCam / typed / cursorSmooth"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

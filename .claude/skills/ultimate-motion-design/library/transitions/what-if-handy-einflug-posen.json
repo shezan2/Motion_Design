@@ -1,0 +1,75 @@
+{
+  "id": "what-if-handy-einflug-posen",
+  "name": "Handy fliegt aus gemessenen 3D-Posen schräg rein und dreht sich in die Leseposition",
+  "family": "land",
+  "summary": "Die Handy-Ebene folgt 37 Bildern gemessener 3D-Posen (PnP aus Nutzer-Motion-Showvideo, Brennweite 2700), wird ab Bild 2 über 19 Bilder (SOFT) auf die Leseposition gezogen, Drehung auf 45 % reduziert; Blur 22 -> 0 in 7 Bildern, Deckkraft in 3,5 Bildern.",
+  "use_when": "CTA-Handy nach einem Zoom ins Weiß.",
+  "duration_s": 1.23,
+  "phases": [
+    {
+      "role": "in",
+      "target": "phone",
+      "start_s": 0,
+      "dur_s": 1.23,
+      "curve": {
+        "type": "named",
+        "name": "SETTLE_SOFT"
+      },
+      "props": {
+        "yaw": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "phone",
+      "start_s": 0.033,
+      "dur_s": 0.233,
+      "curve": {
+        "type": "linear"
+      },
+      "props": {
+        "blur": [
+          12.4,
+          0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 1.0,
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "Posen aus phone3d_poses.json (eigene Messung, Rodrigues-Vektor + Translation je Bild u 131..168), Ziehen/Blur aus scene3_end.py; yaw-Prop hier nur als Anteil (1 = gemessene Pose, 0 = Leseposition)",
+    "raw": "fr = SOFT((u-133)/19); R = rod(v[:3]*(1-.55*fr)); Opacity (u-131.5)/3.5; blur 22*(1-(u-132)/7); Schatten roll 30, gaussian 38, 0.55; nach u 168 Restdrehung tau 16"
+  },
+  "rules": [
+    "Handy-Einflug wie im abgenommenen Showvideo, Posen portiert (F76).",
+    "Ringe dahinter neutral weiß (L0235)."
+  ],
+  "verdict": "untested",
+  "negative_ids": [
+    "what-if-orange-ringe-hinter-handy"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/flights.py",
+      "symbol": "phone_fly_in"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F76 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu. phone3d_poses.json ist eigene Messung; das Instagram-UI auf dem Handy ist Meta-Marke und nicht dabei.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

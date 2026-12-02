@@ -1,0 +1,107 @@
+{
+ "id": "push-out-into-screen",
+ "name": "Push-out ins Handy-Display",
+ "family": "zoom-through",
+ "summary": "Das Footage schrumpft in den Bildschirm eines Handys: 12 Frames Ease-in (1,0 -> 0,87), dann ein Sprung mit Motion Blur (0,80 -> 0,59, Peak -13 %/Frame), danach langer Auslauf bis 0,28 ueber ~25 Frames.",
+ "use_when": "'Handy/Social Media' im Gesagten; Szene wird zum Inhalt eines Geraets.",
+ "styles": [
+  "podcast-clip"
+ ],
+ "duration_s": 1.4,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "scene",
+   "start_s": 0,
+   "dur_s": 1.4,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0238,
+      0.0139
+     ],
+     [
+      0.0476,
+      0.0417
+     ],
+     [
+      0.2857,
+      0.1806
+     ],
+     [
+      0.3095,
+      0.2778
+     ],
+     [
+      0.3333,
+      0.375
+     ],
+     [
+      0.3571,
+      0.5694
+     ],
+     [
+      0.381,
+      0.6528
+     ],
+     [
+      0.4048,
+      0.7083
+     ],
+     [
+      0.4286,
+      0.7778
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     0.28
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Feature-Tracking shay f495-540; Zwischenwerte '...' interpoliert",
+  "raw": "Skalierung 1,0 -> 0,99 -> 0,97 ... 0,87 (Ease-in 12 f), Sprung 0,80 -> 0,73 -> 0,59 (Peak -13 %/f) -> 0,53, Auslauf 0,49 -> 0,44 -> ... -> 0,28 ueber ~25 f; Blur nur in den 3 schnellsten Frames (f509-511); Tisch dreht/zoomt danach weiter"
+ },
+ "rules": [
+  "Motion Blur nur in den schnellsten Frames",
+  "Nach dem Push-out weiter bewegen (Tisch dreht/zoomt)"
+ ],
+ "pitfalls": [
+  "Frame-Positionen der Auslauf-Werte geschaetzt"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "shayancmc",
+  "docs": [
+   "external:Reverse_Engineering.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "nur Messwerte, kein Code (Nachbau abgebrochen)",
+ "negative_ids": []
+}

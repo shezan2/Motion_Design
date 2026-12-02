@@ -1,0 +1,196 @@
+{
+ "styles": [
+  "3d-voxel-room"
+ ],
+ "overlap_s": 0.1333,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0.1333,
+   "anchor": "start",
+   "gain_db": -20
+  },
+  {
+   "kind": "ping",
+   "offset_s": 1.3467,
+   "anchor": "start",
+   "gain_db": -20
+  },
+  {
+   "kind": "pop",
+   "offset_s": 1.4467,
+   "anchor": "land",
+   "gain_db": -22
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-question-to-bulb",
+ "name": "Voxel-Fragezeichen wird Gluehbirne mit echtem Licht",
+ "family": "morph",
+ "summary": "Ueber der Figur federt ein Voxel-'?' ein (dreht sich 80 Grad ein), die Figur legt den Kopf schief; auf 'idea' taucht das '?' weg, an derselben Stelle federt eine Voxel-Gluehbirne auf, ihr Punktlicht faehrt hoch und die Figur schaut nach oben.",
+ "use_when": "Gedanke/Idee einer Figur sichtbar machen; das Licht veraendert den ganzen Raum.",
+ "duration_s": 1.68,
+ "phases": [
+  {
+   "role": "in",
+   "target": "question",
+   "start_s": 0,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ],
+    "y_units": [
+     0.3,
+     0
+    ],
+    "rotateY_deg": [
+     80.2,
+     0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "head",
+   "start_s": 0.0333,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "tilt_deg": [
+     0,
+     -6.88
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.2333,
+   "dur_s": 3.1133,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "zoom": [
+     1.42,
+     1.5
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "question",
+   "start_s": 1.2467,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "DIVE"
+   },
+   "props": {
+    "scale": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "bulb",
+   "start_s": 1.28,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ],
+    "y_units": [
+     0.25,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "point-light",
+   "start_s": 1.3133,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "intensity": [
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "head",
+   "start_s": 1.3133,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "nod_deg": [
+     0,
+     -6.88
+    ]
+   }
+  }
+ ],
+ "handoff": "Birne startet 2/60 s nach dem Wegtauchen des '?', beide ueberlappen 8/60 s an derselben Stelle; die Kamera faehrt durch die ganze Haltezeit (K3 -> K4), damit zwischen '?' und Birne nichts steht.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part3.tsx Front (q / bulb / tilt / nod) und camAt gelesen",
+  "raw": "q = run(g, DOESNT-4, 22, SETTLE)*(1-run(g, IDEA-6, 10, DIVE)), Position y 6.35+0.3*(1-q), ry (1-q)*1.4 rad, Voxel 0.17; bulb = run(g, IDEA-4, 24, SETTLE), y 6.2+0.25*(1-bulb), Voxel 0.15, emissive #FFC93A 0.9*bulb; bulbI = 14*run(g, IDEA-2, 20, LAND) (pointLight #FFD970, distance 12/9, decay 1.4); tilt lerp(0,-0.12,run(g,DOESNT-2,16,SETTLE))*(1-run(g,IDEA-4,14,INOUT)); nod -0.12*run(g,IDEA-2,14,SETTLE); Kamera K3 zoom 1.42 -> K4 1.5 ueber run(g, DOESNT+10, THATS-DOESNT-10, INOUT). SFX 'P3 Fragezeichen' pack/bloop -20, 'P3 Gluehbirne' pack/ping_a -20 auf 'idea', 'P3 Gluehbirne Pop' pack/pop_b -22."
+ },
+ "rules": [
+  "Ersatz-Objekt erscheint an derselben Stelle, waehrend das alte noch wegtaucht (kein leerer Frame).",
+  "Das Licht des neuen Objekts wirkt auf den Raum (eigenes Punktlicht), nicht nur ein Glow-Sprite."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part3.tsx",
+   "symbol": "Front (q / bulb / tilt / nod), Back (bulbI), Bitmap QMARK/BULB"
+  }
+ ]
+}

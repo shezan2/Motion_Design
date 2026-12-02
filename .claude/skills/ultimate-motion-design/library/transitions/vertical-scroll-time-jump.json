@@ -1,0 +1,81 @@
+{
+ "id": "vertical-scroll-time-jump",
+ "name": "Vertikaler Scroll als Zeitsprung",
+ "family": "swipe",
+ "summary": "Das Bild scrollt nach oben weiter: ~15 Frames Ease-in, Spitze bei einem Drittel bis 45 % der Strecke (47-66 px/f), dann ein langer Expo-Auslauf; die Caption bleibt auf dem alten Shot und scrollt mit raus.",
+ "use_when": "Zeitsprung/Ortswechsel in Storys.",
+ "styles": [
+  "talking-head",
+  "editorial"
+ ],
+ "duration_s": 1.4333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "shot",
+   "start_s": 0,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "y": [
+     0,
+     -480
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "shot",
+   "start_s": 0.5,
+   "dur_s": 0.9333,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   },
+   "props": {
+    "y": [
+     1440,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Spitzentempo an der Naht (47-66 px/f), dann expo aus.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "~15 f Ease-in, Spitze bei 1/3-45 % (47-66 px/f), ~28 f Expo-Auslauf [shayancmc, A19]; Wegstrecken 480/1440 px gesetzt"
+ },
+ "rules": [
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht."
+ ],
+ "pitfalls": [
+  "Strecken nicht gemessen; nur Dauern und Spitzentempo."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "shayancmc + A19",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "director-showvideo-2-wandbruch-ui-sounds",
+ "date": "2026-11-16",
+ "category": "sound",
+ "quote": "alle 3 nicht gut der wand break sound muss realitisch sein und die bewegung vom gameboy muss eher ein swipe oder shwoosh oder woosh sein",
+ "symptom": "Drei Varianten fuer Wandbruch und Game-Boy-Flug aus gestapelten UI-/Designer-Layern; klingt nicht nach echter Wand, der Flug klang nach Spin-Gimmick.",
+ "diagnosis": "Physisches Ereignis mit abstrakten Library-Sounds vertont; kein Foley vorhanden.",
+ "measurable": [
+  {
+   "metric": "bruch_sound_typ",
+   "bad": "UI/Designer-Layer-Stapel",
+   "good": "realistisches Foley (hier ElevenLabs-generiert, wall_gen2 -14 dB)"
+  },
+  {
+   "metric": "objekt_flug_sound",
+   "bad": "Spin/Gimmick",
+   "good": "Woosh/Swoosh"
+  }
+ ],
+ "fix": "3 ElevenLabs-Varianten a 2 s generiert, Nutzer waehlte Nr. 2 leiser (-14 dB); Game-Boy-Flug mit whoosh6 + gran_whoosh.",
+ "rule": "Physische Ereignisse brauchen realistisches Foley, Bewegungen Woosh/Swoosh (L0103).",
+ "related_transitions": [
+  "director-showvideo-2-wall-breakthrough-shards"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

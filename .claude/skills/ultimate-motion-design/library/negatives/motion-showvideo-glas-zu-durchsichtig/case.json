@@ -1,0 +1,41 @@
+{
+ "id": "motion-showvideo-glas-zu-durchsichtig",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "color",
+ "quote": "okay das liquid glas sieht nicht so gut aus mach es wieder so wie es am anfang war aber die hoehe bleibt gleich",
+ "symptom": "v04: Karte als klares Liquid Glass (fast durchsichtig, dann mit Lupen-Brechung) - Text auf dem Wallpaper schlecht lesbar, wirkte billig.",
+ "diagnosis": "liquid(): Fuellung 2-20 % Weiss, backdrop blur 9 px, saturate 1,9, brightness 1,12, weisse Schrift; Lupen-Variante 1,1x Vergroesserung + Displacement am Rand. Auf dem dunklen, bunten Tahoe-Wallpaper fehlt Kontrast.",
+ "measurable": [
+  {
+   "metric": "Weiss-Anteil der Glasfuellung",
+   "bad": "2-34 %",
+   "good": "66-78 %"
+  },
+  {
+   "metric": "backdrop blur",
+   "bad": "9 px",
+   "good": "30 px (saturate 1,4)"
+  },
+  {
+   "metric": "Schriftfarbe",
+   "bad": "weiss mit Schatten",
+   "good": "#111 dunkel"
+  }
+ ],
+ "fix": "Zurueck zum ersten Entwurf: Milchglas glass({r, blur 30, sat 1,4, tint rgba(250,250,254,.78) -> rgba(236,238,248,.66)}), dunkle Schrift, nur die Hoehe auf 600 px reduziert.",
+ "rule": "Glas-Karten auf dunklem Wallpaper als Milchglas (blur 30, 66-78 % Weiss) mit dunkler Schrift, nicht als durchsichtiges Glas oder Lupe.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "liquid() | Stand v04"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "CardFace"
+ },
+ "related_transitions": [
+  "motion-showvideo-player-flip-to-glass-card"
+ ],
+ "memory": "director L0109, L0110, L0112",
+ "shareable": true
+}

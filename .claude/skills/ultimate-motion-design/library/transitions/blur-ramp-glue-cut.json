@@ -1,0 +1,128 @@
+{
+ "id": "blur-ramp-glue-cut",
+ "name": "Unschaerfe-Rampe mit Klebeframe",
+ "family": "blur-dissolve",
+ "summary": "Der alte Shot verschwimmt in 5 Frames (Sigma 1/2/4/6/8), ein einzelner weisser oder invertierter Frame klebt, der neue kommt aus Sigma 13 in 4-6 Frames scharf und setzt sich in der Groesse.",
+ "use_when": "Talking-Head -> Grafik oder Shot -> Shot mit Energie, ohne Bewegungsnaht.",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 0.3667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "shot",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      0.125
+     ],
+     [
+      0.4,
+      0.25
+     ],
+     [
+      0.6,
+      0.5
+     ],
+     [
+      0.8,
+      0.75
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "glue-frame",
+   "start_s": 0.1667,
+   "dur_s": 0.0333,
+   "curve": {
+    "type": "hold"
+   }
+  },
+  {
+   "role": "in",
+   "target": "shot",
+   "start_s": 0.2,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.33,
+      0.385
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     13,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": -0.0333,
+ "handoff": "Ein Klebeframe (weiss/invertiert) zwischen den Rampen.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 13,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "aus Sigma 1/2/4/6/8 ueber 4-5 f, ein Klebeframe, ein Sigma 13 -> 8 -> scharf ueber 4-6 f mit Groessen-Setzen [A19]"
+ },
+ "rules": [
+  "Weissblitz hoechstens einmal pro Video."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Luecke: der Klebeframe ist die Naht."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "A19",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

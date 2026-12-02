@@ -1,0 +1,84 @@
+{
+ "id": "drop-settle-directional-blur",
+ "name": "Chip faellt ein und federt mit vertikaler Unschaerfe",
+ "family": "land",
+ "summary": "Ein Chip faellt von oberhalb des Bildes ein, schiesst 8 % ueber und setzt sich; die vertikale Unschaerfe folgt der Fallgeschwindigkeit.",
+ "use_when": "Ein einzelnes UI-Objekt, das als Antwort/Ursache auftritt (Datei-Chip, Skill-Pille).",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.6667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "chip",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "y": [
+     -151.9,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Aufprall-Ton bei 14/60 s = erstes Erreichen des Ziels; das rote X poppt danach (backOut 1,6 ueber 14/60 s).",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "SETTLE erreicht das Ziel erstmals bei 33% der Dauer"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 7.9,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "impact",
+   "offset_s": 0.2333,
+   "anchor": "start",
+   "gain_db": -18
+  },
+  {
+   "kind": "error",
+   "offset_s": 0.65,
+   "anchor": "start",
+   "gain_db": -16
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "cin = run(gp,284,40,SETTLE); chipY lerp(-120,150,cin); DirBlur sy = min(14, |chipVy|*0.3) mit chipVy = 430*dSETTLE pro Frame; badge backOut(prog(gp,322,336),1.6); SFX thud gp 298, error gp 323"
+ },
+ "rules": [
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "Abschnitt D (cin / chipVy)",
+   "lines": "435-436, 467-478"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

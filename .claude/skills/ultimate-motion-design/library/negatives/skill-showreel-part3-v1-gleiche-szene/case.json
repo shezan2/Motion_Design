@@ -1,0 +1,43 @@
+{
+  "id": "skill-showreel-part3-v1-gleiche-szene",
+  "date": "2026-10-27",
+  "project": "Skill Showreel",
+  "category": "pacing",
+  "quote": "Part 3 langweilig, null ref-keynote-ui",
+  "symptom": "Part 3 (17,62-28,22 s, fünf Sätze) spielt in derselben Szene wie Part 2: heller Verlauf, Ordner + Claude, eine Karte steigt aus dem Ordner und verwandelt sich pro Wort. Gut 14 s lang dieselbe Einstellung und Farbe.",
+  "diagnosis": "Part3 v1 zeichnete die Montage weiter (Props cam/openExtra/bounceExtra/inside): Kamera = eingefrorener Montage-Zoom plus ein Schwenk auf die Karte und Kriechen (erst +32 %, laut README 'zu nah', dann +12 %). Kein Einstellungs- oder Farbwechsel zwischen 13,39 s (Part 2) und 28,22 s. Die abgenommene v3 hat in derselben Strecke 9 Kamera-Einstellungen (K0, K1, 4 Kachel-Whips, K2, Whip K3, K4, K5) und einen warmen Voxel-Raum. Die Zwischenfassung v2 (3D-Raster) wurde ebenfalls verworfen, siehe raster-aus-vielen-kacheln.",
+  "measurable": [
+    {
+      "metric": "same_scene_duration_s (gleiche Einstellung + Farbe)",
+      "bad": "~14,8 (13,39-28,22 s)",
+      "good": "<= ein Satz"
+    },
+    {
+      "metric": "camera_setups_in_part3",
+      "bad": "1 Schwenk + Kriechen",
+      "good": "9 (eine pro Wort/Satz)"
+    },
+    {
+      "metric": "color_world_change_at_part_boundary",
+      "bad": "nein",
+      "good": "ja (hell -> warmer Raum)"
+    }
+  ],
+  "fix": "Part 3 v3: der kollabierte Punkt wird ein Monitor, die Kamera zieht aus dem Bildschirm in einen warmen Voxel-Raum (Pixel-Figur, Tisch, Lampe, Regale mit Tiefenunschärfe); pro Fachwort eine Kachel + Whip, 2D-Hero-Typo daneben.",
+  "rule": "Ein neuer Abschnitt der VO bekommt eine neue Welt oder wenigstens eine neue Einstellung pro Satz. Weiterzeichnen ohne Schnitt heißt nicht, im selben Bild zu bleiben: der Übergang trägt (Punkt wird Bildschirm), danach wechselt die Welt.",
+  "before": {
+    "path": "<projekte>/Skill Showreel/cache/Part3_v1_ordner.tsx",
+    "symbol": "Part3 (STATES, montageCam)"
+  },
+  "after": {
+    "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part3.tsx",
+    "symbol": "camAt (K0-K5) / Front / Back"
+  },
+  "related_transitions": [
+    "collapse-dot-becomes-screen",
+    "camera-whip-3d-motion-blur",
+    "skill-showreel-icon-card-arc-from-monitor"
+  ],
+  "memory": "feedback_a 3D-world creator_level.md",
+  "shareable": true
+}

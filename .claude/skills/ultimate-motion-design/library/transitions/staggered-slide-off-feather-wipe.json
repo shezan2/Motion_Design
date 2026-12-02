@@ -1,0 +1,223 @@
+{
+ "id": "staggered-slide-off-feather-wipe",
+ "name": "Gestaffelter Slide-off + weicher Seiten-Wipe",
+ "family": "wipe",
+ "summary": "Seiten-Elemente rutschen beschleunigend nach links raus (Text zuerst, Objekte 2 Frames spaeter), danach zieht die weisse Seitenkante mit 300 px weichem Rand nach links und gibt den Talking Head frei.",
+ "use_when": "Weisse Grafik-Seite -> Talking Head, wenn der TH darunter statisch wartet.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.3667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      -0.0
+     ],
+     [
+      0.2222,
+      0.0176
+     ],
+     [
+      0.3333,
+      0.089
+     ],
+     [
+      0.4444,
+      0.2051
+     ],
+     [
+      0.5556,
+      0.3346
+     ],
+     [
+      0.6667,
+      0.4963
+     ],
+     [
+      0.7778,
+      0.6618
+     ],
+     [
+      0.8889,
+      0.8309
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -1360.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "objects",
+   "start_s": 0.0667,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      -0.0
+     ],
+     [
+      0.2222,
+      0.0176
+     ],
+     [
+      0.3333,
+      0.089
+     ],
+     [
+      0.4444,
+      0.2051
+     ],
+     [
+      0.5556,
+      0.3346
+     ],
+     [
+      0.6667,
+      0.4963
+     ],
+     [
+      0.7778,
+      0.6618
+     ],
+     [
+      0.8889,
+      0.8309
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -1360.0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "page-edge",
+   "start_s": 0.1,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.125,
+      0.0612
+     ],
+     [
+      0.25,
+      0.176
+     ],
+     [
+      0.375,
+      0.2832
+     ],
+     [
+      0.5,
+      0.4036
+     ],
+     [
+      0.625,
+      0.5398
+     ],
+     [
+      0.75,
+      0.6862
+     ],
+     [
+      0.875,
+      0.8418
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     1420.0,
+     -540.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.2,
+ "handoff": "Seitenkante startet 3 f nach dem Text, laeuft mit 120-310 px/f weiter in dieselbe Richtung.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 170,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill ben C (f625-636)",
+  "raw": "EXIT_DX 625:0, 626:0, 627:-24, 628:-121, 629:-279, 630:-455, 631:-675, 632:-900, 633:-1130, 634:-1360 (Objekte = dieselbe Kurve 2 f spaeter); WIPE Kante 628:1420, 629:1300, 630:1075, 631:865, 632:629, 633:362, 634:75, 635:-230, 636:-540, Feder 300 px linear; lessons C: '300px linear feather, 210->287px/f, edge enters 3f after text leaves'; report: 'feather 100-150px' bzw. '215px'"
+ },
+ "rules": [
+  "Staffelung 2 f zwischen Text und Objekten",
+  "Wipe-Kante weich (200-300 px), nie hart"
+ ],
+ "pitfalls": [
+  "Feder-Breite in Doku widerspruechlich: 100-150 / 215 / 300 px"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "page_B / EXIT_DX / WIPE / draw",
+   "lines": "148,186-212,465-475"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_c.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

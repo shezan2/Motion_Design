@@ -1,0 +1,65 @@
+[
+ {
+  "title": "10 Most HORRIBLE Crimes of the 1800s",
+  "url": "https://www.youtube.com/watch?v=L_foGwXk3sQ",
+  "platform": "youtube",
+  "channel": "WatchMojo.com",
+  "why": "WatchMojo = Referenz fuer Longform-Countdown (Nummernkarte, Clip, VO pro Platz).",
+  "structure_notes": "23:08. Countdown 10→1, Honorable Mentions vor Platz 1 (Standard WatchMojo). (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Ranking Top Facts You Never Knew 😂",
+  "url": "https://www.youtube.com/shorts/olOp1mnaRNA",
+  "platform": "youtube-shorts",
+  "channel": "Mac_Ranks",
+  "why": "Vertikales 'Ranking'-Short (2,1 Mio): Liste wird oben aufgebaut, Clips darunter.",
+  "structure_notes": "31 s laut Seitendaten. Ranking-Liste als festes Overlay, Plaetze fuellen sich nacheinander. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Ranking Top 5 Funniest Moments On The Internet 🤣 | #shorts",
+  "url": "https://www.youtube.com/shorts/amjeClv6zyg",
+  "platform": "youtube-shorts",
+  "channel": "RankVault",
+  "why": "Ranking-Short mit 3,6 Mio Views: Format 'Ranking Top 5 ... Moments' mit Fremdclips.",
+  "structure_notes": "Short. Liste 1–5 oben, Clip unten; Platz 1 zuletzt. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Ranking The Funniest Subway Surfers Moments #subwaysurfers #subwaysurfersshorts #shorts",
+  "url": "https://www.youtube.com/watch?v=CBhzEAm5Sqg",
+  "platform": "youtube",
+  "channel": "corpseclip",
+  "why": "Ranking-Short 14,8 Mio Views (Subway-Surfers-Momente): Listen-Overlay ueber Gameplay.",
+  "structure_notes": "0:49. Platzliste + Clip pro Platz. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Top 10 Facts - Unsolved Mysteries [Part 1]",
+  "url": "https://www.youtube.com/watch?v=TwNPKb9ol8Y",
+  "platform": "youtube",
+  "channel": "LEMMiNO",
+  "why": "LEMMiNO 'Top 10 Facts': hochwertige Faceless-Countdown-Variante mit eigener Grafik und Musik.",
+  "structure_notes": "12:09, 6,1 Mio Views. Nummernkarte pro Fakt, ruhige Doku-VO. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Top 10 Highest IQ in the world 2026 #countries #geography ",
+  "url": "https://www.youtube.com/shorts/1SUFganXR6U",
+  "platform": "youtube-shorts",
+  "channel": "AnAlgerianMapper",
+  "why": "Karten-Ranking-Short (Laender nach IQ): Geo-Ranking als eigene Unterform.",
+  "structure_notes": "Short, 102K Views. Laender-Liste auf Karte/Flaggen. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "The 7 Greatest Books for Investing & Money (RANKED!)",
+  "url": "https://www.youtube.com/watch?v=NPnjrIstlA4",
+  "platform": "youtube",
+  "channel": "The Swedish Investor",
+  "why": "Swedish Investor 'RANKED': Ranking im Finance-Kontext mit eigener Illustration.",
+  "structure_notes": "15:24, 604K Views. Gezeichnete Figuren, Rangfolge aufsteigend. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

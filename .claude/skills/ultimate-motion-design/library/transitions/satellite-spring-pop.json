@@ -1,0 +1,108 @@
+{
+ "id": "satellite-spring-pop",
+ "name": "Satelliten poppen federnd um den Hero",
+ "family": "pop-in",
+ "summary": "Vier bonbonfarbene Formen springen von 25 % weiter aussen federnd an ihre Plaetze um das gelandete Produkt, drehen sich um sich selbst und schrumpfen spaeter beschleunigt weg.",
+ "use_when": "Bild fuellen, sobald der Hero steht; verschwinden, bevor das naechste Objekt kommt.",
+ "styles": [
+  "3d-product"
+ ],
+ "duration_s": 1.88,
+ "phases": [
+  {
+   "role": "in",
+   "target": "satellite",
+   "start_s": 0,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "spring",
+    "params": [
+     15,
+     0.42
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     0.62
+    ],
+    "radius_factor": [
+     1.25,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "satellite",
+   "start_s": 0,
+   "dur_s": 1.88,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "rotate_y": [
+     0,
+     40.4
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "satellite",
+   "start_s": 1.56,
+   "dur_s": 0.32,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "scale": [
+     0.62,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "2 f Versatz zwischen den Satelliten, beim Rein- wie beim Rausgehen; Abgang schneller als Auftritt.",
+ "overshoot": {
+  "pct": 23.4,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "sIn = springF(f, 53+2i, 25, 15, 0.42); dr = 1+0.25*(1-min(1,sIn)); sOut = 1-easeInCubic(prog(f, 92+2i, 8)); scale*0.62; Drehung spin*f*0.03 rad (spin y 0.5 -> 0.015 rad/f)"
+ },
+ "rules": [
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet ggf. Stillstand zwischen Pop und Abgang in Lage/Groesse - die Eigendrehung laeuft weiter."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "toyDefs / Satelliten",
+   "lines": "51-56, 128-139"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d",
+  "docs": [
+   "external:stunn3d.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

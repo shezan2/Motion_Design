@@ -1,0 +1,24 @@
+{
+ "id": "grafik-wiederholt-die-caption",
+ "date": "2026-09-30",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "Einblendungen zeigen als Text, was die Untertitel im selben Moment sagen.",
+ "diagnosis": "Zwei Kanäle, eine Information. Zwei Fehlversuche davor änderten Inhalt bzw. Gehäuse, aber nicht die Ebene: es blieb Text.",
+ "measurable": [
+  {
+   "metric": "graphic_caption_word_overlap (Anteil Grafikwörter, die auch in der Caption +-1 s stehen)",
+   "bad": ">0,5",
+   "good": "0 (außer Zahlen)"
+  },
+  {
+   "metric": "graphic_text_tokens_non_numeric",
+   "bad": ">3",
+   "good": "0-2"
+  }
+ ],
+ "fix": "Grafik zeigt Bild/Menge (Balken, Icon-Wechsel, Klammer, Verbotsschild), Captions tragen die Worte; Text nur für wichtige Zahlen.",
+ "rule": "Captions tragen die Worte, Grafik das Bild und die Menge. Eine Einblendung zeigt nur, was die Caption nicht kann.",
+ "shareable": true
+}

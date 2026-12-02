@@ -1,0 +1,113 @@
+{
+ "id": "glass-tile-icon-pop",
+ "name": "Glas-Kachel mit Icon poppt",
+ "family": "pop-in",
+ "summary": "Halbtransparente Glas-Kachel mit kleinem isometrischem 3D-Wuerfel skaliert 0,7 -> 1,06 -> 1,0 in 9 Frames; Wuerfel dreht danach langsam (1,1 Grad/Frame) weiter.",
+ "use_when": "Kleines Symbol-Icon unter einem Kernsatz ('Inspiration Board'), ruhig, im Glas-Look.",
+ "styles": [
+  "editorial-script",
+  "glass-ui"
+ ],
+ "duration_s": 0.3,
+ "phases": [
+  {
+   "role": "in",
+   "target": "tile",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      1.2
+     ],
+     [
+      0.6667,
+      0.9667
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0.7,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "tile",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      0.3
+     ],
+     [
+      0.6667,
+      0.7
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 6,
+  "applies_to": "object",
+  "note": "scale 1,06 (20 % des Wegs 0,7->1), Unterschwinger 0,99"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Pop-Zeiten f357-365 aus Frame-Drill, Skalierwerte gesetzt",
+  "raw": "scale 0:0.7, 3:1.06, 6:0.99, 9:1.0; alpha 0:0, 3:0.3, 6:0.7, 9:1; Exit ab f411: a*(1-ke/3,5), scale*(1-.1*ke/4); Drehung yaw 28 Grad + 1,1 Grad/f; Kachel 196x172 r26, Fuellung (20,22,70) 30 %, Rand weiss 16 %"
+ },
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "cube",
+   "lines": "129-159"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "heysumanht",
+  "docs": [
+   "external:Reverse_Engineering.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

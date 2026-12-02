@@ -1,0 +1,26 @@
+{
+  "id": "director-showcase-rassel-auf-wortpop",
+  "date": "2026-11-09",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "wie ein Dinosaurier",
+  "symptom": "Ganze Wort-Einblendungen mit 'ask ai' text_all/text_short klingen wie ein Rasseln.",
+  "diagnosis": "text_all/text_short sind Rassel-Bursts (~15 Transienten in 300 ms) - passen nur zu buchstabenweisem Tippen.",
+  "measurable": [
+    {
+      "metric": "transients_per_word_reveal",
+      "bad": "~15 in 300 ms",
+      "good": "1"
+    },
+    {
+      "metric": "tick_sounds_per_text_block",
+      "bad": "wechselnd pro Wort",
+      "good": "1 (gleicher Tick pro Block, Wechsel erst beim naechsten Block)"
+    }
+  ],
+  "fix": "Pro Wort EIN Tick (Tick.wav aus 50 SFX pack / ES Metallic Ticking 40 ms), Rassel nur wo Text tippt.",
+  "rule": "Wort-Einblendung = EIN Tick-Transient; gleicher Tick pro Textblock, beim naechsten Block wechseln (L0054). Vorher Transienten in der Datei zaehlen.",
+  "related_transitions": [],
+  "shareable": true,
+  "memory": "(interne Notiz)"
+}

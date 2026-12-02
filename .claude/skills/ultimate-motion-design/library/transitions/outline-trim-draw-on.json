@@ -1,0 +1,201 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "outline-trim-draw-on",
+ "name": "Kontur zeichnet sich zweiseitig ein (Prompt-Box)",
+ "family": "mask-reveal",
+ "summary": "Nach einem Match-Cut (Satz plötzlich 4,1x kleiner) zeichnet sich die Box-Kontur als Akzent-Trim-Path von der Unterkante-Mitte aus in beide Richtungen um die Ecken; danach blendet die UI-Zeile (+, @, Auto, Senden-Button) gestaffelt ein und die Kontur wird grau.",
+ "use_when": "Container/Eingabefeld um bereits vorhandenen Text entstehen lassen, Zustandswechsel per Konturfarbe.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "outline",
+   "start_s": 0.0,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.1369
+     ],
+     [
+      0.1333,
+      0.2204
+     ],
+     [
+      0.2,
+      0.3612
+     ],
+     [
+      0.2667,
+      0.4622
+     ],
+     [
+      0.3333,
+      0.5302
+     ],
+     [
+      0.4,
+      0.6334
+     ],
+     [
+      0.4667,
+      0.6947
+     ],
+     [
+      0.5333,
+      0.7513
+     ],
+     [
+      0.6,
+      0.7892
+     ],
+     [
+      0.6667,
+      0.8342
+     ],
+     [
+      0.7333,
+      0.8876
+     ],
+     [
+      0.8,
+      0.9186
+     ],
+     [
+      0.8667,
+      0.9432
+     ],
+     [
+      0.9333,
+      0.971
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "trim": [
+     0.0,
+     1.01
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "send-button",
+   "start_s": 0.4833,
+   "dur_s": 0.6167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.027,
+      0.02
+     ],
+     [
+      0.1351,
+      0.04
+     ],
+     [
+      0.2432,
+      0.09
+     ],
+     [
+      0.3514,
+      0.17
+     ],
+     [
+      0.4595,
+      0.32
+     ],
+     [
+      0.5676,
+      0.45
+     ],
+     [
+      0.6757,
+      0.61
+     ],
+     [
+      0.7838,
+      0.75
+     ],
+     [
+      0.8919,
+      0.93
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.48,
+ "handoff": "UI-Elemente starten, während der Trim noch läuft (Senden ab f138,5, Kontur fertig f151).",
+ "overshoot": {
+  "pct": 1.25,
+  "applies_to": "object",
+  "note": "Trim-Head läuft auf 1,0125 = minimales Überlaufen, damit sich die Naht schließt"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Head/Tail des Trim-Paths pro Frame gemessen",
+  "raw": "TRIM_HEAD 124:0 .. 151:1.0125, TRIM_TAIL 124:0, 125:-.093 .. 151:.0125 (zweiseitig von Unterkante-Mitte); TRIM_COL grau -> amber (214,178,60) f126.5-137 -> grau f139.5 -> blau f160; TRIM_A .35->1 f124-126.5; lessons_a: Kopf ease-out, ~27f; Box ~1210x220 comp px (=681x124 px@1080), Radius ~36 comp px"
+ },
+ "rules": [
+  "Kontur zweiseitig von einem Punkt aus, nicht umlaufend von einer Ecke",
+  "Kontur als Zustands-Signal: rein 2f, halten ~20f, raus 2f vor dem Senden"
+ ],
+ "pitfalls": [
+  "Ohne leichtes Überlaufen (1,0125) bleibt an der Naht eine Lücke sichtbar"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "BOX / TRIM_HEAD / TRIM_TAIL / SEND_K / box_segment / draw_s3",
+   "lines": "299-311, 342-355, 397-455"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 1.1
+}

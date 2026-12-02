@@ -1,0 +1,27 @@
+{
+ "id": "director-showvideo-2-pc-zoom-nicht-clean",
+ "date": "2026-11-16",
+ "category": "zoom",
+ "quote": "der zoom in den pc wieder nicht clean",
+ "symptom": "Flug in den Buero-Monitor wirkt unsauber, an der Naht zur 2D-Szene springt Tempo und Farbe.",
+ "diagnosis": "Kamera flog ohne Bogen in den Screen und kam ungebremst an (Endtempo der Vorversion nicht protokolliert); 2D startete aus der Ruhe, Farbe wechselte hart.",
+ "measurable": [
+  {
+   "metric": "endtempo_log_zoom_pro_s",
+   "bad": "ungebremst",
+   "good": "~0,5 (2D kriecht mit tau 0,35 weiter)"
+  },
+  {
+   "metric": "farbsprung_an_der_naht",
+   "bad": "hart",
+   "good": "Ueberblendung 0,36 s"
+  }
+ ],
+ "fix": "Bogen-Bezier frontal vor den Monitor, dann gerade hinein und abbremsen; Blick frueh auf Screen-Mitte; Farbe 0,36 s ab TE-0,42; 2D RATE 0,5, creep 0,02.",
+ "rule": "Flug in einen 3D-Bildschirm: erst Bogen davor, dann gerade hinein und bremsen, in 2D weiterkriechen (L0099).",
+ "related_transitions": [
+  "director-showvideo-2-monitor-arc-dive"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

@@ -1,0 +1,187 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "pixel-glitch-build-ltr",
+ "name": "UI-Element baut sich per Pixel-Glitch von links nach rechts auf",
+ "family": "glitch",
+ "summary": "Ein Button/Pill entsteht aus 25-px-Mosaikbloecken, die 2,2 Frames vor der Aufdeck-Kante herlaufen und 1,3 Frames dahinter flackern; Text startet in Akzentfarbe und toent in 5 Frames dunkel, dazu Bloom.",
+ "use_when": "CTA-Element am Ende ('Send Message'), digital/tech wirkender Aufbau statt Pop.",
+ "duration_s": 0.52,
+ "phases": [
+  {
+   "role": "in",
+   "target": "reveal-front",
+   "start_s": 0,
+   "dur_s": 0.52,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0385,
+      0.0144
+     ],
+     [
+      0.1026,
+      0.0331
+     ],
+     [
+      0.1667,
+      0.1223
+     ],
+     [
+      0.2308,
+      0.2518
+     ],
+     [
+      0.2949,
+      0.3669
+     ],
+     [
+      0.359,
+      0.4604
+     ],
+     [
+      0.4231,
+      0.5468
+     ],
+     [
+      0.4872,
+      0.6259
+     ],
+     [
+      0.5513,
+      0.6906
+     ],
+     [
+      0.6154,
+      0.7525
+     ],
+     [
+      0.6795,
+      0.8058
+     ],
+     [
+      0.7436,
+      0.8561
+     ],
+     [
+      0.8077,
+      0.9022
+     ],
+     [
+      0.8718,
+      0.9424
+     ],
+     [
+      0.9359,
+      0.9741
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     245,
+     940
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "bloom-on",
+   "start_s": 0.0367,
+   "dur_s": 0.0667,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "bloom-off",
+   "start_s": 0.1033,
+   "dur_s": 0.5167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.5484,
+      0.1
+     ],
+     [
+      0.7419,
+      0.4
+     ],
+     [
+      0.871,
+      0.75
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Aufdeck-Kante aus Crops (Icon/Buchstaben erscheinen)",
+  "raw": "FRONT f434.4:245, f435:255, f436:268, f437:330, f438:420, f439:500, f440:565, f441:625, f442:680, f443:725, f444:768, f445:805, f446:840, f447:872, f448:900, f449:922, f450:940; CELL 25 px, LEAD_F 2.2 f (~110 px) vor der Kante, TRAIL_F 1.3 f, Zell-Jitter +-0.9 f, Block-Opazitaet .25-.85, Text Lime->Dunkelgrau ab 1 f nach Aufdecken ueber 5 f; BLOOM 435.5:0, 437.5:1, 446:.9, 449:.6, 451:.25, 453:0. Report: Pill baut sich f435-448."
+ },
+ "rules": [
+  "Glitch-Bloecke laufen der Kante voraus, nicht hinterher",
+  "Mosaikfarbe = Mittelwert der fertigen Pill pro Zelle"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_e.py",
+   "symbol": "FRONT / front_inv_smooth / final_pixels / pill",
+   "lines": "29-160"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

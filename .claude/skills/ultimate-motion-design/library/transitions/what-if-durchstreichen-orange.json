@@ -1,0 +1,69 @@
+{
+  "id": "what-if-durchstreichen-orange",
+  "name": "Orangener Strich streicht ein Wort von links nach rechts durch",
+  "family": "wipe",
+  "summary": "Ein 12 px hoher Balken (bei 1920) in Akzentorange wächst in 0,22 s (easeInOutCubic) von 8 px vor bis 8 px hinter dem Wort, auf 0,34 × Schriftgröße über der Grundlinie.",
+  "use_when": "Aufzählung „Not X, not Y, just Z“ – nur Typo, keine Props (L0229).",
+  "duration_s": 0.22,
+  "phases": [
+    {
+      "role": "overlay",
+      "target": "strike",
+      "start_s": 0,
+      "dur_s": 0.22,
+      "curve": {
+        "type": "named",
+        "name": "easeInOutCubic"
+      },
+      "props": {
+        "width": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "sfx": [
+    {
+      "kind": "whoosh-short",
+      "offset_s": 0,
+      "anchor": "start",
+      "gain_db": -22
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (scene2.py); width als Anteil (Wortbreite + 16 px)",
+    "raw": "k = eioc(P(t, tstrike, .22)); tstrike 'an editor' = an + 0.50; 'a team' 0,12 s früher und nur 0,14 s; Balken ys±6 px, gaussian .8+blur; Farbe (217,119,87); SFX v_whoosh_digital_light_whoosh 4,27 -22 (F85 statt Papier)"
+  },
+  "rules": [
+    "Kein Papiergeräusch beim Durchstreichen (F85)."
+  ],
+  "verdict": "approved",
+  "negative_ids": [
+    "what-if-papier-sound-beim-durchstreichen",
+    "what-if-props-unter-negation"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/whatif_motion.py",
+      "symbol": "strike"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer 26.11.: v30 abgenommen",
+      "Nutzer F52: „die bisherige version ist besser“"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

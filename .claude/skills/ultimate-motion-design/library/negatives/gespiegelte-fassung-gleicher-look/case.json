@@ -1,0 +1,29 @@
+{
+ "id": "gespiegelte-fassung-gleicher-look",
+ "date": "2026-09-30",
+ "project": "own project",
+ "category": "brand",
+ "quote": "",
+ "symptom": "Gespiegelte Fassung hat dieselbe Tonspur, dieselben Captions und denselben ersten Frame.",
+ "diagnosis": "Spiegeln allein ändert nur das Bild; Ton, Captions und Hook machen die Datei wiedererkennbar.",
+ "measurable": [
+  {
+   "metric": "music_bed_correlation (gespiegelt - ohne_musik vs. normal - ohne_musik)",
+   "bad": ">0,5",
+   "good": "~0 (gemessen 0,005)"
+  },
+  {
+   "metric": "caption_style_same_as_main",
+   "bad": "ja",
+   "good": "nein"
+  },
+  {
+   "metric": "hook_text_same_as_main",
+   "bad": "ja",
+   "good": "nein"
+  }
+ ],
+ "fix": "LOOK pro Variante (Musik, Pegel pro Bett gemessen, Caption-Stil, Hook) im Render-Auftrag; Schnitt bleibt identisch; Gegenprobe am Render.",
+ "rule": "Eine Re-Upload-Fassung bekommt eigene Oberfläche (Bett, Caption-Stil, Hook) bei identischem Schnitt; am Ergebnis nachmessen.",
+ "shareable": true
+}

@@ -1,0 +1,100 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "lead-word-rise-expo",
+ "name": "Lead-Wort steigt 51 px auf (Expo-out, 6 Frames)",
+ "family": "text-reveal",
+ "summary": "Kleines Lead-Wort auf der Textkarte steigt aus 51 px unter der Grundlinie in 6 Frames auf, Restfaktor ~0,37-0,4 pro Frame, Opazitaet linear-ish in 4 Frames.",
+ "use_when": "Lead-Woerter auf schnellen Swiss-Textkarten, direkt auf dem Kartenschnitt.",
+ "duration_s": 0.25,
+ "phases": [
+  {
+   "role": "in",
+   "target": "lead-word",
+   "start_s": 0,
+   "dur_s": 0.25,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.1667,
+      0.6275
+     ],
+     [
+      0.3333,
+      0.8373
+     ],
+     [
+      0.5,
+      0.9333
+     ],
+     [
+      0.6667,
+      0.9755
+     ],
+     [
+      0.8333,
+      0.9902
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     51,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Offset pro Frame",
+  "raw": "LEAD_DY f0:51, f1:19, f2:8.3, f3:3.4, f4:1.25, f5:0.5, f6:0; LEAD_A -1.4:0, 0:.28, 1:.47, 2:.66, 3:.845, 4:1. 'Go' identisch (GO_DY 50->0). Variante Karten-Schnitt sc_b LEAD_DY -1:130, 0:50.5, 1:18.5, 2:8, 3:3.5, 4:1, 5:.3, 6:0."
+ },
+ "rules": [
+  "Startet auf dem Kartenschnitt, kein Ueberschwinger",
+  "Kartenfarbe wechselt Navy<->Weiss<->Schwarz auf jeder Phrase (~10 f pro Karte)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:textsys.py",
+   "symbol": "LEAD_DY / LEAD_A",
+   "lines": "223-225"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "IN_DY / IN_A / GO_DY / GO_A",
+   "lines": "48-51"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

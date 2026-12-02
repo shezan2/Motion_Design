@@ -1,0 +1,26 @@
+{
+  "id": "what-if-karten-zoom-zu-kurz",
+  "date": "2026-11-26",
+  "category": "smoothness",
+  "quote": "dann wenn das bild mit den wolken größer wird das sieht nicht smooth aus",
+  "diagnosis": "Die Wolkenkarte wuchs in 0,46 s (14 Bilder bei 30 fps) über mehr als das Doppelte ins Vollbild – zu wenige Bilder für den Maßstab.",
+  "measurable": [
+    {
+      "metric": "Dauer Karten-Zoom > 2x",
+      "bad": "0,46 s / 14 Bilder",
+      "good": "0,64 s / 19 Bilder, easeInOut im Log-Maßstab"
+    },
+    {
+      "metric": "Frame-Diff-Profil",
+      "bad": "Sprung von ~0 auf Spitze in < 6 Bildern",
+      "good": "glockenförmig über ≥ 18 Bilder"
+    }
+  ],
+  "fix": "TZD 0,46 -> 0,64 s, Skala im Log-Raum interpoliert, Start erst wenn „file.“ gelandet ist.",
+  "rule": "Karten-/Bild-Zoom bis Vollbild nie unter ~0,6 s (L0230).",
+  "related_transitions": [
+    "what-if-karte-waechst-blatt-bleibt"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

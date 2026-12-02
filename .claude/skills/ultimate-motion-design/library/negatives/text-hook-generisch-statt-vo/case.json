@@ -1,0 +1,19 @@
+{
+ "id": "text-hook-generisch-statt-vo",
+ "date": "2026-07-16",
+ "project": "own project",
+ "category": "other",
+ "quote": "",
+ "symptom": "Eingeblendeter Text-Hook paraphrasiert blass statt den gesprochenen Einstieg aufzugreifen.",
+ "diagnosis": "Hook-Text unabhängig von der VO formuliert.",
+ "measurable": [
+  {
+   "metric": "hook_vo_word_overlap (Anteil Hook-Wörter in den ersten 3 s VO)",
+   "bad": "<0,4",
+   "good": ">0,6 mit einem markierten Kernwort"
+  }
+ ],
+ "fix": "VO-Einstieg lesen, 2-4 Varianten mit VO-Wortlaut und einem markierten Kernwort vorschlagen.",
+ "rule": "Der Text-Hook greift den gesprochenen Wortlaut auf; Bild-Hook und Ton-Hook sind eine Einheit.",
+ "shareable": true
+}

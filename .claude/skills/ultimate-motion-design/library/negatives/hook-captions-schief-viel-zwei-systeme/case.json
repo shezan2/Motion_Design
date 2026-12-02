@@ -1,0 +1,39 @@
+{
+ "id": "hook-captions-schief-viel-zwei-systeme",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "caption",
+ "quote": "",
+ "symptom": "Schief gestellte Einzelwörter mit roter 3D-Extrusion quer über dem Körper; danach 4-zeiliger Block über dem Kopf; danach 2 Zeilen unter dem Kinn.",
+ "diagnosis": "Hook mit eigenem Caption-System, schiefe Endzustände, Fragmente statt Satz, zu viele Zeilen, falsche Position. Freigegeben wurde: EIN System fürs ganze Video, eine Zeile mit max. 3 Wörtern an fester Stelle unter dem Kopf, Phrasen von Hand getrennt.",
+ "measurable": [
+  {
+   "metric": "caption_words_per_line",
+   "bad": ">3",
+   "good": "<=3"
+  },
+  {
+   "metric": "caption_lines",
+   "bad": ">1",
+   "good": "1"
+  },
+  {
+   "metric": "caption_rotation_deg (Endzustand)",
+   "bad": "!=0",
+   "good": "0"
+  },
+  {
+   "metric": "caption_systems_per_video",
+   "bad": ">1 (Hook anders als Hauptteil)",
+   "good": "1"
+  },
+  {
+   "metric": "caption_y_stddev_px",
+   "bad": ">20",
+   "good": "0 (feste Position unter dem Kopf)"
+  }
+ ],
+ "fix": "CAP_Y fest unter dem Kopf, Grotesk 84 px eng + Serif-Akzentwort 112 px, Phrasen <=3 Wörter von Hand (nie nach Wortzahl).",
+ "rule": "Ein Caption-System für das ganze Video inkl. Hook: eine Zeile, höchstens drei Wörter, feste Position unter dem Kopf, gerade.",
+ "shareable": true
+}

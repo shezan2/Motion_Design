@@ -1,0 +1,293 @@
+{
+ "id": "motion-showvideo-phone-pnp-flyin",
+ "name": "3D-Handy fliegt auf gemessener PnP-Bahn ein, Screen-Elemente heben sich ab",
+ "family": "land",
+ "summary": "Ein echtes 3D-Handy (three.js-Koerper 470x1000x72, r 58) fliegt gross und schief von vorn ein und setzt sich nach den gemessenen Posen des Duolingo-Videos (motionbyemile) zurueck: Bildgroesse 2,86 -> 0,83 (fl/tz) in 37 f. Die Posen sind ab u138 mit Gauss sigma 4 geglaettet, die Drehung um die Hochachse auf 45 % gedaempft. Der Screen ist erst Milchglas, dann wischt ein dunkler Diagonal-Wisch (10 f) das 1:1 nachgebaute Instagram-Profil frei.",
+ "use_when": "CTA-Ende (Follow, Profil, App-Screen) auf einem Handy; Handy bleibt bis Videoende stehen.",
+ "styles": [
+  "motionbyemile",
+  "3d-product"
+ ],
+ "duration_s": 1.2333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "phone",
+   "start_s": 0.0,
+   "dur_s": 1.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.027,
+      0.188
+     ],
+     [
+      0.0541,
+      0.329
+     ],
+     [
+      0.0811,
+      0.47
+     ],
+     [
+      0.1081,
+      0.5452
+     ],
+     [
+      0.1351,
+      0.611
+     ],
+     [
+      0.1622,
+      0.69
+     ],
+     [
+      0.1892,
+      0.7448
+     ],
+     [
+      0.2162,
+      0.7801
+     ],
+     [
+      0.2432,
+      0.8065
+     ],
+     [
+      0.2703,
+      0.8338
+     ],
+     [
+      0.2973,
+      0.8521
+     ],
+     [
+      0.3243,
+      0.8728
+     ],
+     [
+      0.3514,
+      0.8883
+     ],
+     [
+      0.3784,
+      0.9033
+     ],
+     [
+      0.4054,
+      0.9167
+     ],
+     [
+      0.4324,
+      0.9231
+     ],
+     [
+      0.4595,
+      0.9224
+     ],
+     [
+      0.4865,
+      0.9295
+     ],
+     [
+      0.5135,
+      0.9452
+     ],
+     [
+      0.5405,
+      0.9572
+     ],
+     [
+      0.5676,
+      0.9593
+     ],
+     [
+      0.5946,
+      0.9592
+     ],
+     [
+      0.6216,
+      0.9639
+     ],
+     [
+      0.6486,
+      0.9723
+     ],
+     [
+      0.6757,
+      0.977
+     ],
+     [
+      0.7027,
+      0.9755
+     ],
+     [
+      0.7297,
+      0.9753
+     ],
+     [
+      0.7568,
+      0.9791
+     ],
+     [
+      0.7838,
+      0.9841
+     ],
+     [
+      0.8108,
+      0.987
+     ],
+     [
+      0.8378,
+      0.9894
+     ],
+     [
+      0.8649,
+      0.9914
+     ],
+     [
+      0.8919,
+      0.9937
+     ],
+     [
+      0.9189,
+      0.9956
+     ],
+     [
+      0.9459,
+      0.9974
+     ],
+     [
+      0.973,
+      0.9987
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     2.856,
+     0.83
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "phone",
+   "start_s": 0.0,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.125,
+      0.3
+     ],
+     [
+      0.375,
+      0.55
+     ],
+     [
+      0.625,
+      0.8
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "screen-wipe",
+   "start_s": 0.35,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "wipe_pct": [
+     -20,
+     120
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Ringe ziehen sich gleichzeitig ums Handy zusammen (motion-showvideo-icon-dive-rings). Nach u168 dreht das Handy mit der Restgeschwindigkeit abklingend weiter (tau 16 f, Faktor 0,3/0,35) statt des Original-Whips; die ganze Gruppe steht in einem Rahmen x1,3 + 0,0025/f.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Lande-Wackler der Messung herausgeglaettet"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "PnP-Posen pro Frame aus dem Handy-Umriss im Original (motionbyemile S5, fl 2700 px), Datei phone3d.json",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). Bildgroesse fl/tz: u131 2.856, u134 1.904, u137 1.458, u140 1.222, u143 1.088, u146 0.999, u149 0.973, u152 0.913, u155 0.886, u158 0.880, u161 0.857, u164 0.843, u167 0.833. Glaettung PoseK: U0 138, U1 168, sigma 4, Fenster +-12, Einblendung (k-U0)/4. ry x0,45. Unschaerfe tab 132:22, 134:12, 136:5, 139:0. Rahmen 1,3x der emile-Groesse (F48 'zu nah')."
+ },
+ "rules": [
+  "Gemessene Posen vor Wiederverwendung glaetten (2. Ableitung der Position < 0,5 px/f²)",
+  "Drehung dezent (ry x0,45), Elemente nur ~55 px aus dem Screen",
+  "Ganzes oberes Handy mit Profilkopf im Bild, nichts angeschnitten",
+  "Screen als Code nachbauen, nie Screenshot einfuegen"
+ ],
+ "pitfalls": [
+  "ungeglaettete Posen: 'warum schuettelt das handy sich nochmal?'",
+  "volle Referenzdrehung: 'soll sich nicht zu weit drehen'",
+  "zu nah gerahmt"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-handy-wackelt",
+  "motion-showvideo-handy-dreht-zu-weit",
+  "motion-showvideo-follow-zu-nah"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "smoothPoses, PHONE_YAW_SCALE"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "PoseK / phonePose / PhoneEm",
+   "lines": "1751-1774, 2047-2099"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen. phone3d.json = eigene Messung an fremdem Video (Duolingo/motionbyemile); Instagram-Profilbild und -Inhalte sind privat."
+}

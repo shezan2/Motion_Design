@@ -1,0 +1,88 @@
+{
+ "id": "flood-wipe-radial-quadout",
+ "name": "Radiale Farbflut mit Quad-Out (verworfen)",
+ "family": "wipe",
+ "summary": "Blaue Flaeche flutet als weicher Kreis von unten, danach waescht ein weisser Kreis zurueck - erster Hook-Stand des Skill-Showreels.",
+ "use_when": "Nicht verwenden; Negativbeispiel fuer Bewegungen, die mit voller Geschwindigkeit starten.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 1.3,
+ "phases": [
+  {
+   "role": "in",
+   "target": "flood",
+   "start_s": 0,
+   "dur_s": 0.7667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutQuad"
+   },
+   "props": {
+    "radius": [
+     0,
+     2500
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "wash",
+   "start_s": 0.8667,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "named",
+    "name": "easeOutQuad"
+   },
+   "props": {
+    "radius": [
+     0,
+     2900
+    ]
+   }
+  }
+ ],
+ "overlap_s": -0.1,
+ "handoff": "Keine Uebergabe: Flut endet, 6/60 s Luecke, dann startet die Waesche wieder mit Hoechsttempo.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Hook_v1.tsx gelesen (9:16, 1080 breit)",
+  "raw": "Flood: R = 2500*p2out(prog(g,26,72)), Mitte (540,2050), weiche Kante 380; R2 = 2900*p2out(prog(g,78,104)), Mitte (540,2300), Kante 470"
+ },
+ "rules": [
+  "Referenz-Dauern in Sekunden denken: 24-fps-Frames bei 60 fps mal 2,5 nehmen, nie Framezahlen 1:1 uebernehmen.",
+  "Kamerafahrten starten sofort (kein flaches ease-in, das liest sich als Pause), bleiben aber ruhig."
+ ],
+ "pitfalls": [
+  "Runde 1 (26.10.): 'sieht billig aus, Pacing ruckartig' - ref-keynote-ui-Dauern waren 24-fps-Werte als 60-fps-Frames (2,5x zu schnell), Bewegungen starteten mit voller Geschwindigkeit (Quad-Out), Kamera sprang an Phasengrenzen.",
+  "Ersetzt durch weiche Kurven (LAND/INOUT), Morph, Push-through-Z und Zoom-through."
+ ],
+ "verdict": "rejected",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook_v1.tsx",
+   "symbol": "Flood",
+   "lines": "19-45"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel v1",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

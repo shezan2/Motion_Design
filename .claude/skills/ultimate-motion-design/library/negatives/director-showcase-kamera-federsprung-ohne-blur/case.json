@@ -1,0 +1,34 @@
+{
+  "id": "director-showcase-kamera-federsprung-ohne-blur",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "smoothness",
+  "quote": "und die bewegung runter zum bilschirm sieht immernoch so rucklig aus benutzt du motion blur ? und lässt die bewegung langsam anfangen dann schnell werden und dann wieder langsam ? das sind alles kleinigkeiten die wichtig sind",
+  "symptom": "Kamerafahrt ruckelt; Start wirkt wie ein Sprung.",
+  "diagnosis": "Feder-Sprungantwort (settle/spring) als Kamerakurve beschleunigt in ~3 Frames voll; kein echter Motion Blur.",
+  "measurable": [
+    {
+      "metric": "frames_to_peak_velocity",
+      "bad": "~3",
+      "good": "langsamer Anlauf, Geschwindigkeit 0 an beiden Enden (easeInOut)"
+    },
+    {
+      "metric": "motion_blur",
+      "bad": "keiner bzw. 8-Bit-Canvas-Akkumulation (bandet)",
+      "good": "Unterframes rendern und in Float mitteln (240 fps + tmix=4 -> 30 fps, 180 Grad Shutter)"
+    }
+  ],
+  "fix": "camInOut (78 % easeInOutCubic + Sine-Rueckweg), render_mb.sh (P Paesse a 240 fps, tmix 4P) bzw. 120 fps + tmix=4.",
+  "rule": "Kamerafahrten immer langsam -> schnell -> langsam, Feder max 2-3 % NACH dem Auslaufen, nie settle/spring als Kamerakurve; jede schnelle Fahrt mit echtem Motion Blur (L0053).",
+  "related_transitions": [
+    "director-showcase-sky-tilt-crane"
+  ],
+  "shareable": true,
+  "memory": "(interne Notiz)",
+  "before": {
+    "path": "<projekte>/Director Showcase/html/scene_v06_backup.js"
+  },
+  "after": {
+    "path": "<projekte>/Director Showcase/html/render_mb.sh"
+  }
+}

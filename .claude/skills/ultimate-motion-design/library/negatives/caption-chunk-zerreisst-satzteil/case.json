@@ -1,0 +1,19 @@
+{
+ "id": "caption-chunk-zerreisst-satzteil",
+ "date": "2026-09-26",
+ "project": "own project",
+ "category": "caption",
+ "quote": "",
+ "symptom": "Caption liest sich abgeschnitten ('weitermacht egal' / 'was passiert'), obwohl der Ton vollständig ist.",
+ "diagnosis": "Chunker brach nur an [.!?]; bei zwei Wörtern pro Chunk klebt das erste Wort eines Satzteils am Ende des vorigen. Zwei Fehlversuche suchten am Ende der Zeitachse statt in der Chunk-Liste.",
+ "measurable": [
+  {
+   "metric": "chunks_crossing_comma (Chunk enthält Wort mit , ; : nicht am Ende)",
+   "bad": ">0",
+   "good": "0"
+  }
+ ],
+ "fix": "Bruch auch nach [,;:] (eine Zeile im Chunker); ~6 % mehr Chunks.",
+ "rule": "Caption-Chunks brechen an jeder Satzzeichen-Grenze; bei 'abgeschnitten'-Meldungen zuerst die Chunk-Liste lesen.",
+ "shareable": true
+}

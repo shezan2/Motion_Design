@@ -1,0 +1,186 @@
+{
+ "id": "ring-wipe-from-chest",
+ "name": "Ring-Wipe aus der Brust",
+ "family": "mask-reveal",
+ "summary": "Neongruener Kreis waechst aus der Brustmitte linear mit ~85 px/Frame ueber das ganze Bild; innen ein Tint (out = 0,76*c + Lift), der nach dem Ring auf dem ganzen Bild bleibt und langsam abklingt.",
+ "use_when": "Schlusswort/Community/Reichweite: Kapitelende, Ring aus dem Sprecher heraus.",
+ "styles": [
+  "dark-neon",
+  "faceless-dark"
+ ],
+ "duration_s": 0.4667,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "ring",
+   "start_s": 0,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0714,
+      0.0822
+     ],
+     [
+      0.1429,
+      0.1656
+     ],
+     [
+      0.2143,
+      0.2351
+     ],
+     [
+      0.2857,
+      0.3046
+     ],
+     [
+      0.3571,
+      0.374
+     ],
+     [
+      0.4286,
+      0.4435
+     ],
+     [
+      0.5,
+      0.5134
+     ],
+     [
+      0.5714,
+      0.5828
+     ],
+     [
+      0.6429,
+      0.6527
+     ],
+     [
+      0.7143,
+      0.7226
+     ],
+     [
+      0.7857,
+      0.7916
+     ],
+     [
+      0.8571,
+      0.8611
+     ],
+     [
+      0.9286,
+      0.9305
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "radius": [
+     100,
+     1316.5
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "ring",
+   "start_s": 0.0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      0.1556
+     ],
+     [
+      0.1538,
+      0.2889
+     ],
+     [
+      0.2308,
+      0.4167
+     ],
+     [
+      0.3077,
+      0.5
+     ],
+     [
+      0.3846,
+      0.5556
+     ],
+     [
+      0.5385,
+      0.6667
+     ],
+     [
+      0.6923,
+      0.7778
+     ],
+     [
+      0.8462,
+      0.8889
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "stroke_px": [
+     0.0,
+     18.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Tint bleibt nach dem Ring stehen (Lift G 66 -> 28 bis f694), Schlusswort erscheint ab f680/681 im Tint.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Radius pro Frame am Pixel gemessen, Grade per affinem Fit",
+  "raw": "RING_R 673:100.0, 674:200.0, 675:301.5, 676:386.0, 677:470.5, 678:555.0, 679:639.5, 680:724.5, 681:809.0, 682:894.0, 683:979.0, 684:1063.0, 685:1147.5, 686:1232.0, 687:1316.5; RING_W 673:0 -> 686:18; Zentrum (528.8,1126.4); TINT_K .76->.78, TINT_LG 66->28 (673-694); Report: '~110 -> 1070 px, konstant ~85 px/Frame, linear'; Glow 3 Lagen (sigma 6 / 1,6 / 1,2)"
+ },
+ "rules": [
+  "Linear wachsen, kein Ease",
+  "Zentrum = Brustmitte des Sprechers",
+  "Tint bleibt nach dem Ring"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "ring / RING_R / RING_W / tint_params",
+   "lines": "258-276,294-305"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "render.rrush",
+  "docs": [
+   "external:report.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

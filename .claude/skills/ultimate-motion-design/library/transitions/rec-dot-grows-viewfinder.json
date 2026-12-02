@@ -1,0 +1,154 @@
+{
+ "id": "rec-dot-grows-viewfinder",
+ "name": "Stop-Quadrat wird REC-Punkt, Sucher waechst aus ihm",
+ "family": "morph",
+ "summary": "Der Button verblasst, sein Quadrat rundet sich zum roten Punkt; aus diesem Punkt waechst das Sucherfenster federnd auf, der Punkt wandert dabei in dessen Ecke.",
+ "use_when": "Rollenwechsel eines Objekts (Stop -> Aufnahme), wenn das neue Interface aus dem alten Detail entstehen soll.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.7967,
+ "phases": [
+  {
+   "role": "out",
+   "target": "button",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ],
+    "scale": [
+     1,
+     0.6
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "dot",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "size": [
+     34.4,
+     25.9
+    ],
+    "radius": [
+     5.6,
+     12.9
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "viewfinder",
+   "start_s": 0.2267,
+   "dur_s": 0.5667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE_SOFT"
+   },
+   "props": {
+    "width": [
+     25.9,
+     652.5
+    ],
+    "height": [
+     25.9,
+     366.8
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.36,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.025
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.0733,
+ "handoff": "Sucher haengt mit der linken oberen Ecke am Punkt, bis er steht; der Punkt schrumpft dabei 46 -> 26 px und sitzt am Ende in der Ecke. Kamera-Punch x1,025 auf 'directing'.",
+ "overshoot": {
+  "pct": 3.5,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "ping",
+   "offset_s": 0.1333,
+   "anchor": "start",
+   "gain_db": -23
+  },
+  {
+   "kind": "pop",
+   "offset_s": 0.2333,
+   "anchor": "start",
+   "gain_db": -28
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.3933,
+   "anchor": "start",
+   "gain_db": -20
+  },
+  {
+   "kind": "impact",
+   "offset_s": 0.5933,
+   "anchor": "start",
+   "gain_db": -21
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "toRec = run(g, START-6, 18, INOUT); dotD lerp(0.36*d*sq, 46, toRec) mit d=170; dotR lerp(10, dotD/2); grow = run(g, DIRECTING-8, 34, SETTLE_SOFT): Sucher 46 -> 1160x652, Punkt -> 26; camZ *(1+0.025*run(DIRECTING,10,LAND)); SFX ping 1788.2, pop 1794.2, whoosh_push 1803.8 (Spitze), thud 1815.8"
+ },
+ "rules": [
+  "Nur Lage und Groesse federn lassen; Form-Parameter (Radius, Farbe) laufen ohne Ueberschwinger, Inhalt skaliert mit, sonst blitzt der Rand.",
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Part4.tsx",
+   "symbol": "toRec / grow / Monitor",
+   "lines": "123-137, 176-216"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

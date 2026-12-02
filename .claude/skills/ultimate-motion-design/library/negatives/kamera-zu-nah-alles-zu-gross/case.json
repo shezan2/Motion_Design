@@ -1,0 +1,38 @@
+{
+ "id": "kamera-zu-nah-alles-zu-gross",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "camera",
+ "quote": "",
+ "symptom": "UI-Fenster und Text füllen das Bild randlos, man verliert den Kontext.",
+ "diagnosis": "Kamera-Skalierungen zu hoch: Whop 2,4, Finder 3,6; in Part 3 Kriechen +32 % (zu nah). Original: Skill Showreel/cache/Hook_before_zoomout.tsx (Whop s 2.4, FIND_S 3.6) -> cache/Hook_before_swipe2.tsx (1.7 / 2.4).",
+ "measurable": [
+  {
+   "metric": "camera_scale UI-Fenster",
+   "bad": ">2,0 (Fensterrand nicht mehr sichtbar)",
+   "good": "1,25-1,7, Fensterrand im Bild"
+  },
+  {
+   "metric": "camera_creep_total_pct über eine Szene",
+   "bad": ">20",
+   "good": "<=12"
+  }
+ ],
+ "fix": "Kameras kleiner (Whop 1,7, Finder 2,4, Terminal 0,95->1,25, Pill 0,86, Satz 0,84), Kriechen 32 % -> 12 %.",
+ "rule": "Nah ist nicht automatisch 'gefüllt': das Hauptobjekt soll groß sein, aber sein Rahmen/Kontext bleibt sichtbar.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Hook_before_zoomout.tsx",
+  "frames": [
+   "before.jpg"
+  ]
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Hook_before_swipe2.tsx",
+  "frames": [
+   "after.jpg"
+  ]
+ },
+ "shareable": true
+}

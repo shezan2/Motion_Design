@@ -1,0 +1,60 @@
+{
+  "_kommentar": "Beispiel Variante A (3 Klone nebeneinander, Sprechreihenfolge rechts -> mitte -> links) auf einem 4K-Hochkant-Stativ-Take. Alle Pfade relativ zu dieser Datei. Zeiten in Sekunden der QUELLE, Positionen in Pixeln des work-Rasters. Felder mit _ werden ignoriert.",
+
+  "source": "material/rohtake.mov",
+  "workdir": "build",
+  "output": "klon_rawcut.mp4",
+  "fps": null,
+  "_fps": "null = aus der Quelle (29.97 als 30000/1001). Nie 30 erzwingen, wenn die Quelle 29.97 hat.",
+
+  "crop": [1800, 3200, 176, 0],
+  "_crop": "w,h,x,y in ANGEZEIGTEN Quellpixeln (nach Rotation). 1800 aus 2160 = 120 % Zoom. Ausschnitt auf die Personen zentrieren, nicht auf die Bildmitte. null = kein Zoom.",
+  "work_size": [1800, 3200],
+  "_work_size": "Composite-Raster. = crop-Groesse, wenn ein Zoom-out-Hook kommt (echte Pixel); sonst direkt [1080,1920].",
+  "output_size": [1080, 1920],
+
+  "bands": [
+    {"id": "L", "take": [538.0, 670.0], "head_box": [40, 1150, 420, 380], "_rolle": "links, Level 3"},
+    {"id": "M", "take": [341.0, 441.0], "head_box": [640, 1150, 420, 380], "_rolle": "mitte, Level 2"},
+    {"id": "R", "take": [0.0, 135.0],   "head_box": [1230, 1150, 420, 380], "_rolle": "rechts, Level 1"}
+  ],
+  "_bands": "Von LINKS nach RECHTS. take = Quellbereich, in dem diese Person an diesem Platz sitzt (Planer meldet KONFLIKT, wenn eine Spur hinauslaeuft). head_box = Kopfausschnitt im work-Raster fuer Kontaktboegen.",
+
+  "seams": [
+    {"x": 524, "feather": 18},
+    {"x": 1094, "feather": 18}
+  ],
+  "_seams": "Naht k liegt zwischen bands[k-1] und bands[k], x im work-Raster, feather = halbe Rampenbreite. Naht in die leere Zone zwischen zwei Personen legen (inkl. Knie, Haende, Laptop).",
+
+  "head_s": 0.5,
+  "tail_s": 0.7,
+  "gap_s": 0.22,
+  "speech_file": "build/speech.json",
+
+  "beats": [
+    {"band": "R", "src": [42.76, 44.60], "gap_after": 0.22, "text": "Runde 1 rechts"},
+    {"band": "M", "src": [358.08, 361.20], "gap_after": 0.22, "text": "Runde 1 mitte"},
+    {"band": "L", "src": [570.53, 574.75], "gap_after": 0.40, "text": "Runde 1 links"},
+    {"band": "R", "src": [61.02, 62.72], "gap_after": 0.22, "text": "Runde 2 rechts"},
+    {"band": "M", "src": [387.27, 389.67], "gap_after": 0.22, "text": "Runde 2 mitte"},
+    {"band": "L", "src": [595.97, 598.79], "gap_after": 0.40, "text": "Runde 2 links"},
+    {"band": "L", "src": [658.35, 663.10], "gap_after": 0.0, "text": "CTA links"}
+  ],
+  "_beats": "Ausgabereihenfolge = Listenreihenfolge. Optional pro Beat: out_start (feste Ausgabezeit, z. B. Einwurf mitten in eine Pause), continue_prev (dieselbe Spur laeuft ab ihrem letzten Beat einfach im Rohtake weiter).",
+
+  "jumps": [
+    {"band": "L", "at_beat": 4, "src": 579.90, "note": "nach Runde 2 beugt er sich runter -> anderes Zuhoer-Fenster, Wechsel wenn M spricht"},
+    {"band": "L", "at_s": 0.0, "src": 609.30, "mode": "pingpong", "win_end": 611.90, "note": "kurzes Kamera-Fenster vor-zurueck"}
+  ],
+  "_jumps": "Zuhoer-Material. at_beat = Beat des ANDEREN (dort wechselt man, dahin geht der Blick), alternativ at_s/at_frame. mode pingpong + win_end fuer kurze Fenster.",
+
+  "audio": {"fade_ms": 6, "loudnorm": "I=-14:TP=-1.5:LRA=11"},
+  "_audio": "loudnorm optional; wird mit 5 s Polster gerechnet und danach exakt zugeschnitten. Fuer 'Stimme 1:1' weglassen. audio_source/audio_offset_s fuer externen Ton.",
+
+  "zoom_hook": {"frames": 27, "z0": 1.18, "center": [900, 1600]},
+  "_zoom_hook": "optional (zoom_hook.py), nur wenn work_size > output_size.",
+
+  "matte": {"fg_band": "M", "method": "plate", "threshold": 28, "open": 2, "dilate": 3, "feather": 2.5, "keep_largest": 1},
+  "clean_plate": "material/leer.png",
+  "_matte": "nur Variante C (Ueberlappung). method plate | rembg (u2net_human_seg)."
+}

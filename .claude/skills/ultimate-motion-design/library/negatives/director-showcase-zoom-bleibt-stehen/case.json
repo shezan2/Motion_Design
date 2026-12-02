@@ -1,0 +1,28 @@
+{
+  "id": "director-showcase-zoom-bleibt-stehen",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "transition",
+  "quote": "das problem bei der transition zur nächsten szene ist das der zoom einfach stehen bleibt deshalb sieht es nicht clean aus der zoom soll weiter gehen da die szene danach ja eh 3D ist",
+  "symptom": "Zoom in den Monitor bremst ab und steht, bevor die naechste Szene anfaengt.",
+  "diagnosis": "Zoom-through mit Ease-out am Ende: Geschwindigkeit an der Naht = 0, danach startet die neue Szene aus dem Stand.",
+  "measurable": [
+    {
+      "metric": "velocity_at_handover",
+      "bad": "0 (ease-out bis zum Stillstand)",
+      "good": "Spitzentempo; Eingang uebernimmt es (z. B. 2D-Rampe easeInQuad Endrate ~3/s log, 3D-Kamera Startrate ~3/s)"
+    },
+    {
+      "metric": "still_frames_at_seam",
+      "bad": ">= 1",
+      "good": "0"
+    }
+  ],
+  "fix": "2D-Rampe easeInQuad 2,30-3,04 s (Endrate ~3/s log), 3D-Studiokamera startet 1,54x weiter weg und faehrt easeOutExpo 1,0 s rein; spaeter kubisch rein 0,42 s + 70-ms-Fang.",
+  "rule": "Zoom-through nie am Ende abbremsen oder stehen lassen: der Zoom endet MIT Tempo, die naechste Szene uebernimmt genau diese Geschwindigkeit und bremst erst danach (L0051).",
+  "related_transitions": [
+    "director-showcase-monitor-zoom-through",
+    "director-showcase-megaphone-zoom-through"
+  ],
+  "shareable": true
+}

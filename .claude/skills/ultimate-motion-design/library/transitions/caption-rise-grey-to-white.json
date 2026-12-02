@@ -1,0 +1,127 @@
+{
+ "id": "caption-rise-grey-to-white",
+ "name": "Caption steigt grau -> weiss (4 Frames)",
+ "family": "text-reveal",
+ "summary": "Wort steht an finaler Position im vorab zentrierten Satz, startet ~20 px tiefer und dunkel/grau, steigt in 4 Frames auf Position und wird weiss. Kein Blur.",
+ "use_when": "Ruhige Basis-Captions in dunklen Edits; Kontrast zu hart (1 Frame) reinpoppenden Punch-Woertern.",
+ "styles": [
+  "dark-neon",
+  "faceless-dark"
+ ],
+ "duration_s": 0.1333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0.0,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.2311
+     ],
+     [
+      0.5,
+      0.4844
+     ],
+     [
+      0.75,
+      0.7511
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     22.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0.0,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.3253
+     ],
+     [
+      0.5,
+      0.5663
+     ],
+     [
+      0.75,
+      0.7711
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.17,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill rr C (gelbe B-Roll-Captions)",
+  "raw": "WDY 0:22.5, 1:17.3, 2:11.6, 3:5.6, 4:0.0; WA 0:0.17, 1:0.44, 2:0.64, 3:0.81, 4:1.0; Report: 'grau ~75 % Helligkeit, 18 px tiefer, 4 Frames (-2/-6/-6/-4 px)'; Variante D: RISE 34 px, ASAP 23 px ueber 14 f; Punch-Woerter 1 Frame hart an"
+ },
+ "rules": [
+  "Punch-Woerter dagegen 1 Frame hart, kein Fade",
+  "Kein Blur"
+ ],
+ "pitfalls": [
+  "Report 18 px vs. Code 22,5 px Startversatz"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "caption_words / WDY / WA",
+   "lines": "83-95"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "render.rrush",
+  "docs": [
+   "external:report.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

@@ -1,0 +1,162 @@
+{
+ "id": "word-fall-match-swap",
+ "name": "Wort faellt raus und IST das naechste Wort",
+ "family": "match-cut",
+ "summary": "Das letzte Wort faellt per Expo-Ease-in in 7 Frames 1063 px nach unten aus dem Bild; unten taucht an derselben Bewegung das naechste Wort auf, laeuft weiter nach unten aus, kehrt um und steigt in die naechste Zeile.",
+ "use_when": "Ein-Wort-Captions im selben Slot, wenn zwei Woerter inhaltlich zusammengehoeren ('meine' -> 'Dienstleistung').",
+ "styles": [
+  "talking-head-captions",
+  "white-page-editorial"
+ ],
+ "duration_s": 0.8,
+ "phases": [
+  {
+   "role": "out",
+   "target": "word-old",
+   "start_s": 0.0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1429,
+      0.0122
+     ],
+     [
+      0.2857,
+      0.0433
+     ],
+     [
+      0.4286,
+      0.0969
+     ],
+     [
+      0.5714,
+      0.1844
+     ],
+     [
+      0.7143,
+      0.3217
+     ],
+     [
+      0.8571,
+      0.5974
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     1063.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word-new",
+   "start_s": 0.2667,
+   "dur_s": 0.5333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.125,
+      1.1627
+     ],
+     [
+      0.25,
+      2.0678
+     ],
+     [
+      0.375,
+      2.7458
+     ],
+     [
+      0.5,
+      3.1424
+     ],
+     [
+      0.5625,
+      3.2373
+     ],
+     [
+      0.625,
+      3.2441
+     ],
+     [
+      0.75,
+      2.8847
+     ],
+     [
+      0.875,
+      2.0508
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y_center": [
+     1584.5,
+     1614.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Neues Wort uebernimmt die Fallrichtung, bremst aus (1584 -> 1680 px in 10 f), kehrt bei f492 um und steigt.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill ben B (f474-498)",
+  "raw": "FALL 474:0.0, 475:13.0, 476:46.0, 477:103.0, 478:196.0, 479:342.0, 480:635.0, 481:1063.0; DIENST_CY 482:1584.5 ... 492:1680.2 ... 498:1614.0; report: 'last word falls out of frame expo ease-in 7f w/ vertical motion streak -> at bottom it IS the next word'"
+ },
+ "rules": [
+  "Vertikaler Streak auf dem fallenden Wort",
+  "Neues Wort erst nach dem Umkehrpunkt per Blur-Crossfade in die naechste Zeile"
+ ],
+ "pitfalls": [
+  "y_center des neuen Worts ist keine 0->1-Bewegung (laeuft hin und zurueck) - Kurve geht bis 2,9x und endet bei 1",
+  "check.py: still 3 Frames - 1 Quell-Frame Luecke zwischen Fall-Ende (f481) und erstem Frame des neuen Worts (f482); im Original vom Motion-Streak verdeckt"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "FALL / DIENST_CY / th2_front",
+   "lines": "334-337,375-381"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

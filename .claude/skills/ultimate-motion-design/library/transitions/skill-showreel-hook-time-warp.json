@@ -1,0 +1,74 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-hook-time-warp",
+ "name": "Abgenommene Zeitachse weich beschleunigen (VO-Pause gekuerzt)",
+ "family": "other",
+ "summary": "Eine VO-Pause wurde nach der Abnahme von 1,4 auf 0,5 s gekuerzt. Statt den Hook neu zu timen, laeuft seine Zeitachse ueber 2 s weich schneller (Smoothstep-Versatz 0,9 s); davor und danach liegt jedes Bild wieder wortgenau.",
+ "use_when": "Wenn ein freigegebener Abschnitt nach einer VO-Aenderung kuerzer werden muss, ohne Kurven und Uebergaenge neu abzunehmen.",
+ "duration_s": 2.0,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "timeline",
+   "start_s": 0,
+   "dur_s": 2.0,
+   "curve": {
+    "type": "named",
+    "name": "smoothstep"
+   },
+   "props": {
+    "time_offset_s": [
+     0,
+     0.9
+    ]
+   }
+  }
+ ],
+ "handoff": "Versatz ist eine Funktion der Zeit (g + CUT*smoothstep(x)), keine Rampe mit Kanten: Tempo 1 -> max -> 1 ohne Sprung.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus remotion/src/hookTime.ts gelesen, Spitzentempo numerisch",
+  "raw": "CUT 54, WA 76, WL 120 (60stel); Fenster hook-g 76-196; Spitzentempo x1.675 (README: x1,68); Versatz per Kreuzkorrelation durchgehend -0,90 s geprueft (README Runde 8)"
+ },
+ "rules": [
+  "Fenster in eine Strecke ohne Lippen-/Wortsynchronitaet legen (hier Finder/Terminal-Ablauf).",
+  "Alle Werkzeuge, die Ton auf Bild-Ereignisse legen, muessen dieselbe Abbildung invertieren (sfx.py/sound_v4.py: real_from_hook per Bisektion).",
+  "Nach dem Warp den Versatz zur neuen VO per Kreuzkorrelation pruefen."
+ ],
+ "pitfalls": [
+  "CUT/WA/WL stehen dreimal im Code (hookTime.ts, sfx.py, sound_v4.py) und muessen gleich bleiben.",
+  "Bewegungen im Fenster laufen bis x1,675 schneller: Morph-Ende, Ordner-Ziehen und Terminal-Einfahrt wirken kuerzer als ihre Code-Dauern."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/hookTime.ts",
+   "symbol": "hookTime"
+  }
+ ]
+}

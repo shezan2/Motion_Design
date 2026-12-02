@@ -1,0 +1,147 @@
+{
+ "id": "camera-roll-90",
+ "name": "Kamera-Rolle 90 Grad mit Zoom",
+ "family": "camera-move",
+ "summary": "Die ganze Seite rollt 90 Grad gegen den Uhrzeigersinn (Pivot leicht neben der Mitte) und zoomt dabei weiter ein; alter Text dreht raus, neuer Text (in der Welt 90 Grad vorgedreht) landet waagerecht.",
+ "use_when": "Seite -> Seite mit Richtungswechsel, wenn der neue Text quer zur alten Leserichtung steht.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 2.0878,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 1.133,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.795,
+     -0.188,
+     0.282,
+     1.0
+    ]
+   },
+   "props": {
+    "rotate": [
+     0,
+     -90
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.2211,
+   "dur_s": 1.8667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0714,
+      0.0
+     ],
+     [
+      0.1429,
+      0.0131
+     ],
+     [
+      0.1964,
+      0.0376
+     ],
+     [
+      0.2679,
+      0.0818
+     ],
+     [
+      0.3393,
+      0.1604
+     ],
+     [
+      0.4107,
+      0.2946
+     ],
+     [
+      0.5536,
+      0.6073
+     ],
+     [
+      0.625,
+      0.7317
+     ],
+     [
+      0.6964,
+      0.8301
+     ],
+     [
+      0.7679,
+      0.8998
+     ],
+     [
+      0.8571,
+      0.9624
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.6109
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Zoom laeuft nach dem Ende der Rolle weiter (bis x1,61) und geht nahtlos in den Scroll ueber.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera",
+  "note": "Bezier y1=-0,188: Ausholen gegen die Drehrichtung (+0,68 Grad bei f132), kein Ueberschwinger am Ende"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Winkel pro Frame gemessen, Bezier gefittet (rms < 1 Grad)",
+  "raw": "ROLL = bezier(.795,-.188,.282,1.001) ueber 33,99 f ab t=123,367; fruehe Keys 130:0,131:.39,132:.68,133:.25,134:-.89,136:-4.66,138:-12.35,140:-24.8; CAM_S 130:1.0 -> 186:1.6109; Pivot CAM_W (540,960)->(557,998,5); report: bezier(.68,-.03,.26,.99) 29 f + Zoom x1,06, lessons A: bezier(.795,-.188,.282,1) 34 f"
+ },
+ "rules": [
+  "Rotations-Motion-Blur nur auf aeusseren Elementen",
+  "Zoom darf nach der Rolle weiterlaufen, nie stehen bleiben"
+ ],
+ "pitfalls": [
+  "Report und lessons nennen zwei verschiedene Fits (29 f vs 34 f); Code nutzt 34 f",
+  "Bezier-Endwert 1,001 im Code -> im Schema auf 1,0 gesetzt"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "cam_theta / ROLL / CAM_S / camera",
+   "lines": "359-391"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

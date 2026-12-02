@@ -1,0 +1,130 @@
+{
+ "id": "defocus-word-reveal",
+ "name": "Defokus-Reveal Wort/Buchstabe",
+ "family": "text-reveal",
+ "summary": "Wort steht sofort an seiner finalen Position, kommt stark unscharf mit ~40 % Deckkraft und wird in 6-8 Frames scharf. Keine Bewegung, keine Skalierung; Script-Woerter Buchstabe fuer Buchstabe.",
+ "use_when": "Captions auf der Brust (Script + Klein-Sans), ruhige Talking-Head-Edits; Kernwort als Script, Hilfswoerter klein an der Ecke.",
+ "styles": [
+  "editorial-script",
+  "talking-head-captions"
+ ],
+ "duration_s": 0.2667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.3333
+     ],
+     [
+      0.5,
+      0.6667
+     ],
+     [
+      0.75,
+      0.9167
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     12.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      0.5517
+     ],
+     [
+      0.6667,
+      0.8966
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.42,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Kein Positionswechsel: das Wort erscheint in place; der Block baut sich links->rechts auf, nichts wird neu zentriert.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 12,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill heysumanht f5-22 + measure.py (Pixelzaehlung pro Wortbox)",
+  "raw": "REV_A 0:0.42, 2:0.74, 4:0.94, 6:1.0 (Frames nach Onset); REV_B blur 0:12.0, 2:8.0, 4:4.0, 6:1.0, 8:0.0; Doku: sigma 10-14 px, ~30 % Deckkraft, ~6 f; Woerter 4-5 f versetzt, Klein-Sans 1-2 f nach Script-Wort; Buchstaben-Abstand LET: Hook 1,2 f, 'Direction' 2,0 f, sonst 0,3-0,6 f; Schatten erst ab k=2 einblenden (clamp((k-2)/4)); unscharfer Text bekommt 2. Lage blur*0,6 damit er hell bleibt"
+ },
+ "rules": [
+  "Woerter 4-5 Frames versetzt, Klein-Sans 1-2 f nach dem Script-Wort",
+  "Schatten erst einblenden, wenn das Wort fast scharf ist (ab Frame 2), sonst dunkle Blur-Wolke",
+  "Script Buchstabe fuer Buchstabe (0,3-2 f pro Buchstabe), Sans wortweise",
+  "Groessenverhaeltnis Script : Klein-Sans ~3,5 : 1"
+ ],
+ "pitfalls": [
+  "Bei starkem Blur wird Text grau-dunkel -> zweite, weniger unscharfe Lage mit 0,8x Deckkraft drueberlegen"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "draw_word / REV_A / REV_B / LET",
+   "lines": "44-46,178-194"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "heysumanht",
+  "docs": [
+   "external:Reverse_Engineering.md",
+   "external:report.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Great Vibes + Inter sind OFL; Referenzname neutralisieren",
+ "negative_ids": []
+}

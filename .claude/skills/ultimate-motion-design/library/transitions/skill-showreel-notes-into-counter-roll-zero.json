@@ -1,0 +1,123 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0.3,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0.2,
+   "anchor": "start",
+   "gain_db": -25
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.2333,
+   "anchor": "peak-velocity",
+   "gain_db": -20
+  },
+  {
+   "kind": "click",
+   "offset_s": 0.8933,
+   "anchor": "land",
+   "gain_db": -22
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-notes-into-counter-roll-zero",
+ "name": "Notes fliegen in den Zaehler, Ziffer rollt auf 0",
+ "family": "other",
+ "summary": "Die 16 Kommentare rund um das Reel fliegen gestaffelt in den Runden-Zaehler und schrumpfen dabei; daneben federt ein zweiter Zaehler auf, dessen Ziffer von 9 auf 0 rollt und genau auf 'prompts' einrastet.",
+ "use_when": "Zahl als Pointe ('zero magic prompts'): Zahl entsteht durch eine Handlung, nicht als stehende Grafik.",
+ "duration_s": 0.86,
+ "phases": [
+  {
+   "role": "carrier",
+   "target": "notes",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "path_t": [
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     0.4
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "counter",
+   "start_s": 0.1,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "digit",
+   "start_s": 0.1333,
+   "dur_s": 0.7267,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "value": [
+     9,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part4.tsx Abschnitt E gelesen",
+  "raw": "pull = run(g, ZERO-10+i*0.6, 24, INOUT) je Note (16 Notes -> 9/60 s Staffel), Ziel (CX-250, 850), scale lerp(1,0.4), opacity 1-prog(pull,0.7,1); cB = run(g, ZERO-4, 24, SETTLE); roll = run(g, ZERO-2, PROMPTS-ZERO+4, LAND), Ziffer round(9*(1-roll)) (Stufen, tabular-nums 48 px w700). SFX 'P4 Zaehler Prompts' pack/blip_up -25, 'P4 Notes in den Zaehler' el/n_whoosh_push -20 Spitze, 'P4 Null rastet ein' pack/click_a -22 bei PROMPTS+4."
+ },
+ "rules": [
+  "Endziffer landet auf dem Wort, Klick 4/60 s danach (rastet ein).",
+  "Ziffern in tabular-nums, sonst springt die Breite."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part4.tsx",
+   "symbol": "Part4 Abschnitt E (pull / cB / roll), Counter"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "stickman-explainer",
+  "group": "faceless",
+  "effort": "M–L (own illustration per scene in code; top tier 3D = L)",
+  "building_blocks": ["templates/stickman-starter (rig, world light, captions)", "styles/stickman-explainer (design.md, rules.md, tools/)"],
+  "data_gaps": ["voice and music style of the references not analysed (only levels)", "continuous-3D-world tier has no template"],
+  "license_notes": "Imitating the style is fine; never reuse frames, characters or assets of the reference channels."
+}

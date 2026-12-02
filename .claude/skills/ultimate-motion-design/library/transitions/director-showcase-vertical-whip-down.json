@@ -1,0 +1,177 @@
+{
+ "id": "director-showcase-vertical-whip-down",
+ "name": "Vertikaler Whip nach unten zum Kommentar-Thread",
+ "family": "whip",
+ "summary": "Auf 'comment' reisst die Kamera 1180 px nach unten (Rampe 0,09 s + Exponentialbremse 0,11 s), vertikaler Smear folgt der Geschwindigkeit, kleine Feder 2,5 % nach 0,28 s.",
+ "use_when": "CTA-Wechsel innerhalb derselben Papierwelt: das Ziel (Thread) liegt unter dem aktuellen Layout.",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 0.8,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0417,
+      0.0745
+     ],
+     [
+      0.0833,
+      0.2213
+     ],
+     [
+      0.125,
+      0.3765
+     ],
+     [
+      0.1667,
+      0.515
+     ],
+     [
+      0.2083,
+      0.6294
+     ],
+     [
+      0.25,
+      0.7202
+     ],
+     [
+      0.2917,
+      0.7904
+     ],
+     [
+      0.3333,
+      0.8438
+     ],
+     [
+      0.375,
+      0.8841
+     ],
+     [
+      0.4167,
+      0.9143
+     ],
+     [
+      0.4583,
+      0.9368
+     ],
+     [
+      0.5,
+      0.9536
+     ],
+     [
+      0.5417,
+      0.966
+     ],
+     [
+      0.5833,
+      0.9752
+     ],
+     [
+      0.625,
+      0.982
+     ],
+     [
+      0.6667,
+      0.987
+     ],
+     [
+      0.7083,
+      0.9907
+     ],
+     [
+      0.75,
+      0.9935
+     ],
+     [
+      0.7917,
+      0.9955
+     ],
+     [
+      0.8333,
+      0.997
+     ],
+     [
+      0.875,
+      0.9981
+     ],
+     [
+      0.9167,
+      0.9989
+     ],
+     [
+      0.9583,
+      0.9996
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     1180
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 2.5,
+  "applies_to": "camera",
+  "note": "over = 0,025*exp(-(u-0,28)/0,12)*sin((u-0,28)*14)*clamp(u/0,28); nicht im pchip enthalten"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "fast whoosh (v64 whoosh2 / v83 Vector Fast Whoosh)",
+   "offset_s": 0.03,
+   "anchor": "peak-velocity",
+   "gain_db": -17
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene8.js (whipY/whipV); Start w0 = 'comment' (49,98) - 0,14 = 49,84 s",
+  "raw": "GAP 1180, F(u, 0.09, 0.11); whipV = Differenz ueber 1/240 s -> Smear-Laenge; Feder wie oben"
+ },
+ "rules": [
+  "Ziel liegt im selben Raum (unter dem Layout) - kein Schnitt, nur Kamera"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene8.js",
+   "symbol": "whipY / whipV / GAP"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

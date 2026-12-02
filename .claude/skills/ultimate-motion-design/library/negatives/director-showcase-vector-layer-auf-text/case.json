@@ -1,0 +1,24 @@
+{
+  "id": "director-showcase-vector-layer-auf-text",
+  "date": "2026-11-14",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "Text-Einblendungen klingen nur mit v64 'deepdry'/'impact_dark' richtig",
+  "symptom": "Nach dem Tausch auf das neue Vector-Pack klingen die Text-Einblendungen falsch.",
+  "diagnosis": "MAP tauschte auch Text-Ticks bzw. legte neue Vector-Layer in Text-Fenster.",
+  "measurable": [
+    {
+      "metric": "text_reveal_sounds",
+      "bad": "Vector-Ersatz/zusaetzliche Layer",
+      "good": "v64-Ticks/Klicks + deepdry/impact_dark, Gruppe +3 dB (TEXT_BOOST)"
+    }
+  ],
+  "fix": "v70: Text-Einblendungen komplett v64, neue Layer +-0,3 s um Text-Fenster entfernt, TEXT_BOOST 3 dB.",
+  "rule": "Ein abgenommener Text-Sound bleibt beim Library-Wechsel stehen; neue Packs nur fuer Bewegungen/Auftritte.",
+  "related_transitions": [],
+  "shareable": true,
+  "after": {
+    "path": "<projekte>/Director Showcase/edit_v2/build_cues_v2.py",
+    "symbol": "KEEP / T / TEXT_BOOST"
+  }
+}

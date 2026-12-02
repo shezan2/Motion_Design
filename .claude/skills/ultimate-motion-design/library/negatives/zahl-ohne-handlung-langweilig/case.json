@@ -1,0 +1,28 @@
+{
+ "id": "zahl-ohne-handlung-langweilig",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "graphic-choice",
+ "quote": "",
+ "symptom": "Pfeile steigen nur hoch, Werte stehen fertig auf einem Bildschirm, Prompt steht schon getippt da.",
+ "diagnosis": "Zahlen und Zustände wurden als Endergebnis gezeigt statt als Vorgang. Belege: Stein (Pfeile steigen nur hoch; 'Zahlen an einem Bildschirm'), Skill Showreel r8 ('using it like a prompt' ohne Handlung) und r10 (zweites Terminal mit schon fertigem Text), Part 3 v1 'langweilig, null ref-keynote-ui'.",
+ "measurable": [
+  {
+   "metric": "state_shown_as_process",
+   "bad": "Endzustand erscheint fertig",
+   "good": "Zustand entsteht sichtbar (tippen, stapeln, springen, durchstreichen)"
+  },
+  {
+   "metric": "event_per_number_step",
+   "bad": "0 (nur Wert ändert sich)",
+   "good": ">=1 Handlung pro Schritt"
+  }
+ ],
+ "fix": "Jede Zahl als Handlung der Figur (hüpft Tag für Tag, fällt durch, jede Kachel pro Post wird Treppenstufe); Prompt wird gelöscht und hektisch neu getippt, hebt sich als Karte, wird rot durchgestrichen.",
+ "rule": "Werte und Zustände als Vorgang zeigen, den man mitverfolgen kann; Rückgriffe auf frühere Motive verbinden die Handlungen.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Part3_v1_ordner.tsx"
+ },
+ "shareable": true
+}

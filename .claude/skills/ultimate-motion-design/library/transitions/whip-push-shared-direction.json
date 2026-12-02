@@ -1,0 +1,184 @@
+{
+ "id": "whip-push-shared-direction",
+ "name": "Whip-Push mit gemeinsamer Richtung",
+ "family": "push",
+ "summary": "Alte Gruppe beschleunigt nach links raus (bis ~225 px/f), neue Gruppe (Text + Objekte) kommt von rechts mit derselben Geschwindigkeit rein und bremst per Ease-out ab; horizontaler Blur = 0,6-0,8 x Weg pro Frame.",
+ "use_when": "Seite -> Seite auf hellem Canvas, wenn der Inhalt wechselt aber die Erzaehlung weiterlaeuft.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.5667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "group-old",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      -0.0
+     ],
+     [
+      0.2222,
+      0.0185
+     ],
+     [
+      0.3333,
+      0.0896
+     ],
+     [
+      0.4444,
+      0.1963
+     ],
+     [
+      0.5556,
+      0.3407
+     ],
+     [
+      0.6667,
+      0.5037
+     ],
+     [
+      0.7778,
+      0.6667
+     ],
+     [
+      0.8889,
+      0.8333
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -1350.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "group-new",
+   "start_s": 0.0333,
+   "dur_s": 0.5333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0625,
+      0.1957
+     ],
+     [
+      0.1875,
+      0.4939
+     ],
+     [
+      0.25,
+      0.5913
+     ],
+     [
+      0.3125,
+      0.6722
+     ],
+     [
+      0.4375,
+      0.8087
+     ],
+     [
+      0.5,
+      0.8539
+     ],
+     [
+      0.5625,
+      0.8935
+     ],
+     [
+      0.6875,
+      0.9509
+     ],
+     [
+      0.75,
+      0.97
+     ],
+     [
+      0.8125,
+      0.9843
+     ],
+     [
+      0.9375,
+      0.9983
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     1150.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.2667,
+ "handoff": "Eingang startet mit 225 px/f (1150 -> 925) = Peak-Velocity des Ausgangs (225 px/f); beide laufen ~8 f gleichzeitig.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 170,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill ben C (f592-609)",
+  "raw": "OLD_DX 592:0, 593:0, 594:-25, 595:-121, 596:-265, 597:-460, 598:-680, 599:-900, 600:-1125, 601:-1350; NEW_DX 593:1150, 594:925, 595:735, 596:582, 597:470, 598:377, 599:290, 600:220, 601:168, 602:122.5, 603:86.5, 604:56.5, 605:34.5, 606:18, 607:7.5, 608:2, 609:0; Blur alt MBK=0,75 x |v|, neu 0,62 x |v|; report: 'overlapping 2f, peak 125px/f'; lessons C: 'old ease-in ~220px/f, new ease-out from 925px over 15f, 2f overlap'"
+ },
+ "rules": [
+  "Gleiche Richtung fuer Aus- und Eingang",
+  "Motion Blur proportional zur Geschwindigkeit pro Frame (0,6-0,8x)",
+  "Text der neuen Gruppe erst scharf zeichnen, wenn Blur < 1,5 px"
+ ],
+ "pitfalls": [
+  "Report nennt Peak 125 px/f, Code-Keys ergeben 225 px/f; Ueberlappung laut Doku 2 f, in den Keys beginnt die neue Gruppe 1 f nach Start der alten (sichtbar ab ~f595)"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "page_B / OLD_DX / NEW_DX / MBK",
+   "lines": "145-151,186-209"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_c.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; die Geldschein-Grafik (notes_img) ist ein Asset aus work_c, fuer Verkauf ersetzen",
+ "negative_ids": []
+}

@@ -1,0 +1,24 @@
+{
+ "id": "referenzstil-nicht-angesehen",
+ "date": "2026-09-30",
+ "project": "own project",
+ "category": "other",
+ "quote": "",
+ "symptom": "Grafik trifft den gewünschten Stil nicht; mehrere Anläufe verfehlen dasselbe.",
+ "diagnosis": "Bildsprache aus Code (Komponenten zählen) oder aus Namen geraten statt am fertigen Render angesehen. Belege: drei Fehlversuche im Flash-Chassis; Hook als generische weiße Caption statt im Referenzstil ('hat nichts mit den beispielvideos zu tun'); Stein v1 ('Look hat nichts mit den Referenzen zu tun').",
+ "measurable": [
+  {
+   "metric": "reference_contact_sheet_before_first_draft",
+   "bad": "nein",
+   "good": "ja (gleiche Dichte wie eigener Entwurf, nebeneinander)"
+  },
+  {
+   "metric": "reference_metrics_measured (Größe, Position, Dichte, Luma)",
+   "bad": "nein",
+   "good": "ja"
+  }
+ ],
+ "fix": "Vor dem ersten Entwurf Kontaktbogen aus fertigen Referenz-Renders (z. B. fps=1/2.4, tile 8x2), Werte ausmessen, eigenen Entwurf daneben.",
+ "rule": "Stil wird am Bild abgelesen, nicht aus Code oder Beschreibung geraten: erst Referenz-Kontaktbogen, dann Entwurf, dann Seitenvergleich.",
+ "shareable": true
+}

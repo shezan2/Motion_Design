@@ -1,0 +1,79 @@
+{
+ "slug": "skill-showreel",
+ "title": "Skill Showreel – Stop prompting, start directing",
+ "kind": "showcase",
+ "formats": ["showcase", "motion-graphics", "explainer"],
+ "duration": {"seconds": 51.6, "width": 1920, "height": 1080, "fps": 60, "aspect": "16:9"},
+ "approved_version": {
+  "name": "v14_final",
+  "path": "<projekte>/Skill Showreel/out/SkillReel_v14_final.mp4",
+  "note": "Bild v11 + Musik A (Dark Red, durchgehend) + Sound v6 (v4-Geruest + CapCut-Pack); auf Nutzer-Ansage gerendert (Runde 21). Zusaetzlich auf Wunsch geliefert: export_ohne_sfx/SkillReel_ohne_SFX.mp4 + Stems. Offen: VO sagt 'Five rounds', Bild zaehlt 16.",
+  "loudness": "-16,6 LUFS, Peak -2,7 dBFS (README Runde 21)"
+ },
+ "engines": [
+  "remotion 4.0.290 (React 19.0.0)",
+  "three 0.171.0 + @remotion/three 4.0.290 + @react-three/fiber 9.1.2 + @react-three/drei 10.0.6",
+  "python3 + numpy + Pillow",
+  "ffmpeg (adelay/amix, loudnorm, sidechaincompress, alimiter)",
+  "ElevenLabs eleven_v3 (VO), eleven_text_to_sound_v2 (SFX)"
+ ],
+ "shareable": false,
+ "shareable_parts": [
+  "code/remotion/src/motion.ts",
+  "code/remotion/src/ease.ts",
+  "code/remotion/src/theme.ts",
+  "code/remotion/src/fonts.ts (Inter, OFL; Fonts selbst nicht enthalten)",
+  "code/remotion/src/hookTime.ts",
+  "code/remotion/src/ui.tsx: Background, Finish, DirBlur, Cam, At, Caret, Typed, Rise, Cursor, FileIcon, FilePill, PromptBox, SendButton, Spinner, Chip",
+  "code/remotion/src/scenes/World3D.tsx: Cam, applyCam, makeCamera, project, toWorld, Stage",
+  "code/remotion/tools/stills.mjs, scan.mjs",
+  "code/tools/cues.py, build_vo.py, sfx.py, sound_v3.py, sound_v4.py, music.py (ohne Musikdatei), tts.py (eigener API-Key), tim_voxels.py (eigenes Sprite)",
+  "alle transitions/skill-showreel-*.json und negatives/skill-showreel-*/case.json (Regeln und Zahlen)",
+  "sound.md Abschnitte 1, 2, 4, 5 (Logik und ElevenLabs-Prompts)"
+ ],
+ "not_shareable": [
+  "code/remotion/src/scenes/Hook.tsx: Claude-Code-Terminal mit Nutzer-Nutzername ('user', 'des Nutzers-Laptop'), Claude-Code-Logo public/ui/cc_mascot.png, nachgebaute Whop-Seite",
+  "code/remotion/src/ui.tsx: WhopPage (Shop-Name 'Products By a shop'), ZipIcon/DlToZip/FinderWindow/FinderLight/MacFolder (macOS-Nachbauten, Marken-Optik)",
+  "code/remotion/src/scenes/Montage.tsx und World3D.tsx Claude3D: Claude-Maskottchen (Anthropic)",
+  "code/remotion/src/scenes/Part3.tsx: Pixel-Nutzer als Voxel-Figur (Nutzer-Gesicht; timVoxels.ts bewusst nicht kopiert)",
+  "code/remotion/src/scenes/Part4.tsx: Nutzer-Avatar, Discord-Pill 'Nutzer', echte Projekt-Notes",
+  "code/plan/beats.json, code/remotion/src/cues.ts, code/edit/vo_layout.example.json: Nutzer-VO-Skript und Zeiten (Beispieldaten)",
+  "code/plan/sfx_final_v6.json und code/tools/sound_v6.py: verweisen auf Nutzer-CapCut-Pack (Herkunft unbekannt)",
+  "Medien (nicht kopiert): CapCut-SFX-Pack, keyboard-typing-5997.mp3, Musik Steve Lacy 'Dark Red' und Tyler 'THANK YOU' (kommerziell, ohne Lizenz), tim_pixel.png, grain.png, Inter-TTFs, VO-MP3s"
+ ],
+ "needs": {
+  "software": ["Node >= 18", "Remotion 4.0.290", "three-Pakete laut code/remotion/three-deps.package.json", "Python 3 mit numpy, Pillow", "ffmpeg"],
+  "accounts": ["ElevenLabs (VO, optional SFX) – kostet Credits", "Wort-Transkription (z. B. ElevenLabs Scribe) fuer edit/transcripts/vo_master.json"],
+  "assets_to_supply": ["Inter-TTFs (OFL) in public/fonts", "eigenes grain.png", "eigener Avatar/Pixel-Sprite", "eigene SFX (sound.md Abschnitt 5)", "lizenzierte Musik", "eigene VO"],
+  "render": "WebGL fuer Part 3: Standbilder/Render mit gl=angle"
+ },
+ "transitions": [
+  "skill-showreel-hook-time-warp", "skill-showreel-strike-shake-fade", "skill-showreel-drag-folder-into-terminal",
+  "skill-showreel-hero-line-land", "skill-showreel-icon-card-arc-from-monitor", "skill-showreel-question-to-bulb",
+  "skill-showreel-note-executed-on-timeline", "skill-showreel-version-stack-accelerating",
+  "skill-showreel-notes-into-counter-roll-zero", "skill-showreel-magic-prompts-fall"
+ ],
+ "transitions_existing": [
+  "camera-creep-base-layer", "collapse-dot-becomes-screen", "camera-whip-3d-motion-blur", "color-flood-radial", "chip-iris-reveal-stagger",
+  "click-press-squash", "cursor-arc-glide", "drop-settle-directional-blur", "drop-into-container-catch", "endcard-rise-scale-settle",
+  "hop-land-squash", "land-settle-object", "morph-button-to-file-icon", "pill-collapse-to-dot", "push-through-z-card-to-word",
+  "punch-on-word-creep", "rec-dot-grows-viewfinder", "squash-to-line-container-rise", "suck-into-button", "swipe-card-hang-settle",
+  "swipe-pair-directional-blur", "tag-pop-backout", "typed-char-drop-accent", "word-exit-rise-blur", "word-rise-blur"
+ ],
+ "negatives": [
+  "skill-showreel-zip-steht-allein", "skill-showreel-morph-verlaesst-button-hoehe", "skill-showreel-part3-v1-gleiche-szene", "skill-showreel-kein-musikbett"
+ ],
+ "negatives_existing": [
+  "fps-dauern-falsch-umgerechnet", "bewegung-startet-mit-vollgas", "raster-aus-vielen-kacheln", "zwei-blickzonen-gleichzeitig", "bild-nicht-gefuellt",
+  "feedback-nicht-in-naechsten-teil-uebernommen", "harter-bildwechsel-ohne-traeger", "landung-ohne-nachfedern", "hochskalierter-screenshot-statt-vektor",
+  "kamera-zu-nah-alles-zu-gross", "3d-ungefragt-oder-trotz-freiheit-weggelassen", "sfx-monoton-falsche-klassen", "sfx-zu-dicht-slop",
+  "musik-bricht-am-ende-ab", "vo-abschnitt-endet-mitten-im-laut", "vo-pausen-zu-lang-bild-in-der-pause", "zu-viel-gleichzeitig-im-bild"
+ ],
+ "sources": [
+  "<projekte>/Skill Showreel (README.md, remotion/src, tools, plan, assets/sfx/MANIFEST.md, cache/*_before_*.tsx)",
+  "<sound-library>/Generiert (ElevenLabs, Skill Showreel)/PROMPTS.md",
+  "kein edit/.director/state.json oder log.jsonl im Projekt vorhanden"
+ ],
+ "date": "2026-11-27",
+ "verdict": "approved"
+}

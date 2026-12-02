@@ -1,0 +1,125 @@
+{
+  "id": "what-if-enter-klick",
+  "name": "Zeiger fliegt zur Enter-Taste, Hover-Pause, Klick mit Blitz, Ringen und Kamera-Punch",
+  "family": "pop-in",
+  "summary": "Zeiger 0,40 s Minimum-Jerk zur Taste, 0,10 s Hover, Taste −18 % (sin über 0,18 s), Akzentblitz, zwei Ringe 30 -> 125 px über 0,50 s, Kamera-Punch +4,5 % mit Spitze nach 0,07 s.",
+  "use_when": "Im VO wird „pressed Enter“/„klickt“ gesagt (L0231/L0233).",
+  "duration_s": 0.98,
+  "phases": [
+    {
+      "role": "in",
+      "target": "cursor",
+      "start_s": 0,
+      "dur_s": 0.4,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.1,
+            0.0086
+          ],
+          [
+            0.2,
+            0.0579
+          ],
+          [
+            0.3,
+            0.1631
+          ],
+          [
+            0.4,
+            0.3174
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.6,
+            0.6826
+          ],
+          [
+            0.7,
+            0.8369
+          ],
+          [
+            0.8,
+            0.9421
+          ],
+          [
+            0.9,
+            0.9914
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "props": {
+        "x": [
+          168.8,
+          0
+        ]
+      }
+    },
+    {
+      "role": "overlay",
+      "target": "ring",
+      "start_s": 0.48,
+      "dur_s": 0.5,
+      "curve": {
+        "type": "named",
+        "name": "easeOutCubic"
+      },
+      "props": {
+        "scale": [
+          16.9,
+          70.3
+        ],
+        "opacity": [
+          0.9,
+          0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.0,
+  "measured": {
+    "is_measured": false,
+    "fps_source": 30,
+    "method": "Kurven/Dauern aus dem Code (scene2.py screen_tex), Zeiger-Weg 300 px ist ein Richtwert (hängt am Layout); Hover-Lücke 0,08 s zwischen den Phasen ist gewollt",
+    "raw": "uC = mjerk(P(t, TY1+.05, .40)); hover SOFT(P(t, TY1+.38, .10)); press sin(pi*P(t, TEN-.03, .18)), Taste 1-.18*press; rings 30+95*(1-(1-q)^3), alpha 230*(1-q)^1.5, zweiter +0.12; punch 1+.045*(u/.07)*exp(1-u/.07)"
+  },
+  "rules": [
+    "Schnell aufs Ziel, kurze Pause, deutlicher Klick, danach die echte Folge zeigen (L0233)."
+  ],
+  "pitfalls": [
+    "check.py meldet 5 Bilder ohne Bewegung zwischen Zeiger-Ankunft und Klick – das ist die gewollte Hover-Pause (L0233), im Video läuft dort der Kriech-Zoom weiter."
+  ],
+  "verdict": "untested",
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/whatif_motion.py",
+      "symbol": "enter_click_state"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F56/F60 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "negative_ids": [],
+  "styles": [
+    "what-if-showcase"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "ellipse-ring-draw-on",
+ "name": "Duenner Ellipsen-Ring zeichnet sich ums Keyword",
+ "family": "other",
+ "summary": "Ein 3 px duenner, halbtransparenter Ellipsen-Ring zeichnet sich als Trim-Path vom rechten Ende gegen den Uhrzeigersinn um das Keyword, schneller Start (27 % im 1. Frame) und langer Auslauf (~18 Frames).",
+ "use_when": "Callout auf ein Schluesselwort (auch als Callback spaeter im Video).",
+ "duration_s": 0.7583,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "ring-trim",
+   "start_s": 0,
+   "dur_s": 0.7583,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.011,
+      0.04
+     ],
+     [
+      0.0659,
+      0.27
+     ],
+     [
+      0.1209,
+      0.45
+     ],
+     [
+      0.1758,
+      0.564
+     ],
+     [
+      0.2308,
+      0.665
+     ],
+     [
+      0.2857,
+      0.742
+     ],
+     [
+      0.3407,
+      0.801
+     ],
+     [
+      0.3956,
+      0.846
+     ],
+     [
+      0.4505,
+      0.88
+     ],
+     [
+      0.5055,
+      0.909
+     ],
+     [
+      0.5604,
+      0.931
+     ],
+     [
+      0.6154,
+      0.948
+     ],
+     [
+      0.6703,
+      0.961
+     ],
+     [
+      0.7253,
+      0.971
+     ],
+     [
+      0.7802,
+      0.979
+     ],
+     [
+      0.8352,
+      0.986
+     ],
+     [
+      0.8901,
+      0.993
+     ],
+     [
+      0.9451,
+      0.998
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "trim": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Bogenlaengen-Anteil pro Frame",
+  "raw": "RING_P f102.8:0, f103:0.04, f104:0.27, f105:0.45, f106:0.564, f107:0.665, f108:0.742, f109:0.801, f110:0.846, f111:0.88, f112:0.909, f113:0.931, f114:0.948, f115:0.961, f116:0.971, f117:0.979, f118:0.986, f119:0.993, f120:0.998, f121:1; Ring cx 541.1 cy 1284 a 359.6 b 116.25 rot 3.11 deg, Breite 3, Alpha .62. Callback in sc_c: identisch +302 f. Report: ~8 f, Keyword-Push-in 1.03->1.13 in ~4 f bzw. 1.18->1.25."
+ },
+ "pitfalls": [
+  "Report '~8 f' vs Messung 18 f bis 100 % (sichtbar fertig nach ~8 f, Rest ist Auslauf)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "RING / RING_P / ring_path / ring_items",
+   "lines": "68-72,136-150,174-179"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "RING_P / ring_path",
+   "lines": "332-340"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

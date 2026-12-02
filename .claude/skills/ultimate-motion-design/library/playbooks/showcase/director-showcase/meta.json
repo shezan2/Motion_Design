@@ -1,0 +1,54 @@
+{
+ "slug": "director-showcase",
+ "title": "Director Showcase - Promo fuer den director-Skill (Filmklappe als roter Faden)",
+ "kind": "showcase",
+ "formats": ["motion-promo", "saas-promo", "16:9"],
+ "duration": {"seconds": 59.5, "width": 1920, "height": 1080, "fps": 30},
+ "approved_version": {
+  "version": "v64",
+  "date": "2026-11-09",
+  "file": "<Nutzer-Projekt>/Director Showcase/final/Director_Showcase_v64_SFX.mp4",
+  "loudness": "-14,0 LUFS, -1,4 dBFS",
+  "note": "v64 ist der dokumentiert abgenommene Stand (Bild + 197 SFX-Cues). Danach v2-Sounddesign v65-v83 (14./15.11.2026), jede Stelle von Nutzer per Variante gewaehlt; letzter Stand final/Director_Showcase_v83_SFX_Mix.mp4, eine Gesamtabnahme von v83 ist nicht dokumentiert. Bild ist in v64 und v83 identisch."
+ },
+ "engines": [
+  "HTML/Canvas 2D (director html-starter: render.mjs + lib/curves.js/runtime.js/transition.js), Headless Chrome via puppeteer-core 25.13.0",
+  "three.js r170 (WebGL) in derselben Seite: Pinnwand, Voxel-Buero, 3D-Text, Gameboy",
+  "Blender (Cycles) fuer das Gameboy-/Cartridge-Modell -> glTF (models/gameboy.glb), Label-Textur per skill_label.py",
+  "Higgsfield Kling 3.0 std fuer den Voxel-Regisseur-Clip (retimed 1.16x/0.74x, minterpolate 120 fps, 1920x1080)",
+  "ElevenLabs: VO (Voice Clone), Scribe (Wortzeiten), Sound-Generation (5 SFX/Betten)",
+  "ffmpeg: Motion Blur (120 fps -> tmix=4 -> 30 fps bzw. render_mb.sh 240 fps x P Paesse), SFX-Mix (mix2/mix3)",
+  "Python 3 + numpy/scipy/Pillow: Himmel-Plate (make_sky.py), Sound-Metadaten, Cue-Builder"
+ ],
+ "shareable": false,
+ "shareable_parts": {
+  "true": [
+   "code/html/lib/* und render.mjs/render_mb.sh/package.json (Nutzer-eigener director-html-starter, runtime.js um T_OFFSET fuer Motion-Blur-Paesse ergaenzt)",
+   "code/html/scene.js, vox3d.js (Kamera-/Kurvenlogik), text3d.js, scene4.js, scene7.js, scene8.js als Code-Muster (Kurven, Kameras, Uebergaben) - Inhalte vor Weitergabe austauschen",
+   "code/sound/*.py (Mixer, Cue-Builder, Library-Indexer), code/plates/make_sky.py, code/render/full_render_sfx.sh",
+   "code/sound/data/*.json (nur Zeiten, Pegel, Dateinamen - keine Audiodaten)",
+   "alle transitions/director-showcase-*.json und negatives/director-showcase-*"
+  ],
+  "false": [
+   "room.js: Nachbau der Claude-Desktop-App (Anthropic/Claude-Marke, Menue, Sidebar, Logo-Farben) - Marken-UI, nicht weitergeben",
+   "scene3.js (Claude-Eingabefeld 'Reply to Claude...', Claude-Stern, Klappe 'DIR. CLAUDE'), scene5.js (Stuhllehnen CLAUDE + Claude-Stern, Splash), scene6.js (YouTube-artige Seite) - Marken-Inhalte",
+   "gameboy.js + models/gameboy.glb + Texturen: Modell aus der Motion-Lab-Kopie 'stunn3d v3' (Referenz-Nachbau), Gameboy-Form ist Fremddesign; nicht in der Bibliothek",
+   "scene5.js laedt Kacheln = echte Frames aus fremden Referenzvideos (assets/refs) - nicht in der Bibliothek",
+   "Plate (Nutzer-Schreibtisch-Foto), Kling-Clip, VO (Voice Clone) - eigenes bzw. generiertes Material, nicht in der Bibliothek",
+   "project.json listet Helvetica Now Display (kommerziell) und Gilroy ExtraBold (kommerziell)",
+   "alle Sound-Dateien (Ocular Vector, Ocular The Provence, Epidemic Sound, 50 SFX pack, ask-ai-Pack, Einzeldateien unklarer Herkunft, ElevenLabs-Output)"
+  ]
+ },
+ "license_note": "Kopiert wurde nur Code und Daten (Zeiten/Pegel/Dateinamen). Medien, Renders, Fonts, Logos, Modelle und Sounds sind nicht in der Bibliothek. Pfade per Umgebung/Argument statt Nutzer-Projektordner.",
+ "needs": {
+  "tools": ["Node 18+ mit puppeteer-core 25.13.0 (npm install im html-Ordner) und lokalem Chrome/Chromium/Edge", "ffmpeg mit libx264", "Python 3 + numpy, scipy, Pillow", "Blender 4.x (nur fuer eigenes 3D-Modell/Label)", "three.js r170 module + Addons RoomEnvironment, TextGeometry, FontLoader, TTFLoader, GLTFLoader, BufferGeometryUtils, opentype.module (nach html/lib/three.module.js und html/lib/addons/ legen, MIT)"],
+  "fonts": ["Helvetica Now Display Bold (kommerziell, Schrift B = abgenommen) - frei ersetzbar z. B. durch Inter/Manrope", "Inter Regular/Medium/SemiBold (OFL)", "Anton (OFL)", "DepartureMono (OFL)", "Permanent Marker (Apache 2.0)", "Gilroy ExtraBold (kommerziell, nur Variante A und Cartridge-Label)"],
+  "sound_packs": ["Ocular Sounds Vector (lib3 v_*)", "Ocular Sounds The Provence (Feld-Ambience)", "Epidemic Sound (Ticks, Knife-Clicks, Bass Rolling, Hollow Low, Waves)", "50 SFX pack (Tick.wav, Click 02, Airy slice, Error, Camera Flash, Glitch)", "ask ai [sfx] (lib2: deepdry, click1/2, text_l2/l3/all, impact_dark, whoosh4, washed)", "freier Ersatz: director/scripts/sfx_synth.py (nur Platzhalter, siehe sound.md 6)"],
+  "keys": ["ELEVENLABS_API_KEY (VO, Scribe, Sound-Generation; nur noetig, wenn neu generiert wird)", "Higgsfield-Account (Kling-Clip; nur fuer neuen Charakter-Clip)"],
+  "assets_to_make": ["eigene Plate mit Objekt (Monitor) + Himmel (make_sky.py)", "Studio-/Charakter-Clip als Frame-Folge assets/studio/0001.jpg... (141 Frames ab 2,1 s)", "Kork-Texturen assets/cork/{color,normal,rough}.jpg (Original ambientCG Cork004, CC0)", "Referenz-Kacheln assets/refs/rNN.jpg (eigene Frames!)", "models/gameboy.glb + models/tex/* (eigenes Modell)", "VO + beats.json (Wortanfaenge, am Ton gemessen)"]
+ },
+ "sources": [
+  "<projekte>/Director Showcase (edit/, edit_v2/, html/, final/) - nur gelesen"
+ ],
+ "verdict": "approved"
+}

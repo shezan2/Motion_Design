@@ -1,0 +1,127 @@
+{
+ "id": "swipe-zoom-diagonal",
+ "name": "Diagonaler Swipe mit Zoom",
+ "family": "push",
+ "summary": "Schieben und Skalieren gleichzeitig, diagonal nach links oben raus, von rechts unten klein rein. Jedes Element reist mit seinem depth-Faktor (hier Vordergrundzeile, depth 1,0).",
+ "use_when": "Energischer Wechsel, eher einmal pro Reel.",
+ "styles": [
+  "editorial-luxury-brutalism"
+ ],
+ "duration_s": 0.7333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "fg-line",
+   "start_s": 0,
+   "dur_s": 0.5333,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.55
+    ],
+    "x": [
+     0,
+     -230
+    ],
+    "y": [
+     0,
+     -360
+    ],
+    "blur": [
+     0,
+     10
+    ],
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "fg-line",
+   "start_s": 0.0667,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     0.78,
+     1
+    ],
+    "x": [
+     150,
+     0
+    ],
+    "y": [
+     380,
+     0
+    ],
+    "blur": [
+     6,
+     0
+    ],
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.4667,
+ "handoff": "Ausgang des alten und Eingang des neuen Beats gehoeren zusammen (Preset hat enter+exit); neue Elemente starten 2 Frames nach Beginn des Ausgangs. Index-Label depth 0,45 (18 f), Hintergrundwort 0,7 (22 f/18 f), Hero 1,3 (24 f/18 f).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 10,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Werte aus tx.tsx/Reveal (aus CapCut-Referenzen in Remotion/Uebergaenge abgeleitet), Timing N01->N02",
+  "raw": "swipeZoom: enter {'zoom': 0.78, 'x': 150, 'y': 380, 'blur': 6}, exit {'zoom': 1.55, 'x': -230, 'y': -360, 'blur': 10}; Reveal dur 18 (EOUT), outDur 16 (EIN), Ausgang N01 global 138, Eingang N02 global 140; Verwendet: 5 Nischen (N04 Ausgang, N05 Eingang)"
+ },
+ "rules": [
+  "Elemente nicht gemeinsam rausschicken: jedes reist mit eigenem depth-Faktor (Index 0,45 / Hintergrundwort 0,7 / Vordergrund 1,0 / Hero 1,3) - das macht die Tiefe.",
+  "Kraeftigen Blur nur bei Zoom-Uebergaengen; bei Swipes traegt die Verschiebung, Blur halbieren, sonst wird es matschig.",
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht.",
+  "Uebergaenge ueber den Film variieren (fuenf verschiedene statt fuenfmal derselbe)."
+ ],
+ "pitfalls": [
+  "Reveal haengt Eingang fest an Easing.out(cubic) und Ausgang an Easing.in(cubic): nach einem Viertel steht der Neue schon bei ~58 %, waehrend der Alte kaum begonnen hat - fuer 'eine Bewegung' den Eingang von Hand an den Ausgangsfortschritt haengen.",
+  "Quelle ist die Kopie in einer Projektkopie (Original nicht mehr gefunden); laut Kommentar stehen die Werte exakt auf dem in 5 Nischen freigegebenen Stand."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:tx.tsx",
+   "symbol": "TX.swipeZoom"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:motion.tsx",
+   "symbol": "Reveal",
+   "lines": "41-104"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "capcut-transition-pack (Remotion/Übergänge/*.mov)",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Werte aus fremden CapCut-Vorlagen abgelesen (Fakten)"
+}

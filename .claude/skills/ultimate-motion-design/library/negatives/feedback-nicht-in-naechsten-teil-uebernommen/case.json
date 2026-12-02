@@ -1,0 +1,19 @@
+{
+ "id": "feedback-nicht-in-naechsten-teil-uebernommen",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "other",
+ "quote": "",
+ "symptom": "Neuer Abschnitt wiederholt Fehler, die im vorigen schon korrigiert waren (Raster, zwei Zonen, leeres Grau, Stillstand).",
+ "diagnosis": "Korrekturen wurden als lokaler Fix für einen Part behandelt statt als Stilregel fürs Video.",
+ "measurable": [
+  {
+   "metric": "prior_feedback_checklist_passed (jede frühere Runde als Ja/Nein-Frage)",
+   "bad": "<100 %",
+   "good": "100 % vor dem Zeigen"
+  }
+ ],
+ "fix": "Vor jedem neuen Part alle bisherigen Feedback-Runden als Checkliste abhaken und Kontaktbogen neben die Referenz legen.",
+ "rule": "Jedes Feedback ist eine Regel fürs ganze Video (und folgende Videos), nicht ein lokaler Fix.",
+ "shareable": true
+}

@@ -1,0 +1,132 @@
+{
+ "id": "pixel-iris-open",
+ "name": "Pixel-Iris oeffnet aus Schwarz",
+ "family": "pixel-iris",
+ "summary": "Das Bild oeffnet sich als Kreis aus Bloecken (Raster 24x14): innen ein ueberstrahlter weisser Zellring, aussen ausfransendes Grau, die Zellen flackern einzeln.",
+ "use_when": "Video-Anfang als Klammer (dasselbe Iris schliesst am Ende); Produkt-Hero, Retro/Game-Themen.",
+ "styles": [
+  "3d-product"
+ ],
+ "duration_s": 0.96,
+ "phases": [
+  {
+   "role": "in",
+   "target": "iris",
+   "start_s": 0,
+   "dur_s": 0.96,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0574
+     ],
+     [
+      0.1667,
+      0.1274
+     ],
+     [
+      0.25,
+      0.2031
+     ],
+     [
+      0.3333,
+      0.2827
+     ],
+     [
+      0.4167,
+      0.3654
+     ],
+     [
+      0.5,
+      0.4506
+     ],
+     [
+      0.5833,
+      0.538
+     ],
+     [
+      0.6667,
+      0.6273
+     ],
+     [
+      0.75,
+      0.7183
+     ],
+     [
+      0.8333,
+      0.8109
+     ],
+     [
+      0.9167,
+      0.9048
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "radius_rel": [
+     0,
+     1.12
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Radius fast linear (u^1,15) bis ueber die halbe Bilddiagonale; danach 1 s leeres Studio als bewusstes Atemfenster.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "irisOpen = prog(f,0,24)^1.15*1.12; Raster 24x14, Mitte (0.48,0.45), Ringbreite 1.6 Zellen, Flackern alle 2 f (Hash-Schwelle), Fugen 12 %; Breakdown: Oeffnen 22 f"
+ },
+ "rules": [
+  "Anfang und Ende mit derselben Form klammern.",
+  "Hoechstens 1-2 ruhige Fenster pro Video, mit Absicht."
+ ],
+ "pitfalls": [
+  "Die Iris rastert den Inhalt nicht selbst (nur Maske/Ring/Fugen) - fuer echtes Mosaik den Inhalt zusaetzlich niedrig aufgeloest rendern.",
+  "Breakdown sagt 22 f, Replik oeffnet ueber 24 f."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Transitions2D.tsx",
+   "symbol": "PixelIris",
+   "lines": "12-55"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "irisOpen",
+   "lines": "108, 146"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d",
+  "docs": [
+   "external:stunn3d.md",
+   "external:3d-product-motion.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

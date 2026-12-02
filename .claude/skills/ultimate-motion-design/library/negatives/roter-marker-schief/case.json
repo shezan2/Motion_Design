@@ -1,0 +1,24 @@
+{
+ "id": "roter-marker-schief",
+ "date": "2026-08-07",
+ "project": "own project",
+ "category": "typography",
+ "quote": "",
+ "symptom": "Rote Marker-Box hinter dem Schlüsselwort leicht gedreht/geskewt.",
+ "diagnosis": "Aus einem alten Stil übernommen: rotate(-2deg) bzw. skewX(-6deg).",
+ "measurable": [
+  {
+   "metric": "marker_rotation_deg",
+   "bad": "!=0",
+   "good": "0"
+  },
+  {
+   "metric": "marker_skew_deg",
+   "bad": "!=0",
+   "good": "0"
+  }
+ ],
+ "fix": "Box horizontal, borderRadius 8, Glow dahinter; Wipe per scaleX/width.",
+ "rule": "Markierungen sind immer gerade; Bewegung darf hineinwischen, der Endzustand ist nie schief.",
+ "shareable": true
+}

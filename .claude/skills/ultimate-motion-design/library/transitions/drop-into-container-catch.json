@@ -1,0 +1,129 @@
+{
+ "id": "drop-into-container-catch",
+ "name": "Objekt schwebt ein, haelt kurz, taucht in den Ordner",
+ "family": "land",
+ "summary": "Ein Input schwebt von oben ein und federt ueber dem Ordner (Drehung +-7 Grad -> 0), zeigt sich 4/60 s und taucht beschleunigt hinein; der Ordner faengt mit einem kleinen Nachwippen.",
+ "use_when": "Sammeln: mehrere Dinge landen in einem Behaelter (Inputs, Dateien, Ideen).",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.8167,
+ "phases": [
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "y": [
+     -410.6,
+     0
+    ],
+    "rotate": [
+     7,
+     0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "object",
+   "start_s": 0.2333,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "named",
+    "name": "DIVE"
+   },
+   "props": {
+    "y": [
+     0,
+     168.8
+    ],
+    "scale": [
+     1.1,
+     0.75
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "folder",
+   "start_s": 0.3167,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "wobble",
+    "params": [
+     1,
+     38.661,
+     0.222
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     0.05
+    ]
+   }
+  }
+ ],
+ "overlap_s": -0.0667,
+ "handoff": "Die 4/60 s Halt sind Absicht (kurz zeigen, dann rein); der Fang liegt 3/60 s vor Ende des Tauchens, damit Ordner und Objekt sich beruehren.",
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "Objekt SETTLE; Ordner wippt +5 % (wobble tau 7, Periode 10)"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1,
+   "anchor": "start",
+   "gain_db": -21
+  },
+  {
+   "kind": "blip",
+   "offset_s": 0.3333,
+   "anchor": "start",
+   "gain_db": -25
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "IN=10, HOLD=4, DROP=8 (60stel); a = run(t,0,IN,SETTLE): y lerp(-CY-300,-110), Drehung (at%3-1)*7*(1-a); d = run(t,IN+HOLD,DROP,DIVE): y -> 190, scale 1.1->0.75; catch = at+FALL-3; bounce wobble(g-c, 0.05, 7, 10) -> omega 38.66, zeta 0.222; Inputs bei DIFF-12, DIFF+4, INPUT+2; SFX whoosh_soft 'different'-6, blip 'different'+8"
+ },
+ "rules": [
+  "Objekte federn nach Landung/Morph einmal 3-8 % ueber und setzen sich; die Kamera federt nie.",
+  "Ein Halt vor einer grossen Bewegung darf 3-4 Frames dauern, laenger wird es tot."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Luecke/Stillstand: das ist der gewollte Halt (overlap -4/60 s)."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Montage.tsx",
+   "symbol": "Inputs im Ordner",
+   "lines": "34-37, 136-138, 166-178"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

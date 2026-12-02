@@ -1,0 +1,238 @@
+{
+ "id": "ripple-tilt-pullback",
+ "name": "Button-Ripple -> Kamera-Pull-back auf gekippte Karten",
+ "family": "camera-move",
+ "summary": "Klick auf den gruenen Button: Button blaeht 46 px auf, 10 Ringe in Button-Form laufen bis ueber den Bildrand, Kamera stoesst 60 % in den Button, dahinter Hintergrund hart auf Dunkel; dann Pull-back aus 3x Zoom und 55 Grad Kippung auf drei Widget-Karten, die per Feder aufploppen.",
+ "use_when": "Wechsel hell -> dunkel bzw. UI-Szene -> Datenszene, Spotify-Jam-artiger Klick-Moment.",
+ "styles": [
+  "keynote-ui",
+  "ios-light",
+  "dark-ui"
+ ],
+ "duration_s": 2.0,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "button-inflate",
+   "start_s": 0,
+   "dur_s": 0.48,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.7071
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      0.75,
+      0.7071
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "pad": [
+     0,
+     46
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "ripple-rings",
+   "start_s": 0.04,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   },
+   "props": {
+    "pad": [
+     0,
+     1375
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "ripple-rings",
+   "start_s": 0.4,
+   "dur_s": 0.46,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "pad": [
+     1375,
+     0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "scene-push",
+   "start_s": 0.48,
+   "dur_s": 0.45,
+   "curve": {
+    "type": "named",
+    "name": "easeInExpo"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.6
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "pullback",
+   "start_s": 0.88,
+   "dur_s": 1.1,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   },
+   "props": {
+    "rotateX": [
+     55,
+     0
+    ],
+    "scale": [
+     3.0,
+     1.0
+    ],
+    "y": [
+     320,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0.88,
+   "dur_s": 0.66,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.4249
+     ],
+     [
+      0.1667,
+      0.7998
+     ],
+     [
+      0.25,
+      1.0373
+     ],
+     [
+      0.3333,
+      1.1387
+     ],
+     [
+      0.4167,
+      1.1462
+     ],
+     [
+      0.5,
+      1.108
+     ],
+     [
+      0.5833,
+      1.0602
+     ],
+     [
+      0.6667,
+      1.0226
+     ],
+     [
+      0.75,
+      1.0011
+     ],
+     [
+      0.8333,
+      0.9937
+     ],
+     [
+      0.9167,
+      0.995
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.05,
+ "handoff": "Hintergrund-Flip hell->dunkel bei 6.4 s liegt unter der vollflaechigen Ring-Flaeche; Karten skalieren aus dem Button-Mittelpunkt (540,922), Kamera-Kurven ohne Ueberschwinger.",
+ "overshoot": {
+  "pct": 14.1,
+  "applies_to": "object",
+  "note": "nur Karten (spring 1.6/7), Kamera glatt"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "Startzeit 6.02 s. BT_INFL=46*sin(pi*prog(6.02,6.5)); Ringe k=0..11: up=eoe(prog(6.06+k*.02, 6.44+k*.02)), dn=eioc(prog(6.42+(10-k)*.012, 6.76+(10-k)*.012)), pad=g*((k+1)*125+off), off=((t-6.06)*520)%250, Farben GRN/(20,150,76) abwechselnd, Radius 60+pad; Push 1+.6*eie(prog(6.5,6.95)) um BTC; BG DARK ab 6.4; cam4 eoe(6.9..8.0): tilt 55->0, scale 3->1, y 320->0, persp d=1600; Karten spring(t-(6.9+i*.04),1.6,7); Pad-Endwert 11 Ringe*125 = 1375 (ohne off)"
+ },
+ "rules": [
+  "Hell/Dunkel-Wechsel nur unter einer vollflaechigen Bewegung verstecken",
+  "Kamera nie federn, nur Karten"
+ ],
+ "pitfalls": [
+  "Ringe laufen mit 520 px/s modulo 250 weiter - Farbband darf nicht springen (Wrap = 2 Ringe)",
+  "Smooth-Check: Button-Inflate ist ein sin(pi*u)-Huegel - am Ende ist die Geschwindigkeit nicht 0 (Knick bei 6.5 s), besser Glocke mit sanften Enden"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "ripple / BT_INFL / cam4 / scene_widgets / compose",
+   "lines": "301-325, 373-404, 508-526"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

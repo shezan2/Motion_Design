@@ -1,0 +1,22 @@
+{
+  "id": "what-if-titel-wandert-mit",
+  "date": "2026-11-25",
+  "category": "camera",
+  "quote": "es steht immernoch nicht an einer position es bewegt sich immernoch mit schau doch mal beim ersten director video",
+  "symptom": "Der Titel „What if“ sinkt mit der Kippfahrt mit bzw. blendet während der Fahrt ein.",
+  "diagnosis": "Text war in der Welt verankert (L0209: Tiefe ~0,33 der Himmelsgeschwindigkeit) und erschien noch während die Kamera fuhr.",
+  "measurable": [
+    {
+      "metric": "Text-y ab Titel-Einblendung (px/Bild)",
+      "bad": "≠ 0 (wandert mit der Fahrt)",
+      "good": "0, Kamera-Tempo ab Einblendung 0 px/Bild"
+    }
+  ],
+  "fix": "Kurze Fahrt mit Stillstand (settle 0,035 über 1,28 s), danach erscheint der Titel an fester Stelle in Bildmitte.",
+  "rule": "Einstieg „Kamera fährt + Titel“: erst Stillstand, dann Titel an einer festen Stelle (L0210).",
+  "related_transitions": [
+    "what-if-titel-kippfahrt-stillstand"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

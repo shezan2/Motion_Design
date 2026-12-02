@@ -1,0 +1,31 @@
+{
+ "id": "motion-showvideo-block-steht-nach-drehung",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "pacing",
+ "quote": "bei 'or maybe a little bit more subtle' steht der ganze block lange still, idee: die drehung aus der dreh-transition langsam weiterfuehren, bewegung einfach langsam weiter machen",
+ "symptom": "v25: nach der 180°-Drehung stand die Karte ~1,5 s still, bis der Regler fuhr.",
+ "diagnosis": "Expo-out landete exakt auf 180° und blieb dort; kein Nachlauf.",
+ "measurable": [
+  {
+   "metric": "Frames ohne Bewegung zwischen Landung und naechster Bewegung",
+   "bad": "> 6",
+   "good": "0 (Drift laeuft)"
+  }
+ ],
+ "fix": "flipDrift: nach der Naht abklingend weiter +16° Y / +4° X (tau 34 f), zurueck auf flach mit der Kamerafahrt (eInOut f176-204).",
+ "rule": "Kommt ein Objekt aus einer Dreh-Transition, laeuft die Drehung langsam in dieselbe Richtung weiter, statt auf dem Endwinkel stillzustehen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "VA (ohne DRIFT) | Stand v25"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "spinDrift"
+ },
+ "related_transitions": [
+  "motion-showvideo-player-flip-to-glass-card"
+ ],
+ "memory": "director L0128",
+ "shareable": true
+}

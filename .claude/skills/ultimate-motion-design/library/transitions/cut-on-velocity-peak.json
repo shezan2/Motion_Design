@@ -1,0 +1,115 @@
+{
+ "id": "cut-on-velocity-peak",
+ "name": "Schnitt auf der Geschwindigkeitsspitze",
+ "family": "cut",
+ "summary": "Der alte Shot bekommt eine schmale, steil ansteigende Zoom-Glocke und wird genau auf dem schnellsten Frame geschnitten; der neue Shot haengt an derselben Bewegung und ist fast ruhig.",
+ "use_when": "Harte Schnitte zwischen zwei Shots, die trotzdem wie eine Bewegung wirken sollen.",
+ "styles": [
+  "talking-head",
+  "editorial"
+ ],
+ "duration_s": 0.3667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "shot",
+   "start_s": 0,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0909,
+      0.0026
+     ],
+     [
+      0.1818,
+      0.0112
+     ],
+     [
+      0.2727,
+      0.0276
+     ],
+     [
+      0.3636,
+      0.0517
+     ],
+     [
+      0.4545,
+      0.0868
+     ],
+     [
+      0.5455,
+      0.1387
+     ],
+     [
+      0.6364,
+      0.2121
+     ],
+     [
+      0.7273,
+      0.3131
+     ],
+     [
+      0.8182,
+      0.4593
+     ],
+     [
+      0.9091,
+      0.6763
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1,
+     1.1959
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Schnitt im Frame mit dem groessten Schritt (5,6 %/f); der neue Shot startet bei ~0,1 %/f in dieselbe Richtung.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Zoom-Schritt pro Frame 0.05/0.17/0.32/0.47/0.68/1.0/1.4/1.9/2.7/3.9/5.6 %, Schnitt auf der Spitze; neuer Shot ~0,1 %/f [chrismoran]"
+ },
+ "rules": [
+  "Schnitt waehrend noch beschleunigt wird oder fast steht = holprig; nur auf der Spitze schneiden.",
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Endsprung: die Kurve endet absichtlich mit Hoechsttempo im Schnitt."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "chrismoran",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

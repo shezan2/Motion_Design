@@ -1,0 +1,222 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "push-in-whip-cut-on-peak",
+ "name": "Push-in-Whip mit Schnitt auf Spitzengeschwindigkeit",
+ "family": "whip",
+ "summary": "Kamera schiebt beschleunigend (Ease-in, Scale x1,8 Zuwachs pro Frame) in die Zeile und schneidet hart auf das nächste Bild genau im Frame der höchsten Geschwindigkeit; die neue Einstellung übernimmt den Schwung (53, 14, 8, 6 px/Frame) und läuft aus.",
+ "use_when": "Harter Szenenwechsel zwischen zwei Text-/UI-Zuständen ohne Übergangsgrafik; Momentum statt Blende.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "out",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      0.0167
+     ],
+     [
+      0.2222,
+      0.0209
+     ],
+     [
+      0.3333,
+      0.0418
+     ],
+     [
+      0.4444,
+      0.0795
+     ],
+     [
+      0.5556,
+      0.1507
+     ],
+     [
+      0.7222,
+      0.2741
+     ],
+     [
+      0.8889,
+      0.5817
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.3
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1111,
+      0.0203
+     ],
+     [
+      0.3333,
+      0.0436
+     ],
+     [
+      0.4444,
+      0.0857
+     ],
+     [
+      0.5556,
+      0.154
+     ],
+     [
+      0.7222,
+      0.2776
+     ],
+     [
+      0.8889,
+      0.5825
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     -6.09,
+     -100.24
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "scene",
+   "start_s": 0.3,
+   "dur_s": 0.25,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1333,
+      0.6056
+     ],
+     [
+      0.2667,
+      0.7636
+     ],
+     [
+      0.4667,
+      0.8598
+     ],
+     [
+      0.6667,
+      0.9296
+     ],
+     [
+      0.8,
+      0.9823
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     351.42,
+     425.12
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Schnitt landet auf Peak-Velocity; der Eingang startet mit der Restgeschwindigkeit des Ausgangs (53 px/f) und klingt ab, bevor ein Caret-Follow-Pan übernimmt.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "anchor": "peak-velocity",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Kamera = Least-Squares-Fit aller Wortkanten pro Frame (ECC f43-74, Handle-Span f71-78)",
+  "raw": "report T4: scale 1.000,1.001,1.010,1.022,1.045,1.080,(dup),1.177 f71-78 expo ease-in, Drift rechts ~120 flat px, Schnitt f79; Code CAM_S 70:1.02114 .. 78:1.20081, 79:1.33; CAM_BY -7.22 -> -118.8 flat px; lessons_a: ease-in x1.8/frame, Pivot linke Kante, nur ~0,2-Frame-Shutter (mb_accumulate shutter 0.2, 9 Samples); neue Einstellung 53,14,8,6 px/f, S2_BX 416.5->503.85 flat px f79-86.5. Hinweis: Wert-Sprung 72.0 in CAM_BY (-9.35) für die pchip-Phase weggelassen"
+ },
+ "rules": [
+  "Schnitt genau auf den Frame der höchsten Geschwindigkeit legen, nicht danach",
+  "Motion Blur nur als kurzer Schmier (0,2 Frame Shutter), Text bleibt lesbar",
+  "Eingang muss Bewegung in dieselbe Richtung fortsetzen"
+ ],
+ "pitfalls": [
+  "Ausgang endet absichtlich mit Maximalgeschwindigkeit (Schnitt auf Peak); falls ein Smooth-Check end-snap meldet, ist das das Prinzip, kein Fehler",
+  "Ease-out vor dem Schnitt killt den Effekt"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "CAM_S / CAM_BX / CAM_BY / mb_accumulate / draw",
+   "lines": "14-30, 202-221"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "S2_S / S2_BX / S2_BY / draw_s2",
+   "lines": "265-278"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 0.55
+}

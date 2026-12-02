@@ -1,0 +1,19 @@
+{
+ "id": "3d-kamera-dreht-auf-mehreren-achsen",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "camera",
+ "quote": "",
+ "symptom": "Bei einer Folgefahrt nach oben kippt und schwenkt die Kamera gleichzeitig; der Blick ist schräg.",
+ "diagnosis": "lookAt auf ein Ziel, das sich auch seitlich bewegt -> Yaw + Pitch gleichzeitig; Kamera-Endpose nicht frontal zum Bildschirm.",
+ "measurable": [
+  {
+   "metric": "camera_rotation_axes_active",
+   "bad": ">=2 bei einer als 'nach oben folgen' gemeinten Fahrt",
+   "good": "1 (nur Neigung, x von Kamera und Ziel gleich)"
+  }
+ ],
+ "fix": "Endpose frontal (Bildschirm füllt das Bild), danach nur Neigung: look = Kamera + (0, sin th, -cos th).",
+ "rule": "Eine Kamerafahrt mit einer Absicht bewegt eine Achse; Mehrachsen-Drehungen nur, wenn sie gewollt sind.",
+ "shareable": true
+}

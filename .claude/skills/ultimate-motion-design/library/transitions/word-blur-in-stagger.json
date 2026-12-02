@@ -1,0 +1,68 @@
+{
+ "id": "word-blur-in-stagger",
+ "name": "Woerter erscheinen aus der Unschaerfe",
+ "family": "text-reveal",
+ "summary": "Jedes Wort blendet in 4-6 Frames ein und wird dabei von 6-8 px scharf, ohne Groessenaenderung; die Woerter folgen im 5-Frame-Abstand, die Schaerfe ist genau im Landeframe am hoechsten.",
+ "use_when": "Standard-Texteinstieg (Apple-artig, ruhig).",
+ "styles": [
+  "editorial",
+  "keynote-ui"
+ ],
+ "duration_s": 0.1667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "blur": [
+     7,
+     0
+    ],
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Stagger 5 f.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 7,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Deckkraft + Blur 6-8 px -> 0 in 4-6 f, Stagger 5 f, keine Skalierung [omgadrian, Apple spec, starbucks]; Mittelwerte 7 px / 5 f und Ease-out gesetzt"
+ },
+ "rules": [
+  "Text landet ohne Ueberschwinger."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "omgadrian + Apple spec",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

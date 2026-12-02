@@ -1,0 +1,21 @@
+{
+  "id": "what-if-text-extrudiert-frontal",
+  "date": "2026-11-26",
+  "category": "3d",
+  "quote": "okay der zoom out soll noch weiter gehen und die schrift came from that one file soll nicht 3D sein sie soll nur in einer 3D welt sein und nicht unbedingt im rechten winkel",
+  "diagnosis": "„came from that one file“ war extrudierter 3D-Text frontal zur Kamera. Nutzer will flache Schrift, die schräg in der Welt steht. Achtung: widerspricht dem älteren Negative 2d-text-in-3d-welt, das extrudierten Text fordert – für diesen Stil gilt Nutzer-Wort hier.",
+  "measurable": [
+    {
+      "metric": "Wortflächen Yaw/Pitch zur Kamera",
+      "bad": "0° (frontal), extrudiert",
+      "good": "≠ 0°, flache Ebene; Kamera bewegt sich im Hold > 0,5 Diff/Bild"
+    }
+  ],
+  "fix": "textPlane: flache Canvas-Ebenen mit eingebackenem Schatten, Gruppe um −0,38 rad gedreht, Rollen −6/4/3/−5°.",
+  "rule": "Text in einer 3D-Welt flach und schräg verankert, nicht extrudiert (L0234).",
+  "related_transitions": [
+    "what-if-woerter-um-datei-3d"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

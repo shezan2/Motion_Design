@@ -1,0 +1,17 @@
+{
+ "id": "sleep-history-longform",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Keine Longform-Pipeline (2–8 h) fuer VO-Chunking, Bildwechsel, Render-Zeit",
+  "Keine Daten zu Bildwechsel-Takt in Sleep-Content",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "KI-VO + KI-Bilder in Masse: YouTube 'inauthentic content'",
+  "Gemaelde/Museumsfotos: Gemeinfreiheit des Werks ≠ Gemeinfreiheit des Fotos (DE: Lichtbildschutz)",
+  "ElevenLabs: lange Laufzeiten = hohe Credits; Free-Plan nicht kommerziell"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

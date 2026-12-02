@@ -1,0 +1,71 @@
+{
+ "id": "blur-out-block-exit",
+ "name": "Block-Abgang per Blur (2-3 Frames)",
+ "family": "exit",
+ "summary": "Der ganze Caption-Block blurrt und blendet in ~2,2 Frames weg, genau vor dem naechsten Satz. Kein Slide, kein langer Fade.",
+ "use_when": "Abgang jedes Caption-Blocks im Defokus-Stil; Gegenstueck zu defocus-word-reveal.",
+ "styles": [
+  "editorial-script",
+  "talking-head-captions"
+ ],
+ "duration_s": 0.0733,
+ "phases": [
+  {
+   "role": "out",
+   "target": "text",
+   "start_s": 0,
+   "dur_s": 0.0733,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ],
+    "blur": [
+     0,
+     17.6
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 17.6,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill f35-36",
+  "raw": "chunk_alpha: a = 1 - k/2,2, blur = 8*k (k = Frames nach Blockende); Doku: Abgang 2-3 Frames; 'One of These/3 Things' (Chunk 3) verschwindet HART in 1 Frame (HARD_END)"
+ },
+ "rules": [
+  "Abgang endet unmittelbar vor dem naechsten Satz-Onset",
+  "Wenn ein Objekt (Badge) den Uebergang traegt: harter Abgang statt Blur"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "chunk_alpha",
+   "lines": "45,49-54"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "heysumanht",
+  "docs": [
+   "external:Reverse_Engineering.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

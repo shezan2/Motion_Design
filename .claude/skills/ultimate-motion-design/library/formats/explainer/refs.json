@@ -1,0 +1,74 @@
+[
+ {
+  "title": "But what is a neural network? | Deep learning chapter 1",
+  "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+  "platform": "youtube",
+  "channel": "3Blue1Brown",
+  "why": "2D-Infografik/Mathe: Goldstandard fuer EIN durchlaufendes visuelles Objekt (Netz), das umgebaut statt ersetzt wird; Manim.",
+  "structure_notes": "18:40, 25 Mio Views. Kaltstart mit Ziffernerkennung, dann Neuron→Schicht→Gewichte; Kapitelmarken. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "The Deadliest Thing in Your Kitchen",
+  "url": "https://www.youtube.com/shorts/2cK8l5Yg5w8",
+  "platform": "youtube-shorts",
+  "channel": "Kurzgesagt – In a Nutshell",
+  "why": "2D-Infografik als 9:16-Short eines Longform-Kanals: wie Kurzgesagt seinen Stil vertikal verdichtet.",
+  "structure_notes": "Short, 5,1 Mio Views. Hook = Gefahr im Alltagsobjekt, flache Vektorwelt, Farbsystem Kurzgesagt. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "RSA ANIMATE: Drive: The surprising truth about what motivates us",
+  "url": "https://www.youtube.com/watch?v=u6XAPnuFjJc",
+  "platform": "youtube",
+  "channel": "Royal Society of Arts",
+  "why": "Whiteboard/Doodle-Referenz schlechthin (RSA Animate): Hand zeichnet live zur Vortrags-VO.",
+  "structure_notes": "10:48, 20 Mio Views. Fremde Vortrags-VO, Kamera faehrt ueber eine durchgehende Tafel, Karikaturen + Schlagworte. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "How a Car Engine Works",
+  "url": "https://www.youtube.com/watch?v=ZQvfHyfgBtA",
+  "platform": "youtube",
+  "channel": "Animagraffs",
+  "why": "3D-Explainer: ein Modell, Explosionsansicht, Schnitte, Fluss-Partikel; ohne Presenter.",
+  "structure_notes": "7:55, 19,6 Mio Views. Ganzer Motor → Baugruppen nacheinander, Labels an Bauteilen, ruhige Kamera-Orbits. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Python in 100 Seconds",
+  "url": "https://www.youtube.com/watch?v=x7X9w_GIm1s",
+  "platform": "youtube",
+  "channel": "Fireship",
+  "why": "Screen/UI-Walkthrough im Schnelltakt (Fireship 'in 100 Seconds'): Code-Screens + Meme-Einschuebe, extrem dichte VO.",
+  "structure_notes": "2:24, 3,1 Mio Views. Feste Serienstruktur: Herkunft → Kernidee → Code-Beispiel → Fazit; Schnitt sehr schnell. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Why South America Is WAY Further East Than You Think",
+  "url": "https://www.youtube.com/shorts/PWT-D61ovqI",
+  "platform": "youtube-shorts",
+  "channel": "RealLifeLore",
+  "why": "Karten/Geo als Short: kontraintuitive Karten-Behauptung im Hook, Kartenanimation als einziges Bild.",
+  "structure_notes": "Short, 3,1 Mio Views. Hook = 'WAY further east than you think', Karten-Overlay/Laengengrad-Vergleich. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Kinetic Typography Brand Video | Optious",
+  "url": "https://www.youtube.com/watch?v=TDC7eVrkduY",
+  "platform": "youtube",
+  "channel": "Optious | Motion Design Studio",
+  "why": "Kinetische Typo: Text ist das einzige Bildelement, Layout ordnet sich pro Satz neu.",
+  "structure_notes": "0:37, Studio-Arbeit (Optious). Wort-fuer-Wort-Reveal, Farbbloecke, Wischblenden. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ },
+ {
+  "title": "Das Nordkorea mitten in Europa",
+  "url": "https://www.youtube.com/watch?v=zNXG30YFVao",
+  "platform": "youtube",
+  "channel": "Simplicissimus",
+  "why": "Deutscher Faceless-Doku-Explainer (Simplicissimus): Illustrationsstil + Archiv + Karten, Referenz fuer DE-Sprechtempo.",
+  "structure_notes": "15:32, 1,4 Mio Views. Erzaehl-Explainer mit Story-Hook, illustrierte Figuren, Karteneinschuebe. (Annahme aus Titel/Suchtreffer, beim Frame-Breakdown messen)",
+  "needs_frame_breakdown": true
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "id": "motion-showvideo-swipe-frueh-ausgeblendet",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "timing",
+ "quote": "ausserdem ist der swipe zu just like this wirklich die geschwindigkeit wie beim orginal von ref-seamless ?",
+ "symptom": "v04: der Wegschiess-Uebergang S01 -> S02 wirkte langsamer als das Original, obwohl der Weg gleich war.",
+ "diagnosis": "Die abgehende Ebene blendete schon waehrend der Beschleunigung aus; der schnellste Teil des Wegs war unsichtbar.",
+ "measurable": [
+  {
+   "metric": "Deckkraft der abgehenden Ebene bis 5 f vor der Naht",
+   "bad": "< 1",
+   "good": "1"
+  },
+  {
+   "metric": "Ausblenddauer",
+   "bad": "> 5 f",
+   "good": "5 f (fade = clamp(1-(t-92)/5))"
+  }
+ ],
+ "fix": "Volle Deckkraft bis f92, dann 5 f linear aus (Swipe-Fade 92-97), Weg nach gemessener bd1-Tabelle 0 -> 860 px.",
+ "rule": "Swipe-/Wegschiess-Uebergaenge: das abgehende Objekt bleibt voll deckend, solange es beschleunigt; erst die letzten ~5 Frames ausblenden.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S1At (fade) | Stand v04"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S1At"
+ },
+ "related_transitions": [
+  "motion-showvideo-drop-push-opaque"
+ ],
+ "memory": "director L0111",
+ "shareable": true
+}

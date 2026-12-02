@@ -1,0 +1,27 @@
+{
+ "id": "director-showvideo-2-fahrt-startet-zu-spaet",
+ "date": "2026-11-15",
+ "category": "timing",
+ "quote": "die frames sind immernoch zu lange zu sehen oder der zoom bzw die kamerafahrt auf \"linie of code\" ist noch nicht gut bzw started zu spät",
+ "symptom": "Die Frame-Karten stehen noch, waehrend der naechste Satz laeuft; der Orbit auf \"a line of code\" beginnt erst mitten im Satz, die Kamera landet zu hoch (F28).",
+ "diagnosis": "Fahrtbeginn war an das Schluesselwort statt an das erste Wort des Satzes gebunden; Karten-Ausblendung zu spaet.",
+ "measurable": [
+  {
+   "metric": "fahrtbeginn_relativ_zum_ersten_wort_des_satzes",
+   "bad": "nach dem ersten Wort",
+   "good": "auf oder vor dem ersten Wort"
+  },
+  {
+   "metric": "landung_pitch",
+   "bad": "zu hoch (Wert nicht protokolliert)",
+   "good": "0,05"
+  }
+ ],
+ "fix": "Orbit SW0 7,78 -> SW1 8,84 s, Landung flach (Pitch 0,05), Karten vor dem Satz weg.",
+ "rule": "Eine Fahrt auf einen Satz startet auf dessen erstem Wort und landet auf dem Schluesselwort; Bildobjekte zum vorigen Wort sind vorher weg (L0083, L0084).",
+ "related_transitions": [
+  "director-showvideo-2-orbit-land-on-line"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

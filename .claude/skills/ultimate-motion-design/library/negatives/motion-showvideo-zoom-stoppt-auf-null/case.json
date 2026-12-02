@@ -1,0 +1,36 @@
+{
+ "id": "motion-showvideo-zoom-stoppt-auf-null",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "camera",
+ "quote": "der zoom auf den regler bei 'subtle' sieht sehr robotisch aus die bewegung stoppt einfach das sieht nicht clean aus",
+ "symptom": "v17: die Kamerafahrt auf den Reglerknopf bremste bei f208 auf 0, die Karte stand danach eingefroren, dann begann S04.",
+ "diagnosis": "Ease-in-out auf die Fahrt (Endgeschwindigkeit 0) und eingefrorene Zeit der abgehenden Ebene: Stillstand an der Uebergabe.",
+ "measurable": [
+  {
+   "metric": "Kamera-Geschwindigkeit am Uebergabepunkt / Durchschnitt",
+   "bad": "0",
+   "good": "~0,6"
+  },
+  {
+   "metric": "Frames ohne Bewegung an der Naht",
+   "bad": ">= 1",
+   "good": "0 (Kriechen tau 10 f, Zeit laeuft weiter)"
+  }
+ ],
+ "fix": "pushK: Hermite mit Endsteigung 0,6, danach 1 + 0,6/18·10·(1-e^(-(t-208)/10)); die Karte blendet mit weiterlaufender Zeit in 10 f aus.",
+ "rule": "Eine Kamerafahrt in eine Uebergabe endet nie auf Geschwindigkeit 0: ~60 % Restgeschwindigkeit, danach exponentiell weiterkriechen; die abgehende Ebene nie einfrieren.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "VA (Push eInOut) | Stand v17"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "pushResidual"
+ },
+ "related_transitions": [
+  "motion-showvideo-camera-push-residual-creep"
+ ],
+ "memory": "director L0123",
+ "shareable": true
+}

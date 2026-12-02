@@ -1,0 +1,271 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0.6667,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "strip-push-left-860",
+ "name": "Gekoppelter Push nach links (alte Szene raus, neue Karte rein)",
+ "family": "push",
+ "summary": "Alte Szene und neue Karte haengen auf einem Streifen mit 860 px Abstand und schieben gemeinsam nach links; kurzer Anlauf (2 f), dann Expo-out, nach 13 f still.",
+ "use_when": "Themenwechsel innerhalb einer Grafik-Welt (Liste -> Score-Karte), ein Objekt traegt den Schnitt.",
+ "duration_s": 0.6667,
+ "phases": [
+  {
+   "role": "out",
+   "target": "old-scene",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0476,
+      0.0122
+     ],
+     [
+      0.0952,
+      0.0593
+     ],
+     [
+      0.1429,
+      0.1779
+     ],
+     [
+      0.1905,
+      0.3721
+     ],
+     [
+      0.2381,
+      0.5302
+     ],
+     [
+      0.2857,
+      0.6407
+     ],
+     [
+      0.3333,
+      0.7215
+     ],
+     [
+      0.381,
+      0.7826
+     ],
+     [
+      0.4286,
+      0.8308
+     ],
+     [
+      0.4762,
+      0.8686
+     ],
+     [
+      0.5238,
+      0.9
+     ],
+     [
+      0.5714,
+      0.925
+     ],
+     [
+      0.619,
+      0.9453
+     ],
+     [
+      0.6667,
+      0.9616
+     ],
+     [
+      0.7143,
+      0.9738
+     ],
+     [
+      0.7619,
+      0.9837
+     ],
+     [
+      0.8095,
+      0.9907
+     ],
+     [
+      0.8571,
+      0.9959
+     ],
+     [
+      0.9048,
+      0.9988
+     ],
+     [
+      0.9524,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     0,
+     -860
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "new-card",
+   "start_s": 0,
+   "dur_s": 0.6667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0476,
+      0.0122
+     ],
+     [
+      0.0952,
+      0.0593
+     ],
+     [
+      0.1429,
+      0.1779
+     ],
+     [
+      0.1905,
+      0.3721
+     ],
+     [
+      0.2381,
+      0.5302
+     ],
+     [
+      0.2857,
+      0.6407
+     ],
+     [
+      0.3333,
+      0.7215
+     ],
+     [
+      0.381,
+      0.7826
+     ],
+     [
+      0.4286,
+      0.8308
+     ],
+     [
+      0.4762,
+      0.8686
+     ],
+     [
+      0.5238,
+      0.9
+     ],
+     [
+      0.5714,
+      0.925
+     ],
+     [
+      0.619,
+      0.9453
+     ],
+     [
+      0.6667,
+      0.9616
+     ],
+     [
+      0.7143,
+      0.9738
+     ],
+     [
+      0.7619,
+      0.9837
+     ],
+     [
+      0.8095,
+      0.9907
+     ],
+     [
+      0.8571,
+      0.9959
+     ],
+     [
+      0.9048,
+      0.9988
+     ],
+     [
+      0.9524,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     860,
+     0
+    ]
+   }
+  }
+ ],
+ "handoff": "Ausgang und Eingang sind starr gekoppelt (gleiche Kurve, gleicher Streifen) – Geschwindigkeit an der Naht identisch.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "anchor": "peak-velocity",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Kartenkante pro Frame",
+  "raw": "U_K f151:0, f152:-10.5, f153:-51, f154:-153, f155:-320, f156:-456, f157:-551, f158:-620.5, f159:-673, f160:-714.5, f161:-747, f162:-774, f163:-795.5, f164:-813, f165:-827, f166:-837.5, f167:-846, f168:-852, f169:-856.5, f170:-859, f171:-860, f172:-860. Report (pre-crop px): linke Kante 979, 889, 809, 755, 715, 685, 661, 642, 627, 615, 605, 598, 591, 587 – expo-out, 50 % nach ~3.5 f, still nach 13 f; alter Stapel mit horizontalem Motion Blur."
+ },
+ "rules": [
+  "Gap konstant (860 px), beide Inhalte auf einem Streifen",
+  "Anlauf 1-2 Frames, sonst ruckt der Start"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "U_K / push_u / GAP",
+   "lines": "192-196"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

@@ -1,0 +1,22 @@
+{
+ "id": "director-showvideo-2-dunkler-rand",
+ "date": "2026-11-15",
+ "category": "fill-the-frame",
+ "quote": "okay jetzt endet die line of code aber und danach sieht man einen dunklen rand das darf nicht sein erweitere das fenster bitte",
+ "symptom": "Beim Vorlauf nach rechts faehrt die Kamera ueber den Rand des Claude-Code-Fensters ins Dunkle.",
+ "diagnosis": "Die gebaute Flaeche war schmaler als der Kameraweg.",
+ "measurable": [
+  {
+   "metric": "dunkle_randpixel_pro_frame",
+   "bad": ">0",
+   "good": "0"
+  }
+ ],
+ "fix": "Fenster verlaengert; jeden Frame der Fahrt auf dunkle Raender geprueft.",
+ "rule": "Bei Fahrten ueber eine gebaute Flaeche nie ueber deren Rand fahren (L0089).",
+ "related_transitions": [
+  "director-showvideo-2-swipe-exp-brake-arrival"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

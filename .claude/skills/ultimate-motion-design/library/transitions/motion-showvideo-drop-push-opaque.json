@@ -1,0 +1,189 @@
+{
+ "id": "motion-showvideo-drop-push-opaque",
+ "name": "Ebene faellt beschleunigend nach unten weg, voll deckend bis 5 f vor Schluss",
+ "family": "exit",
+ "summary": "S01 -> S02: die ganze Spotlight-Ebene faellt in 10 f beschleunigend 860 px nach unten (gemessene bd1-Tabelle), wird 0 -> 8 px unscharf und blendet erst in den letzten 5 f linear aus. Darunter liegt schon ab f79,5 der Player aus S02 (bd1-Homographie Bmain), der Titel 'just like this' klappt Buchstabe fuer Buchstabe hoch.",
+ "use_when": "Wegschiess-Uebergang in eine darunterliegende Szene; das Tempo muss sichtbar bleiben.",
+ "styles": [
+  "apple-liquid-glass",
+  "ref-seamless-1"
+ ],
+ "duration_s": 0.3333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0.0,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.014
+     ],
+     [
+      0.2,
+      0.0326
+     ],
+     [
+      0.3,
+      0.0663
+     ],
+     [
+      0.4,
+      0.1151
+     ],
+     [
+      0.5,
+      0.1779
+     ],
+     [
+      0.6,
+      0.2616
+     ],
+     [
+      0.7,
+      0.3674
+     ],
+     [
+      0.8,
+      0.5128
+     ],
+     [
+      0.9,
+      0.7163
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     0,
+     483.75
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0.1667,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": -0.1,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.375
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     0,
+     8
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.25,
+ "handoff": "Die Folgeszene liegt ab f79,5 deckend darunter; kein Schwarzbild.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh2",
+   "offset_s": 0.26,
+   "anchor": "start",
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh5 (rate 0,92)",
+   "offset_s": 0.3,
+   "anchor": "start",
+   "gain_db": -18
+  },
+  {
+   "kind": "snapshot_woosh (cut 1,4 s, fade-out 0,5 s)",
+   "offset_s": 0.53,
+   "anchor": "start",
+   "gain_db": -22
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "y-Tabelle aus dem abgenommenen ref-seamless-1-Nachbau (sceneAB dyA), im Projekt 1:1",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). dy f87-97: 0,12,28,57,99,153,225,316,441,616,860 px; fade = clamp(1-(t-92)/5); blur tab [[84,0],[90,3],[96,8]]. Unter-Frames n = clamp(ceil(Verschiebung/2,5), 6, 24) ab f84. SFX-Offsets grob ueber Warp umgerechnet (Video 3,07 s = Start): whoosh2 3,335 s, whoosh5 3,376 s, snapshot_woosh 3,608 s (alle Anker 'peak' der Datei)."
+ },
+ "rules": [
+  "Abgehendes Objekt voll deckend, solange es beschleunigt; erst die letzten ~5 Frames ausblenden"
+ ],
+ "pitfalls": [
+  "Frueh ausblenden laesst denselben Weg langsam wirken (Nutzer: 'ist der swipe wirklich die geschwindigkeit wie beim original?')"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-swipe-frueh-ausgeblendet"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "DROP_DY, dropFade"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "S1At",
+   "lines": "218-238"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

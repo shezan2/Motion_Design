@@ -1,0 +1,92 @@
+{
+ "id": "word-rise-blur",
+ "name": "Wort steigt aus der Unschaerfe",
+ "family": "text-reveal",
+ "summary": "Jedes Wort kommt 0,45 em von unten, wird dabei scharf und deckend; Akzentwoerter starten farbig und kuehlen zur Grundfarbe ab.",
+ "use_when": "Satz-Einblendungen im Keynote-Stil, wortgenau auf die VO (Wort startet 6/60 s vor dem gesprochenen Einsatz).",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.4333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     32.9,
+     0
+    ],
+    "blur": [
+     2.8,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Kein Ueberschwinger; Farbe ist von der Lage entkoppelt (Akzent 6/60 s halten, dann in 20/60 s zur Grundfarbe).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 2.8,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "Rise: y = 0.45*size*(1-LAND(dt/26)), opacity dt/10, blur 5*k solange k>0.04; size 130 px (1920) im Satz; Woerter at(s)=s*60-6; Kommentar im Code nennt 3 px/80 % - Code macht 5 px/linear"
+ },
+ "rules": [
+  "Element startet vor dem Wort und landet AUF dem Einsatz.",
+  "Satz steht nie still: Kriechen + Punch auf die betonten Woerter (siehe punch-on-word-creep)."
+ ],
+ "pitfalls": [
+  "Kommentar in ui.tsx (3 px Blur, ~80 % Deckkraft im ersten Frame) stimmt nicht mehr mit dem Code ueberein."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:ui.tsx",
+   "symbol": "Rise",
+   "lines": "117-140"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

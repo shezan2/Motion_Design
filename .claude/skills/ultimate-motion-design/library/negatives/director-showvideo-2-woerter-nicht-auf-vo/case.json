@@ -1,0 +1,19 @@
+{
+ "id": "director-showvideo-2-woerter-nicht-auf-vo",
+ "date": "2026-11-16",
+ "category": "timing",
+ "quote": "was mir aufällt sind das die wörter nie wirklich punktgenau aufs voiceover passen",
+ "symptom": "Schlagwoerter erscheinen gefuehlt zu spaet zum gesprochenen Wort.",
+ "diagnosis": "Einblendungen starteten auf words.json-start; bis der Einstieg lesbar ist, ist das Wort schon gesprochen.",
+ "measurable": [
+  {
+   "metric": "einblendung_relativ_zu_wortbeginn",
+   "bad": "0 s (auf dem Wort)",
+   "good": "-0,12 s (LEAD)"
+  }
+ ],
+ "fix": "Zentrales LEAD 0,12 s im Text-Helper (typo.configure({lead:0.12})).",
+ "rule": "Text steht lesbar, wenn das Wort gesprochen wird: 0,12 s vorher einblenden (L0096).",
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

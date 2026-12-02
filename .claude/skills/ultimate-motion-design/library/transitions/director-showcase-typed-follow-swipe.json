@@ -1,0 +1,165 @@
+{
+ "id": "director-showcase-typed-follow-swipe",
+ "name": "Kamera folgt getipptem Text, Swipe nach rechts in die naechste Szene",
+ "family": "swipe",
+ "summary": "Waehrend getippt wird, faehrt die Kamera linear mit dem Cursor (0,35 s weich eingeblendet) und haelt am letzten Zeichen NICHT an; der Swipe (kubisch ease-in, 680 px, 0,24 s, Spitze am Schnitt) setzt auf dieses Tempo drauf. Die naechste Szene kommt von rechts (820 px) und bremst zwei-exponentiell; horizontaler Smear folgt der Geschwindigkeit.",
+ "use_when": "Prompt/Chat-Eingabe, die direkt in ihr Ergebnis fuehrt (ref-seamless-11-Swipe f380-395).",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 0.84,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0.0,
+   "dur_s": 0.24,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     -680
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "scene",
+   "start_s": 0.24,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0625,
+      0.281
+     ],
+     [
+      0.125,
+      0.4612
+     ],
+     [
+      0.1875,
+      0.5805
+     ],
+     [
+      0.25,
+      0.6625
+     ],
+     [
+      0.3125,
+      0.7214
+     ],
+     [
+      0.375,
+      0.7653
+     ],
+     [
+      0.4375,
+      0.7995
+     ],
+     [
+      0.5,
+      0.8269
+     ],
+     [
+      0.5625,
+      0.8495
+     ],
+     [
+      0.625,
+      0.8685
+     ],
+     [
+      0.6875,
+      0.8847
+     ],
+     [
+      0.75,
+      0.8987
+     ],
+     [
+      0.8125,
+      0.9109
+     ],
+     [
+      0.875,
+      0.9215
+     ],
+     [
+      0.9375,
+      0.9308
+     ],
+     [
+      1.0,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     820,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Vorlauf (nicht als Phase): ab Tippbeginn folgt die Kamera dem Cursor, 0,35 s easeInOutSine eingeblendet; Folge-Tempo = 0,85 * Cursor-Tempo (px/s), laeuft ueber das Tippende hinaus; Swipe addiert -3*D*p^2/dur. Eingang startet mit 820*(0,55/0,07+0,45/0,3) = 7674 px/s.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "fast flangy whoosh (v64 Gone Fast ohne Anlauf: ss 1,05 cut 0,8)",
+   "offset_s": 0.21,
+   "anchor": "peak-velocity",
+   "gain_db": -16
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/vox3d.js (drawScreen2D, slopOff, smeared); Swipe-Start = 'video' (15,08) - 0,12 = 14,96 s, Schnitt 15,20 s",
+  "raw": "D 680, dur = cut - swipe0 = 0.24 s, fx += D*p^3/Z; slopOff = 820*(0.55*exp(-u/0.07)+0.45*exp(-u/0.3)); slopZ 1.04 -> 1.10 easeOutCubic 1.4 s; Smear N = ceil(len/5) <= 18 Kopien, alpha 1/(i+1); Eingang-Ende bei 0.6 s auf 1 normiert (Rest 0.6 %)"
+ },
+ "rules": [
+  "Folgekamera nie am letzten Buchstaben stoppen - kein Tempo-Einbruch zwischen Tippen und Swipe (Nutzer 08.11. (6))",
+  "Smear nur in Bewegungsrichtung und nur ab 3 px pro Unterframe"
+ ],
+ "pitfalls": [
+  "Pchip-Eingang am Ende auf 1 normiert; im Code laeuft die Exponentialkurve weiter (kein harter Halt)"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/vox3d.js",
+   "symbol": "drawScreen2D / smeared / slopOff"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "id": "motion-showvideo-lens-glide-two-edges",
+ "name": "Glas-Linse gleitet in EINER Fahrt ueber die Tab-Bar, Hinterkante 1,2 f spaeter",
+ "family": "other",
+ "summary": "Die Linse der Tab-Bar faehrt von 'show you' (x 540) in einem Zug ueber 'how' nach 'to get' (x 1380). Sie holt 6 f lang 12 px aus und wird 12 % breiter, dann zieht eine Feder (omega 8, zeta 0,76, ~2,5 % ueber) die Vorderkante, die Hinterkante folgt derselben Kurve 1,2 f spaeter; die Breite waechst dadurch aus der Bewegung und die Hoehe sinkt bis -6 %.",
+ "use_when": "Auswahl-Indikator, der mehrere Ziele ansteuert, die schnell hintereinander gesprochen werden: eine durchgehende Fahrt statt Sprung-Stopp-Sprung.",
+ "styles": [
+  "apple-liquid-glass",
+  "ref-seamless-11"
+ ],
+ "duration_s": 1.4,
+ "phases": [
+  {
+   "role": "overlay",
+   "target": "lens",
+   "start_s": 0.0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     -6.75
+    ],
+    "scaleX": [
+     1,
+     1.12
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "lens-lead-edge",
+   "start_s": 0.2,
+   "dur_s": 1.2,
+   "curve": {
+    "type": "spring",
+    "params": [
+     8,
+     0.76
+    ]
+   },
+   "props": {
+    "x": [
+     303.75,
+     776.25
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "lens-trail-edge",
+   "start_s": 0.24,
+   "dur_s": 1.2,
+   "curve": {
+    "type": "spring",
+    "params": [
+     8,
+     0.76
+    ]
+   },
+   "props": {
+    "x": [
+     303.75,
+     776.25
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.04,
+ "handoff": "Am Ende landet die Linse, federt ein Mal weich zurueck (Hinterkante laeuft noch nach, Linse staucht sich kurz) und wird 6 f spaeter zum Kreis/Iris der naechsten Szene.",
+ "overshoot": {
+  "pct": 2.5,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "glass_t1",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -23
+  },
+  {
+   "kind": "slide_woosh",
+   "offset_s": 0.234,
+   "anchor": "peak-velocity",
+   "gain_db": -21
+  },
+  {
+   "kind": "airy_slice",
+   "offset_s": 0.54,
+   "anchor": "peak-velocity",
+   "gain_db": -24
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "eigene Fahrt (Feder) + Kantenversatz aus bd11 f288-306 gemessen (L0121/L0122)",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). LENS_T0 = W4.show+7 = 237; lensC = 540 - 12·ant + 840·spring(t,237,8,0,76); Kanten lead = lensC(t), trail = lensC(t-1,2); Linse 380x236; Hoehe 236·(1-0,06·st-0,12·ant), st = clamp((B-380)/114); Vergroesserung im Glas 1,12. Unter-Frames 8 bis f290. Video: glass_t1 7,268 s, slide_woosh 7,502 s, airy_slice 7,808 s."
+ },
+ "rules": [
+  "EINE Fahrt durch alle Ziele, Ruhe nur am Anfang/Ende",
+  "Dehnung <= 12 % + Kantenversatz, Vergroesserung im Glas <= 1,12",
+  "Fremde Referenzbewegung nicht 1:1 uebernehmen, nur Zutaten (Kantenversatz) in die eigene Fahrt einbauen"
+ ],
+ "pitfalls": [
+  "Sprung-Stopp-Sprung pro Wort wirkte 'hin und her'",
+  "bd11-Kantenfahrt 1:1 (ohne Feder) passte nicht zur eigenen Bewegungssprache"
+ ],
+ "verdict": "approved",
+ "negative_ids": [
+  "motion-showvideo-linse-springt-hin-und-her",
+  "motion-showvideo-landung-robotisch"
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+   "symbol": "lensAnt, lensC, lensEdges"
+  },
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "lensAnt / lensC / lensEdges / S4At",
+   "lines": "695-781"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

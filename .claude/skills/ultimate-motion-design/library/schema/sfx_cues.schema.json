@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "sfx_cues.schema.json",
+ "title": "SFX cue table",
+ "description": "One row per sound: the picture event and which part of the sound must sit on it. Read by director/scripts/mix.py (placement) and sfx_sync.py (measurement in the render).",
+ "type": "object",
+ "required": [
+  "fps",
+  "cues"
+ ],
+ "properties": {
+  "fps": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "latency_frames": {
+   "type": "number",
+   "description": "frames the target engine plays audio late (measured with sfx_sync.py calibrate); placement for that engine subtracts it"
+  },
+  "cues": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "anchor"
+    ],
+    "anyOf": [
+     {
+      "required": [
+       "t_s"
+      ]
+     },
+     {
+      "required": [
+       "frame"
+      ]
+     }
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "t_s": {
+      "type": "number",
+      "minimum": 0
+     },
+     "frame": {
+      "type": "number",
+      "minimum": 0
+     },
+     "kind": {
+      "type": "string"
+     },
+     "anchor": {
+      "enum": [
+       "onset",
+       "peak"
+      ]
+     },
+     "file": {
+      "type": "string"
+     },
+     "sfx_id": {
+      "type": "string",
+      "description": "catalogue id instead of a file"
+     },
+     "gain_db": {
+      "type": "number"
+     },
+     "end_s": {
+      "type": "number"
+     },
+     "why": {
+      "type": "string",
+      "description": "reason, or 'deliberately silent'"
+     },
+     "transition_id": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

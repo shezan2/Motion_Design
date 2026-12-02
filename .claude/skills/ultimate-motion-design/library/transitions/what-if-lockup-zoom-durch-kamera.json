@@ -1,0 +1,152 @@
+{
+  "id": "what-if-lockup-zoom-durch-kamera",
+  "name": "Logo-Lockup fliegt durch die Kamera, neue Zeile zoomt nach",
+  "family": "zoom-through",
+  "summary": "Der Lockup skaliert in 0,20 s mit ease-in kubisch auf das 6-Fache, wird ausgeblendet und unscharf; die nächste Zeile kommt gleichzeitig von 0,80 auf 1,0 (easeOutCubic). Version A.",
+  "use_when": "Kurzer Abgang eines Logos/Titels direkt vor dem nächsten Satz, ohne Pause.",
+  "duration_s": 0.2,
+  "phases": [
+    {
+      "role": "out",
+      "target": "lockup",
+      "start_s": 0,
+      "dur_s": 0.2,
+      "curve": {
+        "type": "named",
+        "name": "easeInCubic"
+      },
+      "props": {
+        "scale": [
+          1,
+          6
+        ],
+        "blur": [
+          0,
+          7.9
+        ]
+      }
+    },
+    {
+      "role": "out",
+      "target": "lockup",
+      "start_s": 0,
+      "dur_s": 0.2,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.1,
+            0.9999
+          ],
+          [
+            0.2,
+            0.9988
+          ],
+          [
+            0.3,
+            0.9936
+          ],
+          [
+            0.4,
+            0.9787
+          ],
+          [
+            0.5,
+            0.9456
+          ],
+          [
+            0.6,
+            0.883
+          ],
+          [
+            0.7,
+            0.7764
+          ],
+          [
+            0.8,
+            0.6083
+          ],
+          [
+            0.9,
+            0.3576
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      "props": {
+        "opacity": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "role": "in",
+      "target": "text",
+      "start_s": 0,
+      "dur_s": 0.2,
+      "curve": {
+        "type": "named",
+        "name": "easeOutCubic"
+      },
+      "props": {
+        "scale": [
+          0.8,
+          1.0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.2,
+  "handoff": "Ausgang endet mit voller Geschwindigkeit (ease-in), Eingang startet mit voller Geschwindigkeit (ease-out) – beide über dieselben 0,20 s.",
+  "motion_blur": {
+    "type": "zoom",
+    "max_px": 7.9,
+    "follows_velocity": true
+  },
+  "sfx": [
+    {
+      "kind": "whoosh",
+      "offset_s": 0.0,
+      "anchor": "peak-velocity",
+      "gain_db": -16
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (scene2.py, Version A)",
+    "raw": "zp = P(t, could-0.22, 0.20); Z_OUT = 1+5*eic(zp); A_OUT = 1-eic^1.4; Blur 14*zp; Z_IN = 0.80+0.20*(1-(1-zp)^3); Pause nach 'Claude' 0,10 s (F17); SFX whoosh_push 1,92 s peak -16"
+  },
+  "rules": [
+    "Pause nach dem Lockup kurz halten (F16/F17: 0,22 s zu lang, 0,10 s abgenommen)."
+  ],
+  "verdict": "approved",
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "Projekt What If/eigen/scene2.py (nicht kopiert, hängt am Claude-Lockup)",
+      "symbol": "Z_OUT / A_OUT / Z_IN"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer F22: Version A okay"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu. Der Lockup selbst ist die Claude-Marke.",
+  "negative_ids": [],
+  "styles": [
+    "what-if-showcase"
+  ]
+}

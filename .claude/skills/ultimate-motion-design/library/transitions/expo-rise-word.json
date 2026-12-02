@@ -1,0 +1,126 @@
+{
+ "id": "expo-rise-word",
+ "name": "Expo-Rise: Wort steigt aus 300 px",
+ "family": "text-reveal",
+ "summary": "Das Wort steht auf seiner Endposition und steigt per Expo-out von 300 px unten auf, die Deckkraft laeuft linear in 6,5 Frames; Woerter starten 2-9 Frames vor dem gesprochenen Wort.",
+ "use_when": "Editorial-Headlines, einzelne Schluesselwoerter.",
+ "styles": [
+  "editorial",
+  "green-editorial"
+ ],
+ "duration_s": 0.3667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.0909,
+      0.3733
+     ],
+     [
+      0.1818,
+      0.6667
+     ],
+     [
+      0.2727,
+      0.8
+     ],
+     [
+      0.3636,
+      0.8733
+     ],
+     [
+      0.4545,
+      0.92
+     ],
+     [
+      0.5455,
+      0.95
+     ],
+     [
+      0.6364,
+      0.97
+     ],
+     [
+      0.7273,
+      0.9833
+     ],
+     [
+      0.8182,
+      0.99
+     ],
+     [
+      0.9091,
+      0.9967
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     300,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.2167,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Kein Ueberschwinger.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "+300 px easeOutExpo ~13 f: 188/100/60/38/24/15/9/5/3/1/0; Deckkraft linear 6,5 f [ref-editorial]"
+ },
+ "rules": [
+  "Element startet vor dem Wort und landet auf dem Einsatz."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

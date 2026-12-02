@@ -1,0 +1,141 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 3.5,
+  "applies_to": "object",
+  "note": "SETTLE_SOFT; Tag backOut(1.6)"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.0667,
+   "anchor": "peak-velocity",
+   "gain_db": -23
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-version-stack-accelerating",
+ "name": "Fassungen v2...v16 stapeln sich immer schneller (CSS-3D)",
+ "family": "pop-in",
+ "summary": "Aus der Monitor-Karte v1 (Slop) schwingen die Fassungen v2 bis v16 gedreht von rechts ein, jede schiebt die vorigen in die Tiefe; die Abstaende werden immer kuerzer und jede Fassung nimmt sichtbar etwas weg, bis v16 sauber ist.",
+ "use_when": "Iteration/Feedback-Runden als Bild: Beschleunigung statt gleichmaessigem Takt, Inhalt jeder Karte wird einfacher.",
+ "duration_s": 0.2333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "card",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE_SOFT"
+   },
+   "props": {
+    "x": [
+     427.5,
+     0
+    ],
+    "rotateY_deg": [
+     -62,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "tag",
+   "start_s": 0.0333,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.4006
+     ],
+     [
+      0.2,
+      0.6928
+     ],
+     [
+      0.3,
+      0.8922
+     ],
+     [
+      0.4,
+      1.0144
+     ],
+     [
+      0.5,
+      1.075
+     ],
+     [
+      0.6,
+      1.0896
+     ],
+     [
+      0.7,
+      1.0738
+     ],
+     [
+      0.8,
+      1.0432
+     ],
+     [
+      0.9,
+      1.0134
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part4.tsx Abschnitt D gelesen, Ankuenfte aus den Wortzeiten berechnet",
+  "raw": "arr(k) = ONE_AT + (VIDEO+2-ONE_AT)*((k-2)/(n-2))^0.62, n = 16, ONE_AT = 'one'-6; v2...v16 ueber 1.2133 s, Abstand 0.2363 s -> 0.0545 s; pro Tiefe: translateZ -110 px, rotateY +7 Grad, rotateX +3 Grad, x -60, y -14 (1920er), max ~3,5 Karten sichtbar (opacity clamp(1-(depth-2.5))); Neigung ((k*37)%7-3) Grad * (1-0.85*inT); Tag v{k} backOut 1.6 ueber 10/60 s ab a+2, v16 blau. Ton: nur EIN Swipe (v2, el/n_whoosh_swipe -23 Spitze) und ein Thud fuer v16 (-20), nicht 15 Sounds."
+ },
+ "rules": [
+  "Beschleunigung ueber eine Potenz (^0,62) der Karten-Nummer, nicht ueber kuerzere Einzelanimationen: jede Karte behaelt 14/60 s.",
+  "Bei schnellen Folgen nur Anfang und Ende vertonen."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part4.tsx",
+   "symbol": "Part4 Abschnitt D (arr / inT / depth), Thumb"
+  }
+ ]
+}

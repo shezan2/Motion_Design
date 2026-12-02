@@ -1,0 +1,29 @@
+{
+ "id": "zoom-out-mit-ease-parkt",
+ "date": "2026-09-05",
+ "project": "own project",
+ "category": "zoom",
+ "quote": "",
+ "symptom": "Zoom-in und Zoom-out sind gleich schnell; der langsame Pull parkt sichtbar in der Segmentmitte.",
+ "diagnosis": "Beide Richtungen mit derselben (gefadeten) Kurve und Dauer. Ein ease-out Pull ist nach halber Zeit fast am Ziel und steht dann.",
+ "measurable": [
+  {
+   "metric": "zoom_in_duration_frames",
+   "bad": ">15",
+   "good": "~9 (easeOut) + Kriechen"
+  },
+  {
+   "metric": "zoom_out_duration_s / segment_duration_s",
+   "bad": "<0,6",
+   "good": "1,0 (linear über das ganze Segment)"
+  },
+  {
+   "metric": "zoom_on_insert_card",
+   "bad": ">1,02",
+   "good": "<=1,02"
+  }
+ ],
+ "fix": "IN: Punch ~9 Frames easeOut (1,00 -> 1,06), danach Kriechen (-> 1,075). OUT: linear über das ganze Segment. Opener: 130 % -> 110 % in 12 Frames, dann linear auf 100 %.",
+ "rule": "Push schnell (Betonung), Pull langsam und linear über das ganze Segment (Entlastung); nach jedem Punch weiterkriechen.",
+ "shareable": true
+}

@@ -1,0 +1,149 @@
+{
+ "id": "director-showcase-words-around-object",
+ "name": "Woerter schraeg um ein Objekt, teils darueber, Akzentwort buchstabenweise",
+ "family": "text-reveal",
+ "summary": "Jedes Wort steigt 0,12 Groesse auf, skaliert 0,86 -> 1 mit SETTLE (8 %), Blur 10 -> 0, Deckkraft in 0,1 s voll; jedes Wort mit eigenem Winkel (-6/+4/+3 Grad) und teilweise ueber Rahmen/Bild. Das rote Akzentwort faellt Buchstabe fuer Buchstabe (2 f Abstand) 0,55 Groesse von oben mit Squash 18 % und Feder.",
+ "use_when": "Satz, der um ein Objekt herum steht (a 3D-world creator-Layout), Woerter synchron zur VO.",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 0.36,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "y": [
+     13.4,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0.86,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.1875,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "blur": [
+     10,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "letters",
+   "start_s": 0.0,
+   "dur_s": 0.36,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "y": [
+     -110,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 10,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "tick (50 SFX pack Tick.wav) pro Wort, cut 0,12",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -17
+  },
+  {
+   "kind": "Akzentwort: ein Tick pro Buchstabe (Abstand wie die Buchstaben)",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -15
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene.js (word, letters, drawSet); y-Werte bei SZ 112 px bzw. 'this' 200 px",
+  "raw": "word: prog 0.3 s, rise = (1-easeOutCubic)*size*0.12, s = lerp(0.86,1,SETTLE), alpha min(1,3p), blur (1-easeOutCubic(min(1,1.6p)))*10; Winkel Claude -6, could +4, make +3, this -8 Grad; letters: Abstand 0.067 s, 0.36 s, dy -0.55*size -> 0 SETTLE, sy 1+0.18*(...); Woerter starten 0-0.04 s vor dem Wort"
+ },
+ "rules": [
+  "Nie achsparallel und nie sauber daneben parken: jedes Wort eigener Winkel 3-8 Grad, teilweise ueber dem Objekt (L0050)",
+  "Woerter in Plate-Koordinaten verankern - sie fliegen beim Zoom-through mit (0 -> 14 px Blur)",
+  "Ein Tick-Sound pro Textblock, pro Wort ein Transient (L0054)"
+ ],
+ "negative_ids": [
+  "director-showcase-woerter-achsparallel-daneben"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene.js",
+   "symbol": "word / letters / drawSet"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

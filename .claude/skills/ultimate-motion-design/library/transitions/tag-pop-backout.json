@@ -1,0 +1,142 @@
+{
+ "id": "tag-pop-backout",
+ "name": "Tag-Pop mit backOut aus der Ecke",
+ "family": "pop-in",
+ "summary": "Kleine Tags/Badges ('prompt', 'v2', 'you', rotes X) poppen aus ihrer Ankerecke mit einem Ueberschwinger und ziehen sich auf ihr Wort zurueck.",
+ "use_when": "Beschriftungen, Versionsnummern, Status-Badges an einem UI-Objekt.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.2333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "tag",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0714,
+      0.2979
+     ],
+     [
+      0.1429,
+      0.5382
+     ],
+     [
+      0.2143,
+      0.7266
+     ],
+     [
+      0.2857,
+      0.8688
+     ],
+     [
+      0.3571,
+      0.9705
+     ],
+     [
+      0.4286,
+      1.0373
+     ],
+     [
+      0.5,
+      1.075
+     ],
+     [
+      0.5714,
+      1.0892
+     ],
+     [
+      0.6429,
+      1.0856
+     ],
+     [
+      0.7143,
+      1.07
+     ],
+     [
+      0.7857,
+      1.0479
+     ],
+     [
+      0.8571,
+      1.0251
+     ],
+     [
+      0.9286,
+      1.0072
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "transformOrigin an der Ecke, die am Objekt haengt (0 100 %); Abgang EXIT 8/60 s.",
+ "overshoot": {
+  "pct": 9.0,
+  "applies_to": "object",
+  "note": "backOut s=1.6 (Tags), 1.7 ('you'), 1.4 (Output-Chip)"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0.0333,
+   "anchor": "start",
+   "gain_db": -25
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "tag = backOut(prog(gp,584,598),1.6)*(1-run(gp,662,8,EXIT)); v-Badges backOut(prog(a+2,a+12),1.6); you backOut(prog(NOW-4,NOW+10),1.7); Maximum backOut(1.6) = 1.090; SFX bloop gp 586"
+ },
+ "rules": [
+  "Ueberschwinger nur bei UI-Pops/Tags, nie bei Text oder Hero-Objekten."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:ease.ts",
+   "symbol": "backOut"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "tag (Abschnitt E)",
+   "lines": "503, 530-533"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "director-showcase-gleicher-sound-hintereinander",
+  "date": "2026-11-15",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "nie zweimal derselbe Sound hintereinander",
+  "symptom": "Zwei aufeinanderfolgende Bewegungen mit identischem Whoosh.",
+  "diagnosis": "Intro-Kippen und Fahrt zum Monitor bekamen denselben Sound (Bass Rolling, M1).",
+  "measurable": [
+    {
+      "metric": "same_file_consecutive_moves",
+      "bad": "ja",
+      "good": "nein (Datei wechseln, sonst Pitch/Filter)"
+    }
+  ],
+  "fix": "v74: Fahrt zum Monitor = whoosh4 dumpf (M2) statt Bass Rolling.",
+  "rule": "Nie zweimal derselbe Sound auf zwei aufeinanderfolgenden Ereignissen gleicher Art (Ausnahme: gleicher Tick innerhalb eines Textblocks).",
+  "related_transitions": [],
+  "shareable": true,
+  "after": {
+    "path": "<projekte>/Director Showcase/edit_v2/build_cues_v2.py",
+    "symbol": "MV (M2)"
+  }
+}

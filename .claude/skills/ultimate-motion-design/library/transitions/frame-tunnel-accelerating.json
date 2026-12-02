@@ -1,0 +1,157 @@
+{
+ "id": "frame-tunnel-accelerating",
+ "name": "Tunnel durch Bildrahmen, beschleunigt bis zum Stillstand",
+ "family": "zoom-through",
+ "summary": "Die Kamera fliegt durch zwoelf hintereinander stehende Bildrahmen; sie setzt die Push-Geschwindigkeit der Vorszene fort, beschleunigt kubisch mit dem Riser und rollt dabei 9 Grad - dann steht alles: nur ein Punkt, Stille vor dem Drop.",
+ "use_when": "Aufzaehlung vieler Begriffe in hohem Tempo vor einem Drop/Reveal.",
+ "styles": [
+  "editorial",
+  "showreel"
+ ],
+ "duration_s": 2.5,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 2.5,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.0353
+     ],
+     [
+      0.1667,
+      0.0727
+     ],
+     [
+      0.25,
+      0.1141
+     ],
+     [
+      0.3333,
+      0.1615
+     ],
+     [
+      0.4167,
+      0.217
+     ],
+     [
+      0.5,
+      0.2825
+     ],
+     [
+      0.5833,
+      0.3601
+     ],
+     [
+      0.6667,
+      0.4519
+     ],
+     [
+      0.75,
+      0.5597
+     ],
+     [
+      0.8333,
+      0.6856
+     ],
+     [
+      0.9167,
+      0.8317
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "z": [
+     0,
+     8.9
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 2.5,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "roll": [
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "scene",
+   "start_s": 0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "blur": [
+     20,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Startgeschwindigkeit 0,42 (nicht 0) = Fortsetzung der Push-Geschwindigkeit aus der Karte davor; endet mit Hoechsttempo direkt in den Freeze-Frame (harte Stille 30/60 s vor dem Drop).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 20,
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Depth.tsx gelesen",
+  "raw": "camZ = 8.9*(0.42u+0.58u^3), u = prog(g,900,1050); Rahmen Z0 1.15 + i*0.75, scale 1/rel, Fade bei rel 0.12-0.47; roll 9*p3out; entryBlur lerp(20,0,p3out(prog(900,914))); FREEZE 1050, DROP 1080"
+ },
+ "rules": [
+  "Bei zwei Elementen, die EINE Bewegung sein sollen, haengt der Nachfolger an der Kurve des Vorgaengers (Fortschritt des Ausgangs als Eingang benutzen); gleicher Startframe allein reicht nicht.",
+  "Eine Stille/ein Stillstand vor dem grossen Moment ist Absicht, nicht Pause."
+ ],
+ "pitfalls": [
+  "Showreel wartet laut Memory noch auf Freigabe im Studio - nicht als abgenommen behandeln."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Depth.tsx",
+   "symbol": "camZ / Depth",
+   "lines": "30-60"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "the client-showreel-25s",
+  "docs": []
+ },
+ "shareable": true,
+ "license_note": "eigener Code"
+}

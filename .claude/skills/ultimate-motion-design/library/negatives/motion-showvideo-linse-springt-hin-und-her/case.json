@@ -1,0 +1,41 @@
+{
+ "id": "motion-showvideo-linse-springt-hin-und-her",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "smoothness",
+ "quote": "die naechste szene nach im going to also das show you how to get passiert viel zu schnell und bewegt sich nicht smooth / bei uns springt sie von show you how to get eher hin und her statt eine smoothe motions zu sein",
+ "symptom": "v05-v08: die Tab-Bar-Linse sprang pro Wort (show you -> how -> to get) mit Stopps dazwischen.",
+ "diagnosis": "Pro Wort eine eigene Ease-in-out-Fahrt (14 f) mit Ruhe zwischen den Zielen; dazu Dehnung und Glasvergroesserung zu stark.",
+ "measurable": [
+  {
+   "metric": "Geschwindigkeits-Nullstellen zwischen erstem und letztem Ziel",
+   "bad": ">= 1 (Stopp auf 'how')",
+   "good": "0"
+  },
+  {
+   "metric": "Dehnung der Linse",
+   "bad": "> 12 %",
+   "good": "<= 12 % plus Kantenversatz"
+  },
+  {
+   "metric": "Vergroesserung im Glas",
+   "bad": "> 1,12",
+   "good": "<= 1,12"
+  }
+ ],
+ "fix": "EINE Fahrt show you -> to get (how wird ueberfahren), Feder omega 8 zeta 0,76, Hinterkante 1,2 f versetzt; VO neu aufgenommen, damit die Woerter in die Fahrt passen.",
+ "rule": "Ein Indikator, der mehrere Ziele nacheinander ansteuert, macht EINE durchgehende Fahrt (Ruhe nur am Anfang/Ende), keine Sprung-Stopp-Sprung-Folge.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S4At (M1/M2 Einzelfahrten) | Stand v05-v08"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "lensEdges"
+ },
+ "related_transitions": [
+  "motion-showvideo-lens-glide-two-edges"
+ ],
+ "memory": "director L0115",
+ "shareable": true
+}

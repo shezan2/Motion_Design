@@ -1,0 +1,20 @@
+{
+ "id": "reddit-story",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Kein Reddit-Post-Karten-Mockup als Komponente (es gibt nur TikTok-Profil/Kommentar-Mockups)",
+  "Kein lizenzsicherer eigener Gameplay-Fundus (Minecraft-Parkour selbst aufgenommen)",
+  "Kein deutsches TTS-Stimmprofil fuer schnelle Story-VO getestet (a narrator voice ist Doku-Ton)",
+  "Keine Daten, wie Part-1/Part-2-Splits die Retention beeinflussen",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Reddit-Posts sind urheberrechtlich geschuetzte Texte der Nutzer: wortgetreue Uebernahme ohne Erlaubnis riskant – umschreiben oder Erlaubnis holen",
+  "Reddit-Nutzernamen/Profilbilder nicht zeigen (Persoenlichkeitsrecht)",
+  "Fremd aufgenommenes 'No Copyright'-Gameplay: Lizenz ungeklaert; Minecraft-Usage-Guidelines erlauben eigenes Gameplay, Subway Surfers (SYBO) ohne klare Freigabe",
+  "YouTube-Monetarisierung: Richtlinie 'inauthentic content' (frueher 'repetitious') trifft massenhaft gleichfoermige TTS-Videos"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

@@ -1,0 +1,221 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "end-card-deblur-scale-down",
+ "name": "Endkarte: Titel schrumpft scharf (1,29 -> 1)",
+ "family": "text-reveal",
+ "summary": "Der Schluss-Titel steht 1,29x groß und unscharf da und zieht sich expo-out auf 1,0 zusammen; der Blur ist bei ~60 % der Skalierung weg, ein heller Lichtstreifen läuft über die Buchstaben.",
+ "use_when": "Endkarte/Markenname/Schlusswort ruhig und edel auflösen.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "title",
+   "start_s": 0.0333,
+   "dur_s": 1.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0541,
+      0.1327
+     ],
+     [
+      0.1081,
+      0.2551
+     ],
+     [
+      0.1622,
+      0.3571
+     ],
+     [
+      0.2162,
+      0.4694
+     ],
+     [
+      0.2703,
+      0.5612
+     ],
+     [
+      0.3243,
+      0.6122
+     ],
+     [
+      0.3784,
+      0.6735
+     ],
+     [
+      0.4324,
+      0.7449
+     ],
+     [
+      0.4865,
+      0.7653
+     ],
+     [
+      0.5405,
+      0.8163
+     ],
+     [
+      0.6216,
+      0.8571
+     ],
+     [
+      0.7297,
+      0.898
+     ],
+     [
+      0.8649,
+      0.949
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.29,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "title",
+   "start_s": 0.0,
+   "dur_s": 0.6333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0526,
+      0.1385
+     ],
+     [
+      0.2105,
+      0.3538
+     ],
+     [
+      0.4211,
+      0.6
+     ],
+     [
+      0.6316,
+      0.7846
+     ],
+     [
+      0.8421,
+      0.9077
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     5.48,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "shimmer",
+   "start_s": 0.1333,
+   "dur_s": 1.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2059,
+      0.449
+     ],
+     [
+      0.4706,
+      0.6122
+     ],
+     [
+      0.6471,
+      0.7755
+     ],
+     [
+      0.8235,
+      0.8653
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     320.62,
+     527.34
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Szenenwechsel davor = ein einzelnes geblendetes Frame",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Skalierungs-Fortschritt pro Frame",
+  "raw": "S15P 1083:0 .. 1120:.98 (s = 1.29 - 0.2959*p, also Ende 1.0); S15B 6.5 -> 0 flat px f1082-1101; SHIM Lichtstreifen x 380 -> 625 flat px; lessons_d: 'scale 1.29->1 expo-out (13% in 2f, 55% in 10f, 93% in 32f), deblur done at ~60% of scale move, light sweep'. Kurve endet bei p=.98, Rest 2 % läuft nach Szenenende"
+ },
+ "rules": [
+  "Deblur fertig bei ~60 % des Skalierungswegs",
+  "Skalierung von groß nach klein (Zoom-out-Gefühl), nicht Pop-in von klein"
+ ],
+ "pitfalls": [
+  "Skalierung endet im Code bei 1,0059 statt 1,0 (p=.98); bei längeren Endkarten bis p=1 weiterführen"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "S15P / S15B / SHIM / draw_s15",
+   "lines": "604-622"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 1.2666
+}

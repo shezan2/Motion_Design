@@ -1,0 +1,81 @@
+{
+ "id": "clay-to-render-beat-cut",
+ "name": "Harter Schnitt Clay -> fertiger Render auf den Beat",
+ "family": "cut",
+ "summary": "Gleicher Ausschnitt, gleiche Kamera - nur Material und Licht wechseln hart vom grauen Clay-Rohbau zum warm beleuchteten Render; danach steht fast alles still.",
+ "use_when": "Making-of als Reveal, Wireframe/Clay -> final, Vorher/Nachher.",
+ "styles": [
+  "clay-buildup"
+ ],
+ "duration_s": 0,
+ "phases": [
+  {
+   "role": "out",
+   "target": "clay-scene",
+   "start_s": 0,
+   "dur_s": 0,
+   "curve": {
+    "type": "hold"
+   }
+  },
+  {
+   "role": "in",
+   "target": "render-scene",
+   "start_s": 0,
+   "dur_s": 0,
+   "curve": {
+    "type": "hold"
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Ausschnitt identisch; der Schnitt liegt auf dem ersten starken Beat (Audio-Onset ~1 f nach dem Schnittframe). Danach Bewegungsenergie < 2, nur Bildschirm/Licht leben.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "impact",
+   "offset_s": 0.0367,
+   "anchor": "start"
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "Schnitt f94 (3,13 s), Audio-Onset 3,17 s; Energie vor dem Schnitt 7/5/2/9,5/10/1,3/6,7, danach 1,5-2,1 pro 0,5 s; CRT wechselt auf Beats ~0,9 s"
+ },
+ "rules": [
+  "Bruch nur einmal pro Video, als Akt-Wechsel auf einem Audio-Hit."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:BuildUp.tsx",
+   "symbol": "ClayCtx / Mat",
+   "lines": "12-18"
+  },
+  {
+   "lang": "r3f",
+   "path": "external:Akshit.tsx",
+   "symbol": "AkshitReplica"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "akshit",
+  "docs": [
+   "external:akshit.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

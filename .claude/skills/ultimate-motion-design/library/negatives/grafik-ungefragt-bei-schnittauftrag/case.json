@@ -1,0 +1,19 @@
+{
+ "id": "grafik-ungefragt-bei-schnittauftrag",
+ "date": "2026-10-21",
+ "project": "own project",
+ "category": "cut",
+ "quote": "",
+ "symptom": "Bei einem reinen Schnittauftrag werden Hook-, Badge- und Caption-Inhalte abgefragt oder gebaut.",
+ "diagnosis": "Auftrag 'im Stil von X schneiden' / 'Rawcut' als Komplett-Edit missverstanden.",
+ "measurable": [
+  {
+   "metric": "graphic_layers_in_rawcut",
+   "bad": ">0",
+   "good": "0"
+  }
+ ],
+ "fix": "Nur Bild-/Ton-Gerüst liefern (Takes, Composite, Timing).",
+ "rule": "Schnitt und Grafik sind getrennte Aufträge; bei 'Rawcut' keine Grafikebenen und keine Rückfragen dazu.",
+ "shareable": true
+}

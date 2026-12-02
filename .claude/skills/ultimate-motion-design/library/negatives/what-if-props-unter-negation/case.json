@@ -1,0 +1,15 @@
+{
+  "id": "what-if-props-unter-negation",
+  "date": "2026-11-26",
+  "category": "graphic-choice",
+  "quote": "okay die bisherige version ist besser",
+  "symptom": "Variante 1 aus F51: unter „Not an editor, / not a team“ erscheinen eine Timeline und Team-Avatare.",
+  "diagnosis": "UI-Props unter einer Negations-Aufzählung lenken ab; die reine Typo mit orangenem Durchstreichen trug besser.",
+  "fix": "Variante verworfen, props2 bleibt ungenutzt im Code.",
+  "rule": "„Not X, not Y, just Z“ als reine Typo mit Durchstreichen, Props nur nach A/B-Vergleich (L0229).",
+  "related_transitions": [
+    "what-if-durchstreichen-orange"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

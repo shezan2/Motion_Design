@@ -1,0 +1,67 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [
+  {
+   "kind": "wall_gen2",
+   "anchor": "start",
+   "gain_db": -14
+  }
+ ],
+ "rules": [
+  "Bild aus der End-Pose projizieren, unbeleuchtet, NoColorSpace (L0093).",
+  "Wechsel in einen fremden Render als Durchbruch (L0095)."
+ ],
+ "pitfalls": [
+  "Wandfarbe muss exakt dem Render entsprechen (F36)."
+ ],
+ "negative_ids": [],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-wall-breakthrough-shards",
+ "name": "Projizierte Wand bricht in einen Fremd-Render",
+ "family": "other",
+ "summary": "Das erste Bild des Folge-Renders (Game Boy) wird aus der Kamera-Endpose unbeleuchtet auf die Wand projiziert (Median-Abweichung 1,7/255); beim Bruch (18,06 s) fliegen 336 Scherben (12 Ringe x 16 + Kern) mit ihrem Wandstueck auf die Kamera zu, dahinter laeuft der Render.",
+ "use_when": "Wechsel aus einer 3D-Szene in ein offline gerendertes Video als physischer Durchbruch.",
+ "duration_s": 0.75,
+ "phases": [
+  {
+   "role": "in",
+   "target": "shards",
+   "start_s": 0,
+   "dur_s": 0.75,
+   "curve": {
+    "type": "named",
+    "name": "easeInQuad"
+   }
+  }
+ ],
+ "motion_blur": {
+  "type": "frame-blend",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "wall_shatter.js / scene3.js",
+  "raw": "TB=17.94+3/25=18.06, 336 Scherben, delay 0.018*r, gravity 4.5u^2, NB 6 | shards.delay_per_ring_s=0.018; shards.gravity=4.5u^2; shards.tBreak_s=18.06 | Blur: NB 6 fuer 0,75 s"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/fx/wall_shatter.js",
+   "symbol": "projectedMaterial, buildShards, placeShards"
+  }
+ ]
+}

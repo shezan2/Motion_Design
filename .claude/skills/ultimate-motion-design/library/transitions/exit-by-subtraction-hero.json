@@ -1,0 +1,196 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "exit-by-subtraction-hero",
+ "name": "Exit durch Subtraktion (nur der Held bleibt)",
+ "family": "exit",
+ "summary": "Alles außer dem Helden-Element (eine Tabellenzelle) blendet über ~19 Frames aus; der Held beginnt schon 8 Frames vor dem Ende, sich in seine nächste Form (Chip) zu bewegen, während die Kamera weiter auszoomt.",
+ "use_when": "Aus einer dichten Ansicht (Tabelle, Liste, Dashboard) auf genau ein Element fokussieren, das den nächsten Beat trägt.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "out",
+   "target": "rest",
+   "start_s": 0.0,
+   "dur_s": 0.6333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1579,
+      0.07
+     ],
+     [
+      0.2632,
+      0.14
+     ],
+     [
+      0.3684,
+      0.24
+     ],
+     [
+      0.4737,
+      0.36
+     ],
+     [
+      0.5789,
+      0.52
+     ],
+     [
+      0.6842,
+      0.68
+     ],
+     [
+      0.7895,
+      0.82
+     ],
+     [
+      0.8421,
+      0.88
+     ],
+     [
+      0.8947,
+      0.93
+     ],
+     [
+      0.9474,
+      0.965
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "numbers",
+   "start_s": 0.0,
+   "dur_s": 0.6333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1579,
+      0.2
+     ],
+     [
+      0.3158,
+      0.35
+     ],
+     [
+      0.4737,
+      0.5
+     ],
+     [
+      0.6316,
+      0.64
+     ],
+     [
+      0.7895,
+      0.78
+     ],
+     [
+      0.8421,
+      0.84
+     ],
+     [
+      0.8947,
+      0.9
+     ],
+     [
+      0.9474,
+      0.95
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.633,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     0.918
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.27,
+ "handoff": "Held startet seinen Morph 8 Frames (0,27 s) vor dem Ende des Ausblendens; Kamera zoomt konstant weiter (x0,9955/Frame), keine Pause.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Deckkraft pro Frame aus dem Original",
+  "raw": "_OUT 323:1 .. 342:0, _NOUT (Zahlen) 323:1 .. 342:0, _LINE_OUT (Gitterlinien) 296:1 -> 338:0; Kamera-Zoom-out x0,9955/Frame f262-330 (gesamt .786); lessons_b: 'everything except hero fades ~19f, hero starts moving toward next form 8f before the cut'. Kamera-Skala 0.918 = 0.9955^19 abgeleitet"
+ },
+ "rules": [
+  "Gitterlinien zuerst (ab f296), dann Zellen, dann Zahlen",
+  "Held bewegt sich schon während der Rest verschwindet"
+ ],
+ "pitfalls": [
+  "Kamera-Zeile ist aus x0,9955/Frame abgeleitet, nicht einzeln gemessen"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "_OUT / _NOUT / _LINE_OUT / draw_grid",
+   "lines": "342-344, 359-422"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 0.6333
+}

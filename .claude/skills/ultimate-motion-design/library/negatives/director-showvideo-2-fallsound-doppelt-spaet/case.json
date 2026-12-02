@@ -1,0 +1,27 @@
+{
+ "id": "director-showvideo-2-fallsound-doppelt-spaet",
+ "date": "2026-11-16",
+ "category": "sound",
+ "quote": "jetzt kommen 2 metallsounds das ist zu viel",
+ "symptom": "Erst kein Sound beim Umfallen der Monitore (F47), dann zwei Metall-Aufpralle, dann ein Aufprall zu spaet (F49).",
+ "diagnosis": "Aufprall-Cues geschaetzt statt aus der Fallkurve berechnet; pro Fall mehrere Impacts gestapelt.",
+ "measurable": [
+  {
+   "metric": "aufprall_cues_pro_fall",
+   "bad": "2",
+   "good": "1"
+  },
+  {
+   "metric": "versatz_zum_frame_aus_dem_bild",
+   "bad": "spaet (Wert nicht protokolliert)",
+   "good": "auf dem Frame"
+  }
+ ],
+ "fix": "Ein met_fast5 (-12 dB) + gravel_hit (-21 dB) auf dem berechneten Frame, davor deepdry-Anstoss und whoosh2/5-Kante.",
+ "rule": "Fallende Objekte bekommen genau einen Aufprall-Sound, aus der Fallkurve gesetzt (L0101).",
+ "related_transitions": [
+  "director-showvideo-2-rigid-body-topple"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

@@ -1,0 +1,130 @@
+{
+ "id": "click-hover-press-release",
+ "name": "Klick: Hover-Lift, Druck, Federn",
+ "family": "other",
+ "summary": "Beim Hover hebt sich der Button in 3 Frames um 39 px, wird in 4 Frames auf 75 % gedrueckt, haelt 3 Frames und springt mit Ueberschwinger (112,5 %) zurueck; dazu ein Ripple von 12 auf 190 px.",
+ "use_when": "Klicks in UI-Mockups mit Gewicht.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.5333,
+ "phases": [
+  {
+   "role": "in",
+   "target": "button",
+   "start_s": 0,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "y": [
+     0,
+     -39
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "button",
+   "start_s": 0.1,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.75
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "button",
+   "start_s": 0.3333,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      1.5
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0.75,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "ripple",
+   "start_s": 0.1,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "radius": [
+     12,
+     190
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Haltephase 3 f zwischen Druck und Loslassen.",
+ "overshoot": {
+  "pct": 12.5,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "click",
+   "offset_s": 0.1,
+   "anchor": "start"
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Hover-Lift 39 px in 3 f, Druck 0.75 in 4 f, Halt 3, Loslassen mit Ueberschwinger 1.125 ueber 6 f; Ripple 12 -> 190 px in 6 f [ref-keynote-ui, motionthekx, kreatively]; Ease-Typen gesetzt"
+ },
+ "rules": [
+  "Ton auf dasselbe Ereignis wie das Bild legen (Einsatz oder Ton-Spitze), nie mehrere Ebenen auf denselben Moment stapeln."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Stillstand: der 3-f-Halt ist Teil des Klicks."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "ref-keynote-ui + motionthekx",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}

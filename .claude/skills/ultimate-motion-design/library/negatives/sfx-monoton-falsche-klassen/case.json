@@ -1,0 +1,29 @@
+{
+ "id": "sfx-monoton-falsche-klassen",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "sound",
+ "quote": "",
+ "symptom": "Dieselben zwei, drei Sounds auf allen Ereignissen; große Bewegungen ohne Whoosh, Tippen ohne Tastatur.",
+ "diagnosis": "Sound-Mapping nach Zeitpunkt statt nach Bewegungsart; zu wenige Sound-Klassen, keine Varianten-Rotation.",
+ "measurable": [
+  {
+   "metric": "distinct_sfx_files_used",
+   "bad": "<5",
+   "good": ">=10, nach Rolle zugeordnet"
+  },
+  {
+   "metric": "whoosh_on_large_moves (Anteil Bewegungen >30 % Bildbreite mit Whoosh)",
+   "bad": "<50 %",
+   "good": ">90 %"
+  },
+  {
+   "metric": "same_file_consecutive_repeats",
+   "bad": ">3",
+   "good": "Varianten rotieren"
+  }
+ ],
+ "fix": "Sound nach Rolle: Swipe/weiche Bewegung/Push/Whip/Klick/Pop/Landung/Reveal je eigene Klasse, Varianten rotieren.",
+ "rule": "Ton folgt der Bewegungsart (Whoosh für Fahrt, Klick für UI, Thud für Landung), mit Varianten statt Wiederholung derselben Datei.",
+ "shareable": true
+}

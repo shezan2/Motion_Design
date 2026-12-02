@@ -1,0 +1,26 @@
+{
+  "id": "director-showcase-sfx-zu-duenn-nur-pops",
+  "date": "2026-11-09",
+  "project": "Director Showcase",
+  "category": "sound",
+  "quote": "jedes Wort jede Bewegung alles braucht einen Soundeffekt und du bist irgendwie nur auf diesen Pops hängen geblieben",
+  "symptom": "Hoerprobe v39 wirkt leer und billig, immer dieselben Pops.",
+  "diagnosis": "67 Cues fuer 59,5 s (~1,1/s), viel pop/thud/whoosh; Referenz a 3D-world creator ~1,65 Transienten/s.",
+  "measurable": [
+    {
+      "metric": "sfx_transients_per_s",
+      "bad": "~1,1",
+      "good": ">= ~1,65 (a 3D-world creator gemessen)"
+    },
+    {
+      "metric": "distinct_sound_per_category",
+      "bad": "1 Pop fuer alles",
+      "good": "Tick pro Wort, Whoosh pro Bewegung (Laenge nach Bewegung), Impact pro Landung"
+    }
+  ],
+  "fix": "Szene fuer Szene neu vertont (cues_s1..s8 -> 197 Cues), Varianten als Vergleichsclips, ~20 Runden bis v64.",
+  "rule": "Dicht vertonen: jedes Wort im Bild ein Tick, jede Kamera-/Objektbewegung ein Whoosh, jede Landung ein Impact; vorher eine Palette zum Anhoeren bauen.",
+  "related_transitions": [],
+  "shareable": true,
+  "memory": "(interne Notiz)"
+}

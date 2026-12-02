@@ -1,0 +1,105 @@
+{
+ "id": "whip-out-fly-in-swap",
+ "name": "Objekt whippt raus, neues fliegt aus der Tiefe ein",
+ "family": "whip",
+ "summary": "Das Geraet fliegt beschleunigt rechts aus dem Bild (mit Drehung), im naechsten Frame taumelt ein neues aus der Tiefe herein - dieselbe Figur wie am Anfang des Videos.",
+ "use_when": "Szenenwechsel durch Austausch des Produkts; Reim auf den Opener.",
+ "styles": [
+  "device-ui-3d"
+ ],
+ "duration_s": 1.6,
+ "phases": [
+  {
+   "role": "out",
+   "target": "device",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     5
+    ],
+    "rotate_z": [
+     0,
+     -80.2
+    ],
+    "rotate_y": [
+     0,
+     85.9
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "device",
+   "start_s": 0.2667,
+   "dur_s": 1.3333,
+   "curve": {
+    "type": "named",
+    "name": "easeOutQuint"
+   },
+   "props": {
+    "z": [
+     -30,
+     0
+    ],
+    "rotate_y": [
+     540,
+     0
+    ],
+    "rotate_x": [
+     51.6,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Uebergabe ohne Luecke: der Einflug beginnt im Frame, in dem der Ausgang endet; Ausgang endet mit Hoechsttempo, Einflug startet mit Hoechsttempo (Ease-in -> Ease-out).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Nachschwingen 0,2 rad omega 10 zeta 0,4 ab f232"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 60,
+  "follows_velocity": true
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "phoneAt f188-196: e=easeInCubic(prog(f,188,8)); x 5e, rz -1.4e, ry 1.5e; f196-236: e=easeOutQuint(prog(f,196,40)); z lerp(-30,0,e), ry 3pi(1-e), rx 0.9(1-e), rz -0.4(1-e)"
+ },
+ "rules": [
+  "Klammer/Reim: der Einflug in Akt 3 wiederholt den Opener."
+ ],
+ "pitfalls": [
+  "Breakdown listet Audio-Onsets 7,16/7,38 s fuer 'Whip raus/Einflug', die Timeline setzt den Whip aber auf 6,27-6,53 s - Versatz vor Uebernahme pruefen."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "r3f",
+   "path": "external:Aesaket.tsx",
+   "symbol": "phoneAt",
+   "lines": "73-80"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "aesaket",
+  "docs": [
+   "external:aesaket.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

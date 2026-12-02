@@ -1,0 +1,34 @@
+{
+ "id": "bild-nicht-gefuellt",
+ "date": "2026-10-22",
+ "project": "own project",
+ "category": "fill-the-frame",
+ "quote": "",
+ "symptom": "Schwarzes oder graues Nichts mit ein paar kleinen Objekten; Figur winzig, Text klein in der Ecke.",
+ "diagnosis": "Kontaktbogen-Vergleich (1 Bild/s): ab 8 s fast jedes Bild schwarz mit schwebenden Objekten, Figur ~5 % der Bildfläche, Text in der Ecke; Referenz: beleuchteter Raum oder Vollfarbe, Figur 30-50 %, Hero-Wörter mitten im Bild, pro Satz neue Einstellung/Farbe. Gleicher Fehler im Skill Showreel Part 2: 70 % leeres Grau.",
+ "measurable": [
+  {
+   "metric": "graphic_fill_ratio (Anteil Pixel mit Inhalt/Textur)",
+   "bad": "<0,35",
+   "good": ">0,7"
+  },
+  {
+   "metric": "subject_area_pct (Hauptfigur/-objekt)",
+   "bad": "<10",
+   "good": "30-50"
+  },
+  {
+   "metric": "empty_bg_pct (einfarbig schwarz/grau ohne Textur)",
+   "bad": ">50",
+   "good": "<25 bzw. nur als bewusster Akzent"
+  },
+  {
+   "metric": "shot_or_color_change_per_sentence",
+   "bad": "0",
+   "good": ">=1"
+  }
+ ],
+ "fix": "Raum mit Licht, Tiefenunschärfe und Ausstattung oder Vollfarbe; Figur groß; Hero-Wort neben der Figur; neue Einstellung pro Satz.",
+ "rule": "Jedes Bild ist gefüllt: Hauptobjekt 30-50 % der Fläche, Hintergrund mit Raum/Farbe/Textur. Vor dem Zeigen Kontaktbogen von Referenz und eigenem Render mit gleicher Dichte nebeneinanderlegen.",
+ "shareable": true
+}

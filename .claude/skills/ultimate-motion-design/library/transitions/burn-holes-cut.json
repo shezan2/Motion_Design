@@ -1,0 +1,112 @@
+{
+ "id": "burn-holes-cut",
+ "name": "Brandloecher als einziger harter Bruch",
+ "family": "burn",
+ "summary": "Harter Schnitt auf Schwarz: zwei runde Loecher mit orange gluehendem, ausgefranstem Rand zeigen 3 Frames das alte Bild, 1 Frame nichts, dann 2 Frames ein Loch mit dem neuen Bild; danach das neue Bild voll, kurz unscharf.",
+ "use_when": "Genau einmal pro Video als Akt-Wechsel (UI -> echte Welt), auf einem Audio-Hit.",
+ "styles": [
+  "3d-product",
+  "device-ui-3d"
+ ],
+ "duration_s": 0.4,
+ "phases": [
+  {
+   "role": "out",
+   "target": "holes",
+   "start_s": 0,
+   "dur_s": 0.1,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "radius": [
+     108,
+     129.6
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "hole",
+   "start_s": 0.1333,
+   "dur_s": 0.0667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "y": [
+     0,
+     6
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "footage",
+   "start_s": 0.2,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "blur": [
+     6,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": -0.0333,
+ "handoff": "Der leere schwarze Frame ist die Naht (Luecke gewollt); der Audio-Hit liegt ~0,26 s nach Beginn, also beim neuen Bild.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "impact",
+   "offset_s": 0.26,
+   "anchor": "start"
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "f91-93: 2 Loecher r = w*(0.1+0.01*(f-91)) und w*0.05; f94 leer; f95-96: 1 Loch r 0.085w, y +6 px/f; ab f97 Footage blur max(0, 6-(f-97)); Rand #FF9A2E 7 px (Blur 2,5) + #FFE2A8 2 px + #3A1A05 4 px; Rauschen 6 %/3 %; Audio-Hit 3,29 s (Burn bei 3,03 s)"
+ },
+ "rules": [
+  "Bruch nur einmal, auf einem Audio-Hit, als Akt-Markierung."
+ ],
+ "pitfalls": [
+  "Smooth-Check meldet Luecke: der eine schwarze Frame ist Teil des Effekts."
+ ],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Transitions2D.tsx",
+   "symbol": "BurnHoles",
+   "lines": "67-100"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Aesaket.tsx",
+   "symbol": "burn",
+   "lines": "157-168"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "aesaket",
+  "docs": [
+   "external:aesaket.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

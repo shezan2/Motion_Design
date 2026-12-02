@@ -1,0 +1,203 @@
+{
+ "id": "director-showcase-monitor-zoom-through",
+ "name": "Zoom-through in den Monitor (kubisch rein, Peak am Rahmen)",
+ "family": "zoom-through",
+ "summary": "Log-Zoom mit kubischem Ease-in in 0,42 s, Spitzentempo genau wenn der Bildinhalt den Rahmen fuellt; dahinter faengt eine 70-ms-Exponentialkurve die Bewegung im naechsten Bild auf (bis 1,10x). Die Woerter um den Monitor fliegen mit 0 -> 14 px Blur an der Linse vorbei.",
+ "use_when": "Uebergang von einer Totalen mit Bildschirm in den Inhalt des Bildschirms (naechste Szene laeuft schon vorher auf dem Screen).",
+ "styles": [
+  "director-showcase",
+  "warm-studio-3d"
+ ],
+ "duration_s": 0.77,
+ "phases": [
+  {
+   "role": "out",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.42,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "log_zoom": [
+     -0.8525,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.42,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "x": [
+     0,
+     1
+    ],
+    "y": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "text",
+   "start_s": 0.0,
+   "dur_s": 0.42,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "blur": [
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "camera",
+   "start_s": 0.42,
+   "dur_s": 0.35,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.3431
+     ],
+     [
+      0.1667,
+      0.5692
+     ],
+     [
+      0.25,
+      0.7183
+     ],
+     [
+      0.3333,
+      0.8166
+     ],
+     [
+      0.4167,
+      0.8814
+     ],
+     [
+      0.5,
+      0.9241
+     ],
+     [
+      0.5833,
+      0.9523
+     ],
+     [
+      0.6667,
+      0.9709
+     ],
+     [
+      0.75,
+      0.9831
+     ],
+     [
+      0.8333,
+      0.9912
+     ],
+     [
+      0.9167,
+      0.9965
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "log_zoom": [
+     0.0,
+     0.0953
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Ausgang endet mit Spitzentempo (3*0,853/0,42 = 6,1 log/s) am Rahmen; Eingang startet mit 0,0953/0,07 = 1,36 log/s und bremst exponentiell. Nutzer 08.11.: 'so schnell, dass man den Uebergang kaum merkt' - der Rest des Tempos verschwindet im Motion Blur.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "airy slice (lp 1500 Hz, ss 1,3 s, cut 0,8)",
+   "offset_s": 0.36,
+   "anchor": "peak-velocity",
+   "gain_db": -13
+  },
+  {
+   "kind": "whoosh4 (lp 1500 Hz, cut 1,8)",
+   "offset_s": 0.38,
+   "anchor": "peak-velocity",
+   "gain_db": -11
+  },
+  {
+   "kind": "washed (lp 1500 Hz, cut 1,4, onset)",
+   "offset_s": 0.4,
+   "anchor": "start",
+   "gain_db": -16
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus html/scene.js (thruL/cam); Start = B.zs = w006_not-0.12-0.42 = 3,22 s",
+  "raw": "THRU_DUR 0.42, TAU 0.07, L_END ln(1.10); Z_FULL = 1/max(616/1920,355/1080) = 3.042; z bei zs ~1.297 (Z0 0.95 * 1.058 Kriechen * 1.29 Push) -> log(z/Z_FULL) = -0.853; ze = 3.64 s (Rahmen kurz vor 'not'); v64-Version THRU 0.74 s abgelehnt (F15 -> 0.40/0.42). SFX v83 Variante D15L"
+ },
+ "rules": [
+  "Zoom-through endet MIT Tempo, nie abbremsen oder stehen lassen (L0051)",
+  "Zoom im Log-Raum interpolieren (gleichmaessiges Zoomgefuehl)",
+  "Echter Motion Blur: 120/240 fps rendern und mitteln (render_mb.sh bzw. tmix=4)",
+  "Naechste Szene laeuft schon auf dem Screen, bevor gezoomt wird"
+ ],
+ "pitfalls": [
+  "0,74 s war zu langsam (Nutzer F15: 'Hoehepunkt muss viel schneller passieren')",
+  "Bleibt der Zoom am Rahmen stehen, wirkt es 'nicht clean' (F06)"
+ ],
+ "negative_ids": [
+  "director-showcase-zoom-bleibt-stehen",
+  "director-showcase-zoom-through-zu-langsam"
+ ],
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "playbooks/showcase/director-showcase/code/html/scene.js",
+   "symbol": "thruL / cam / solveThru"
+  }
+ ],
+ "verdict": "approved",
+ "shareable": true,
+ "source": {
+  "kind": "own-project",
+  "ref": "Director Showcase (v64 abgenommen 09.11.2026)",
+  "docs": [
+   "playbooks/showcase/director-showcase/PLAYBOOK.md",
+   "playbooks/showcase/director-showcase/lessons.md"
+  ]
+ }
+}

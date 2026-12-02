@@ -1,0 +1,27 @@
+{
+ "id": "director-showvideo-2-neigung-ruckelt",
+ "date": "2026-11-16",
+ "category": "smoothness",
+ "quote": "bei written out sieht es immernoch ruckelig aus wegen der kamerabewegung nacht unten",
+ "symptom": "Das Abwaertsneigen der Kamera nach der Ankunft ruckelt.",
+ "diagnosis": "Neigung ueber nur 0,75 s ohne Unterbild-Blur; grosse Bildverschiebung pro Frame.",
+ "measurable": [
+  {
+   "metric": "tilt_dauer_s",
+   "bad": "0,75",
+   "good": "1,25"
+  },
+  {
+   "metric": "unterbild_blur_beim_tilt",
+   "bad": "aus",
+   "good": "an (6 Unterbilder)"
+  }
+ ],
+ "fix": "Lift (1-eio(dt/1,25))*0,32 ueber 1,25 s, Blur mit 6 Unterbildern fuer Bild und Text.",
+ "rule": "Neigen/Schwenken mit grosser Bildverschiebung bekommt Unterbild-Blur und mindestens ~1,2 s Dauer (L0098).",
+ "related_transitions": [
+  "director-showvideo-2-swipe-exp-brake-arrival"
+ ],
+ "project": "Director Showvideo 2",
+ "shareable": true
+}

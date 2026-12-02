@@ -1,0 +1,173 @@
+{
+ "id": "letter-rise-overshoot",
+ "name": "Buchstaben steigen mit Ueberschwinger",
+ "family": "text-reveal",
+ "summary": "Jeder Buchstabe startet 53-80 px tiefer, schiesst bis 18 px UEBER die Grundlinie (34 %) und setzt sich bis Frame 11; neuer Buchstabe alle 2 Frames, Deckkraft .42 -> 1 in 7 Frames.",
+ "use_when": "Ein einzelnes fettes Kernwort, das sich aufbaut ('abzusetzen'), auf heller Seite.",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.3833,
+ "phases": [
+  {
+   "role": "in",
+   "target": "letter",
+   "start_s": 0.0,
+   "dur_s": 0.3833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0435,
+      0.3375
+     ],
+     [
+      0.1304,
+      0.8812
+     ],
+     [
+      0.2174,
+      1.1187
+     ],
+     [
+      0.3043,
+      1.2125
+     ],
+     [
+      0.3913,
+      1.225
+     ],
+     [
+      0.4783,
+      1.1875
+     ],
+     [
+      0.5652,
+      1.15
+     ],
+     [
+      0.6522,
+      1.1125
+     ],
+     [
+      0.7391,
+      1.0625
+     ],
+     [
+      0.8261,
+      1.025
+     ],
+     [
+      0.913,
+      1.0125
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "y": [
+     80.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "letter",
+   "start_s": 0.0,
+   "dur_s": 0.25,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.42
+     ],
+     [
+      0.2,
+      0.58
+     ],
+     [
+      0.3333,
+      0.74
+     ],
+     [
+      0.4667,
+      0.83
+     ],
+     [
+      0.6,
+      0.88
+     ],
+     [
+      0.7333,
+      0.93
+     ],
+     [
+      0.8667,
+      0.96
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "opacity": [
+     0.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 34,
+  "applies_to": "object",
+  "note": "-18 px bei k=4 auf 53 px Weg (easeOutBack-artig)"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Drill ben D (f1085-1114)",
+  "raw": "ABZ_RISE -0.5:80.0, 0:53, 1:9.5, 2:-9.5, 3:-17, 4:-18, 5:-15, 6:-12, 7:-9, 8:-5, 9:-2, 10:-1, 11:0; ABZ_A -0.5:0.0, 0:0.42, 1:0.58, 2:0.74, 3:0.83, 4:0.88, 5:0.93, 6:0.96, 7:1.0; ABZ_K0 alle 2 f (1085..1103); lessons D: '+53 -> -18px overshoot (34%) at f4, settled f11, opacity .42->1 7f'"
+ },
+ "rules": [
+  "Buchstaben-Stagger 2 f",
+  "Ueberschwinger nur auf Text-Objekten, Kamera bleibt glatt"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_d.py",
+   "symbol": "ABZ_RISE / ABZ_A / ABZ_K0",
+   "lines": "335-339,375-382"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

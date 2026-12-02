@@ -1,0 +1,40 @@
+{
+ "id": "zwei-blickzonen-gleichzeitig",
+ "date": "2026-10-27",
+ "project": "own project",
+ "category": "layout",
+ "quote": "",
+ "symptom": "Pillen oben, Kachel unten: der Blick springt zwischen zwei Zonen, dazwischen leeres Grau.",
+ "diagnosis": "Part 2 als Gleichung [skill]+[Claude]+[input] = Ausgabe-Kachel: zwei räumlich getrennte Fokuszonen, zu viele Mini-Videos, 70 % leere Fläche, 2,5 s Stillstand. Original: Skill Showreel/cache/Montage_equation_v1.tsx -> cache/Montage_field_v2.tsx (ein Objekt mittig).",
+ "measurable": [
+  {
+   "metric": "focus_zones_per_beat",
+   "bad": ">=2",
+   "good": "1"
+  },
+  {
+   "metric": "focus_centroid_jump_px innerhalb eines Beats",
+   "bad": ">400",
+   "good": "<100"
+  },
+  {
+   "metric": "embedded_video_tiles",
+   "bad": ">3 gleichzeitig",
+   "good": "<=1"
+  }
+ ],
+ "fix": "Ein Objekt mittig, groß, das sich verwandelt (Pille -> Eingabefeld -> Markieren/Neutippen).",
+ "rule": "Pro Beat ein Blickpunkt. Statt mehrere Objekte zu verteilen, verwandelt sich ein Objekt an derselben Stelle.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Montage_equation_v1.tsx"
+ },
+ "after": {
+  "path": "after.tsx",
+  "symbol": "external:Montage_field_v2.tsx",
+  "frames": [
+   "after.jpg"
+  ]
+ },
+ "shareable": true
+}

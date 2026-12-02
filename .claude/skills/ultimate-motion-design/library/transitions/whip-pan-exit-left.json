@@ -1,0 +1,103 @@
+{
+ "id": "whip-pan-exit-left",
+ "name": "Whip-Pan raus nach links",
+ "family": "whip",
+ "summary": "Titel und Untertitel schiessen per easeInExpo 1250 px nach links aus dem Bild (Untertitel 0.03 s frueher); der Motion-Blur der Subframes erledigt den Rest, waehrend der Punkt schon zur Bubble morpht.",
+ "use_when": "Titel -> naechste Szene ohne Schnitt, wenn ein Carrier-Objekt bleibt.",
+ "styles": [
+  "keynote-ui",
+  "ios-light"
+ ],
+ "duration_s": 0.32,
+ "phases": [
+  {
+   "role": "out",
+   "target": "subtitle",
+   "start_s": 0,
+   "dur_s": 0.24,
+   "curve": {
+    "type": "named",
+    "name": "easeInExpo"
+   },
+   "props": {
+    "x": [
+     0,
+     -1250
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "text",
+   "start_s": 0.03,
+   "dur_s": 0.24,
+   "curve": {
+    "type": "named",
+    "name": "easeInExpo"
+   },
+   "props": {
+    "x": [
+     0,
+     -1250
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "carrier-dot",
+   "start_s": 0.11,
+   "dur_s": 0.21,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.15
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.16,
+ "handoff": "Kein Eingang der Szene selbst: der gruene Punkt (Carrier) bleibt stehen und startet bei 1.48 s den Morph, waehrend der Text noch rausfliegt.",
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "wx=-1250*eie(prog(t,1.4,1.64)) Titel, -1250*eie(prog(t,1.37,1.61)) Untertitel; Render: 5 Subframes ueber 0.8 Frame (~290 Grad Shutter), SUB=[k/5*.8/60-.4/60+.08/60]; carrier-Phase hier nur als UIZ-Zoom (1.45-1.95) eingetragen"
+ },
+ "rules": [
+  "Blur nur ueber echte Subframes, Text selbst nicht weichzeichnen"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "scene_intro",
+   "lines": "133-141"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "__main__ SUB (Motion Blur)",
+   "lines": "541-557"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": []
+}

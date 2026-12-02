@@ -1,0 +1,38 @@
+{
+ "id": "fps-dauern-falsch-umgerechnet",
+ "date": "2026-10-26",
+ "project": "own project",
+ "category": "timing",
+ "quote": "",
+ "symptom": "Alle Bewegungen wirken gehetzt und ruckartig, obwohl die Kurven einzeln korrekt aussehen.",
+ "diagnosis": "Referenz-Dauern (ref-keynote-ui) waren in 24-fps-Frames gemessen und wurden 1:1 als Frames einer 60-fps-Komposition benutzt: jede Bewegung lief 2,5x zu schnell. Original: Skill Showreel/remotion/src/scenes/Hook_v1.tsx; Korrektur in remotion/src/motion.ts (Kommentar 'ref-keynote-ui-Messwerte sind 24-fps-Frames: Dauer x 2.5').",
+ "measurable": [
+  {
+   "metric": "duration_ratio_vs_reference (Dauer im Build / Dauer in der Referenz, in Sekunden)",
+   "bad": "<0,7 oder >1,4 (hier 0,4)",
+   "good": "0,85-1,15"
+  },
+  {
+   "metric": "reference_fps_declared",
+   "bad": "Referenzwerte ohne fps-Angabe übernommen",
+   "good": "jede gemessene Dauer in Sekunden oder mit fps notiert"
+  }
+ ],
+ "fix": "Alle Referenzdauern in Sekunden umgerechnet (x2,5 bei 24->60 fps), Szenen rechnen in 60stel-Sekunden (g = frame x 2,5).",
+ "rule": "Gemessene Referenz-Timings immer in Sekunden speichern und beim Übertragen auf die Ziel-fps umrechnen; nie Frame-Zahlen zwischen Kompositionen mit verschiedener Bildrate kopieren.",
+ "before": {
+  "path": "before.tsx",
+  "symbol": "external:Hook_v1.tsx",
+  "frames": [
+   "before.jpg"
+  ]
+ },
+ "after": {
+  "path": "after.ts",
+  "symbol": "external:motion.ts",
+  "frames": [
+   "after.jpg"
+  ]
+ },
+ "shareable": true
+}

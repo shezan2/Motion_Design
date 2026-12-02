@@ -1,0 +1,80 @@
+{
+ "id": "th-punch-creep",
+ "name": "Talking-Head-Punch mit Weiterkriechen",
+ "family": "punch-zoom",
+ "summary": "Schneller Push auf das Gesicht (9 Frames ease-out auf 106 %), danach ein kaum sichtbares Weiterkriechen bis 107,5 %, damit das Bild nach dem Punch nicht einfriert.",
+ "use_when": "Beats, die druecken: Zahl, Frage, Pointe, CTA.",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 2.0000007,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1,
+     1.06
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.3,
+   "dur_s": 1.7,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "scale": [
+     1.06,
+     1.075
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Kriechen schliesst ohne Halt an den Punch an; Laenge des Kriechens = Rest des Segments (hier 2,0 s angesetzt).",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Regel aus Nutzer-Feedback; Ease-Typ und Segmentlaenge nicht festgelegt",
+  "raw": "Punch ~9 f easeOut 1.00 -> 1.06, Kriechen -> 1.075 ueber den Rest; Insert-Karten max 1.02"
+ },
+ "rules": [
+  "Zoom-in schnell (Punch ~9 f ease-out + kaum sichtbares Weiterkriechen), Zoom-out langsam und linear ueber das ganze Segment.",
+  "Ein Punch, der nach <= 6 Frames einfriert, wirkt tot - ohne Kriechen keine Ruhe, sondern Standbild.",
+  "Bei Insert-Karten (Box-Look) hoechstens x1,02, sonst schrumpft der Rand sichtbar."
+ ],
+ "pitfalls": [
+  "Die Naht Punch -> Kriechen hat einen Geschwindigkeitssprung, wenn das Kriechen als zweite Rampe gebaut wird; besser als eine Formel (Ziel - Sprung*e^(-t/tau) + Kriechen*t)."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "the client-talking-head",
+  "docs": [
+   "external:editing-craft.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigene Regel"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "what-if-tisch-mitten-im-raum",
+  "date": "2026-11-26",
+  "category": "3d",
+  "quote": "okay vorher am fenster sah deutlich besser aus jetzt sieht es aus als ob der Tisch mitten im Zimmer schwebt.",
+  "diagnosis": "Schreibtisch wurde für eine schönere Raumseite frei ins Zimmer gestellt; ohne Wand/Fenster dahinter wirkt er schwebend.",
+  "fix": "Tisch zurück an die Fensterwand, Sonnenuntergangs-HDRI (venice_sunset) im Fenster, Sonne in dieselbe Richtung, Dunst nur zwischen Fenster und Gerät.",
+  "rule": "Schreibtisch-Szene: Tisch am Fenster, warmes Abendlicht (L0221).",
+  "project": "What If (Version B)",
+  "shareable": true
+}

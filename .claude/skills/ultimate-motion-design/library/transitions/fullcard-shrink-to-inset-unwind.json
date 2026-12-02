@@ -1,0 +1,274 @@
+{
+ "styles": [
+  "swiss-text-cards",
+  "moody-dark-th"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "fullcard-shrink-to-inset-unwind",
+ "name": "Vollbild-Karte schrumpft zum Inset und dreht sich gerade",
+ "family": "morph",
+ "summary": "Bildkarte startet groesser als das Bild (2,08x, -43 deg gedreht) und schrumpft in 22 Frames auf ein Inset (0,52), die Rotation laeuft gleichzeitig aus; Rotation anfangs linear (-4 deg/f), Scale sofort Ease-out; Schlagschatten skaliert nicht mit.",
+ "use_when": "Bild/B-Roll wird zum Inset, um Text darum herum zu setzen ('Means that / you either / have to').",
+ "duration_s": 0.9167,
+ "phases": [
+  {
+   "role": "in",
+   "target": "card-scale",
+   "start_s": 0,
+   "dur_s": 0.9167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0455,
+      0.1878
+     ],
+     [
+      0.0909,
+      0.3423
+     ],
+     [
+      0.1364,
+      0.4679
+     ],
+     [
+      0.1818,
+      0.5737
+     ],
+     [
+      0.2273,
+      0.6571
+     ],
+     [
+      0.2727,
+      0.7263
+     ],
+     [
+      0.3182,
+      0.7821
+     ],
+     [
+      0.3636,
+      0.8282
+     ],
+     [
+      0.4091,
+      0.866
+     ],
+     [
+      0.4545,
+      0.8968
+     ],
+     [
+      0.5,
+      0.9218
+     ],
+     [
+      0.5455,
+      0.9417
+     ],
+     [
+      0.5909,
+      0.9571
+     ],
+     [
+      0.6364,
+      0.9686
+     ],
+     [
+      0.6818,
+      0.9788
+     ],
+     [
+      0.7273,
+      0.9859
+     ],
+     [
+      0.7727,
+      0.9917
+     ],
+     [
+      0.8182,
+      0.9955
+     ],
+     [
+      0.8636,
+      0.9974
+     ],
+     [
+      0.9091,
+      0.9987
+     ],
+     [
+      0.9545,
+      0.9994
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     2.08,
+     0.52
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "card-rot",
+   "start_s": 0,
+   "dur_s": 0.9167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0455,
+      0.0932
+     ],
+     [
+      0.0909,
+      0.1865
+     ],
+     [
+      0.1364,
+      0.2797
+     ],
+     [
+      0.1818,
+      0.38
+     ],
+     [
+      0.2273,
+      0.4685
+     ],
+     [
+      0.2727,
+      0.5513
+     ],
+     [
+      0.3182,
+      0.6214
+     ],
+     [
+      0.3636,
+      0.6832
+     ],
+     [
+      0.4091,
+      0.7403
+     ],
+     [
+      0.4545,
+      0.7876
+     ],
+     [
+      0.5,
+      0.8319
+     ],
+     [
+      0.5455,
+      0.8669
+     ],
+     [
+      0.5909,
+      0.8974
+     ],
+     [
+      0.6364,
+      0.9226
+     ],
+     [
+      0.6818,
+      0.9443
+     ],
+     [
+      0.7273,
+      0.9601
+     ],
+     [
+      0.7727,
+      0.9737
+     ],
+     [
+      0.8182,
+      0.9832
+     ],
+     [
+      0.8636,
+      0.9904
+     ],
+     [
+      0.9091,
+      0.9951
+     ],
+     [
+      0.9545,
+      0.9977
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rot": [
+     -42.9,
+     0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 24,
+  "method": "Scale/Rotation pro Frame um (541.5,963.5)",
+  "raw": "CARD_S f197:2.08, f198:1.787, f199:1.546, f200:1.35, f201:1.185, f202:1.055, f203:0.947, f204:0.86, f205:0.788, f206:0.729, f207:0.681, f208:0.642, f209:0.611, f210:0.587, f211:0.569, f212:0.553, f213:0.542, f214:0.533, f215:0.527, f216:0.524, f217:0.522, f218:0.521, f219:0.52; CARD_R f197:-42.9, f198:-38.9, f199:-34.9, f200:-30.9, f201:-26.6, f202:-22.8, f203:-19.25, f204:-16.24, f205:-13.59, f206:-11.14, f207:-9.11, f208:-7.21, f209:-5.71, f210:-4.4, f211:-3.32, f212:-2.39, f213:-1.71, f214:-1.13, f215:-0.72, f216:-0.41, f217:-0.21, f218:-0.1, f219:0; Shutter .5 f, 32 Samples; Schatten a .45 dx/dy 16 Sigma 40 (Screen-Space). Report: Hoehe vs Karte 0.94, 0.85, 0.78 … 0.52; Rotation -19, -16, -13.5, -11.1, -8.9, -7.1, -5.6, -4.4, -3.3, -2.4, -1.7, -1.1, -0.7, -0.4, -0.2, 0 (16 f, eine Ease-out-Kurve)."
+ },
+ "rules": [
+  "Scale und Rotation auf derselben Zeitachse, beide ohne Ueberschwinger",
+  "Schatten im Screen-Space, nicht mitskalieren"
+ ],
+ "pitfalls": [
+  "Report startet bei 0.94/-19 deg (16 f), Code bei 2.08/-42.9 deg (22 f) – Code enthaelt die ersten, im Original kaum sichtbaren Frames (ab f203 decken sich die Werte: .947/-19.25)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "CARD_S / CARD_R / CARD_C / SHADOW",
+   "lines": "252-266"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "theeditroomx",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

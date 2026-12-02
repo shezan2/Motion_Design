@@ -1,0 +1,36 @@
+{
+ "id": "motion-showvideo-dreh-ohne-traegerobjekt",
+ "date": "2026-11-16",
+ "project": "Motion Showvideo",
+ "category": "transition",
+ "quote": "ich finde die apple karte passt da nicht gut. wir brauchen ausserdem fuer die dreh transition ein objekt was sich dann auch dreht und an der richtigen position landet",
+ "symptom": "v03: der Player wurde mit der bd1-Drehung weggerissen und darunter drehte eine fremde Apple-Maps-Karte ein. Es gab kein Objekt, das sich dreht und landet.",
+ "diagnosis": "S23At/S3At: zwei Szenen ueberblendet, die Drehung gehoerte der alten Szene; die neue kam aus einer eigenen Eindrehkurve (bd11 RY -78° -> 0) ohne Bezug.",
+ "measurable": [
+  {
+   "metric": "Objekt, das vor und nach der Naht dasselbe ist (Fenster -> Karte)",
+   "bad": "keins (Szene wird gedreht/ersetzt)",
+   "good": "1 Traegerobjekt"
+  },
+  {
+   "metric": "Abstand Endposition Traeger zu Zielposition in der neuen Szene",
+   "bad": "kein Bezug",
+   "good": "< 5 px, mit leichtem Nachlauf"
+  }
+ ],
+ "fix": "Variante A: das Player-Fenster selbst dreht sich 180° (rotateY) und ist auf der Rueckseite die Milchglas-Karte 1360x600, die exakt in der Bildmitte landet.",
+ "rule": "Dreh-Transitions brauchen ein konkretes Objekt (Fenster, Pill, Wort), das sich selbst dreht und an seiner Zielposition der neuen Szene landet; nie die Szene drehen oder eine fremde Szene darunter eindrehen.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S23At / S3At / mapA.tsx MapScene | Stand v03"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "VA (flipP)"
+ },
+ "related_transitions": [
+  "motion-showvideo-player-flip-to-glass-card"
+ ],
+ "memory": "director L0108",
+ "shareable": true
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ausgang-zwingt-grafik-in-streifen",
+ "date": "2026-08-17",
+ "project": "own project",
+ "category": "layout",
+ "quote": "",
+ "symptom": "Eine mitlaufende Listen-Spalte zwingt die Beweisgrafik in einen schmalen Streifen.",
+ "diagnosis": "Teaser-Liste blieb während der Detail-Beats stehen; Grafik-Zone dadurch halbiert.",
+ "measurable": [
+  {
+   "metric": "proof_graphic_width_px (1080 breit)",
+   "bad": "<500",
+   "good": ">=680"
+  }
+ ],
+ "fix": "Erst zensierte Liste, dann klappt Zeile 1 auf und übergibt an die große Grafik an derselben Stelle.",
+ "rule": "Übersicht und Detail nicht gleichzeitig: die Liste führt ein, das Detail bekommt die volle Breite.",
+ "shareable": true
+}

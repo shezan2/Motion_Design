@@ -1,0 +1,13 @@
+{"title": "3D-Produkt-Reel (Handheld + Modul)",
+ "summary": "10 s Produkt-Reel: Pixel-Intro, Geraet fliegt drehend rein, Extras poppen raus, Modul fliegt zur Kamera, wird hinten eingesteckt, Screen geht an, Push-in, Pixel-Outro.",
+ "why_it_works": "Nie Stillstand: jedes Objekt federt nach oder treibt weiter. Jede Handlung hat physische Konsequenz (Einstecken -> Geraet federt nach unten -> Screen an). Der Schnitt sitzt immer im Moment hoechster Bewegung.",
+ "beats": [
+  {"t0": 0.0, "t1": 1.1, "function": "hook", "what": "Schwarz, leuchtender Pixel-Blob waechst, Bloecke werden feiner bis zum Studio-Hintergrund", "technique": "Pixel-Mosaik-Reveal, Rand-Bloecke ueberstrahlt", "why": "Neugier vor dem Objekt; Pixel = Game-Thema, Intro ist schon Teil der Welt"},
+  {"t0": 1.4, "t1": 2.3, "function": "reveal", "what": "Geraet kommt als Punkt aus der Tiefe, 1,5 Drehungen, schiesst ueber die Zielgroesse und federt zurueck", "technique": "Skalierung + Drehung mit Feder (~20 % Ueberschwingen), Schockwellen-Ring + Lichtstrahlen bei Landung", "why": "Ankunft mit Gewicht; Ring/Strahlen setzen den Akzent ohne Text"},
+  {"t0": 1.7, "t1": 3.3, "function": "build-up", "what": "Vier Candy-Extras poppen gestaffelt aus dem Geraet, drehen dauernd, werden wieder eingesaugt", "technique": "Stagger 2 f, Feder schnell raus, ease-in rein", "why": "Zeigt Spass/Inhalt des Produkts, haelt das Bild voll, Rueckkehr ins Geraet = Uebergang"},
+  {"t0": 3.3, "t1": 5.1, "function": "scene-change", "what": "Modul fliegt taumelnd zur Kamera, haelt nah mit Etikett zur Kamera, zischt nach rechts hinten weg", "technique": "Objekt in die Kamera als Traeger, Dauer-Drift im Halten, Abgang beschleunigt mit Blur", "why": "Bringt das zweite Produkt gross ins Bild und gibt Energie fuer den Schnitt"},
+  {"t0": 5.2, "t1": 6.0, "function": "payoff", "what": "Draufsicht: Modul sinkt in den Schacht, Schnitt nach vorn, Geraet federt nach unten und zurueck", "technique": "Schnitt in der Bewegung (Close-up oben -> Totale vorn), Bounce 3 Schwinger", "why": "Physische Konsequenz macht das Einstecken glaubhaft — Unterschied zu billigem 3D"},
+  {"t0": 7.0, "t1": 7.5, "function": "emphasis", "what": "Screen flackert an, FLORA-Bild", "technique": "Emission-Flicker 12 f", "why": "Belohnung: das Produkt lebt"},
+  {"t0": 7.2, "t1": 8.6, "function": "cta", "what": "Push-in auf den Screen", "technique": "Kamera QUART ease-in-out, Geraet bleibt im Bild", "why": "Fokus auf das Spiel, leitet das Ende ein"},
+  {"t0": 8.5, "t1": 9.4, "function": "outro", "what": "Bild zerfaellt in Pixel und schrumpft auf den Screen, schwarz", "technique": "Pixel-Mosaik rueckwaerts, Klammer zum Intro", "why": "Schliesst den Kreis zum Anfang, loop-faehig"}
+ ]}

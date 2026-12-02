@@ -1,0 +1,118 @@
+{
+ "id": "motion-showvideo-kinetic-letters-jump",
+ "name": "Getippte Buchstaben springen einzeln aus der Suchleiste und werden gross",
+ "family": "text-reveal",
+ "summary": "'kinetic type' wird in eine Glas-Suchleiste getippt (1,35 f pro Zeichen, Zeichen steigen 20 px ein). Nach jedem fertigen Wort springt jeder Buchstabe 1,3 f versetzt per Feder (omega 13, zeta 0,7, ~5 % ueber) im Bogen (-120·sin) nach oben in eine grosse Zeile: Schrift 52 -> 190 px, Gewicht 500 -> 800, Farbe dunkel -> weiss, Kippen 14° abwechselnd. Kamera: Punch-in 1,0 -> 1,22 in 12 f (eOutCubic), danach Kriechen.",
+ "use_when": "Wenn die Stimme ueber Typografie/Text spricht: Kinetic Type zeigen, nicht nur tippen.",
+ "styles": [
+  "apple-liquid-glass",
+  "kinetic-type"
+ ],
+ "duration_s": 0.8,
+ "phases": [
+  {
+   "role": "in",
+   "target": "letter",
+   "start_s": 0.0,
+   "dur_s": 0.8,
+   "curve": {
+    "type": "spring",
+    "params": [
+     13,
+     0.7
+    ]
+   },
+   "props": {
+    "font_px": [
+     29.25,
+     106.88
+    ],
+    "y": [
+     360.0,
+     225.0
+    ],
+    "rot_deg": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": -0.4,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.22
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.0433,
+ "handoff": "Stagger 1,3 f pro Buchstabe; Abgang in S08 ease-in (Potenz 2,4) nach oben, 0,8 f versetzt, 8 px Unschaerfe.",
+ "overshoot": {
+  "pct": 4.6,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "frame-blend",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "tick50 pro Buchstabe (Tippen)",
+   "offset_s": -0.33,
+   "anchor": "start",
+   "gain_db": -27
+  },
+  {
+   "kind": "airy_slice",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -24
+  },
+  {
+   "kind": "tick50 pro Sprung (alle 1,3 f)",
+   "offset_s": 0.0,
+   "anchor": "start",
+   "gain_db": -24
+  }
+ ],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "aus S7At berechnet",
+  "raw": "Design-Frames @30 fps (Video-Zeit = Design-Zeit ueber warp_v4.json: Video 0/99,75/130,2/200,55 = Design 0/94,2/125,4/213,5, danach Video = Design - 12,95). tT7: 1,35 f/Zeichen ab W7.kinetic 353,6; lift7(i) = 353,6 + 7·1,35 + 0,5 + 1,3·i; L = spring(t, lift7, 13, 0,7); Bogen -120·sin(pi·L); rot = 14·sin(pi·L)·(+-1) (rot-Prop hier nur Platzhalter 0 -> 0, da Hin und Zurueck). Unter-Frames 8 waehrend der Spruenge. Video: Tipp-Ticks ab 11,355 s (-27), airy_slice + Sprung-Ticks ab 11,687 s (-24)."
+ },
+ "rules": [
+  "Buchstabe liegt vorab an seiner finalen Position in der grossen Zeile (gemessen per canvas.measureText)",
+  "Kamera-Punch ohne Feder"
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+   "symbol": "S7At / tT7 / lift7",
+   "lines": "1158-1223"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "Motion Showvideo (Nutzer, 16./17.11.2026, v31 abgenommen)",
+  "docs": [
+   "playbooks/showcase/motion-showvideo/PLAYBOOK.md",
+   "playbooks/showcase/motion-showvideo/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Motion Showvideo). msv-motion.ts ist frei von Assets; index.tsx braucht zum Rendern private Assets (SF Pro, macOS-Wallpaper, App-Icons, Instagram-Bilder) - vor Weitergabe ersetzen."
+}

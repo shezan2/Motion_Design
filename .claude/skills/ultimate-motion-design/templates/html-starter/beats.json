@@ -1,0 +1,9 @@
+{
+  "fps": 60,
+  "duration_s": 3.0,
+  "beats": [
+    {"id": "intro", "t_s": 0.0},
+    {"id": "swipe", "t_s": 1.4},
+    {"id": "outro", "t_s": 2.2}
+  ]
+}

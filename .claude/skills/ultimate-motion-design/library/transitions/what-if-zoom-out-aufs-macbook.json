@@ -1,0 +1,80 @@
+{
+  "id": "what-if-zoom-out-aufs-macbook",
+  "name": "Gerader Zoom-out aus dem Bildschirm auf ein MacBook im Raum",
+  "family": "camera-move",
+  "summary": "Die Kamera fährt in 1,35 s gerade nach hinten (Distanz im Log-Raum auf das 30-Fache, easeInOutCubic), danach kriecht sie über 3,3 s noch 5 % zurück. Startbild = Vollbild-Inhalt des Displays.",
+  "use_when": "Enthüllen: was man gerade sieht, läuft auf einem Gerät.",
+  "duration_s": 1.35,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0,
+      "dur_s": 1.35,
+      "curve": {
+        "type": "named",
+        "name": "easeInOutCubic"
+      },
+      "props": {
+        "scale": [
+          1.0,
+          0.0333
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "motion_blur": {
+    "type": "frame-blend",
+    "max_px": 0,
+    "follows_velocity": true
+  },
+  "sfx": [
+    {
+      "kind": "whoosh",
+      "offset_s": 0.6,
+      "anchor": "start",
+      "gain_db": -19
+    }
+  ],
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (html/mac.js, Previz -> cam.json für Blender); scale = Bildgröße des Displays (1/Distanz)",
+    "raw": "p = ease3(P(t, and-0.02, 1.35)), and = 0.60; Distanz DF -> 30K im Log-Raum (F26: 30K statt 42K); creep 1-0.05*sine(P(t, and+1.1, 3.3)); Blender Motion Blur shutter 0.5; Kamera als cam.json (30 fps x 10 Unterschritte)"
+  },
+  "rules": [
+    "Zoom-out gerade nach hinten, kein Bogen (F25).",
+    "Blender-Kamera aus der abgenommenen three.js-Previz übernehmen statt neu animieren."
+  ],
+  "pitfalls": [
+    "Distanz linear statt log interpoliert: der Anfang rast, das Ende schleicht."
+  ],
+  "verdict": "approved",
+  "implementation": [
+    {
+      "lang": "blender",
+      "path": "playbooks/showcase/what-if/code/blender/build_scene.py",
+      "symbol": "Kamera aus cam.json"
+    },
+    {
+      "lang": "html",
+      "path": "playbooks/showcase/what-if/code/blender/dump_cam_from_threejs.mjs",
+      "symbol": "__cam"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer F29: „okay das passt“",
+      "Nutzer F30: „ich finde die szene gut“"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu. Das MacBook-/Raum-Modell ist privat.",
+  "negative_ids": [],
+  "styles": [
+    "what-if-showcase"
+  ]
+}

@@ -1,0 +1,175 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "caption-word-spring-slide-right",
+ "name": "Caption-Wort federt von rechts ein",
+ "family": "text-reveal",
+ "summary": "Jedes Caption-Wort kommt aus +52 px rechts, wird in 3 Frames scharf und deckend und schiesst mit einer gedaempften Feder 10,8 px links ueber das Ziel hinaus.",
+ "use_when": "Wort-fuer-Wort-Captions mit Lead-Zeile + Akzentwort; Onset = Frame, an dem das Wort bei ~70 % steht.",
+ "duration_s": 0.4667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0714,
+      0.1477
+     ],
+     [
+      0.1429,
+      0.4651
+     ],
+     [
+      0.2143,
+      0.796
+     ],
+     [
+      0.2857,
+      1.0451
+     ],
+     [
+      0.3571,
+      1.1787
+     ],
+     [
+      0.4286,
+      1.2086
+     ],
+     [
+      0.5,
+      1.1695
+     ],
+     [
+      0.5714,
+      1.1007
+     ],
+     [
+      0.6429,
+      1.0331
+     ],
+     [
+      0.7143,
+      0.9846
+     ],
+     [
+      0.7857,
+      0.9603
+     ],
+     [
+      0.8571,
+      0.9569
+     ],
+     [
+      0.9286,
+      0.9665
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     51.97,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "word-blur",
+   "start_s": 0,
+   "dur_s": 0.1622,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.2857,
+      0.375
+     ],
+     [
+      0.5238,
+      0.75
+     ],
+     [
+      0.7619,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     4.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 20.8,
+  "applies_to": "object",
+  "note": "-10.8 px bei k0+3.3 f, +2.3 px bei k0+9.5 f (Periode 11.7 f)"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 4.0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Feder-Fit pro Frame",
+  "raw": "SLIDE X0=51.97 px, gamma .2675/f, omega .5376/f (Periode 11.7 f), Release 2.665 f vor Onset k0 (dort +16.8 px / ~70 % Opazitaet). Alpha um k0: -2.2:0, -1:.38, 0:.78, 1:1. Blur -2.2:4, -1:2.5, 0:1, 1:0. Gleiches Muster CAN/CRUSH (rot, von rechts): OFF_K -0.45:40, 0:25, 1:0, 2:-16, 3:-20, 4:-16, 5:-7, 6:.5, 7:5.5, 8:7 … 17:0 (Wortstarts f162/f166)."
+ },
+ "rules": [
+  "Feder nur auf Position, Opazitaet/Blur in 3 f fertig",
+  "Release vor dem Wort-Onset, damit das Wort AUF dem Onset lesbar ist"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "spring / SLIDE / slide_dx / word_alpha / word_blur / slide_word",
+   "lines": "18-31,71-84"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "OFF_K / WOP_K / draw_cancrush",
+   "lines": "238-259"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

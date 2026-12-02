@@ -1,0 +1,289 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "icon-disc-linear-grow-halo",
+ "name": "Icon-Kreise wachsen gleichmaessig mit vorauslaufendem Halo",
+ "family": "pop-in",
+ "summary": "Drei Icon-Kreise wachsen nahezu LINEAR (~5 px Radius pro Frame) in ~26 Frames auf 132 px, ein heller Halo laeuft voraus und bremst frueher; gestrichelte Verbinder zeichnen sich parallel zum Haus.",
+ "use_when": "Ruhiger Aufbau eines Diagramms (Icons + Verbinder), nicht als Pop.",
+ "duration_s": 0.9133,
+ "phases": [
+  {
+   "role": "in",
+   "target": "disc-radius",
+   "start_s": 0,
+   "dur_s": 0.9133,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0146,
+      0.0152
+     ],
+     [
+      0.0511,
+      0.0606
+     ],
+     [
+      0.0876,
+      0.1061
+     ],
+     [
+      0.1241,
+      0.1553
+     ],
+     [
+      0.1606,
+      0.197
+     ],
+     [
+      0.1971,
+      0.2348
+     ],
+     [
+      0.2336,
+      0.2803
+     ],
+     [
+      0.2701,
+      0.3106
+     ],
+     [
+      0.3066,
+      0.3561
+     ],
+     [
+      0.3431,
+      0.3939
+     ],
+     [
+      0.3796,
+      0.4242
+     ],
+     [
+      0.4161,
+      0.4621
+     ],
+     [
+      0.4526,
+      0.5076
+     ],
+     [
+      0.4891,
+      0.5455
+     ],
+     [
+      0.5255,
+      0.5758
+     ],
+     [
+      0.562,
+      0.6136
+     ],
+     [
+      0.5985,
+      0.6515
+     ],
+     [
+      0.635,
+      0.6894
+     ],
+     [
+      0.6715,
+      0.7197
+     ],
+     [
+      0.708,
+      0.7652
+     ],
+     [
+      0.7445,
+      0.803
+     ],
+     [
+      0.781,
+      0.8409
+     ],
+     [
+      0.8175,
+      0.8788
+     ],
+     [
+      0.854,
+      0.9167
+     ],
+     [
+      0.8905,
+      0.947
+     ],
+     [
+      0.927,
+      0.9848
+     ],
+     [
+      0.9635,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "radius": [
+     0,
+     132
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "halo-radius",
+   "start_s": 0,
+   "dur_s": 0.88,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0152,
+      0.0617
+     ],
+     [
+      0.053,
+      0.1358
+     ],
+     [
+      0.0909,
+      0.1852
+     ],
+     [
+      0.1288,
+      0.2346
+     ],
+     [
+      0.1667,
+      0.284
+     ],
+     [
+      0.2045,
+      0.3086
+     ],
+     [
+      0.2424,
+      0.358
+     ],
+     [
+      0.2803,
+      0.4321
+     ],
+     [
+      0.3182,
+      0.5062
+     ],
+     [
+      0.3561,
+      0.6049
+     ],
+     [
+      0.3939,
+      0.6543
+     ],
+     [
+      0.4318,
+      0.7284
+     ],
+     [
+      0.4697,
+      0.7778
+     ],
+     [
+      0.5076,
+      0.8025
+     ],
+     [
+      0.5455,
+      0.8519
+     ],
+     [
+      0.5833,
+      0.8765
+     ],
+     [
+      0.6212,
+      0.9012
+     ],
+     [
+      0.697,
+      0.9259
+     ],
+     [
+      0.7727,
+      0.9506
+     ],
+     [
+      0.8485,
+      0.9753
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "radius": [
+     0,
+     162
+    ]
+   }
+  }
+ ],
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Radius pro Frame",
+  "raw": "R_DISC f188.6:0, f189:2, f190:8, f191:14, f192:20.5, f193:26, f194:31, f195:37, f196:41, f197:47, f198:52, f199:56, f200:61, f201:67, f202:72, f203:76, f204:81, f205:86, f206:91, f207:95, f208:101, f209:106, f210:111, f211:116, f212:121, f213:125, f214:130, f215:132, f216:132; R_HALO f188.6:0, f189:10, f190:22, f191:30, f192:38, f193:46, f194:50, f195:58, f196:70, f197:82, f198:98, f199:106, f200:118, f201:126, f202:130, f203:138, f204:142, f205:146, f207:150, f209:154, f211:158, f215:162; Verbinder CPROG_SIDE/MID ab f189. Report: 3 Icons poppen ~f188-198."
+ },
+ "rules": [
+  "Halo laeuft dem Kreis voraus und bremst frueher"
+ ],
+ "pitfalls": [
+  "Report beschreibt 'pop in ~f188-198', die Messung zeigt lineares Wachstum bis f215 – der Eindruck 'Pop' kommt vom Halo"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "R_DISC / R_HALO / draw_disc / draw_connectors",
+   "lines": "129-160,206-227"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura)."
+}

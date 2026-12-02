@@ -1,0 +1,175 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "glass-tile-fly-in-rotate-settle",
+ "name": "Glas-Kachel fliegt ein, Rotation federt nach",
+ "family": "land",
+ "summary": "Foto-Kachel mit Glasrand fliegt schraeg aus der Bildmitte-unten in 4 Frames auf ihren Platz (Motion Blur), die Rotation schwingt danach ueber ~13 Frames nach; Inhalt wird mit weicher L->R-Kante aufgedeckt.",
+ "use_when": "Aufzaehlung von 3 Dingen (Bilder/Begriffe), jede Kachel landet exakt auf ihrem Wort-Onset; 10 f Stagger.",
+ "duration_s": 0.5667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "tile",
+   "start_s": 0,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.3516
+     ],
+     [
+      0.5,
+      0.6852
+     ],
+     [
+      0.75,
+      0.8585
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     -122.3,
+     0
+    ],
+    "scale": [
+     0.86,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "settle",
+   "target": "tile-rotation",
+   "start_s": 0.1333,
+   "dur_s": 0.4333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0769,
+      1.0014
+     ],
+     [
+      0.1538,
+      1.7003
+     ],
+     [
+      0.2308,
+      1.9683
+     ],
+     [
+      0.3077,
+      1.8242
+     ],
+     [
+      0.3846,
+      1.4265
+     ],
+     [
+      0.4615,
+      1.0086
+     ],
+     [
+      0.6923,
+      0.9366
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rot": [
+     -21.9,
+     -14.96
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "content-wipe",
+   "start_s": 0.1333,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "x": [
+     84.0,
+     294.0
+    ]
+   }
+  }
+ ],
+ "handoff": "Flugphase und Rotations-Nachschwingen teilen den Landeframe f37; Position steht ab Landung, nur die Rotation federt (Objekt, nicht Kamera).",
+ "overshoot": {
+  "pct": 70,
+  "applies_to": "object",
+  "note": "Rotation: Ziel -14.96 deg, schwingt auf -8.24 deg (6,7 deg ueber, ~97 % des Restwegs) und zurueck auf -15.4"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "anchor": "land",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Pose-Fit pro Frame (fittiles3.py, IoU 0.95-0.996 nach Landung)",
+  "raw": "Kachel 0 (cx,cy,rot,scale): f33:(176,1288,-31,0.86), f34:(219,1281,-28,0.9), f35:(259.8,1272,-26,0.94), f36:(281,1257,-24,0.97), f37:(298.3,1252.4,-21.9,1), f38:(298.9,1252.4,-14.95,1), f39:(298.9,1252.4,-10.1,1), f40:(298.6,1252.4,-8.24,1), f41:(298.8,1252.4,-9.24,1), f42:(298.6,1252.4,-12,1), f43:(298.6,1252.4,-14.9,1), f46:(298.53,1252.5,-15.4,1), f50:(298.53,1252.5,-14.96,1). TILE_T0 33.45/43.45/53.45, LAND 37/47/57 (10 f Stagger), Glas-Alpha 0->.85 in .35 f ->1 in .8 f, Content-Wipe 50%-Punkt 84 px + 42 px/f, Feather 92 px, Glas-Glanz blendet LAND+2.5 -> +5.5 aus. Report: CAR f34->42 (Wort f42), HOME f44->50, CARD f54->60; ab f61 heben sich die Kacheln ~40 px. Endposen x 298.5/539.6/781.9, rot -15/0/+15. Kachelgroesse 278x320 r 38.75."
+ },
+ "rules": [
+  "Landung auf dem Wort-Onset, nicht auf dem Satzanfang",
+  "erste 2 Flugframes verschmiert (Motion Blur), danach scharf",
+  "Aussen-Kacheln gespiegelt rotiert (-15/+15), Mitte 0"
+ ],
+ "pitfalls": [
+  "Report nennt Landung f42 fuer CAR, Code LAND=37 (Kachel am Platz) – Report-Frame ist der Wort-Onset/Ende des Content-Wipes"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "TILE_KEYS / tile_state / tile_alpha / wipe_pos",
+   "lines": "264-295"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

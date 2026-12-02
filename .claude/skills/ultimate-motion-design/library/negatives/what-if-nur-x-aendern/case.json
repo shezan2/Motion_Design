@@ -1,0 +1,21 @@
+{
+  "id": "what-if-nur-x-aendern",
+  "date": "2026-11-26",
+  "category": "transition",
+  "quote": "das sieht richtig kacke aus die transition vorher war smooth du hättest einfach nur ändern müssen das die worte nicht von unten reinkommen sondern von rechts...",
+  "diagnosis": "Statt nur die Richtung des Text-Auftritts zu ändern, wurden Kurve, Dauer und Unterlage der abgenommenen Transition mit umgebaut.",
+  "measurable": [
+    {
+      "metric": "Pixel-Diff außerhalb des geänderten Elements gegen abgenommene Frames",
+      "bad": "sichtbar verändert",
+      "good": "< 2/255, Tempo-Profil gleich"
+    }
+  ],
+  "fix": "Abgenommenen Auftritt exakt behalten (rise(), gleiche Kurve/Dauer/Blur), nur den Versatz auf die x-Achse gelegt.",
+  "rule": "„Nur X ändern“ heißt nur X; vorher Frames sichern und danach vergleichen (L0224).",
+  "related_transitions": [
+    "what-if-text-von-rechts-nach-swipe"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

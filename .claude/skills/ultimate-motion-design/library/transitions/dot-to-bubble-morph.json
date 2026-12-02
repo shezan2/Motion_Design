@@ -1,0 +1,183 @@
+{
+ "id": "dot-to-bubble-morph",
+ "name": "Punkt wird Chat-Bubble (Squash & Stretch)",
+ "family": "morph",
+ "summary": "Ein gruener 26-px-Punkt hinter dem Wort fliegt per Feder zur Chat-Bubble-Position und waechst dabei zur Bubble; waehrend des Flugs Squash & Stretch, die UI-Ebene zoomt gleichzeitig 15 % heran.",
+ "use_when": "Objekt traegt den Schnitt von Titel- zu UI-Szene (Seamless-Showreel).",
+ "styles": [
+  "keynote-ui",
+  "ios-light"
+ ],
+ "duration_s": 0.7,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "ui-layer",
+   "start_s": 0,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.15
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "object",
+   "start_s": 0.03,
+   "dur_s": 0.67,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.3912
+     ],
+     [
+      0.1667,
+      0.7402
+     ],
+     [
+      0.25,
+      0.9789
+     ],
+     [
+      0.3333,
+      1.1029
+     ],
+     [
+      0.4167,
+      1.1396
+     ],
+     [
+      0.5,
+      1.1245
+     ],
+     [
+      0.5833,
+      1.0883
+     ],
+     [
+      0.6667,
+      1.0512
+     ],
+     [
+      0.75,
+      1.0231
+     ],
+     [
+      0.8333,
+      1.0067
+     ],
+     [
+      0.9167,
+      1.0001
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "height": [
+     26,
+     112
+    ],
+    "radius": [
+     13,
+     50
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "object-squash",
+   "start_s": 0.03,
+   "dur_s": 0.32,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.7071
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      0.75,
+      0.7071
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "scaleX": [
+     1,
+     1.45
+    ],
+    "scaleY": [
+     1,
+     0.7
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.47,
+ "handoff": "Punkt-Pop vorher spring(2.2,7); Bubble-Schwanz blendet 0.3 s nach Morphstart in 0.125 s ein, Text-Blur-Rise ab +0.36 s mit 0.06 s Stagger.",
+ "overshoot": {
+  "pct": 12.6,
+  "applies_to": "object",
+  "note": "Rechteck-Lerp mit Federfaktor, Radius auf clamp(m) ohne Ueberschwinger"
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "dot r=13 pop spring(t-.62,2.2,7); m=spring(t-1.48,1.4,6.5) Rect lerp Punkt->GB (Breite=Textbreite+84, Hoehe 112); sv=sin(pi*prog(1.48,1.8)): w*(1+.45sv), h*(1-.3sv); rad=lerp(13,50,clamp(m)); UIZ 1->1.15 eoc(1.45..1.95); Endwert springLegacy(.67)=~1.0 gesetzt"
+ },
+ "rules": [
+  "Radius nicht mitfedern lassen (clamp)",
+  "Squash nur waehrend des Flugs (sin-Huegel 0.32 s)"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "dot_state / scene_chat / UIZ",
+   "lines": "143-157, 168-187, 504-506"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "reel15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": [],
+ "pitfalls": [
+  "Squash-Huegel sin(pi*u) endet mit Knick, faellt nur wegen der laufenden Feder nicht auf"
+ ]
+}

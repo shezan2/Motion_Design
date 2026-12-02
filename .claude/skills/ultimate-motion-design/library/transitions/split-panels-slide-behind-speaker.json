@@ -1,0 +1,208 @@
+{
+ "styles": [
+  "warm-editorial",
+  "bold-script-lockup"
+ ],
+ "overlap_s": 0.1333,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "split-panels-slide-behind-speaker",
+ "name": "Diagonale Split-Panels gleiten hinter den Sprecher",
+ "family": "mask-reveal",
+ "summary": "Rechtes Panel (Farbe) gleitet 670 px von rechts herein, 10 Frames spaeter das linke (S/W) 710 px von links; beide Expo-out (Restfaktor ~0,74/f), Naht diagonal entlang eines Blitzes, Sprecher freigestellt davor.",
+ "use_when": "Gegenueberstellung zweier Begriffe ('A vs B') hinter dem Sprecher.",
+ "duration_s": 0.8,
+ "phases": [
+  {
+   "role": "in",
+   "target": "panel-right",
+   "start_s": 0,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0714,
+      0.2627
+     ],
+     [
+      0.1429,
+      0.4597
+     ],
+     [
+      0.2143,
+      0.6119
+     ],
+     [
+      0.2857,
+      0.7187
+     ],
+     [
+      0.3571,
+      0.794
+     ],
+     [
+      0.4286,
+      0.8507
+     ],
+     [
+      0.5,
+      0.8933
+     ],
+     [
+      0.5714,
+      0.9254
+     ],
+     [
+      0.6429,
+      0.9507
+     ],
+     [
+      0.7143,
+      0.9687
+     ],
+     [
+      0.7857,
+      0.9821
+     ],
+     [
+      0.8571,
+      0.991
+     ],
+     [
+      0.9286,
+      0.997
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     670,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "panel-left",
+   "start_s": 0.3333,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0714,
+      0.2408
+     ],
+     [
+      0.1429,
+      0.4352
+     ],
+     [
+      0.2143,
+      0.5944
+     ],
+     [
+      0.2857,
+      0.707
+     ],
+     [
+      0.3571,
+      0.7873
+     ],
+     [
+      0.4286,
+      0.8451
+     ],
+     [
+      0.5,
+      0.8873
+     ],
+     [
+      0.5714,
+      0.9211
+     ],
+     [
+      0.6429,
+      0.9479
+     ],
+     [
+      0.7143,
+      0.9662
+     ],
+     [
+      0.7857,
+      0.9803
+     ],
+     [
+      0.8571,
+      0.9915
+     ],
+     [
+      0.9286,
+      0.9972
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     -710,
+     0
+    ]
+   }
+  }
+ ],
+ "handoff": "Linkes Panel startet, waehrend das rechte noch 21 px auslaeuft; Blitz (f29.6-39) zeichnet die Naht vorher.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Panel-Versatz pro Frame",
+  "raw": "DXR f34:670, f35:494, f36:362, f37:260, f38:188.5, f39:138, f40:100, f41:71.5, f42:50, f43:33, f44:21, f45:12, f46:6, f47:2, f48:0; DXL f44:-710, f45:-539, f46:-401, f47:-288, f48:-208, f49:-151, f50:-110, f51:-80, f52:-56, f53:-37, f54:-24, f55:-14, f56:-6, f57:-2, f58:0. Panel-Fade unten (y 790-1000) 1->0. Report: rechts 'HOME INSPECTION' ab ~f36, links 'HOME APPRAISAL' ab ~f46."
+ },
+ "rules": [
+  "Panels HINTER dem freigestellten Sprecher",
+  "zweites Panel 10 f spaeter auf seinem Wort"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "DXR_K / DXL_K / DXR / DXL / draw_panel",
+   "lines": "54-60,174-190"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "trust-the-process",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

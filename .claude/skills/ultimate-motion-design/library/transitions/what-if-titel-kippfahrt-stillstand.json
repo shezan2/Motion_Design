@@ -1,0 +1,147 @@
+{
+  "id": "what-if-titel-kippfahrt-stillstand",
+  "name": "Kamera kippt runter, kommt zum Stillstand, dann Titel",
+  "family": "camera-move",
+  "summary": "Die Kamera kippt über 1,28 s mit einer weichen Federkurve (3,5 % Überschwinger) vom Himmel auf den Horizont und zoomt dabei von 1,25 auf 1,0. Erst danach steht der Titel fest im Bild.",
+  "use_when": "Einstieg mit Landschaftsbild und kurzem Titel auf den ersten Wörtern.",
+  "duration_s": 1.2825,
+  "phases": [
+    {
+      "role": "camera",
+      "target": "camera",
+      "start_s": 0,
+      "dur_s": 1.2825,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0272,
+            0.019
+          ],
+          [
+            0.067,
+            0.0991
+          ],
+          [
+            0.1135,
+            0.2377
+          ],
+          [
+            0.1649,
+            0.41
+          ],
+          [
+            0.2204,
+            0.5868
+          ],
+          [
+            0.2794,
+            0.7444
+          ],
+          [
+            0.3414,
+            0.8684
+          ],
+          [
+            0.4061,
+            0.9544
+          ],
+          [
+            0.4733,
+            1.0055
+          ],
+          [
+            0.5428,
+            1.0294
+          ],
+          [
+            0.6144,
+            1.035
+          ],
+          [
+            0.688,
+            1.0304
+          ],
+          [
+            0.7634,
+            1.0219
+          ],
+          [
+            0.8406,
+            1.0134
+          ],
+          [
+            0.9195,
+            1.0066
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "props": {
+        "y": [
+          0,
+          386.3
+        ],
+        "scale": [
+          1.25,
+          1.0
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "overshoot": {
+    "pct": 3.5,
+    "applies_to": "camera"
+  },
+  "motion_blur": {
+    "type": "frame-blend",
+    "max_px": 0,
+    "follows_velocity": true
+  },
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (opening.py), Kurve = settle(0,035) als pchip abgetastet, px von 1920 auf 1080 Breite",
+    "raw": "cam(t) = settle(0.035)(P(t,0,0.95*1.35)); zoom = (1.25 + (1-1.25)*cam)*(1+0.018*t); SKY_Y1 = HOR - H*0.62, HOR = 1266*W/1792; SUB 8 Unterbilder, 360°-Verschluss"
+  },
+  "rules": [
+    "Fahrt kurz und mit Stillstand; der Titel steht an einer festen Stelle, nicht mitwandern (L0210).",
+    "Abgenommene Kamerakurve 1:1 portieren (L0212: Director-Video 1)."
+  ],
+  "pitfalls": [
+    "Nach dem Stillstand kriecht der Zoom +1,8 %/s weiter – das ist gewollt; die Bildlage (y) bleibt fest.",
+    "Bei Fahrten unter 0,5 s easeInOut vermeiden (L0211) – hier 1,28 s, daher die Federkurve."
+  ],
+  "verdict": "approved",
+  "negative_ids": [
+    "what-if-titel-wandert-mit",
+    "what-if-kurze-fahrt-easeinout"
+  ],
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/opening_tilt.py",
+      "symbol": "cam / zoom / world"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "Nutzer F22: „das hier ist version A okay“"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

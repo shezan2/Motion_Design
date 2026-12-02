@@ -1,0 +1,36 @@
+{
+ "id": "motion-showvideo-bounce-zu-stark",
+ "date": "2026-11-17",
+ "project": "Motion Showvideo",
+ "category": "overshoot",
+ "quote": "der bounce ist jetzt zu hart also zu stark es soll ganz subtil sein",
+ "symptom": "v14: die Linse ueberschoss 28 px (3 % des Wegs) und schwang sichtbar 6 px zurueck, dazu Gelee-Nachschwingen der Form ~8 %.",
+ "diagnosis": "Feder zu weich gedaempft fuer ein Interface-Element; Rueckschwinger und Form-Wackeln waren sichtbar.",
+ "measurable": [
+  {
+   "metric": "Ueberschwinger Interface-Landung",
+   "bad": "3 % + sichtbarer Rueckschwinger",
+   "good": "1-1,5 % (zeta ~0,8), kein sichtbarer Rueckschwinger"
+  },
+  {
+   "metric": "Form-Nachschwingen",
+   "bad": "~8 %",
+   "good": "<= 3 %"
+  }
+ ],
+ "fix": "Regler: Feder omega 6,5 zeta 0,8 (~1,5 %); Linse: zeta 0,76 (~2,5 %) mit einem weichen Rueckweg; Elemente 2-4 f versetzt.",
+ "rule": "Interface-Landungen federn ganz leicht (1-1,5 %, zeta ~0,8), ohne sichtbaren Rueckschwinger; Form-Nachschwingen <= 3 %.",
+ "before": {
+  "path": "playbooks/showcase/motion-showvideo/code/remotion/src/projects/motion-showvideo/index.tsx",
+  "symbol": "S4At (Landung 28 px ueber, -6 px zurueck) | Stand v14"
+ },
+ "after": {
+  "path": "playbooks/showcase/motion-showvideo/code/motion/msv-motion.ts",
+  "symbol": "knobFx (spring 6,5/0,8)"
+ },
+ "related_transitions": [
+  "motion-showvideo-knob-anticipate-stretch"
+ ],
+ "memory": "director L0120",
+ "shareable": true
+}

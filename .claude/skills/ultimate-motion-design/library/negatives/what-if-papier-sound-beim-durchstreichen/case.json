@@ -1,0 +1,14 @@
+{
+  "id": "what-if-papier-sound-beim-durchstreichen",
+  "date": "2026-11-27",
+  "category": "sound",
+  "quote": "das not an editor not a team das papergeräusch passt gar nicht",
+  "diagnosis": "Auf dem orangenen Durchstreichen lag ein Papier-Sound – klingt nach Objekt, nicht nach digitaler Typo.",
+  "fix": "Kurze digitale Whooshes: v_whoosh_digital_light_whoosh 4,27 s peak −22 cut 0,6 und v_whoosh_fast_whoosh 5,04 s; „a team“ bekommt den tick50-Textklick (F89).",
+  "rule": "Durchstreichen/Typo klingt digital-kurz, nicht nach Papier.",
+  "related_transitions": [
+    "what-if-durchstreichen-orange"
+  ],
+  "project": "What If (Version B)",
+  "shareable": true
+}

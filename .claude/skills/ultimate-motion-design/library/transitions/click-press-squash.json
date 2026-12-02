@@ -1,0 +1,96 @@
+{
+ "id": "click-press-squash",
+ "name": "Klick als kurze Sinus-Stauchung",
+ "family": "other",
+ "summary": "Beim Klick staucht das Ziel (und der Cursor) per Sinusbogen um 12 % und federt zurueck; ein Doppelklick sind zwei 6/60-s-Stauchungen.",
+ "use_when": "Jeder Klick/Tap in UI-Demos, immer mit Klick-Ton auf dem ersten Frame.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.1667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "button",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.7071
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      0.75,
+      0.7071
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1,
+     0.88
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Folgeaktion (Morph, Fenster) startet im selben Frame wie die Stauchung.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "click",
+   "offset_s": 0,
+   "anchor": "start",
+   "gain_db": -20
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "press(f) = 1-0.12*sin(pi*prog(g,f,f+10)); dbl(f) = 0.9 fuer 6/60 s (Klicks 104/110); P4-Doppelklick wobble(g-C1,0.035,5,8)+wobble(g-C2,0.05,6,9), 8/60 s Abstand"
+ },
+ "rules": [
+  "Ton auf dasselbe Ereignis wie das Bild legen (Einsatz oder Ton-Spitze), nie mehrere Ebenen auf denselben Moment stapeln."
+ ],
+ "pitfalls": [],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "press / dbl",
+   "lines": "54, 368"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

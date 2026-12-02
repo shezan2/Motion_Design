@@ -1,0 +1,96 @@
+{
+ "id": "cursor-arc-glide",
+ "name": "Cursor gleitet im Bogen und bremst weich",
+ "family": "other",
+ "summary": "Der Cursor fliegt auf einer quadratischen Bezier mit seitlichem Bauch zum Ziel und bremst ohne Ueberschwinger; beim Ziehen haengt das Objekt am selben Bogen.",
+ "use_when": "Jede Cursorbewegung in UI-Demos (Klick, Drag, Hover).",
+ "styles": [
+  "keynote-ui",
+  "product-ui"
+ ],
+ "duration_s": 0.2667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "cursor",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "x": [
+     146.2,
+     0
+    ],
+    "y": [
+     213.8,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Bauch senkrecht zur Strecke (bow 80 px beim Anflug, -220 px beim Ziehen ueber 30/60 s); im ElevenLabs-Teaser gleiche Idee mit Remotion-Feder (damping 26, mass 1, stiffness 88) ueber 44/60 s.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "offset_s": 0.1333,
+   "anchor": "start",
+   "gain_db": -21
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "Finder: arc(icon+260, icon+380 -> icon+12/16, bow 80, run(g,86,16)) [LAND Default]; drag arc(..., -220, run(g,132,30)); P4 fly = run(g, KNOW-14, 30, LAND); ElevenLabs cursorCurve: spring {damping 26, mass 1, stiffness 88} durationInFrames 44 @60, arc in px; SFX whoosh_soft 'Cursor zur ZIP' hook 94 (Spitze)"
+ },
+ "rules": [
+  "Cursor fliegt im Bogen mit weichem Abbremsen, nie auf gerader Linie.",
+  "Kamera fuehrt, Cursor bleibt nahe der Bildmitte - der Blick muss nicht wandern."
+ ],
+ "pitfalls": [
+  "Gerade Diagonale wirkt wie ein Computer (ElevenLabs-Runde).",
+  "Smooth-Check meldet Sprung im ersten Frame: LAND startet nicht bei Tempo 0, der Cursor reisst also an - im abgenommenen Stand so; fuer weicheren Start INOUT nehmen."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:motion.ts",
+   "symbol": "arc",
+   "lines": "45-52"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Hook.tsx",
+   "symbol": "Finder-Cursor",
+   "lines": "372-377"
+  },
+  {
+   "lang": "remotion",
+   "path": "external:Teaser.tsx",
+   "symbol": "cursorCurve",
+   "lines": "59-70"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel + elevenlabs-teaser",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "arc/motion.ts eigen; Teaser.tsx enthaelt ElevenLabs-UI-Nachbau - nur die Kurve uebernehmen"
+}

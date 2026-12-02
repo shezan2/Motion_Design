@@ -1,0 +1,174 @@
+{
+ "id": "collapse-dot-becomes-screen",
+ "name": "Szene kollabiert zum Punkt, der Punkt wird der Bildschirm",
+ "family": "zoom-through",
+ "summary": "Die 2D-Szene saugt sich in 0,2 s auf 3 % zusammen; ein blauer Punkt landet in der Mitte, waechst auf das 20-Fache und deckt das Bild - darunter startet die 3D-Kamera IM Bildschirm und zieht in den Raum zurueck.",
+ "use_when": "Wechsel von flacher UI-Welt in eine 3D-Welt ohne Schnitt; der Bildschirm im Raum ist das Portal.",
+ "styles": [
+  "keynote-ui",
+  "3d-voxel-room"
+ ],
+ "duration_s": 1.4333,
+ "phases": [
+  {
+   "role": "out",
+   "target": "scene",
+   "start_s": 0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "DIVE"
+   },
+   "props": {
+    "scale": [
+     1,
+     0.03
+    ],
+    "blur": [
+     0,
+     6.8
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "dot",
+   "start_s": 0.0667,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "scale": [
+     1.8,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "cover",
+   "start_s": 0.1,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "DIVE"
+   },
+   "props": {
+    "scale": [
+     1,
+     20
+    ],
+    "radius": [
+     30.9,
+     0
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "cover",
+   "start_s": 0.3,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.2667,
+   "dur_s": 1.1667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "zoom": [
+     5.1,
+     1.1
+    ],
+    "yaw": [
+     0,
+     -10
+    ],
+    "pitch": [
+     0,
+     9
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1333,
+ "handoff": "Die 3D-Kamera startet bei K0 = Bildschirm fuellt das Bild (Zoom 5,1); der Deckel blendet erst aus, wenn die Welt darunter steht (ab NEXT+16) - pixelgleiche Uebergabe.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "zoom",
+  "max_px": 6.8,
+  "follows_velocity": false
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0.0667,
+   "anchor": "start",
+   "gain_db": -23
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.2,
+   "anchor": "start",
+   "gain_db": -18
+  },
+  {
+   "kind": "whoosh",
+   "offset_s": 0.6,
+   "anchor": "start",
+   "gain_db": -19
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "col = run(g,NEXT-2,12,DIVE): scale 1-0.97*col, blur 12*col, opacity aus ab 60 %; Punkt ab NEXT+2: scale lerp(1.8,1,run(NEXT+2,12,LAND)) dann *lerp(..,20,cover), cover = run(NEXT+4,10,DIVE), Radius 55->0; coverO 1-prog(NEXT+16,NEXT+24); Welt ab NEXT+14; Kamera lerpCam(K0,K1,run(g,SKILL+2,70,LAND)) K0 zoom 5.1 -> K1 zoom 1.1/yaw -10/pitch 9 (Zoom log-interpoliert); SFX pop 1059.2, whoosh_push 1067.2, whoosh_soft 1091.2 (Spitzen)"
+ },
+ "rules": [
+  "Zwischen zwei Grafiken nie hart schneiden: Push-through-Z oder ein Element, das weitermorpht, traegt die Naht.",
+  "In 3D-Welten: alte Einstellung reisst mit Bewegungsunschaerfe weg, die neue deckt sich aus Schwarz auf, Kamera faehrt nach dem Schnitt schnell ein; nie ohne Sound-Design zeigen.",
+  "Kamerafahrten starten sofort (kein flaches ease-in, das liest sich als Pause), bleiben aber ruhig."
+ ],
+ "pitfalls": [
+  "Part 3 v2 (ref-keynote-ui-Raster als three.js-Welt) wurde verworfen ('sieht scheisse aus'), v3 im 3D-Welt-Stil mit Voxel-Figur abgenommen.",
+  "Smooth-Check meldet Sprung bei dot.scale (Frame 5): Landung (LAND 1,8 -> 1) und Deckel-Wachstum (DIVE x20) sind im Code ein Produkt, hier als zwei Phasen auf demselben Ziel notiert - der Sprung liegt an der Notation, im Render wird multipliziert."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Part3.tsx",
+   "symbol": "Part3 (col / cover) + camAt",
+   "lines": "48-60, 484-532"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui + 3D-Welt-Kombi)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

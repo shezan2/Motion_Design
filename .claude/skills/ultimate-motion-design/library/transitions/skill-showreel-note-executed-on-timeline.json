@@ -1,0 +1,180 @@
+{
+ "styles": [
+  "keynote-ui"
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 8,
+  "applies_to": "object",
+  "note": "Trim und Kommentar federn (SETTLE), Playhead nicht"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "pop",
+   "offset_s": 0.0333,
+   "anchor": "start",
+   "gain_db": -24
+  }
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel",
+  "docs": [
+   "playbooks/showcase/skill-showreel/PLAYBOOK.md",
+   "playbooks/showcase/skill-showreel/lessons.md",
+   "<projekte>/Skill Showreel/README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Eigener Code (Skill Showreel). Kurven/Timing teilbar; die Szenen-Dateien enthalten Marken-/Personen-Assets (siehe meta.json).",
+ "id": "skill-showreel-note-executed-on-timeline",
+ "name": "Kommentar erscheint, wird ausgefuehrt, klappt zum Haken",
+ "family": "other",
+ "summary": "Ein Kommentar mit Avatar federt ueber dem Clip auf, waehrend die Stimme die Note sagt; der Trim-Griff leuchtet, der Clip wird halb so lang und alle Clips dahinter ruecken nach (Ripple), der Playhead whipt an den Schnitt, dann schrumpft die Blase zum gruenen Haken.",
+ "use_when": "Feedback/Revision zeigen: jede Note bekommt eine sichtbare Ausfuehrung im Werkzeug, nicht nur Text.",
+ "duration_s": 1.24,
+ "phases": [
+  {
+   "role": "in",
+   "target": "comment",
+   "start_s": 0,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "trim-handle",
+   "start_s": 0.22,
+   "dur_s": 0.1333,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "clip",
+   "start_s": 0.32,
+   "dur_s": 0.3667,
+   "curve": {
+    "type": "named",
+    "name": "SETTLE"
+   },
+   "props": {
+    "width": [
+     168.75,
+     84.38
+    ],
+    "ripple_x": [
+     0,
+     -84.38
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "playhead",
+   "start_s": 0,
+   "dur_s": 0.7067,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "x": [
+     182.7,
+     259.02
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "playhead",
+   "start_s": 0.7067,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "WHIP"
+   },
+   "props": {
+    "x_to_cut_t": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "playhead",
+   "start_s": 0.9067,
+   "dur_s": 0.3333,
+   "curve": {
+    "type": "named",
+    "name": "linear"
+   },
+   "props": {
+    "x": [
+     0,
+     24.75
+    ]
+   }
+  },
+  {
+   "role": "out",
+   "target": "comment",
+   "start_s": 0.94,
+   "dur_s": 0.3,
+   "curve": {
+    "type": "named",
+    "name": "INOUT"
+   },
+   "props": {
+    "width": [
+     234.0,
+     27.79
+    ]
+   }
+  }
+ ],
+ "handoff": "Ausfuehrung startet 2/60 s vor dem Wort ('faster'), der Haken erst nach dem Satz: Bild beweist, dass die Note umgesetzt ist, bevor sie abgehakt wird.",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus Part4.tsx editModel / Timeline / Comment gelesen (Note 1 'cut faster here')",
+  "raw": "Kommentar in run(g, CUT-8, 24, SETTLE), Wippen -4*sin(pi*clamp(dt/30)) px; trimHandle prog(FASTER-8, FASTER); trim run(g, FASTER-2, 22, SETTLE) Clip 300 -> 150 px, folgende Clips ruecken um die Differenz; toCut run(g, HERE-4, 12, WHIP); done run(g, HERE+10, 18, INOUT): maxWidth 26*16 -> 26*1.9 px, Text-Opacity 1-clamp(2*done), Haken-Strich ab done 0.3125 bis 0.9375. Note 2 'kill that whoosh': Clip faellt run(g, WHOOSH, 14, INOUT) Hoehe 52 -> 0, y +26, rot ab WHOOSH-10; Ton: Whoosh-Cue mit len 0,15 s bei -15 dB bricht hoerbar ab, dann el/n_error -21. Note 3 'hold the logo one beat longer': ext run(g, BEAT-4, 26, SETTLE) +62 px (= 1 Beat), Geister-Clip gestrichelt, Lineal-Marker blau. SFX 'P4 Note 1' pack/blip_up -24 bei CUT-6."
+ },
+ "rules": [
+  "Die Ausfuehrung passiert auf dem Wort, das sie beschreibt (faster/whoosh/beat), der Haken danach.",
+  "Ton macht die Note mit: der geloeschte Whoosh wird hoerbar abgewuergt (0,15 s)."
+ ],
+ "pitfalls": [
+  "Playhead-Lauf (3,2 px/Frame @1920 ab NOTES-30) ist bis zum Whip linear angenaehert; im Code klemmt er an Clip-3-Anfang -20 px, den er hier fast genau beim Whip erreicht."
+ ],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "playbooks/showcase/skill-showreel/code/remotion/src/scenes/Part4.tsx",
+   "symbol": "editModel / Timeline / Comment"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "zoom-auf-falschen-moment",
+ "date": "2026-10-26",
+ "project": "own project",
+ "category": "zoom",
+ "quote": "",
+ "symptom": "Punch-Zoom + Effektsound sassen auf einem späteren Blick in die Kamera statt auf dem Wort.",
+ "diagnosis": "Der Zoom wurde an den visuell auffälligsten Moment gelegt statt an das Wort, das die Ansage nennt.",
+ "measurable": [
+  {
+   "metric": "zoom_onset_vs_named_word_s",
+   "bad": ">0,2",
+   "good": "<=0,07"
+  }
+ ],
+ "fix": "Zoom-Segment als eigenes EDL-Segment auf das genannte Wort gelegt, Austritt harter Schnitt.",
+ "rule": "Betonungs-Zooms sitzen auf dem gesprochenen Schlüsselwort, nicht auf dem schönsten Bildmoment.",
+ "shareable": true
+}

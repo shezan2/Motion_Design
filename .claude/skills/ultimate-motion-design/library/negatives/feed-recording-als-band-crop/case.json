@@ -1,0 +1,24 @@
+{
+ "id": "feed-recording-als-band-crop",
+ "date": "2026-08-13",
+ "project": "own project",
+ "category": "layout",
+ "quote": "",
+ "symptom": "Handy-Feed-Aufnahme als horizontales Band zugeschnitten; im Vollbild dagegen zu viel.",
+ "diagnosis": "Scroll-Recordings verlieren im Band-Crop ihr Seitenverhältnis und lesen sich als Kasten; full-bleed überdeckt den Sprecher.",
+ "measurable": [
+  {
+   "metric": "phone_recording_aspect_preserved",
+   "bad": "nein (Band-Crop)",
+   "good": "ja, komplett"
+  },
+  {
+   "metric": "phone_recording_scale_vs_original",
+   "bad": "1,0 (full-bleed) oder Band",
+   "good": "~0,8 im Vollbild-Stil"
+  }
+ ],
+ "fix": "Feed-Aufnahmen im Original-Seitenverhältnis komplett (nur Statusleiste weg), ~80 % groß; statische UI-Formulare dagegen als Band-Crop auf den relevanten Streifen.",
+ "rule": "Bewegte Handy-Aufnahmen immer vollständig im Originalformat; nur statische Formulare dürfen auf den relevanten Streifen beschnitten werden.",
+ "shareable": true
+}

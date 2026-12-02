@@ -1,0 +1,113 @@
+{
+ "id": "punch-staircase-hard-reset",
+ "name": "Punch-Treppe mit hartem Rueckschnitt",
+ "family": "punch-zoom",
+ "summary": "Mehrere kurze Zoom-ins hintereinander, jeder vom aktuellen Wert aus (105 -> 108 -> 111 %), jeder auf einem Wortanfang; zurueck geht es nicht per Fahrt, sondern per hartem Schnitt auf 100 %.",
+ "use_when": "Aufzaehlungen im Talking-Head ('Einkauf / Werbekosten / Retouren'), oefter reinspringen ohne Rueckfahrten.",
+ "styles": [
+  "talking-head"
+ ],
+ "duration_s": 1.86,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0,
+   "dur_s": 0.22,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.0,
+     1.05
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.52,
+   "dur_s": 0.22,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.05,
+     1.08
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.04,
+   "dur_s": 0.22,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "scale": [
+     1.08,
+     1.11
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.86,
+   "dur_s": 0,
+   "curve": {
+    "type": "hold"
+   },
+   "props": {
+    "scale": [
+     1.11,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Faengt ein Punch an, waehrend der vorige noch haelt, faehrt er von der aktuellen Spitze weiter; erst nach dem letzten Posten schneidet es auf 1,00.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Regel + Werte aus Nutzer-Vorgabe und einem eigenen Build; Ease-Typ nicht festgelegt",
+  "raw": "ZOOM_IN_D = 0.22 s; PUNCHES (t, Spitze, Haltedauer) z. B. (16.34, 1.06, 1.05), (17.80, 1.09, 1.39); Treppe 1.05 -> 1.08 -> 1.11 im Abstand 0.52 s; Halt >= 0.30 s; Sprung auf Wortanfang +-70 ms"
+ },
+ "rules": [
+  "Rueckweg aus einem Punch ist ein harter Schnitt auf 1,00 - genau auf einer Naht oder deutlich (>0,15 s) daneben.",
+  "Haltedauer >= 0,30 s und zwei Punches nicht unter 0,30 s auseinander, sonst Zucken.",
+  "Jeder Sprung auf einem Wortanfang (+-70 ms)."
+ ],
+ "pitfalls": [
+  "Ein Rueckschnitt knapp neben einer Naht (4,840 gegen 4,933 s) ist ein Doppelschnitt und sieht wie ein Fehler aus.",
+  "Smooth-Check meldet Stillstand in den Halten: so ist das Modell (Einfahrt, Halten, Schnitt); ob in den Halten gekrochen wird, ist in der Quelle nicht festgelegt."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "the client-talking-head",
+  "docs": [
+   "external:editing-craft.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigene Regel"
+}

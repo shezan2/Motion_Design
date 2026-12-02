@@ -1,0 +1,163 @@
+{
+ "id": "big-word-land-shrink",
+ "name": "Wort landet gross und schrumpft (mit Punkt + Ellipse)",
+ "family": "land",
+ "summary": "Hero-Wort startet 2.8x gross und 30 px unscharf, schrumpft in 0.32 s Expo-out auf 1x; danach ploppt der gruene Punkt am Wortende und eine Ellipse zeichnet sich ums Wort.",
+ "use_when": "Name/Hero-Wort auf der ersten Seite; ref-editorial 'Woerter landen gross'.",
+ "styles": [
+  "editorial-light",
+  "keynote-ui"
+ ],
+ "duration_s": 1.03,
+ "phases": [
+  {
+   "role": "in",
+   "target": "text",
+   "start_s": 0,
+   "dur_s": 0.32,
+   "curve": {
+    "type": "named",
+    "name": "easeOutExpo"
+   },
+   "props": {
+    "scale": [
+     2.8,
+     1.0
+    ],
+    "blur": [
+     30,
+     0
+    ],
+    "x": [
+     260,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "dot",
+   "start_s": 0.38,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0833,
+      0.4541
+     ],
+     [
+      0.1667,
+      0.9012
+     ],
+     [
+      0.25,
+      1.1612
+     ],
+     [
+      0.3333,
+      1.2215
+     ],
+     [
+      0.4167,
+      1.1579
+     ],
+     [
+      0.5,
+      1.0589
+     ],
+     [
+      0.5833,
+      0.9829
+     ],
+     [
+      0.6667,
+      0.9496
+     ],
+     [
+      0.75,
+      0.9512
+     ],
+     [
+      0.8333,
+      0.9694
+     ],
+     [
+      0.9167,
+      0.9884
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "ellipse-stroke",
+   "start_s": 0.58,
+   "dur_s": 0.45,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "draw": [
+     0,
+     1.08
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "overshoot": {
+  "pct": 23.0,
+  "applies_to": "object",
+  "note": "nur der Punkt"
+ },
+ "measured": {
+  "is_measured": false,
+  "fps_source": 60,
+  "method": "Code-Werte",
+  "raw": "u=eoe(prog(t,.42,.74)); sc=lerp(2.8,1,u) um (W/2+260(1-u), 990); blur=(1-u)*30; alpha=clamp(3u); Punkt r=20 spring(t-.8,2.2,7); Ellipse rx 400 ry 150 rot -6, eioc(1.0..1.45), Laenge k*1.08, Glow-Strich 22 px blur 14 + 6 px; reel15.land(): 2.4->1 eoe .32 blur 26"
+ },
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:wipe15.py",
+   "symbol": "page1 / ellipse_draw",
+   "lines": "32-40, 57-69"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:reel15.py",
+   "symbol": "land",
+   "lines": "131-132"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "wipe15",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code, Fonts Inter + Instrument Serif (OFL), keine Fremd-Assets",
+ "negative_ids": [],
+ "pitfalls": [
+  "Smooth-Check: 0.06 s (3-4 Frames @60) Stillstand zwischen Wort-Landung (0.74 s) und Punkt-Pop (0.80 s) - im Code so"
+ ]
+}

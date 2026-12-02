@@ -1,0 +1,161 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "kinetic-letter-pop-tilt",
+ "name": "Kinetische Buchstaben: Pop mit Kippung",
+ "family": "text-reveal",
+ "summary": "Jeder Buchstabe einer fetten Zeile poppt einzeln aus 30 % Größe auf 116 % (nach 4,5 Frames) und bleibt auf 112 % stehen, startet um 28° gekippt und steht nach 6 Frames gerade, Blur 7 -> 0; Buchstaben 1,2 Frames (40 ms) versetzt.",
+ "use_when": "Dunkler, energischer Hook-Text (Fragen, Ausrufe) Buchstabe für Buchstabe.",
+ "styles": [
+  "dark-stage",
+  "kinetic-type"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "glyph",
+   "start_s": 0.0,
+   "dur_s": 0.2333,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2143,
+      0.5854
+     ],
+     [
+      0.4286,
+      0.9756
+     ],
+     [
+      0.6429,
+      1.0488
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     0.3,
+     1.12
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "glyph",
+   "start_s": 0.0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3333,
+      0.5
+     ],
+     [
+      0.6667,
+      0.8571
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotate": [
+     28.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "glyph",
+   "start_s": 0.0,
+   "dur_s": 0.1833,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3636,
+      0.4286
+     ],
+     [
+      0.7273,
+      0.8286
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     7.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.04,
+ "handoff": "Stagger 1,2 Frames pro Glyphe (L2_T0 8.6, 9.0, 10.2, 10.4, 12.0 ...); parallel Kamera-Push .61 -> 1.0 in 0,73 s ease-out",
+ "overshoot": {
+  "pct": 3.6,
+  "applies_to": "object",
+  "note": "Peak 1.16 auf Endwert 1.12 = +3,6 %; Endgröße bleibt 112 % (so gemessen)"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 7,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "stabilisierte Frames, Glyphen-Bbox pro Frame",
+  "raw": "ENT {0:.30,1.5:.78,3:1.10,4.5:1.16,7:1.12}; ENT_ROT {0:28,2:14,4:4,6:0}; ENT_BLUR {0:7,2:4,4:1.2,5.5:0}; L2_T0 Glyphen-Starts; Kamera A_S .62 (f1-12) -> 1.0 (f32) -> 1.02 (f37) -> .60 (f47); Exit gblur 0->11, galpha 1->0 f39-48; lessons: '30% scale -> 116% at 4.5f, hold 112%, start tilted 28° level by 6f, blur 7->0, stagger 1.2f (40ms)'"
+ },
+ "rules": [
+  "Stagger pro Glyphe ~40 ms, nicht pro Wort",
+  "Kippung muss vor dem Größen-Peak fast weg sein"
+ ],
+ "pitfalls": [
+  "Endwert 1,12 statt 1,0: Layout auf die gepoppte Größe rechnen, sonst stehen die Buchstaben zu eng"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc.py",
+   "symbol": "ENT / ENT_ROT / ENT_BLUR / L2_T0 / draw_A",
+   "lines": "64-189"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "kreatively",
+  "docs": [
+   "external:lessons.md"
+  ]
+ },
+ "license_note": "eigener Code; Fonts im Code SF/Inter-Ersatz (sf_font) — für Verkauf freie Fonts nutzen",
+ "duration_s": 0.2333
+}

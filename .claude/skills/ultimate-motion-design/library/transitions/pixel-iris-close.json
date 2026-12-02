@@ -1,0 +1,84 @@
+{
+ "id": "pixel-iris-close",
+ "name": "Pixel-Iris schliesst und dimmt",
+ "family": "pixel-iris",
+ "summary": "Die Block-Iris schliesst sich beschleunigt auf dem Bildinhalt und dimmt dabei auf Schwarz.",
+ "use_when": "Video-Ende als Gegenstueck zu pixel-iris-open.",
+ "styles": [
+  "3d-product"
+ ],
+ "duration_s": 1.04,
+ "phases": [
+  {
+   "role": "out",
+   "target": "iris",
+   "start_s": 0,
+   "dur_s": 1.04,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "radius_rel": [
+     0.75,
+     0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "dim",
+   "start_s": 0.32,
+   "dur_s": 0.72,
+   "curve": {
+    "type": "named",
+    "name": "easeInCubic"
+   },
+   "props": {
+    "opacity": [
+     0,
+     0.85
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Dimmen setzt 8 f nach dem Schliessen ein; ab Frame 247 hartes Schwarz.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 25,
+  "method": "Frame-Drill der Referenz + Werte aus der Replik",
+  "raw": "irisClose = 1-easeInCubic(prog(f,218,26)), radius*0.75, Mitte (0.5,0.42); dim easeInCubic(prog(f,226,18))*0.85"
+ },
+ "rules": [
+  "Anfang und Ende mit derselben Form klammern."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:Stunn3d.tsx",
+   "symbol": "irisClose",
+   "lines": "109, 147"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "stunn3d",
+  "docs": [
+   "external:stunn3d.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code mit prozeduralen Platzhaltern; Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren"
+}

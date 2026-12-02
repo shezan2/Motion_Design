@@ -1,0 +1,93 @@
+{
+ "id": "typed-char-drop-accent",
+ "name": "Getippte Zeichen fallen ein und kuehlen ab",
+ "family": "text-reveal",
+ "summary": "Tippen wie ref-keynote-ui: jedes Zeichen faellt aus 0,22 em unten ein, steht kurz in der Akzentfarbe und wird dann grau; Leerzeichen dauern etwas laenger.",
+ "use_when": "Prompts, Eingabefelder, Terminal - ueberall, wo Text sichtbar entstehen soll.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "duration_s": 0.1667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "char",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "named",
+    "name": "LAND"
+   },
+   "props": {
+    "y": [
+     6.9,
+     0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "char",
+   "start_s": 0,
+   "dur_s": 0.05,
+   "curve": {
+    "type": "linear"
+   },
+   "props": {
+    "opacity": [
+     0.25,
+     1
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Zeichenabstand 2,4-2,7/60 s (+1,5/60 s nach Leerzeichen); Farbe 5/60 s Akzent, dann 8/60 s Mischung zur Textfarbe.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "keyboard-take",
+   "offset_s": 0,
+   "anchor": "start",
+   "gain_db": -15
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 60,
+  "method": "aus dem Code gelesen (g = 60stel Sekunden), px von 1920 auf 1080 Breite umgerechnet",
+  "raw": "Typed: y = 0.22*size*(1-LAND(dt/10)), opacity clamp(0.25+dt/4), Farbe dt<5 Akzent, dann mix ueber 8; typeTimes fpc 2.4 (Terminal/Pill) bzw. 2.7 Default, Leerzeichen +1.5; Pill size 56 px (1920); Sound v4: EINE echte Tastatur-Aufnahme pro Tippstrecke statt Einzelanschlaegen, -15 dB"
+ },
+ "rules": [
+  "Tippen beginnt waehrend die Kamera noch faehrt; nie auf fertigen Text warten.",
+  "Ton auf dasselbe Ereignis wie das Bild legen (Einsatz oder Ton-Spitze), nie mehrere Ebenen auf denselben Moment stapeln."
+ ],
+ "pitfalls": [
+  "Sound v3 hatte 119 synthetische Einzelanschlaege -> 'klingt nach Slop'; v4 nimmt eine echte Aufnahme pro Strecke."
+ ],
+ "verdict": "approved",
+ "negative_ids": [],
+ "implementation": [
+  {
+   "lang": "remotion",
+   "path": "external:ui.tsx",
+   "symbol": "typeTimes / Typed",
+   "lines": "77-114"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "skill-showreel (ref-keynote-ui)",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code; Referenzname in Verkaufsversion neutralisieren (keynote-ui)"
+}

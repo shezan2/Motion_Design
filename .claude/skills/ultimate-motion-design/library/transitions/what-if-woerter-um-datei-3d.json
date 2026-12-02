@@ -1,0 +1,62 @@
+{
+  "id": "what-if-woerter-um-datei-3d",
+  "name": "Flache Wörter schräg um eine Voxel-Datei in einer 3D-Welt",
+  "family": "text-reveal",
+  "summary": "Vier flache Canvas-Schriftebenen (mit eingebackenem Schatten) stehen schräg um die Datei (Gruppe um −0,38 rad gedreht, Rollen −6/4/3/−5°); jede springt 0,12 s vor ihrem Wort mit Feder (z 0,76, ω 16) auf; die Kamera schwenkt dabei weiter.",
+  "use_when": "Satz „came from that one file“ in einer 3D-Welt, Text soll IN der Welt stehen (L0234).",
+  "duration_s": 0.5,
+  "phases": [
+    {
+      "role": "in",
+      "target": "word",
+      "start_s": 0,
+      "dur_s": 0.5,
+      "curve": {
+        "type": "spring",
+        "params": [
+          16,
+          0.76
+        ]
+      },
+      "props": {
+        "scale": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0.3,
+  "measured": {
+    "is_measured": true,
+    "fps_source": 30,
+    "method": "aus dem Code gelesen (px.js FILE_P1)",
+    "raw": "came 2.9 (-2.4,2.8,1.4) rechts -6°; from (3.3,0.4,1.6) links 4°; that 2.1 (-3.2,-2.6,1.4) rechts 3°; one file. orange 3.9 (-3.0,-7.4,2.0) links -5°; spring(0.76,16) ab Wort-0.12; T came 31.58 from 31.78 that 32.00 one 32.32"
+  },
+  "rules": [
+    "Text in 3D-Welten flach und schräg, nicht extrudiert (L0234)."
+  ],
+  "verdict": "untested",
+  "negative_ids": [
+    "what-if-text-extrudiert-frontal"
+  ],
+  "implementation": [
+    {
+      "lang": "html",
+      "path": "playbooks/showcase/what-if/code/px_world/px.js",
+      "symbol": "textPlane / FILE_P1"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F72/F73 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "styles": [
+    "what-if-showcase"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+ "styles": [
+  "dark-stage",
+  "brand-accent-lime"
+ ],
+ "overlap_s": 0,
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "hook-dolly-out-word-behind",
+ "name": "Hook-Dolly-out mit 3D-Wort hinter dem Sprecher",
+ "family": "camera-move",
+ "summary": "Erstes Bild startet eingezoomt (~1,4x) und faehrt in 0,6 s mit Expo-out auf 1,0 zurueck; das grosse 3D-Wort hinter dem Kopf skaliert mit dem Footage und ist anfangs genauso unscharf.",
+ "use_when": "Hook-Frame 0: Bewegung ab dem allerersten Frame, Kernwort hinter dem Sprecher.",
+ "duration_s": 0.6,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "scene+word",
+   "start_s": 0,
+   "dur_s": 0.6,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.0556,
+      0.19
+     ],
+     [
+      0.1111,
+      0.4987
+     ],
+     [
+      0.2222,
+      0.6306
+     ],
+     [
+      0.3333,
+      0.7625
+     ],
+     [
+      0.4444,
+      0.8417
+     ],
+     [
+      0.5556,
+      0.8945
+     ],
+     [
+      0.7778,
+      0.9736
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.379,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "overlay",
+   "target": "word-blur",
+   "start_s": 0,
+   "dur_s": 0.2667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.125,
+      0.2
+     ],
+     [
+      0.25,
+      0.3667
+     ],
+     [
+      0.375,
+      0.5333
+     ],
+     [
+      0.5,
+      0.6667
+     ],
+     [
+      0.625,
+      0.8
+     ],
+     [
+      0.75,
+      0.9
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     3.0,
+     0.0
+    ]
+   }
+  }
+ ],
+ "handoff": "Kein Vorgaenger (Frame 0). Wort liegt auf dem Footage-Layer und erbt dessen Bewegung; danach Glow-Puls f16-18.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 3.0,
+  "follows_velocity": true
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "SIFT auf statischem Hintergrund (xf91.json) + Report-Tabelle",
+  "raw": "Scale Code f1 1.379, f2 1.307 (xf91); Report: 1.41 (f1), 1.19 (f3), 1.14 (f5), 1.09 (f7), 1.06 (f9), 1.04 (f11), 1.01 (f15), 1.00 (f19). Wort-Unschaerfe f1:3, f2:2.4, f3:1.9, f4:1.4, f5:1, f6:0.6, f7:0.3, f9:0. Wort-Oberkante y 60->176 bis f15. Weitwinkel-Warp (Pincushion) waehrend der Fahrt. Glow-Puls f16-18: Face-Lerp 1.0/.82/.51/.31/.09, Luma +30 2 f hoch 2 f Abfall. Emojis fallen f8-12 auf die Buchstaben."
+ },
+ "rules": [
+  "Wort und Footage auf demselben Layer skalieren, sonst rutscht das Wort am Kopf",
+  "Kopf per Freisteller VOR das Wort",
+  "Expo-out, kein Ueberschwinger (Kamera)"
+ ],
+ "pitfalls": [
+  "Report (1.41) und Code (1.379) widersprechen sich fuer f1 um 0,03 – Code ist SIFT-gefittet, Report Erstmessung (pre-crop)"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_a.py",
+   "symbol": "xf91 / INTRO_SOFT / word_layer",
+   "lines": "23-33,171-200"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "vani.editor",
+  "docs": [
+   "external:report.md",
+   "external:BRIEF.md"
+  ]
+ },
+ "license_note": "eigener Code (Nachbau); Messwerte aus Fremdreferenz sind Fakten, Referenzname neutralisieren. Fonts OFL (Inter/Plus Jakarta/Urbanist/Allura). Der Nachbau bewegt Plates/Assets aus dem Referenzvideo – in der Verkaufsversion eigenes Material einsetzen."
+}

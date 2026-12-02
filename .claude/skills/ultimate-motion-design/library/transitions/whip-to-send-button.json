@@ -1,0 +1,299 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "whip-to-send-button",
+ "name": "Kamera-Whip auf den Senden-Button",
+ "family": "whip",
+ "summary": "Der Senden-Button gleitet rechts ins Feld, dann reißt die Kamera nach rechts-unten auf ihn (bis ~250 flat px/Frame in 6 Frames, danach exponentiell ~10 Frames aus); Button wächst dabei auf Bildmitte, Pfeil dreht 0 -> 90° mit 21 % Überschwinger.",
+ "use_when": "Von einem Text/Prompt auf einen Call-to-Action springen, kurz bevor er gedrückt wird.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "camera",
+   "target": "button-x",
+   "start_s": 0.0667,
+   "dur_s": 1.1,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.0572
+     ],
+     [
+      0.1333,
+      0.255
+     ],
+     [
+      0.2,
+      0.5007
+     ],
+     [
+      0.2667,
+      0.7131
+     ],
+     [
+      0.3333,
+      0.7978
+     ],
+     [
+      0.4,
+      0.8562
+     ],
+     [
+      0.4667,
+      0.8993
+     ],
+     [
+      0.5333,
+      0.9217
+     ],
+     [
+      0.6,
+      0.9573
+     ],
+     [
+      0.6667,
+      0.967
+     ],
+     [
+      0.7333,
+      0.9798
+     ],
+     [
+      0.8,
+      0.9892
+     ],
+     [
+      0.8667,
+      0.9958
+     ],
+     [
+      0.9333,
+      0.9992
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     1020.09,
+     540.0
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "button-size",
+   "start_s": 0.0667,
+   "dur_s": 0.9667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.0309
+     ],
+     [
+      0.1333,
+      0.1609
+     ],
+     [
+      0.2,
+      0.3631
+     ],
+     [
+      0.2667,
+      0.5785
+     ],
+     [
+      0.3333,
+      0.7358
+     ],
+     [
+      0.4,
+      0.8112
+     ],
+     [
+      0.4667,
+      0.8388
+     ],
+     [
+      0.5333,
+      0.8635
+     ],
+     [
+      0.6,
+      0.8916
+     ],
+     [
+      0.6667,
+      0.92
+     ],
+     [
+      0.7333,
+      0.933
+     ],
+     [
+      0.8,
+      0.9777
+     ],
+     [
+      0.8667,
+      0.9905
+     ],
+     [
+      0.9333,
+      0.9937
+     ],
+     [
+      0.9655,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "diameter": [
+     96.19,
+     147.66
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "arrow",
+   "start_s": 0.0,
+   "dur_s": 0.4667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0714,
+      0.0138
+     ],
+     [
+      0.1429,
+      0.0497
+     ],
+     [
+      0.2857,
+      0.1197
+     ],
+     [
+      0.3571,
+      0.2228
+     ],
+     [
+      0.4286,
+      0.3517
+     ],
+     [
+      0.5,
+      0.5074
+     ],
+     [
+      0.6429,
+      0.6243
+     ],
+     [
+      0.7143,
+      0.7274
+     ],
+     [
+      0.7857,
+      0.8435
+     ],
+     [
+      0.8571,
+      0.9503
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "rotate": [
+     0.0,
+     108.6
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Text und Box blenden bis f548 aus, während der Button schon fliegt; der grüne Rahmen 'wandert' als ~120°-Bogen auf den Button-Rand.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "camera",
+  "note": "Kamera ohne Überschwinger; nur der Pfeil schwingt 21 % über (108.6° bei Ziel 90°)"
+ },
+ "motion_blur": {
+  "type": "directional",
+  "max_px": 0,
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "anchor": "peak-velocity",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Blob-/Kreis-Fit des Buttons pro Frame (536-577)",
+  "raw": "_BX 536:1209 -> 569:640 flat px (Bildmitte); _BD 114 -> 175 flat px; _ARROW 0 -> 108.6 (f548) -> 57 (f573) Grad (Code-Kurve dreht nach dem Peak weiter zurück: Pfeil kippt von -> auf ↗); report T15: Button-Mitte 835->640 flat f544-565; lessons_c: 'whip ~250px/f within 6f then exp decay ~10f; blur ~80° shutter (not 180). Arrow rotation spring 0->90° in 10f, 21% overshoot'; smear() shutter 0.5 im Code"
+ },
+ "rules": [
+  "Whip-Blur nur ~80° Shutter, nicht 180°",
+  "Kamera landet ohne Überschwinger, Überschwinger nur im Objekt (Pfeil)"
+ ],
+ "pitfalls": [
+  "Pfeil-Phase hier nur bis zum Peak 108.6° (f548) abgebildet; danach läuft die Rotation im Code bis 57° zurück (Diagonal-Pfeil), das ist kein Settle auf 90°"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "_BX / _BYc / _BD / _ARROW / btn_track / smear / draw_send",
+   "lines": "65-96, 102-114, 229-236, 263-266, 321-350"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 1.1667
+}

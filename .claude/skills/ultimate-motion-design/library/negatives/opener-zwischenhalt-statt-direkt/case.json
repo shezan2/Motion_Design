@@ -1,0 +1,24 @@
+{
+ "id": "opener-zwischenhalt-statt-direkt",
+ "date": "2026-08-16",
+ "project": "own project",
+ "category": "transition",
+ "quote": "",
+ "symptom": "Der Sprecher fährt vom Vollbild erst auf einen Splitscreen-Zwischenstand und dann in die Box.",
+ "diagnosis": "Zwei Etappen statt einer Bewegung; zusätzlich Haus-Feder (damping 200/stiffness 120) für einen großen Weg: sitzt nach ~0,3 s und liest sich wie ein Schnitt.",
+ "measurable": [
+  {
+   "metric": "intermediate_holds im Morph",
+   "bad": ">=1",
+   "good": "0"
+  },
+  {
+   "metric": "morph_duration_s für Vollbild->Box",
+   "bad": "<0,4",
+   "good": "~0,75 am Opener, ~1,1 mitten im Video"
+  }
+ ],
+ "fix": "Ein Morph G_FULL -> G_BOX ab Frame 1 mit eigener Feder (stiffness 78, mass 1,4, damping 200), so getimt, dass die Textzone frei ist, wenn das erste Hook-Wort fällt.",
+ "rule": "Große Layout-Morphs ohne Zwischenhalt und mit einer Feder, deren Dauer zum Weg passt; lange Wege brauchen langsamere Federn.",
+ "shareable": true
+}

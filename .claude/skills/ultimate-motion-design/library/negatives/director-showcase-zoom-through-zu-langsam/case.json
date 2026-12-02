@@ -1,0 +1,22 @@
+{
+  "id": "director-showcase-zoom-through-zu-langsam",
+  "date": "2026-11-07",
+  "project": "Director Showcase",
+  "category": "timing",
+  "quote": "okay der zoom in also der höhe punkt muss viel schneller passieren",
+  "symptom": "Der Hoehepunkt des Zooms in den Monitor dauert zu lang, man sieht den Uebergang.",
+  "diagnosis": "Zoom-through 0,74 s.",
+  "measurable": [
+    {
+      "metric": "zoom_through_duration_s",
+      "bad": "0,74",
+      "good": "0,40-0,42 (Spitze am Rahmen)"
+    }
+  ],
+  "fix": "Zoom-through 0,40 s (spaeter THRU_DUR 0,42 + 70-ms-Fang), 3D-Push 0,59 s.",
+  "rule": "Der Hoehepunkt eines Zoom-throughs muss so schnell sein, dass man den Uebergang kaum merkt (~0,4 s, Spitzentempo an der Naht).",
+  "related_transitions": [
+    "director-showcase-monitor-zoom-through"
+  ],
+  "shareable": true
+}

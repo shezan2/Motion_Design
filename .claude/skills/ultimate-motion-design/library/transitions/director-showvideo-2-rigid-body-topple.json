@@ -1,0 +1,78 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0,
+ "sfx": [
+  {
+   "kind": "met_fast5",
+   "anchor": "start",
+   "gain_db": -12
+  },
+  {
+   "kind": "gravel_hit",
+   "anchor": "start",
+   "gain_db": -21
+  }
+ ],
+ "rules": [
+  "Umfallen immer per Rigid-Body, nie von Hand (L0077).",
+  "Genau EIN Aufprall-Sound auf dem Frame, in dem das Objekt aus dem Bild faellt (L0101)."
+ ],
+ "pitfalls": [
+  "Handgekeyframetes Fallen sah komisch aus (F18).",
+  "Zwei Metall-Sounds und zu spaet (F48/F49)."
+ ],
+ "negative_ids": [
+  "director-showvideo-2-fallsound-doppelt-spaet"
+ ],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-rigid-body-topple",
+ "name": "Objekte kippen per Rigid-Body von der Tischkante",
+ "family": "other",
+ "summary": "Kinematischer Anstoss ueber 6 Frames (Winkel 0/.03/.09/.18/.30/.44 rad), ab f0+6 freier Fall mit Masse 6,5, Reibung 0,55, Restitution 0,12, 20 Substeps, 30 Iterationen.",
+ "use_when": "Ein Objekt soll auf ein Wort (\"no Blender\") realistisch umfallen.",
+ "duration_s": 0.2,
+ "phases": [
+  {
+   "role": "in",
+   "target": "push",
+   "start_s": 0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "named",
+    "name": "easeInQuad"
+   },
+   "props": {
+    "angle_rad": [
+     0,
+     0.44
+    ]
+   }
+  }
+ ],
+ "handoff": "Danach Physik (nicht gekeyframed).",
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "hook_build.py push()",
+  "raw": "6 Frames kinematisch, mass 6.5 friction 0.55 restitution 0.12 substeps 20 iterations 30 | push.frames=0/.03/.09/.18/.30/.44 rad"
+ },
+ "implementation": [
+  {
+   "lang": "blender",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/blender/hook_build.py",
+   "symbol": "push()"
+  }
+ ]
+}

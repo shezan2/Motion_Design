@@ -1,0 +1,128 @@
+{
+ "id": "exposure-flash-cut",
+ "name": "Belichtungs-Blitz im Schnitt",
+ "family": "light-burst",
+ "summary": "Der Schnitt TH -> Seite versteckt sich in einer Tonkurve 1-(1-x)^p: der alte Shot ueberbelichtet in 2 Frames (p 1,45 -> 2,1), die neue Seite startet extrem ueberbelichtet (p 9 -> 6,7) und faellt in 3 Frames auf normal.",
+ "use_when": "Harte Schnitte zwischen TH und heller Seite; auch Seite -> TH (weisser Frame p 2,3 + erster TH-Frame p 4,45).",
+ "styles": [
+  "white-page-editorial"
+ ],
+ "duration_s": 0.2,
+ "phases": [
+  {
+   "role": "out",
+   "target": "th",
+   "start_s": 0.0,
+   "dur_s": 0.0667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.4091
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "tone_p": [
+     1.0,
+     2.1
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "page",
+   "start_s": 0.0833,
+   "dur_s": 0.1167,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1429,
+      0.2875
+     ],
+     [
+      0.4286,
+      0.9475
+     ],
+     [
+      0.7143,
+      0.9812
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "tone_p": [
+     9.0,
+     1.0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Schnitt liegt im hellsten Moment (zwischen f693 und f694); Seite baut sich sofort auf.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "anchor": "peak-velocity",
+   "offset_s": 0
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Tonkurven-Fit pro Frame (LUT gegen Rohframe)",
+  "raw": "tone(a,p) = 255*(1-(1-x)^p); TH 691:1,692:1.45,693:2.1; P2_FLASH 693.5:9,694:6.7,695:1.42,696:1.15,697:1; Seite->TH f788 weisse Flaeche p 2,3, f789 TH p 4,45; report A: TH->TH 2-Frame-Flash +1,7 EV / +3,3 EV; lessons C: 'p 1.45, 2.1, then page p 6.7->1.42->1.15->1'"
+ },
+ "rules": [
+  "Schnitt im Peak der Belichtung",
+  "Abklingen auf der neuen Szene schneller (3 f) als Anstieg"
+ ],
+ "pitfalls": [
+  "Eingangs-Phase springt von p 9 auf den Rohwert: bewusst harter Lichtwechsel, kein glatter Verlauf",
+  "check.py: jump page.tone_p - gewollter harter Lichtsprung am Schnitt (p 9 -> 6,7 -> 1,42)"
+ ],
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_c.py",
+   "symbol": "tone / P2_FLASH / draw",
+   "lines": "230-234,350,476-490"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-editorial",
+  "docs": [
+   "external:report.md",
+   "external:lessons_c.md"
+  ]
+ },
+ "shareable": true,
+ "negative_ids": []
+}

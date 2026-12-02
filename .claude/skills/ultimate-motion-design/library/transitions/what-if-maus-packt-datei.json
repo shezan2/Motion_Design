@@ -1,0 +1,119 @@
+{
+  "id": "what-if-maus-packt-datei",
+  "name": "Mauszeiger kommt von rechts im Bogen, packt eine Datei, zieht sie ins Fenster",
+  "family": "carrier",
+  "summary": "Zeiger fliegt 0,46 s (Minimum-Jerk) im Bogen von rechts außerhalb auf die Datei, Klick −14 % über 0,16 s, Datei springt +8 % und setzt sich auf +5 %, wird mit easeInOutCubic ins Ziel gezogen und schrumpft dabei (exp) auf 7,5 %, Drehung −8°·sin.",
+  "use_when": "„I dropped it into …“: Drag & Drop, das im VO genannt wird.",
+  "duration_s": 1.2,
+  "phases": [
+    {
+      "role": "in",
+      "target": "cursor",
+      "start_s": 0,
+      "dur_s": 0.46,
+      "curve": {
+        "type": "pchip",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.1,
+            0.0086
+          ],
+          [
+            0.2,
+            0.0579
+          ],
+          [
+            0.3,
+            0.1631
+          ],
+          [
+            0.4,
+            0.3174
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.6,
+            0.6826
+          ],
+          [
+            0.7,
+            0.8369
+          ],
+          [
+            0.8,
+            0.9421
+          ],
+          [
+            0.9,
+            0.9914
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "props": {
+        "x": [
+          281.2,
+          0
+        ]
+      }
+    },
+    {
+      "role": "carrier",
+      "target": "file",
+      "start_s": 0.46,
+      "dur_s": 0.74,
+      "curve": {
+        "type": "named",
+        "name": "easeInOutCubic"
+      },
+      "props": {
+        "scale": [
+          1.05,
+          0.075
+        ]
+      }
+    }
+  ],
+  "overlap_s": 0,
+  "measured": {
+    "is_measured": false,
+    "fps_source": 30,
+    "method": "Kurven aus dem Code (scene2.py mouse/grab/drag); Zeiger-Weg 500 px und die Zieh-Dauer 0,74 s (TD0 = dropped-0,10 bis TLAND = claude2-0,06 = 7,34..7,94) sind aus den Wortzeiten dieses Videos abgeleitet",
+    "raw": "TC0 = TA - 0.46, TA = TD0 - 0.10; p0 = (W+40, hy+150), Mitte +70 px; press sin über .16; grab = 1+.05*spring_ui(z .62, w 22)+.08*sin(pi*P(.30)); drag eioc, Skala exp -> 0.075, rot -8*sin(pi*u); SFX Klick 7,25 -17 (F90)"
+  },
+  "rules": [
+    "UI-Aktion aus dem VO sichtbar mit echtem Zeiger zeigen (L0231).",
+    "Beim Packen ein Mausklick (F90)."
+  ],
+  "verdict": "untested",
+  "implementation": [
+    {
+      "lang": "python-skia",
+      "path": "playbooks/showcase/what-if/code/py/whatif_motion.py",
+      "symbol": "mouse_path / press / grab"
+    }
+  ],
+  "source": {
+    "kind": "own-project",
+    "ref": "What If (Version B, v61)",
+    "docs": [
+      "F58/F90 umgesetzt, Abnahme offen"
+    ]
+  },
+  "shareable": true,
+  "license_note": "Eigener Code (teilbar). Im Projekt mit Claude-Marke, Helvetica Now (kommerziell) und privaten Sounds – die gehören nicht dazu.",
+  "negative_ids": [],
+  "styles": [
+    "what-if-showcase"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+ "styles": [
+  "showcase-code-3d"
+ ],
+ "overlap_s": 0.75,
+ "sfx": [],
+ "rules": [
+  "Reine Kameradrehung mit uebernommenem Winkeltempo (L0094)."
+ ],
+ "pitfalls": [
+  "Zurueckdrehen/seitlich fahren fuehlte sich falsch an (F36/F39)."
+ ],
+ "negative_ids": [],
+ "verdict": "approved",
+ "source": {
+  "kind": "own-project",
+  "ref": "director-showvideo-2",
+  "docs": [
+   "<library>/playbooks/showcase/director-showvideo-2/PLAYBOOK.md",
+   "<library>/playbooks/showcase/director-showvideo-2/lessons.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "eigener Code (Director Showvideo 2); Szenen-Inhalte mit Claude-Marke nicht mitgeben",
+ "id": "director-showvideo-2-yaw-continue-hermite",
+ "name": "Weiterdrehen mit uebernommenem Winkeltempo",
+ "family": "camera-move",
+ "summary": "Nach dem Orbit dreht die Kamera im selben Winkeltempo weiter auf eine Seitenwand (Hermite auf Yaw), die Position rollt mit tau 0,35 aus, danach Push 0,55 (smootherstep).",
+ "use_when": "\"weiter drehen\" in Richtung der laufenden Bewegung, ohne Zurueckdrehen.",
+ "duration_s": 3.56,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "yaw",
+   "start_s": 0,
+   "dur_s": 1.57,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "window_s": [
+     14.38,
+     15.95
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "push",
+   "start_s": 0.82,
+   "dur_s": 2.74,
+   "curve": {
+    "type": "named",
+    "name": "easeInOutCubic"
+   },
+   "props": {
+    "window_s": [
+     15.2,
+     17.94
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Konstanten scene3.js",
+  "raw": "continueYaw 14.38-15.95, coastPos tau 0.35, push 0.55 15.2-17.94 | yaw.start_tempo=Winkeltempo des Orbits; push.amount=0.55; push.curve_code=smootherstep"
+ },
+ "implementation": [
+  {
+   "lang": "html",
+   "path": "<library>/playbooks/showcase/director-showvideo-2/code/camera/camera_paths.js",
+   "symbol": "continueYaw, coastPos"
+  }
+ ]
+}

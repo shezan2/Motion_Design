@@ -1,0 +1,184 @@
+{
+ "verdict": "untested",
+ "negative_ids": [],
+ "shareable": true,
+ "id": "tracking-in-right-to-left",
+ "name": "Tracking-in, Wörter von rechts nach links",
+ "family": "text-reveal",
+ "summary": "Eine Metrik-Zeile baut sich von rechts nach links auf: jedes Wort blendet in Akzentfarbe mit Blur ein und konvergiert mit großem Startabstand (weiter links = weiter weg, 8-80 flat px) auf normale Laufweite; Farbe kippt nach 2 Frames über 12 Frames in Grau.",
+ "use_when": "Kennzahl-/Ergebnis-Zeilen, deren Wert rechts steht und zuerst gelesen werden soll.",
+ "styles": [
+  "keynote-ui"
+ ],
+ "phases": [
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0.0,
+   "dur_s": 1.0,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0667,
+      0.1
+     ],
+     [
+      0.1333,
+      0.25
+     ],
+     [
+      0.2333,
+      0.525
+     ],
+     [
+      0.3333,
+      0.6625
+     ],
+     [
+      0.4333,
+      0.8
+     ],
+     [
+      0.5667,
+      0.8938
+     ],
+     [
+      0.7,
+      0.95
+     ],
+     [
+      0.8333,
+      0.9875
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "x": [
+     -67.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0.0667,
+   "dur_s": 0.4,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1667,
+      0.3
+     ],
+     [
+      0.3333,
+      0.45
+     ],
+     [
+      0.5,
+      0.65
+     ],
+     [
+      0.6667,
+      0.82
+     ],
+     [
+      0.8333,
+      0.93
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "accent_to_grey": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "word",
+   "start_s": 0,
+   "dur_s": 0.133,
+   "curve": {
+    "type": "named",
+    "name": "easeOutCubic"
+   },
+   "props": {
+    "opacity": [
+     0,
+     1
+    ],
+    "blur": [
+     3,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0.1,
+ "handoff": "Wörter starten alle 2,5-3,5 Frames von rechts nach links (ARR: f354, Ending f356.5, Total f359, 2024 f362.5); Folgezeilen links->rechts 2,3 f/Wort mit 20 px Rise.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "none",
+  "note": "exponentielle Konvergenz, Halbwertszeit 6 Frames"
+ },
+ "motion_blur": {
+  "type": "gaussian",
+  "max_px": 3,
+  "follows_velocity": false
+ },
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Wortposition pro Frame relativ zur Ruhelage",
+  "raw": "_DX je Wort: ARR: -8..-12.5, Ending -26/-28, Total -45, 2024 -66, Excel -80, Key -62, Metrics -70 flat px -> 0 bis f393-398; _RISE Folgezeilen {-1:20,0:17,2:11,4:7,6:4.5,8:2.5,10:1.2,13:0}; _CMIX Akzent->Grau {2:0 .. 14:1}; Akzentfarben blau #2A6BE0, grün #4CC23A, amber #D9A21E; lessons_b: 'tracking-in right-to-left every 2.5-3.5f, start 10-80px away, exp converge half-life 6f; colour accent 2f then grey over 12f'. Einblend-Fade 4 Frames + Blur geschätzt aus report T12 ('fades+blurs in ~4 frames')"
+ },
+ "rules": [
+  "Startabstand wächst mit Entfernung vom Anker (rechts)",
+  "Werte behalten Akzentfarbe, nur Labels werden grau",
+  "Exit: ease-in nach oben, Labels zuerst, Wert 2f später"
+ ],
+ "pitfalls": [
+  "Gleicher Startabstand für alle Wörter sieht wie ein Block-Slide aus"
+ ],
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:sc_b.py",
+   "symbol": "_CMIX / _DX / _RISE / _EXIT_L / _EXIT_V / WORDS6 / draw_s6",
+   "lines": "480-574"
+  }
+ ],
+ "source": {
+  "kind": "reference-replica",
+  "ref": "ref-keynote-ui (Keynote-Hook, s2)",
+  "docs": [
+   "external:report.md",
+   "external:lessons_a.md",
+   "external:lessons_b.md",
+   "external:lessons_c.md",
+   "external:lessons_d.md"
+  ]
+ },
+ "license_note": "eigener Code (skia + Inter, OFL); Messwerte aus Fremdreferenz sind Fakten, Referenzname in Verkaufsversion neutralisieren (keynote-ui)",
+ "duration_s": 1.0000006
+}

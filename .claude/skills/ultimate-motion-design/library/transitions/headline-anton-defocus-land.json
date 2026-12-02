@@ -1,0 +1,110 @@
+{
+ "id": "headline-anton-defocus-land",
+ "name": "Anton-Headline landet aus Defokus + Script-Ecke",
+ "family": "text-reveal",
+ "summary": "Grosse Anton-Headline startet 12 % zu gross, 14 px unscharf, 35 % deckend und setzt sich in 7 Frames; das Script-Wort an der oberen linken Ecke schreibt sich Buchstabe fuer Buchstabe mit Defokus.",
+ "use_when": "Headline im oberen Drittel ueber dem Kopf (the client-Reel), Kernaussage gross.",
+ "styles": [
+  "the client-reel"
+ ],
+ "duration_s": 0.233,
+ "phases": [
+  {
+   "role": "in",
+   "target": "headline",
+   "start_s": 0,
+   "dur_s": 0.233,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.4286,
+      0.75
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "scale": [
+     1.12,
+     1.0
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "headline-blur",
+   "start_s": 0,
+   "dur_s": 0.2,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.5,
+      0.6429
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "blur": [
+     14,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Headline-Onset 3 Frames vor dem Wort, Script 2 Frames vor seinem Wort; in der Haltephase langsamer Push +0.12 %/Frame (Diplom).",
+ "measured": {
+  "is_measured": false,
+  "fps_source": 30,
+  "method": "Code-Tabellen",
+  "raw": "a=tab(kb,{0:.35,2:.8,4:1}); bl=tab(kb,{0:14,3:5,6:0}); sc=tab(kb,{0:1.12,3:1.03,7:1}); Schatten .35-.4 blur 18 ab Frame 3; Anton 250 px, max. Breite 780-820; Script Great Vibes 112-120: Stagger 1.2 f (Stein) / .45 f (Diplom), a {0:.3,2:.8,4:1} bzw. {0:.3,1.5:.8,3:1}, bl {0:10,3:3,5:0}; Exit 3 Frames alpha->0 blur +10"
+ },
+ "verdict": "untested",
+ "implementation": [
+  {
+   "lang": "python-skia",
+   "path": "external:edit_v5.py",
+   "symbol": "headline",
+   "lines": "226-250"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "headline / script_text",
+   "lines": "203-258"
+  },
+  {
+   "lang": "python-skia",
+   "path": "external:edit.py",
+   "symbol": "headline",
+   "lines": "198-228"
+  }
+ ],
+ "source": {
+  "kind": "own-project",
+  "ref": "the client Stein / Diplom / Werkzeug",
+  "docs": [
+   "external:README.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Code eigen; Anton + Great Vibes (OFL)",
+ "negative_ids": []
+}

@@ -1,0 +1,17 @@
+{
+ "id": "would-you-rather",
+ "group": "faceless",
+ "shareable": true,
+ "data_gaps": [
+  "Keine WYR-Komponente (zwei Haelften, Prozentbalken-Aufloesung, Timer)",
+  "Keine Datenquelle fuer echte Abstimmungs-Prozente (meist erfunden)",
+  "Kein Frame-Breakdown einer Referenz (Schnitte/min, Beat-Zeiten, Caption-Position nur geschaetzt)",
+  "Sprechtempo (wpm) nicht an Referenzen gemessen"
+ ],
+ "license_risks": [
+  "Erfundene Prozentwerte als echte Umfrage ausgeben ist irrefuehrend",
+  "Fremdbilder pro Option (Promis, Marken) – Rechte",
+  "Massenproduktion per Template: YouTube 'inauthentic content'"
+ ],
+ "refs_verified": "YouTube oEmbed, 2026-10-28"
+}

@@ -1,0 +1,125 @@
+{
+ "id": "pill-stretch-tilt",
+ "name": "Pille dehnt sich statt zu fliegen",
+ "family": "pop-in",
+ "summary": "Die linke Kante bleibt stehen, die Pille dehnt sich in 5 Frames auf volle Breite und pendelt dabei in der Neigung aus; Glanz und Text kommen 2 Frames nach der Form.",
+ "use_when": "Pills, Tags, Suchleisten, die erscheinen sollen.",
+ "styles": [
+  "keynote-ui",
+  "talking-head"
+ ],
+ "duration_s": 0.1667,
+ "phases": [
+  {
+   "role": "in",
+   "target": "pill",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.2,
+      0.1718
+     ],
+     [
+      0.4,
+      0.434
+     ],
+     [
+      0.6,
+      0.7324
+     ],
+     [
+      0.8,
+      0.9313
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "props": {
+    "width": [
+     0,
+     553
+    ]
+   }
+  },
+  {
+   "role": "in",
+   "target": "pill",
+   "start_s": 0,
+   "dur_s": 0.1667,
+   "curve": {
+    "type": "pchip",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      1
+     ],
+     [
+      0.5,
+      0.481
+     ],
+     [
+      0.75,
+      0.792
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "props": {
+    "rotate": [
+     -13.4,
+     0
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "handoff": "Text/Glanz 2 f hinter der Form.",
+ "overshoot": {
+  "pct": 0,
+  "applies_to": "object",
+  "note": "Neigung -13,4 -> +6,6 -> -2,9 -> +1,3 Grad"
+ },
+ "motion_blur": {
+  "type": "none"
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30,
+  "method": "Frame-Messung an Referenzen (Technik-Katalog)",
+  "raw": "Breite 0 -> 95 -> 240 -> 405 -> 515 -> 553 px in 5 f, Neigung -13.4 -> +6.6 -> -2.9 -> +1.3 Grad [vani]; Neigungswerte auf 4 Zwischenframes verteilt, Endwert 0 gesetzt"
+ },
+ "rules": [
+  "Container zuerst, Inhalt 2-4 f danach."
+ ],
+ "pitfalls": [],
+ "verdict": "untested",
+ "negative_ids": [],
+ "implementation": [],
+ "source": {
+  "kind": "derived-rule",
+  "ref": "vani",
+  "docs": [
+   "external:technique-catalog.md"
+  ]
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenzen (Fakten), Regeln selbst formuliert; Quelle ist eigene Katalog-Erweiterung"
+}
