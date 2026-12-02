@@ -1,0 +1,23 @@
+1
+00:00:00,060 --> 00:00:02,620
+Book a sports photographer in four steps.
+
+2
+00:00:03,090 --> 00:00:06,410
+One, find your photographer by sport and price.
+
+3
+00:00:06,840 --> 00:00:10,550
+Two, check their profile: their photos and free dates.
+
+4
+00:00:11,000 --> 00:00:14,460
+Three, pick a package and a date, then add the venue.
+
+5
+00:00:14,870 --> 00:00:18,940
+Four, pay securely. It's held until you get your photos.
+
+6
+00:00:19,260 --> 00:00:21,670
+Book yours at outtakes.sg

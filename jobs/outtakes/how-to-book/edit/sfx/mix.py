@@ -27,7 +27,22 @@ SRC = os.environ.get("OT_SRC", "synth")
 # ---------------------------------------------------------------- the scene's clock
 T = {k: float(v) for k, v in re.findall(r"(\w+):\s*(-?\d+(?:\.\d+)?)", re.search(r"const T = \{(.*?)\};", SCENE, re.S).group(1))}
 KEYS = [int(v) for v in re.search(r"const KEYS = \[([^\]]*)\]", SCENE).group(1).split(",")]
-DUR = T["last"] / FPS
+VOCUT = os.environ.get("OT_VO") == "1"       # the voiceover cut: the picture is time-warped (html/scene.js WARP), 22.17 s
+WARP = [[int(a), int(b)] for a, b in re.findall(r"\[(\d+), (\d+)\]", re.search(r"const WARP = \[(.*?)\];", SCENE, re.S).group(1))]
+
+
+def nf(sf):
+    """scene frame -> film frame (identity unless the voiceover cut)"""
+    if not VOCUT:
+        return sf
+    for i in range(1, len(WARP)):
+        if sf <= WARP[i][1]:
+            (a, sa), (b, sb) = WARP[i - 1], WARP[i]
+            return a + (b - a) * (sf - sa) / (sb - sa)
+    return WARP[-1][0] + (sf - WARP[-1][1])
+
+
+DUR = (665 if VOCUT else T["last"]) / FPS
 N = int(round(SR * DUR))
 
 
@@ -99,6 +114,7 @@ def place(name, frame, gain_db=0.0, rate=1.0, pan=0.0, src=None, fin=0.003, fout
     ref = ((A[file] - src[0]) / rate) if anchor else 0.0
     a = fade(a, fin, fout) * (10 ** (gain_db / 20))
     a = a * np.array([np.sqrt(0.5 * (1 - pan)) * 1.414, np.sqrt(0.5 * (1 + pan)) * 1.414], np.float32)
+    frame = nf(frame)
     t = frame / FPS
     start = int(round((t - ref) * SR))
     if start < 0:
@@ -151,17 +167,17 @@ place("tap", T["tapPay"], -1.5, 0.9, 0.0, what="press Pay S$65 (press and cut)")
 # ---------------------------------------------------------------- the end: one beat drop on the lock, then silence
 whoosh(T["end"] + 3, -10, 0.85, 0.0, "the wordmark resolves out of the cut")
 place("boom", T["lock"], -2.5, 1.0, 0.0, fin=0.002, fout=0.8, what="BEAT DROP on the OUTTAKES lock")
-if "roomtone" in VOICE:                                              # a quiet bed under the steps, gone before the lock
+if "roomtone" in VOICE and os.environ.get("OT_BED") == "1":   # removed by default (user, 2 Dec: no white noise)                                              # a quiet bed under the steps, gone before the lock
     place("roomtone", 0, -3.0, 1.0, 0.0, src=(10.0, 10.0 + T["lock"] / FPS - 0.2), fin=0.25, fout=0.35, anchor=False, what="room tone bed")
 
 mix[int((DUR - 0.45) * SR):] = 0.0                               # last 0.45 s: true silence
 peak = np.abs(mix).max()
 mix *= 0.89 / max(peak, 1e-6)
-with wave.open(str(HERE / "sfx_raw.wav"), "wb") as w:
+with wave.open(str(HERE / ("sfx_raw_vo.wav" if VOCUT else "sfx_raw.wav")), "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-(HERE.parent / "cues.json").write_text(json.dumps({"fps": FPS, "duration_s": round(DUR, 4), "source": SRC,
+(HERE.parent / ("cues_vo.json" if VOCUT else "cues.json")).write_text(json.dumps({"fps": FPS, "duration_s": round(DUR, 4), "source": SRC,
                                                    "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
 print(f"{len(cues)} cues ({SRC}), {DUR:.3f} s -> edit/sfx/sfx_raw.wav, edit/cues.json")

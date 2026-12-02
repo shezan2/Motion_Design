@@ -1,0 +1,3 @@
+render: 1080x1920 @ 120 fps, frames 1980..2659 (680), capture=canvas, driver=playwright (/usr/bin/google-chrome)
+  frame 1/680  frame 121/680  frame 241/680  frame 361/680  frame 481/680  frame 601/680  frame 680/680
+done: /home/user/w5-recovery-club-website/jobs/outtakes/how-to-book/cache_vo/v_3.mp4 (680 frames, 5.667 s) in 177.3 s

@@ -49,6 +49,15 @@
   const FORM_DY = 710, SHEET_FOOT = 1311, SHEET_HEAD = 112;
   // the recordings' own scrolls (iOS scrolls start at full speed) become eased camera moves: content coordinates are the
   // pre-scroll plate coordinates, and frames after a scroll are drawn that much lower (sheet 156 px, checkout 342 px)
+  // voiceover cut (index120vo.html sets HTB_VO): film frame -> scene frame, so each step title lands on the voice saying
+  // its number; measured onsets in the take: One 3.09 s, Two 6.84, Three 11.0, Four 14.87, "Book yours" 19.26
+  const VO = !!window.HTB_VO;
+  const WARP = [[0, 0], [90, 80], [202, 179], [328, 289], [442, 415], [572, 527], [656, 594]];
+  function warp(fn) {
+    if (!VO) return fn;
+    for (let i = 1; i < WARP.length; i++) if (fn <= WARP[i][0]) { const [a, sa] = WARP[i - 1], [b, sb] = WARP[i]; return sa + (sb - sa) * (fn - a) / (b - a); }
+    return 594 + (fn - 656);
+  }
   const SHEET_SCROLL = 156, FORM_Y = SHEET_SCROLL + FORM_DY, CO_DY = 342;
   // the profile behind the sliding sheet, in sheet coordinates (the page as it sat when Book was tapped in the recording)
   const PROF_DX = -1493, PROF_DY = -414;
@@ -491,11 +500,11 @@
       window.__htb = { T, TAPS, KEYS, STEPS, REMAP, px: E.cache.px, cam: (seg, f) => camAt(CAM[seg], f), segAt };   // sound sheet, checks
     },
     async prepare(t) {
-      const f = Math.round(t * FPS * 1000) / 1000;
+      const f = Math.round(warp(Math.round(t * FPS * 1000) / 1000) * 1000) / 1000;
       await Promise.all(platesFor(f).map(need));
     },
     draw(ctx, t, env) {
-      const f = Math.round(t * FPS * 1000) / 1000;
+      const f = Math.round(warp(Math.round(t * FPS * 1000) / 1000) * 1000) / 1000;
       ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
       if (f >= T.end) { drawEnd(ctx, f); grain(ctx, Math.floor(f), 0.06); return; }
       ground(ctx, f);

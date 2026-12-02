@@ -13,15 +13,6 @@
    "what": "BOOK lands"
   },
   {
-   "t": 0.0,
-   "frame": 0,
-   "sound": "roomtone",
-   "gain_db": -3.0,
-   "rate": 1.0,
-   "anchor": "onset",
-   "what": "room tone bed"
-  },
-  {
    "t": 0.133,
    "frame": 4.0,
    "sound": "tick",

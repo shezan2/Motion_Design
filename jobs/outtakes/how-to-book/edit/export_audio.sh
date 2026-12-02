@@ -20,5 +20,8 @@ loud() {  # loud IN OUT TARGET_LUFS: two-pass loudnorm, a peak limiter, then pas
 }
 PYTHONDONTWRITEBYTECODE=1 python3 edit/sfx/mix.py
 loud edit/sfx/sfx_raw.wav edit/sfx/sfx_mix.wav -14.2
+OT_VO=1 PYTHONDONTWRITEBYTECODE=1 python3 edit/sfx/mix.py
+python3 edit/vo/vo_mix.py
+loud edit/vo/vo_raw.wav edit/vo/vo_mix.wav -14.2
 f=edit/sfx/sfx_mix.wav
 echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) s $(ffmpeg -hide_banner -nostats -i $f -af ebur128=peak=true -f null - 2>&1 | grep -E '^\s+(I|Peak):' | tr -s ' ' | tr '\n' ' ')"
