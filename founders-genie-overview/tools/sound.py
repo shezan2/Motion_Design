@@ -9,7 +9,7 @@ import json, os, subprocess, sys, wave
 import numpy as np
 from scipy.signal import fftconvolve
 
-SR, FPS, FRAMES = 48000, 30, 1222
+SR, FPS, FRAMES = 48000, 30, 1380
 N = int(round(FRAMES / FPS * SR))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = sys.argv[1]
@@ -38,23 +38,91 @@ SFX = {
     'soft_hit': 'impact/kenney-impact-impactsoft-heavy-000.ogg', 'big_hit': 'impact/fs-177242-cinematic-impact.ogg',
     'riser': 'riser/fs-685256-riser-sound-effect-short-wav.ogg', 'shimmer': 'ding/fs-349504-triangle-open-04.ogg',
 }
-# frame, sound, gain dB, note.  Frames match the T table in html/index.html.
+# Timing table: keep identical to `T` in html/index.html.
+T = dict(kw=[118, 168, 204, 247], conv=286, bars=312, arc=326, bloom=342, lock=354, wm=368, tag=384, b4=480, b5=600,
+         open0=664, period=72, conv2=1104, pay=1120, payOut=1212, arc2=1218, drop=1222, wm2=1236, line2=1250, cta=1260)
+BIG_HIT = T['bloom'] + 3
+LOGO_HIT = T['drop'] + 5
+# frame, sound, gain dB, note
 CUES = [
     (8, 'pop2', -22, 'question chip'), (26, 'pop', -22, 'question chip'), (44, 'pop2', -22, 'question chip'), (62, 'pop', -23, 'question chip'),
     (40, 'soft_hit', -15, '"questions." lands'),
-    (118, 'tick', -15, 'keyword: validating an idea'), (150, 'tick', -15, 'keyword: finding customers'),
-    (183, 'tick', -15, 'keyword: building the MVP'), (216, 'tick', -14, 'keyword: raising capital'),
-    (286, 'riser', -13, 'questions converge (riser ends on the bars)'),
-    (282, 'whoosh', -13, 'lime bars whip in'), (298, 'swoosh', -17, 'arc draws'),
-    (317, 'big_hit', -7, 'bloom: night turns to day'), (340, 'pop', -19, 'wordmark'),
-    (404, 'whoosh', -16, 'lockup leaves'), (414, 'swoosh', -17, 'expert tile arrives'), (436, 'tick2', -19, 'line joins them'),
-    (446, 'pop', -14, '1:1'), (462, 'tick2', -21, 'chip'), (468, 'tick2', -21, 'chip'),
-    (528, 'whoosh', -14, 'line inflates into the list'), (548, 'tick', -23, 'pill'), (554, 'tick', -24, 'pill'), (560, 'tick', -24, 'pill'),
-] + [c for i in range(6) for c in ((590 + 72 * i, 'swoosh', -17, f'area {i + 1} opens'), (590 + 72 * i + 9, 'tick2', -22, f'area {i + 1} first chip'))] + [
-    (1030, 'whoosh', -14, 'list collapses into the bars'), (1046, 'tick', -18, 'payoff line'), (1070, 'swipe', -19, 'highlighter'),
-    (1120, 'whoosh', -16, 'payoff leaves'), (1126, 'swoosh', -17, 'arc draws'),
-    (1135, 'soft_hit', -7, 'block lands: logo complete'), (1135, 'shimmer', -21, 'logo tail'), (1168, 'click', -14, 'CTA'),
+] + [(f, 'tick', -15, f'keyword {i + 1}') for i, f in enumerate(T['kw'])] + [
+    (T['bars'] + 2, 'riser', -13, 'questions converge (riser ends as the bars arrive)'),
+    (T['bars'] - 2, 'whoosh', -13, 'lime bars whip in'), (T['arc'], 'swoosh', -17, 'arc draws'),
+    (BIG_HIT, 'big_hit', -7, 'bloom: night turns to day'), (T['wm'], 'pop', -19, 'wordmark'),
+    (T['b4'], 'whoosh', -16, 'lockup leaves'), (T['b4'] + 10, 'swoosh', -17, 'expert tile arrives'), (T['b4'] + 32, 'tick2', -19, 'line joins them'),
+    (T['b4'] + 42, 'pop', -14, '1:1'), (T['b4'] + 58, 'tick2', -21, 'chip'), (T['b4'] + 64, 'tick2', -21, 'chip'),
+    (T['b5'], 'whoosh', -14, 'line inflates into the list'), (T['b5'] + 20, 'tick', -23, 'pill'), (T['b5'] + 26, 'tick', -24, 'pill'), (T['b5'] + 32, 'tick', -24, 'pill'),
+] + [c for i in range(6) for c in ((T['open0'] + T['period'] * i, 'swoosh', -17, f'area {i + 1} opens'),
+                                    (T['open0'] + T['period'] * i + 9, 'tick2', -22, f'area {i + 1} first chip'))] + [
+    (T['conv2'], 'whoosh', -14, 'list collapses into the bars'), (T['pay'], 'tick', -18, 'payoff line'), (T['pay'] + 40, 'swipe', -19, 'highlighter'),
+    (T['payOut'], 'whoosh', -16, 'payoff leaves'), (T['arc2'], 'swoosh', -17, 'arc draws'),
+    (LOGO_HIT, 'soft_hit', -7, 'block lands: logo complete'), (LOGO_HIT, 'shimmer', -21, 'logo tail'), (T['cta'], 'click', -14, 'CTA'),
+    (1344, 'shimmer', -20, 'tail under the last word, rings to the end'),
 ]
+
+# Voiceover: (start s in the take, end s in the take, start s in the film, line). Take: edit/vo/hope-take1.mp3
+VO = [
+    (0.06, 1.24, 0.10, 'Building a startup?'),
+    (1.59, 3.21, 1.35, 'So many questions.'),
+    (3.59, 5.40, 3.75, "Whether you're validating an idea,"),
+    (5.65, 6.80, 5.62, 'finding customers,'),
+    (6.97, 8.31, 6.83, 'building the MVP,'),
+    (8.33, 9.46, 8.27, 'or raising capital.'),
+    (9.96, 10.91, 12.30, 'Founders Genie.'),
+    (11.31, 13.95, 13.35, 'Practical, one-on-one startup advisory.'),
+    (14.33, 17.19, 16.55, 'We connect founders with experienced professionals.'),
+    (17.54, 18.41, 19.55, 'Hands-on help,'),
+    (18.57, 19.97, 20.55, 'across six areas.'),
+    (20.30, 21.44, 22.43, 'Strategy and growth.'),
+    (21.82, 23.43, 24.83, 'Fundraising and finance.'),
+    (23.69, 24.97, 27.23, 'Product and technology.'),
+    (25.32, 26.68, 29.63, 'Marketing and branding.'),
+    (27.01, 28.47, 32.03, 'People and operations.'),
+    (28.75, 30.37, 34.43, 'And business development.'),
+    (30.74, 31.98, 37.38, 'Practical advice.'),
+    (32.24, 33.57, 38.70, 'Actionable outcomes.'),
+    (33.82, 36.01, 41.70, 'For founders, at every stage.'),
+    (36.35, 37.73, 44.05, 'Message us on LinkedIn.'),
+]
+
+
+def vo_track(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    take = np.frombuffer(raw, np.float32).astype(np.float64)
+    buf = np.zeros(N); speech = np.zeros(N, bool); ref = None
+    for a, b, at, _ in VO:
+        x = take[int(a * SR):int(b * SR)].copy()
+        rms = np.sqrt(np.mean(x[np.abs(x) > db(-45) * np.abs(x).max()] ** 2))      # speech loudness of the line
+        ref = ref or rms
+        x *= ref / rms                                                               # level-match every line
+        f = int(.012 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        s = int(round(at * SR)); e = min(N, s + len(x))
+        assert not speech[s:e].any(), f'VO overlap at {at}'
+        buf[s:e] += x[:e - s]; speech[s:e] = True
+    return buf / np.abs(buf).max() * db(-3), speech
+
+
+def duck(speech, depth_db=-17, pre=.15, post=.25, smooth=.03):
+    """gain curve: -depth while the voice speaks, clamped `pre` s before each word and held `post` s after"""
+    from scipy.ndimage import maximum_filter1d
+    from scipy.signal import filtfilt
+    on = speech.astype(float)
+    on = maximum_filter1d(on, int((pre + post) * SR) + 1, origin=int((post - pre) / 2 * SR))
+    g = np.where(on > 0, db(depth_db), 1.0)
+    k = np.exp(-1 / (smooth * SR))
+    return filtfilt([1 - k], [1, -k], g)
+
+
+def srt(path):
+    def ts(t): ms = int(round(t * 1000)); return f'{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}'
+    groups = [[0, 1], [2], [3], [4], [5], [6, 7], [8], [9, 10], [11], [12], [13], [14], [15], [16], [17, 18], [19], [20]]
+    with open(path, 'w') as fh:
+        for n, g in enumerate(groups, 1):
+            a = VO[g[0]][2]; b = VO[g[-1]][2] + VO[g[-1]][1] - VO[g[-1]][0] + .25
+            if n < len(groups): b = min(b, VO[groups[n][0]][2] - .04)
+            fh.write(f"{n}\n{ts(a)} --> {ts(b)}\n{' '.join(VO[i][3] for i in g)}\n\n")
 
 
 def place(buf, x, frame, gain, align='start'):
@@ -143,7 +211,7 @@ def bed_track():
     g = np.ones(N)
     tt = np.arange(N) / SR
     g *= np.interp(tt, [0, 2, 9.6, 10.47], [.55, .7, .9, 1.0])
-    for hit in (317, 1136):
+    for hit in (BIG_HIT, LOGO_HIT):
         a, b = fs(hit) - int(.28 * SR), fs(hit)
         g[a:b] *= np.linspace(1, .25, b - a); g[b:b + int(.08 * SR)] *= np.linspace(.25, 1, int(.08 * SR))
     g *= np.clip((N - np.arange(N)) / (1.1 * SR), 0, 1) ** .7
@@ -160,12 +228,22 @@ def write(path, x):
 
 
 if __name__ == '__main__':
-    sfx = sfx_track(); bed = bed_track()
+    # usage: python3 tools/sound.py <sfx kit> [--vo take.mp3]   (with --vo: voice + SFX, no music)
+    sfx = sfx_track()
     floor = np.random.default_rng(3).standard_normal(N) * db(-66)       # room-tone floor: no digital silence
-    write(os.path.join(ROOT, 'mix', 'sfx.wav'), sfx * .9 + floor)
-    write(os.path.join(ROOT, 'mix', 'bed.wav'), bed * db(-6))
-    write(os.path.join(ROOT, 'mix', 'mix.wav'), (bed * db(-11) + sfx * .9 + floor) * .9)
+    if '--vo' in sys.argv:
+        vo, speech = vo_track(sys.argv[sys.argv.index('--vo') + 1])
+        mix = vo + sfx * .9 * duck(speech) + floor
+        write(os.path.join(ROOT, 'mix', 'vo.wav'), vo + floor)
+        write(os.path.join(ROOT, 'mix', 'sfx_vo.wav'), sfx * .9 * duck(speech) + floor)
+        write(os.path.join(ROOT, 'mix', 'mix_vo.wav'), mix / np.abs(mix).max() * .9)
+        srt(os.path.join(ROOT, 'final', 'founders-genie-overview-9x16.srt'))
+        print('wrote mix/vo.wav, mix/mix_vo.wav, final/founders-genie-overview-9x16.srt')
+    else:
+        bed = bed_track()
+        write(os.path.join(ROOT, 'mix', 'sfx.wav'), sfx * .9 + floor)
+        write(os.path.join(ROOT, 'mix', 'mix.wav'), (bed * db(-11) + sfx * .9 + floor) * .9)
     with open(os.path.join(ROOT, 'edit', 'cues.json'), 'w') as fh:
         json.dump({'fps': FPS, 'cues': [{'frame': f, 'at_s': round(f / FPS, 3), 'sound': k, 'file': SFX[k], 'gain_db': g, 'event': n}
-                                        for f, k, g, n in sorted(CUES)]}, fh, indent=1)
-    print('wrote mix/sfx.wav, mix/bed.wav, mix/mix.wav, edit/cues.json')
+                                        for f, k, g, n in sorted(CUES)],
+                   'vo': [{'film_s': at, 'take_s': [a, b], 'line': t} for a, b, at, t in VO]}, fh, indent=1)

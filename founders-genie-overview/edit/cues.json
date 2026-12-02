@@ -47,311 +47,489 @@
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -15,
-   "event": "keyword: validating an idea"
+   "event": "keyword 1"
   },
   {
-   "frame": 150,
-   "at_s": 5.0,
+   "frame": 168,
+   "at_s": 5.6,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -15,
-   "event": "keyword: finding customers"
+   "event": "keyword 2"
   },
   {
-   "frame": 183,
-   "at_s": 6.1,
+   "frame": 204,
+   "at_s": 6.8,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -15,
-   "event": "keyword: building the MVP"
+   "event": "keyword 3"
   },
   {
-   "frame": 216,
-   "at_s": 7.2,
+   "frame": 247,
+   "at_s": 8.233,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
-   "gain_db": -14,
-   "event": "keyword: raising capital"
+   "gain_db": -15,
+   "event": "keyword 4"
   },
   {
-   "frame": 282,
-   "at_s": 9.4,
+   "frame": 310,
+   "at_s": 10.333,
    "sound": "whoosh",
    "file": "whoosh/fs-683101-quick-woosh.ogg",
    "gain_db": -13,
    "event": "lime bars whip in"
   },
   {
-   "frame": 286,
-   "at_s": 9.533,
+   "frame": 314,
+   "at_s": 10.467,
    "sound": "riser",
    "file": "riser/fs-685256-riser-sound-effect-short-wav.ogg",
    "gain_db": -13,
-   "event": "questions converge (riser ends on the bars)"
+   "event": "questions converge (riser ends as the bars arrive)"
   },
   {
-   "frame": 298,
-   "at_s": 9.933,
+   "frame": 326,
+   "at_s": 10.867,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "arc draws"
   },
   {
-   "frame": 317,
-   "at_s": 10.567,
+   "frame": 345,
+   "at_s": 11.5,
    "sound": "big_hit",
    "file": "impact/fs-177242-cinematic-impact.ogg",
    "gain_db": -7,
    "event": "bloom: night turns to day"
   },
   {
-   "frame": 340,
-   "at_s": 11.333,
+   "frame": 368,
+   "at_s": 12.267,
    "sound": "pop",
    "file": "pop/fs-824189-pop-in-sfx.ogg",
    "gain_db": -19,
    "event": "wordmark"
   },
   {
-   "frame": 404,
-   "at_s": 13.467,
+   "frame": 480,
+   "at_s": 16.0,
    "sound": "whoosh",
    "file": "whoosh/fs-683101-quick-woosh.ogg",
    "gain_db": -16,
    "event": "lockup leaves"
   },
   {
-   "frame": 414,
-   "at_s": 13.8,
+   "frame": 490,
+   "at_s": 16.333,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "expert tile arrives"
   },
   {
-   "frame": 436,
-   "at_s": 14.533,
+   "frame": 512,
+   "at_s": 17.067,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -19,
    "event": "line joins them"
   },
   {
-   "frame": 446,
-   "at_s": 14.867,
+   "frame": 522,
+   "at_s": 17.4,
    "sound": "pop",
    "file": "pop/fs-824189-pop-in-sfx.ogg",
    "gain_db": -14,
    "event": "1:1"
   },
   {
-   "frame": 462,
-   "at_s": 15.4,
+   "frame": 538,
+   "at_s": 17.933,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -21,
    "event": "chip"
   },
   {
-   "frame": 468,
-   "at_s": 15.6,
+   "frame": 544,
+   "at_s": 18.133,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -21,
    "event": "chip"
   },
   {
-   "frame": 528,
-   "at_s": 17.6,
+   "frame": 600,
+   "at_s": 20.0,
    "sound": "whoosh",
    "file": "whoosh/fs-683101-quick-woosh.ogg",
    "gain_db": -14,
    "event": "line inflates into the list"
   },
   {
-   "frame": 548,
-   "at_s": 18.267,
+   "frame": 620,
+   "at_s": 20.667,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -23,
    "event": "pill"
   },
   {
-   "frame": 554,
-   "at_s": 18.467,
+   "frame": 626,
+   "at_s": 20.867,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -24,
    "event": "pill"
   },
   {
-   "frame": 560,
-   "at_s": 18.667,
+   "frame": 632,
+   "at_s": 21.067,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -24,
    "event": "pill"
   },
   {
-   "frame": 590,
-   "at_s": 19.667,
+   "frame": 664,
+   "at_s": 22.133,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "area 1 opens"
   },
   {
-   "frame": 599,
-   "at_s": 19.967,
+   "frame": 673,
+   "at_s": 22.433,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -22,
    "event": "area 1 first chip"
   },
   {
-   "frame": 662,
-   "at_s": 22.067,
+   "frame": 736,
+   "at_s": 24.533,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "area 2 opens"
   },
   {
-   "frame": 671,
-   "at_s": 22.367,
+   "frame": 745,
+   "at_s": 24.833,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -22,
    "event": "area 2 first chip"
   },
   {
-   "frame": 734,
-   "at_s": 24.467,
+   "frame": 808,
+   "at_s": 26.933,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "area 3 opens"
   },
   {
-   "frame": 743,
-   "at_s": 24.767,
+   "frame": 817,
+   "at_s": 27.233,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -22,
    "event": "area 3 first chip"
   },
   {
-   "frame": 806,
-   "at_s": 26.867,
+   "frame": 880,
+   "at_s": 29.333,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "area 4 opens"
   },
   {
-   "frame": 815,
-   "at_s": 27.167,
+   "frame": 889,
+   "at_s": 29.633,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -22,
    "event": "area 4 first chip"
   },
   {
-   "frame": 878,
-   "at_s": 29.267,
+   "frame": 952,
+   "at_s": 31.733,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "area 5 opens"
   },
   {
-   "frame": 887,
-   "at_s": 29.567,
+   "frame": 961,
+   "at_s": 32.033,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -22,
    "event": "area 5 first chip"
   },
   {
-   "frame": 950,
-   "at_s": 31.667,
+   "frame": 1024,
+   "at_s": 34.133,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "area 6 opens"
   },
   {
-   "frame": 959,
-   "at_s": 31.967,
+   "frame": 1033,
+   "at_s": 34.433,
    "sound": "tick2",
    "file": "tick/fs528561.ogg",
    "gain_db": -22,
    "event": "area 6 first chip"
   },
   {
-   "frame": 1030,
-   "at_s": 34.333,
+   "frame": 1104,
+   "at_s": 36.8,
    "sound": "whoosh",
    "file": "whoosh/fs-683101-quick-woosh.ogg",
    "gain_db": -14,
    "event": "list collapses into the bars"
   },
   {
-   "frame": 1046,
-   "at_s": 34.867,
+   "frame": 1120,
+   "at_s": 37.333,
    "sound": "tick",
    "file": "tick/fs384187.ogg",
    "gain_db": -18,
    "event": "payoff line"
   },
   {
-   "frame": 1070,
-   "at_s": 35.667,
+   "frame": 1160,
+   "at_s": 38.667,
    "sound": "swipe",
    "file": "transition/fs-702773-swipe-wav.ogg",
    "gain_db": -19,
    "event": "highlighter"
   },
   {
-   "frame": 1120,
-   "at_s": 37.333,
+   "frame": 1212,
+   "at_s": 40.4,
    "sound": "whoosh",
    "file": "whoosh/fs-683101-quick-woosh.ogg",
    "gain_db": -16,
    "event": "payoff leaves"
   },
   {
-   "frame": 1126,
-   "at_s": 37.533,
+   "frame": 1218,
+   "at_s": 40.6,
    "sound": "swoosh",
    "file": "transition/fs-786514-swoosh-v2.ogg",
    "gain_db": -17,
    "event": "arc draws"
   },
   {
-   "frame": 1135,
-   "at_s": 37.833,
+   "frame": 1227,
+   "at_s": 40.9,
    "sound": "shimmer",
    "file": "ding/fs-349504-triangle-open-04.ogg",
    "gain_db": -21,
    "event": "logo tail"
   },
   {
-   "frame": 1135,
-   "at_s": 37.833,
+   "frame": 1227,
+   "at_s": 40.9,
    "sound": "soft_hit",
    "file": "impact/kenney-impact-impactsoft-heavy-000.ogg",
    "gain_db": -7,
    "event": "block lands: logo complete"
   },
   {
-   "frame": 1168,
-   "at_s": 38.933,
+   "frame": 1260,
+   "at_s": 42.0,
    "sound": "click",
    "file": "click/kenney-interface-select-001.ogg",
    "gain_db": -14,
    "event": "CTA"
+  },
+  {
+   "frame": 1344,
+   "at_s": 44.8,
+   "sound": "shimmer",
+   "file": "ding/fs-349504-triangle-open-04.ogg",
+   "gain_db": -20,
+   "event": "tail under the last word, rings to the end"
+  }
+ ],
+ "vo": [
+  {
+   "film_s": 0.1,
+   "take_s": [
+    0.06,
+    1.24
+   ],
+   "line": "Building a startup?"
+  },
+  {
+   "film_s": 1.35,
+   "take_s": [
+    1.59,
+    3.21
+   ],
+   "line": "So many questions."
+  },
+  {
+   "film_s": 3.75,
+   "take_s": [
+    3.59,
+    5.4
+   ],
+   "line": "Whether you're validating an idea,"
+  },
+  {
+   "film_s": 5.62,
+   "take_s": [
+    5.65,
+    6.8
+   ],
+   "line": "finding customers,"
+  },
+  {
+   "film_s": 6.83,
+   "take_s": [
+    6.97,
+    8.31
+   ],
+   "line": "building the MVP,"
+  },
+  {
+   "film_s": 8.27,
+   "take_s": [
+    8.33,
+    9.46
+   ],
+   "line": "or raising capital."
+  },
+  {
+   "film_s": 12.3,
+   "take_s": [
+    9.96,
+    10.91
+   ],
+   "line": "Founders Genie."
+  },
+  {
+   "film_s": 13.35,
+   "take_s": [
+    11.31,
+    13.95
+   ],
+   "line": "Practical, one-on-one startup advisory."
+  },
+  {
+   "film_s": 16.55,
+   "take_s": [
+    14.33,
+    17.19
+   ],
+   "line": "We connect founders with experienced professionals."
+  },
+  {
+   "film_s": 19.55,
+   "take_s": [
+    17.54,
+    18.41
+   ],
+   "line": "Hands-on help,"
+  },
+  {
+   "film_s": 20.55,
+   "take_s": [
+    18.57,
+    19.97
+   ],
+   "line": "across six areas."
+  },
+  {
+   "film_s": 22.43,
+   "take_s": [
+    20.3,
+    21.44
+   ],
+   "line": "Strategy and growth."
+  },
+  {
+   "film_s": 24.83,
+   "take_s": [
+    21.82,
+    23.43
+   ],
+   "line": "Fundraising and finance."
+  },
+  {
+   "film_s": 27.23,
+   "take_s": [
+    23.69,
+    24.97
+   ],
+   "line": "Product and technology."
+  },
+  {
+   "film_s": 29.63,
+   "take_s": [
+    25.32,
+    26.68
+   ],
+   "line": "Marketing and branding."
+  },
+  {
+   "film_s": 32.03,
+   "take_s": [
+    27.01,
+    28.47
+   ],
+   "line": "People and operations."
+  },
+  {
+   "film_s": 34.43,
+   "take_s": [
+    28.75,
+    30.37
+   ],
+   "line": "And business development."
+  },
+  {
+   "film_s": 37.38,
+   "take_s": [
+    30.74,
+    31.98
+   ],
+   "line": "Practical advice."
+  },
+  {
+   "film_s": 38.7,
+   "take_s": [
+    32.24,
+    33.57
+   ],
+   "line": "Actionable outcomes."
+  },
+  {
+   "film_s": 41.7,
+   "take_s": [
+    33.82,
+    36.01
+   ],
+   "line": "For founders, at every stage."
+  },
+  {
+   "film_s": 44.05,
+   "take_s": [
+    36.35,
+    37.73
+   ],
+   "line": "Message us on LinkedIn."
   }
  ]
 }

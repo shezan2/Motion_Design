@@ -1,0 +1,1 @@
+error: logs/sfx_sync.json exists - pass --force to replace it (nothing was written)

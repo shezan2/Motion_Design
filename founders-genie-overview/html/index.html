@@ -62,18 +62,18 @@ html,body{margin:0;padding:0;background:#090D2A;overflow:hidden}
 <script>
 'use strict';
 // ------------------------------------------------------------------ timing (30 fps, frames)
-const FPS = 30, W = 1080, H = 1920, TOTAL = 1222;
-const T = {
-  kw: [118, 150, 183, 216],          // keyword swaps
-  conv: 258,                         // questions converge into the block
-  bars: 284, arc: 298, bloom: 314,   // the mark assembles, light floods
-  lock: 326, wm: 340, tag: 356,      // lockup, wordmark, tagline
-  b4: 404,                           // founder meets expert
-  b5: 528,                           // line inflates into the list
-  open0: 590, period: 72,            // accordion: 2.4 s per area
-  conv2: 1030,                       // list collapses into the logo's two bars
-  pay: 1046, payOut: 1120,
-  arc2: 1126, drop: 1130, wm2: 1144, line2: 1158, cta: 1168,
+const FPS = 30, W = 1080, H = 1920, TOTAL = 1380;
+const T = {                          // retimed to the Hope voiceover take (edit/vo/hope-take1.mp3)
+  kw: [118, 168, 204, 247],          // keyword swaps, each on its spoken phrase
+  conv: 286,                         // questions converge into the block
+  bars: 312, arc: 326, bloom: 342,   // the mark assembles, light floods
+  lock: 354, wm: 368, tag: 384,      // lockup, wordmark, tagline
+  b4: 480,                           // founder meets expert
+  b5: 600,                           // line inflates into the list
+  open0: 664, period: 72,            // accordion: 2.4 s per area
+  conv2: 1104,                       // list collapses into the logo's two bars
+  pay: 1120, payOut: 1212,
+  arc2: 1218, drop: 1222, wm2: 1236, line2: 1250, cta: 1260,
 };
 const C = { lime:'#ACCE3C', navy:'#2D3D9F', ink:'#1C2560', light:'#F6F6F1', white:'#FFFFFF' };
 
@@ -320,7 +320,7 @@ function drawMark(st, parts) {
 }
 
 function render(f) {
-  const endPush = .05 * Math.pow(clamp((f - 1160) / (TOTAL - 1160)), 2) * (TOTAL - 1160) / 62;
+  const endPush = .05 * Math.pow(clamp((f - (TOTAL - 62)) / 62), 2) ;
   cam.style.transformOrigin = '540px 980px';
   cam.style.transform = `scale(${(1 + .025*f/TOTAL + endPush).toFixed(5)})`;
 
@@ -459,7 +459,7 @@ function render(f) {
     lineAnim(pay1, f, 540, 430, T.pay, T.payOut, { gap: 4 });
     lineAnim(pay2, f, 540, 548, T.pay + 10, T.payOut + 2, { gap: 5, rise: 56, blur: 14 });
     const hw = pay2.el.getBoundingClientRect().width / (1 + .025*f/TOTAL);
-    const ph = seg(f, T.pay + 24, 14, E.softInOut);
+    const ph = seg(f, T.pay + 40, 14, E.softInOut);
     hl.style.width = (hw + 24) + 'px';
     put(hl, 540 - hw/2 - 12, 568 - .3*Math.max(0, f - (T.pay + 20)), { ax: 0, ay: .5, o: ph > 0 ? 1 - seg(f, T.payOut + 2, 8) : 0 });
     hl.style.transform += ` scaleX(${ph.toFixed(4)})`;

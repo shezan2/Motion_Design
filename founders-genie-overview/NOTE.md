@@ -21,3 +21,13 @@
 **preview.py + project.py show:** 21 smoothness findings, each checked on per-frame difference and accepted with a reason (fast landings by design, objects absorbed at speed); 2 real faults found and fixed (4-frame dead gap before the bars, block dropping through the bars).
 
 **Still to improve:** the original logo/wordmark files; a licensed music track if wanted; 16:9 and 4:5 re-compositions; a voiceover version (script not written yet).
+
+---
+
+# v3-vo: Hope voiceover, no music (46.0 s)
+
+- **Take:** ElevenLabs "Hope - Smooth talker" (eleven v4), `edit/vo/hope-take1.mp3`, 21 phrases. Lines identified offline with PocketSphinx (Whisper models were not downloadable here), each level-matched (the take came in at -33.6 LUFS).
+- **Picture retimed to the voice** (the `T` table in `html/index.html`): keyword swaps sit on their phrases (3.9 / 5.6 / 6.8 / 8.2 s), the logo lockup holds through "Founders Genie. Practical, one-on-one startup advisory.", each area card opens 0.3 s before its name is heard, the CTA lands before "Message us on LinkedIn". The film grows from 40.7 s to 46.0 s.
+- **Mix:** voice + CC0 SFX only, no music. SFX ducked 17 dB under speech (clamped 150 ms before each word); the voice sits at least 11.2 dB above the effects on every line. A soft shimmer rings from the last word to the end. -14.3 LUFS, -1.8 dBTP, sound covers 100 %.
+- **Captions:** `final/founders-genie-overview-9x16.srt` (17 cues). Not burned in: the film's own type already carries the same words.
+- **Checks:** look.py G0/G2 PASS, no audio flags; the one cut lands on its hit; SFX sync: every measurable cue within ±1.5 f; show gate passed with 30 findings accepted (the same moves checked frame by frame on v2, retimed).
