@@ -1,0 +1,357 @@
+{
+ "fps": 30,
+ "cues": [
+  {
+   "frame": 8,
+   "at_s": 0.267,
+   "sound": "pop2",
+   "file": "pop/kenney-interface-drop-002.ogg",
+   "gain_db": -22,
+   "event": "question chip"
+  },
+  {
+   "frame": 26,
+   "at_s": 0.867,
+   "sound": "pop",
+   "file": "pop/fs-824189-pop-in-sfx.ogg",
+   "gain_db": -22,
+   "event": "question chip"
+  },
+  {
+   "frame": 40,
+   "at_s": 1.333,
+   "sound": "soft_hit",
+   "file": "impact/kenney-impact-impactsoft-heavy-000.ogg",
+   "gain_db": -15,
+   "event": "\"questions.\" lands"
+  },
+  {
+   "frame": 44,
+   "at_s": 1.467,
+   "sound": "pop2",
+   "file": "pop/kenney-interface-drop-002.ogg",
+   "gain_db": -22,
+   "event": "question chip"
+  },
+  {
+   "frame": 62,
+   "at_s": 2.067,
+   "sound": "pop",
+   "file": "pop/fs-824189-pop-in-sfx.ogg",
+   "gain_db": -23,
+   "event": "question chip"
+  },
+  {
+   "frame": 118,
+   "at_s": 3.933,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -15,
+   "event": "keyword: validating an idea"
+  },
+  {
+   "frame": 150,
+   "at_s": 5.0,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -15,
+   "event": "keyword: finding customers"
+  },
+  {
+   "frame": 183,
+   "at_s": 6.1,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -15,
+   "event": "keyword: building the MVP"
+  },
+  {
+   "frame": 216,
+   "at_s": 7.2,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -14,
+   "event": "keyword: raising capital"
+  },
+  {
+   "frame": 282,
+   "at_s": 9.4,
+   "sound": "whoosh",
+   "file": "whoosh/fs-683101-quick-woosh.ogg",
+   "gain_db": -13,
+   "event": "lime bars whip in"
+  },
+  {
+   "frame": 286,
+   "at_s": 9.533,
+   "sound": "riser",
+   "file": "riser/fs-685256-riser-sound-effect-short-wav.ogg",
+   "gain_db": -13,
+   "event": "questions converge (riser ends on the bars)"
+  },
+  {
+   "frame": 298,
+   "at_s": 9.933,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "arc draws"
+  },
+  {
+   "frame": 317,
+   "at_s": 10.567,
+   "sound": "big_hit",
+   "file": "impact/fs-177242-cinematic-impact.ogg",
+   "gain_db": -7,
+   "event": "bloom: night turns to day"
+  },
+  {
+   "frame": 340,
+   "at_s": 11.333,
+   "sound": "pop",
+   "file": "pop/fs-824189-pop-in-sfx.ogg",
+   "gain_db": -19,
+   "event": "wordmark"
+  },
+  {
+   "frame": 404,
+   "at_s": 13.467,
+   "sound": "whoosh",
+   "file": "whoosh/fs-683101-quick-woosh.ogg",
+   "gain_db": -16,
+   "event": "lockup leaves"
+  },
+  {
+   "frame": 414,
+   "at_s": 13.8,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "expert tile arrives"
+  },
+  {
+   "frame": 436,
+   "at_s": 14.533,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -19,
+   "event": "line joins them"
+  },
+  {
+   "frame": 446,
+   "at_s": 14.867,
+   "sound": "pop",
+   "file": "pop/fs-824189-pop-in-sfx.ogg",
+   "gain_db": -14,
+   "event": "1:1"
+  },
+  {
+   "frame": 462,
+   "at_s": 15.4,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -21,
+   "event": "chip"
+  },
+  {
+   "frame": 468,
+   "at_s": 15.6,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -21,
+   "event": "chip"
+  },
+  {
+   "frame": 528,
+   "at_s": 17.6,
+   "sound": "whoosh",
+   "file": "whoosh/fs-683101-quick-woosh.ogg",
+   "gain_db": -14,
+   "event": "line inflates into the list"
+  },
+  {
+   "frame": 548,
+   "at_s": 18.267,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -23,
+   "event": "pill"
+  },
+  {
+   "frame": 554,
+   "at_s": 18.467,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -24,
+   "event": "pill"
+  },
+  {
+   "frame": 560,
+   "at_s": 18.667,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -24,
+   "event": "pill"
+  },
+  {
+   "frame": 590,
+   "at_s": 19.667,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "area 1 opens"
+  },
+  {
+   "frame": 599,
+   "at_s": 19.967,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -22,
+   "event": "area 1 first chip"
+  },
+  {
+   "frame": 662,
+   "at_s": 22.067,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "area 2 opens"
+  },
+  {
+   "frame": 671,
+   "at_s": 22.367,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -22,
+   "event": "area 2 first chip"
+  },
+  {
+   "frame": 734,
+   "at_s": 24.467,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "area 3 opens"
+  },
+  {
+   "frame": 743,
+   "at_s": 24.767,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -22,
+   "event": "area 3 first chip"
+  },
+  {
+   "frame": 806,
+   "at_s": 26.867,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "area 4 opens"
+  },
+  {
+   "frame": 815,
+   "at_s": 27.167,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -22,
+   "event": "area 4 first chip"
+  },
+  {
+   "frame": 878,
+   "at_s": 29.267,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "area 5 opens"
+  },
+  {
+   "frame": 887,
+   "at_s": 29.567,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -22,
+   "event": "area 5 first chip"
+  },
+  {
+   "frame": 950,
+   "at_s": 31.667,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "area 6 opens"
+  },
+  {
+   "frame": 959,
+   "at_s": 31.967,
+   "sound": "tick2",
+   "file": "tick/fs528561.ogg",
+   "gain_db": -22,
+   "event": "area 6 first chip"
+  },
+  {
+   "frame": 1030,
+   "at_s": 34.333,
+   "sound": "whoosh",
+   "file": "whoosh/fs-683101-quick-woosh.ogg",
+   "gain_db": -14,
+   "event": "list collapses into the bars"
+  },
+  {
+   "frame": 1046,
+   "at_s": 34.867,
+   "sound": "tick",
+   "file": "tick/fs384187.ogg",
+   "gain_db": -18,
+   "event": "payoff line"
+  },
+  {
+   "frame": 1070,
+   "at_s": 35.667,
+   "sound": "swipe",
+   "file": "transition/fs-702773-swipe-wav.ogg",
+   "gain_db": -19,
+   "event": "highlighter"
+  },
+  {
+   "frame": 1120,
+   "at_s": 37.333,
+   "sound": "whoosh",
+   "file": "whoosh/fs-683101-quick-woosh.ogg",
+   "gain_db": -16,
+   "event": "payoff leaves"
+  },
+  {
+   "frame": 1126,
+   "at_s": 37.533,
+   "sound": "swoosh",
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "gain_db": -17,
+   "event": "arc draws"
+  },
+  {
+   "frame": 1135,
+   "at_s": 37.833,
+   "sound": "shimmer",
+   "file": "ding/fs-349504-triangle-open-04.ogg",
+   "gain_db": -21,
+   "event": "logo tail"
+  },
+  {
+   "frame": 1135,
+   "at_s": 37.833,
+   "sound": "soft_hit",
+   "file": "impact/kenney-impact-impactsoft-heavy-000.ogg",
+   "gain_db": -7,
+   "event": "block lands: logo complete"
+  },
+  {
+   "frame": 1168,
+   "at_s": 38.933,
+   "sound": "click",
+   "file": "click/kenney-interface-select-001.ogg",
+   "gain_db": -14,
+   "event": "CTA"
+  }
+ ]
+}

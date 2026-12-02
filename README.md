@@ -18,6 +18,10 @@ A photographer gets the shot, then spends days chasing payment over DMs. Outtake
 - **Want the latest film?** Use the Lottie edition. Start with [`OUTTAKES.md`](outtakes-launch-lottie/OUTTAKES.md), which lists all 13 scenes.
 - **Want the original build?** The Remotion edition has a 7-beat breakdown and an easy way to edit copy and dates in one file. See its [README](outtakes-launch-video/README.md).
 
+## Founders Genie overview film
+
+[`founders-genie-overview`](founders-genie-overview/) is a 40.7 s portrait (9:16) overview of Founders Genie, a startup advisory based in Gurgaon. It covers who they are, the 1:1 founder-to-expert model and their six areas of help. The logo's own pieces carry the whole film. It's built as a deterministic HTML page rendered frame by frame. Start with its [README](founders-genie-overview/README.md) and [NOTE.md](founders-genie-overview/NOTE.md).
+
 ## Other branches
 
 The W5 Recovery Club website that used to live on `main` is saved on the [`website`](../../tree/website) branch.
