@@ -1,0 +1,23 @@
+1
+00:00:00,040 --> 00:00:02,820
+Get your bookings on Telegram in three steps.
+
+2
+00:00:03,220 --> 00:00:07,070
+One, open Settings: tap your name, then Settings.
+
+3
+00:00:07,460 --> 00:00:11,270
+Two, go to Notifications and tap Connect Telegram.
+
+4
+00:00:11,690 --> 00:00:15,200
+Three, Telegram opens the Outtakes bot. Press Start.
+
+5
+00:00:15,710 --> 00:00:20,700
+Done. Bookings, payments, messages and payouts now come to Telegram.
+
+6
+00:00:21,070 --> 00:00:23,330
+Turn it on at outtakes.sg

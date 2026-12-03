@@ -1,0 +1,185 @@
+{
+ "fps": 30,
+ "latency_frames": 0,
+ "cues": [
+  {
+   "id": "c00_tick",
+   "t_s": -0.067,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "GET lands"
+  },
+  {
+   "id": "c01_tick",
+   "t_s": 0.133,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "BOOKINGS lands"
+  },
+  {
+   "id": "c02_tick",
+   "t_s": 0.333,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "TELEGRAM lands"
+  },
+  {
+   "id": "c03_pop",
+   "t_s": 0.5,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "IN 3 STEPS. lands on its green highlight",
+   "file": "edit/sfx/epidemic/pop.wav"
+  },
+  {
+   "id": "c04_pop",
+   "t_s": 2.9,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "the green step circle pops in"
+  },
+  {
+   "id": "c05_whoosh",
+   "t_s": 2.92,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the dashboard grows into the step card"
+  },
+  {
+   "id": "c06_tick",
+   "t_s": 3.133,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 1 title rolls in"
+  },
+  {
+   "id": "c07_tap",
+   "t_s": 4.133,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap your name",
+   "file": "edit/sfx/epidemic/tap.wav"
+  },
+  {
+   "id": "c08_pop",
+   "t_s": 4.2,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "the account menu pops up"
+  },
+  {
+   "id": "c09_tap",
+   "t_s": 5.467,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Settings"
+  },
+  {
+   "id": "c10_tick",
+   "t_s": 5.833,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 2 title rolls in"
+  },
+  {
+   "id": "c11_tap",
+   "t_s": 6.4,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Notifications"
+  },
+  {
+   "id": "c12_whoosh",
+   "t_s": 6.8,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "glide to the Telegram row"
+  },
+  {
+   "id": "c13_whoosh",
+   "t_s": 8.167,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "glide to Connect Telegram"
+  },
+  {
+   "id": "c14_tap",
+   "t_s": 8.733,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Connect Telegram"
+  },
+  {
+   "id": "c15_whoosh_big",
+   "t_s": 9.0,
+   "kind": "whoosh_big",
+   "anchor": "peak",
+   "what": "the site slides out, Telegram slides in"
+  },
+  {
+   "id": "c16_tick",
+   "t_s": 9.167,
+   "kind": "tick",
+   "anchor": "onset",
+   "what": "step 3 title rolls in"
+  },
+  {
+   "id": "c17_tap",
+   "t_s": 10.6,
+   "kind": "tap",
+   "anchor": "onset",
+   "what": "tap Start",
+   "file": "edit/sfx/epidemic/tap.wav"
+  },
+  {
+   "id": "c18_key",
+   "t_s": 11.0,
+   "kind": "key",
+   "anchor": "onset",
+   "what": "/start goes out"
+  },
+  {
+   "id": "c19_pop",
+   "t_s": 11.5,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "the bot answers: Connected"
+  },
+  {
+   "id": "c20_pop",
+   "t_s": 11.9,
+   "kind": "pop",
+   "anchor": "onset",
+   "what": "the circle turns into a check"
+  },
+  {
+   "id": "c21_whoosh",
+   "t_s": 11.9,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "push into the reply"
+  },
+  {
+   "id": "c22_whoosh",
+   "t_s": 12.567,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the marker sweeps under what it sends you"
+  },
+  {
+   "id": "c23_whoosh",
+   "t_s": 14.833,
+   "kind": "whoosh",
+   "anchor": "peak",
+   "what": "the wordmark resolves out of the cut"
+  },
+  {
+   "id": "c24_boom",
+   "t_s": 15.067,
+   "kind": "boom",
+   "anchor": "onset",
+   "what": "BEAT DROP on the OUTTAKES lock",
+   "file": "edit/sfx/epidemic/boom.wav"
+  }
+ ]
+}

@@ -1,14 +1,14 @@
 {
  "fps": 30,
  "duration_s": 16.9333,
- "source": "synth",
+ "source": "epidemic",
  "cues": [
   {
    "t": -0.067,
    "frame": -2.0,
    "sound": "tick",
-   "gain_db": -15.0,
-   "rate": 1.0,
+   "gain_db": -17.0,
+   "rate": 1.35,
    "anchor": "onset",
    "what": "GET lands"
   },
@@ -16,8 +16,8 @@
    "t": 0.133,
    "frame": 4.0,
    "sound": "tick",
-   "gain_db": -16.0,
-   "rate": 1.1,
+   "gain_db": -18.0,
+   "rate": 1.4850000000000003,
    "anchor": "onset",
    "what": "BOOKINGS lands"
   },
@@ -25,8 +25,8 @@
    "t": 0.333,
    "frame": 10.0,
    "sound": "tick",
-   "gain_db": -15.0,
-   "rate": 0.95,
+   "gain_db": -17.0,
+   "rate": 1.2825,
    "anchor": "onset",
    "what": "TELEGRAM lands"
   },
@@ -61,8 +61,8 @@
    "t": 3.133,
    "frame": 94.0,
    "sound": "tick",
-   "gain_db": -13.0,
-   "rate": 1.0,
+   "gain_db": -15.0,
+   "rate": 1.35,
    "anchor": "onset",
    "what": "step 1 title rolls in"
   },
@@ -97,8 +97,8 @@
    "t": 5.833,
    "frame": 175.0,
    "sound": "tick",
-   "gain_db": -13.0,
-   "rate": 1.06,
+   "gain_db": -15.0,
+   "rate": 1.4310000000000003,
    "anchor": "onset",
    "what": "step 2 title rolls in"
   },
@@ -151,8 +151,8 @@
    "t": 9.167,
    "frame": 275.0,
    "sound": "tick",
-   "gain_db": -14.0,
-   "rate": 1.12,
+   "gain_db": -16.0,
+   "rate": 1.5120000000000002,
    "anchor": "onset",
    "what": "step 3 title rolls in"
   },

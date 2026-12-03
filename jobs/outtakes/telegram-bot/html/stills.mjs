@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { const p = path.join(root, decodeURICom
 await new Promise((res) => srv.listen(0, '127.0.0.1', res));
 const b = await chromium.launch(); const pg = await b.newPage();
 pg.on('console', (m) => { if (m.type() === 'error') console.log('console:', m.text()); });
-await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?scale=${scale}`);
+await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?scale=${scale}${process.env.STILLS_QUERY || ''}`);
 const info = await pg.evaluate(async () => { try { return await window.__director.ready; } catch (e) { return { error: String(e) }; } });
 if (info.error || !info.width) { console.log('not ready', info, await pg.evaluate(() => window.__directorError)); process.exit(2); }
 for (const fr of frames) {

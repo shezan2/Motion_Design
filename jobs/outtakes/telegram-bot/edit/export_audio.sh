@@ -1,7 +1,8 @@
 #!/bin/bash
-# Telegram tutorial reel: builds the sound track from the cue table (edit/sfx/mix.py), loudness two-pass to -14 LUFS / -1.5 dBTP.
-#   OT_SRC=synth    placeholder sounds (animatic)        OT_SRC=epidemic  the final effects
-# Run from the job folder: OT_SRC=epidemic bash edit/export_audio.sh   -> edit/sfx/sfx_mix.wav
+# Telegram tutorial reel: builds both sound tracks from the cue tables, loudness two-pass to -14 LUFS / -1.5 dBTP.
+#   edit/sfx/sfx_mix.wav  16.93 s, sound effects only (the cut for ads)
+#   edit/vo/vo_mix.wav    23.87 s, the voiceover take (one clip) over the effects, ducked under speech; no noise bed
+# Run from the job folder: OT_SRC=epidemic bash edit/export_audio.sh
 set -e
 cd "$(dirname "$0")/.."
 loud() {  # loud IN OUT TARGET_LUFS: two-pass loudnorm, a peak limiter, then passes that add back the gain the limiter took
@@ -20,5 +21,9 @@ loud() {  # loud IN OUT TARGET_LUFS: two-pass loudnorm, a peak limiter, then pas
 }
 PYTHONDONTWRITEBYTECODE=1 python3 edit/sfx/mix.py
 loud edit/sfx/sfx_raw.wav edit/sfx/sfx_mix.wav -14.2
-f=edit/sfx/sfx_mix.wav
-echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) s $(ffmpeg -hide_banner -nostats -i $f -af ebur128=peak=true -f null - 2>&1 | grep -E '^\s+(I|Peak):' | tr -s ' ' | tr '\n' ' ')"
+OT_VO=1 PYTHONDONTWRITEBYTECODE=1 python3 edit/sfx/mix.py
+PYTHONDONTWRITEBYTECODE=1 python3 edit/vo/vo_mix.py
+loud edit/vo/vo_raw.wav edit/vo/vo_mix.wav -14.2
+for f in edit/sfx/sfx_mix.wav edit/vo/vo_mix.wav; do
+  echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) s $(ffmpeg -hide_banner -nostats -i $f -af ebur128=peak=true -f null - 2>&1 | grep -E '^\s+(I|Peak):' | tr -s ' ' | tr '\n' ' ')"
+done

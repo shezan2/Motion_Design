@@ -1,0 +1,58 @@
+{
+ "fps": 30,
+ "duration_s": 23.8667,
+ "beats": [
+  {
+   "id": "hook",
+   "frame": 0
+  },
+  {
+   "id": "step1",
+   "frame": 94
+  },
+  {
+   "id": "tap_name",
+   "frame": 172
+  },
+  {
+   "id": "tap_settings",
+   "frame": 204
+  },
+  {
+   "id": "step2",
+   "frame": 220
+  },
+  {
+   "id": "tap_notifications",
+   "frame": 264
+  },
+  {
+   "id": "tap_connect",
+   "frame": 326
+  },
+  {
+   "id": "step3",
+   "frame": 349
+  },
+  {
+   "id": "tap_start",
+   "frame": 446
+  },
+  {
+   "id": "connected",
+   "frame": 471
+  },
+  {
+   "id": "check",
+   "frame": 476
+  },
+  {
+   "id": "end",
+   "frame": 628
+  },
+  {
+   "id": "lock",
+   "frame": 638
+  }
+ ]
+}

@@ -47,7 +47,10 @@
 
   async function init() {
     const project = await getJSON('project.json');
-    const beatsRaw = project.beats ? await getJSON(project.beats) : { beats: [] };
+    // project change (telegram-bot): the voiceover cut (window.HTB_VO or ?vo=1) has its own beats file and length
+    const vo = !!g.HTB_VO || params.get('vo') === '1';
+    const beatsUrl = (vo && project.beats_vo) || project.beats;
+    const beatsRaw = beatsUrl ? await getJSON(beatsUrl) : { beats: [] };
     const transition = project.transition ? await getJSON(project.transition) : null;
     await loadFonts(project.fonts);
     const fps = project.fps || beatsRaw.fps || 60;

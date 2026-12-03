@@ -25,8 +25,22 @@
    "history": []
   },
   "animatic": {
-   "status": "pending",
-   "history": []
+   "at": "2026-12-03T08:10:52+00:00",
+   "note": "user, 3 Dec: sent the voiceover take after animatic v01 (go-ahead to finish both cuts)",
+   "status": "approved",
+   "by": "user",
+   "file": "preview/v01",
+   "sha256": "47fc66111e7b2e326b440e873af0127a9d37beb243259e5efd0ee2a8cebdbee1",
+   "history": [
+    {
+     "at": "2026-12-03T08:10:52+00:00",
+     "note": "user, 3 Dec: sent the voiceover take after animatic v01 (go-ahead to finish both cuts)",
+     "status": "approved",
+     "by": "user",
+     "file": "preview/v01",
+     "sha256": "47fc66111e7b2e326b440e873af0127a9d37beb243259e5efd0ee2a8cebdbee1"
+    }
+   ]
   },
   "rough": {
    "status": "pending",
@@ -43,5 +57,5 @@
  },
  "todo": [],
  "next": null,
- "updated": "2026-12-03T07:37:48+00:00"
+ "updated": "2026-12-03T08:10:52+00:00"
 }

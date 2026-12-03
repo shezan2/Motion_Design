@@ -20,7 +20,9 @@ HERE = Path(__file__).resolve().parent
 SCENE = (HERE.parent.parent / "html" / "scene.js").read_text()
 SR, FPS = 48000, 30
 SRC = os.environ.get("OT_SRC", "synth")
-T = {k: float(v) for k, v in re.findall(r"(\w+):\s*(-?\d+(?:\.\d+)?)", re.search(r"const T = \{(.*?)\};", SCENE, re.S).group(1))}
+VOCUT = os.environ.get("OT_VO") == "1"           # the voiceover cut: the scene's T_VO table (timed to the take)
+T = {k: float(v) for k, v in re.findall(r"(\w+):\s*(-?\d+(?:\.\d+)?)",
+                                        re.search(r"const T_VO = \{(.*?)\};" if VOCUT else r"const T_SFX = \{(.*?)\};", SCENE, re.S).group(1))}
 DUR = T["last"] / FPS
 N = int(round(SR * DUR))
 
@@ -122,18 +124,18 @@ place("pop", T["connected"] + 2, -6, 0.9, -0.2, what="the bot answers: Connected
 # ---------------------------------------------------------------- the payoff
 place("pop", T["s4"] + 5, -5, 1.2, 0.0, what="the circle turns into a check")
 whoosh(T["connected"] + 14, -10, 0.95, 0.0, "push into the reply")
-whoosh(T["mark"] + 6, -20, 1.6, 0.2, "the marker sweeps under what it sends you")
+whoosh(T["mark"] + T["markLen"] / 2, -20, 1.6 if T["markLen"] < 30 else 0.8, 0.2, "the marker sweeps under what it sends you")
 # ---------------------------------------------------------------- the end: one beat drop on the lock, then silence
 whoosh(T["end"] + 3, -10, 0.85, 0.0, "the wordmark resolves out of the cut")
 place("boom", T["lock"], -2.5, 1.0, 0.0, fin=0.002, fout=0.8, what="BEAT DROP on the OUTTAKES lock")
 
 mix[int((DUR - 0.45) * SR):] = 0.0
 mix *= 0.89 / max(np.abs(mix).max(), 1e-6)
-with wave.open(str(HERE / "sfx_raw.wav"), "wb") as w:
+with wave.open(str(HERE / ("sfx_raw_vo.wav" if VOCUT else "sfx_raw.wav")), "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
     w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-(HERE.parent / "cues.json").write_text(json.dumps({"fps": FPS, "duration_s": round(DUR, 4), "source": SRC,
+(HERE.parent / ("cues_vo.json" if VOCUT else "cues.json")).write_text(json.dumps({"fps": FPS, "duration_s": round(DUR, 4), "source": SRC,
                                                    "cues": sorted(cues, key=lambda c: c["t"])}, indent=1))
 print(f"{len(cues)} cues ({SRC}), {DUR:.3f} s -> edit/sfx/sfx_raw.wav, edit/cues.json")

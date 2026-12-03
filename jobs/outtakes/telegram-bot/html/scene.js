@@ -14,8 +14,9 @@
   const IMG = {};
   let PL = null;
 
-  // ------------------------------------------------------------------ timing (film frames at 30 fps), one table
-  const T = {
+  // ------------------------------------------------------------------ timing (film frames at 30 fps), one table per cut
+  // the sound-effects cut; the voiceover cut (T_VO below) is the same edit timed to the take
+  const T_SFX = {
     // hook: the title over the photographer dashboard, in a landscape card
     w1: -3, w2: 0, w3: 3, w4: 7, w5: 13, hookOut: 74,          // the title is gone before the card grows into it
     // 1 OPEN SETTINGS: tap your name, the account menu pops, tap Settings
@@ -25,10 +26,24 @@
     // 3 PRESS START: the bot chat opens, the intro card lands, tap Start, /start goes out, Connected comes back
     s3: 267, tapStart: 318, sent: 328, connected: 343,
     // the payoff: the circle becomes a check; push into the bot's reply; a marker under what it sends you
-    s4: 352, mark: 371,
+    s4: 352, mark: 371, markLen: 12,
     // end lockup: one beat drop on the lock, then silence (L0001)
     end: 442, lock: 452, cta: 460, url: 466, last: 508,
   };
+  // the voiceover cut (index120vo.html / ?vo=1), on the take's measured phrases (edit/vo/take1.mp3, 23.56 s):
+  // hook 0.04-2.82 s, "One" 3.22, "tap your name" 5.25-6.0, "then Settings" -7.07, "Two" 7.46, "Notifications" ~8.8,
+  // "Connect Telegram" -11.27, "Three" 11.69, "Press Start" 14.63-15.2, "Done" 15.71, the list 16.51-19.0,
+  // "Turn it on at outtakes dot S G" 21.07-23.33. Each tap lands on its word; holds stretch where nothing moves.
+  const T_VO = {
+    w1: -3, w2: 0, w3: 3, w4: 7, w5: 13, hookOut: 82,
+    morph: 86, morphEnd: 110, s1: 94, tapName: 172, menu: 173, tapSettings: 204, settings: 207,
+    s2: 220, tapNotif: 264, notif: 267, pan2: 302, tapConnect: 326, switch: 329, telegram: 339,
+    s3: 349, tapStart: 446, sent: 456, connected: 471,
+    s4: 476, mark: 496, markLen: 70,
+    end: 628, lock: 638, cta: 648, url: 672, last: 716,       // the url lands on "dot S G"
+  };
+  const VO = !!window.HTB_VO || new URLSearchParams(location.search).get('vo') === '1';
+  const T = VO ? T_VO : T_SFX;
   const STEPS = [
     { n: '1', f: T.s1, title: 'OPEN SETTINGS', sub: 'Tap your name, then Settings.' },
     { n: '2', f: T.s2, title: 'CONNECT TELEGRAM', sub: 'Notifications, then Connect Telegram.' },
@@ -58,8 +73,9 @@
   const CAM = {
     dash: [[0, 1185, 778, 0.3797], [T.morph, 1185, 778, 0.392, 'lin'], [T.morphEnd, 470, 1096, 1.0, 'MORPH'],
            [T.tapName, 472, 1098, 1.02, 'lin'], [T.menu + 14, 470, 1050, 1.04, 'io'], [T.settings, 470, 1046, 1.05, 'lin']],
-    set: [[T.settings, 700, 460, 1.0], [T.notif, 702, 462, 1.02, 'lin'], [T.notif + 18, 1450, 460, 1.0, 'io'],
-          [T.pan2, 1452, 462, 1.03, 'lin'], [T.pan2 + 14, 2160, 470, 1.15, 'io'], [T.switch, 2162, 472, 1.17, 'lin']],
+    // My account: the nav and the whole page title inside the safe area (title x 1016-1318 -> screen <= 930)
+    set: [[T.settings, 928, 462, 1.0], [T.notif, 930, 464, 1.05, 'lin'], [T.notif + 18, 1450, 460, 1.0, 'io'],
+          [T.pan2, 1452, 462, 1.04, 'lin'], [T.pan2 + 14, 2160, 470, 1.15, 'io'], [T.switch, 2163, 472, 1.2, 'lin']],
     // the bot's intro card (x 94-1490) and the /start bubble (x 1306-1558) stay whole: zoom <= 0.64 here
     tg: [[T.telegram, 786, 803, 0.5725], [T.tapStart - 20, 786, 812, 0.58, 'lin'], [T.tapStart - 6, 786, 887, 0.64, 'io'],
          [T.tapStart + 8, 786, 889, 0.64, 'lin'], [T.sent + 8, 786, 803, 0.5725, 'io'], [T.connected + 6, 786, 805, 0.575, 'lin'],
@@ -232,7 +248,8 @@
     const k = cam.z, ox0 = PAD + w / 2 + sx, oy0 = PAD + h / 2;
     const mark = (r, u) => { if (u > 0) x.fillRect(ox0 + (r[0] - cam.x) * k, oy0 + (r[1] - cam.y) * k, (r[2] - r[0]) * k * u, (r[3] - r[1]) * k); };
     x.save(); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgba(75,255,44,0.6)';
-    mark(MARK[0], C.easeOutCubic(prog(f, T.mark, 3))); mark(MARK[1], C.easeInOutCubic(prog(f, T.mark + 3, 9)));
+    const m0 = Math.round(T.markLen / 4);                  // "new" first, then the list, at the pace it is read (VO cut)
+    mark(MARK[0], C.easeOutCubic(prog(f, T.mark, m0))); mark(MARK[1], C.easeInOutCubic(prog(f, T.mark + m0, T.markLen - m0)));
     x.restore();
   }
   function drawContent(x, seg, f, w, h) {
