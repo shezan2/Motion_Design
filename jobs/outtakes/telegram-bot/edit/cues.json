@@ -1,0 +1,232 @@
+{
+ "fps": 30,
+ "duration_s": 16.9333,
+ "source": "synth",
+ "cues": [
+  {
+   "t": -0.067,
+   "frame": -2.0,
+   "sound": "tick",
+   "gain_db": -15.0,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "GET lands"
+  },
+  {
+   "t": 0.133,
+   "frame": 4.0,
+   "sound": "tick",
+   "gain_db": -16.0,
+   "rate": 1.1,
+   "anchor": "onset",
+   "what": "BOOKINGS lands"
+  },
+  {
+   "t": 0.333,
+   "frame": 10.0,
+   "sound": "tick",
+   "gain_db": -15.0,
+   "rate": 0.95,
+   "anchor": "onset",
+   "what": "TELEGRAM lands"
+  },
+  {
+   "t": 0.5,
+   "frame": 15.0,
+   "sound": "pop",
+   "gain_db": -3.0,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "IN 3 STEPS. lands on its green highlight"
+  },
+  {
+   "t": 2.9,
+   "frame": 87.0,
+   "sound": "pop",
+   "gain_db": -7.0,
+   "rate": 1.15,
+   "anchor": "onset",
+   "what": "the green step circle pops in"
+  },
+  {
+   "t": 2.92,
+   "frame": 87.6,
+   "sound": "whoosh",
+   "gain_db": -9.0,
+   "rate": 0.9,
+   "anchor": "peak",
+   "what": "the dashboard grows into the step card"
+  },
+  {
+   "t": 3.133,
+   "frame": 94.0,
+   "sound": "tick",
+   "gain_db": -13.0,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "step 1 title rolls in"
+  },
+  {
+   "t": 4.133,
+   "frame": 124.0,
+   "sound": "tap",
+   "gain_db": -2.5,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "tap your name"
+  },
+  {
+   "t": 4.2,
+   "frame": 126.0,
+   "sound": "pop",
+   "gain_db": -12.0,
+   "rate": 1.3,
+   "anchor": "onset",
+   "what": "the account menu pops up"
+  },
+  {
+   "t": 5.467,
+   "frame": 164.0,
+   "sound": "tap",
+   "gain_db": -2.5,
+   "rate": 1.05,
+   "anchor": "onset",
+   "what": "tap Settings"
+  },
+  {
+   "t": 5.833,
+   "frame": 175.0,
+   "sound": "tick",
+   "gain_db": -13.0,
+   "rate": 1.06,
+   "anchor": "onset",
+   "what": "step 2 title rolls in"
+  },
+  {
+   "t": 6.4,
+   "frame": 192.0,
+   "sound": "tap",
+   "gain_db": -2.5,
+   "rate": 0.98,
+   "anchor": "onset",
+   "what": "tap Notifications"
+  },
+  {
+   "t": 6.8,
+   "frame": 204.0,
+   "sound": "whoosh",
+   "gain_db": -11.0,
+   "rate": 1.1,
+   "anchor": "peak",
+   "what": "glide to the Telegram row"
+  },
+  {
+   "t": 8.167,
+   "frame": 245.0,
+   "sound": "whoosh",
+   "gain_db": -10.0,
+   "rate": 1.15,
+   "anchor": "peak",
+   "what": "glide to Connect Telegram"
+  },
+  {
+   "t": 8.733,
+   "frame": 262.0,
+   "sound": "tap",
+   "gain_db": -2.5,
+   "rate": 0.95,
+   "anchor": "onset",
+   "what": "tap Connect Telegram"
+  },
+  {
+   "t": 9.0,
+   "frame": 270.0,
+   "sound": "whoosh_big",
+   "gain_db": -6.0,
+   "rate": 0.95,
+   "anchor": "peak",
+   "what": "the site slides out, Telegram slides in"
+  },
+  {
+   "t": 9.167,
+   "frame": 275.0,
+   "sound": "tick",
+   "gain_db": -14.0,
+   "rate": 1.12,
+   "anchor": "onset",
+   "what": "step 3 title rolls in"
+  },
+  {
+   "t": 10.6,
+   "frame": 318.0,
+   "sound": "tap",
+   "gain_db": -2.0,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "tap Start"
+  },
+  {
+   "t": 11.0,
+   "frame": 330.0,
+   "sound": "key",
+   "gain_db": -12.0,
+   "rate": 0.85,
+   "anchor": "onset",
+   "what": "/start goes out"
+  },
+  {
+   "t": 11.5,
+   "frame": 345.0,
+   "sound": "pop",
+   "gain_db": -6.0,
+   "rate": 0.9,
+   "anchor": "onset",
+   "what": "the bot answers: Connected"
+  },
+  {
+   "t": 11.9,
+   "frame": 357.0,
+   "sound": "pop",
+   "gain_db": -5.0,
+   "rate": 1.2,
+   "anchor": "onset",
+   "what": "the circle turns into a check"
+  },
+  {
+   "t": 11.9,
+   "frame": 357.0,
+   "sound": "whoosh",
+   "gain_db": -10.0,
+   "rate": 0.95,
+   "anchor": "peak",
+   "what": "push into the reply"
+  },
+  {
+   "t": 12.567,
+   "frame": 377.0,
+   "sound": "whoosh",
+   "gain_db": -20.0,
+   "rate": 1.6,
+   "anchor": "peak",
+   "what": "the marker sweeps under what it sends you"
+  },
+  {
+   "t": 14.833,
+   "frame": 445.0,
+   "sound": "whoosh",
+   "gain_db": -10.0,
+   "rate": 0.85,
+   "anchor": "peak",
+   "what": "the wordmark resolves out of the cut"
+  },
+  {
+   "t": 15.067,
+   "frame": 452.0,
+   "sound": "boom",
+   "gain_db": -2.5,
+   "rate": 1.0,
+   "anchor": "onset",
+   "what": "BEAT DROP on the OUTTAKES lock"
+  }
+ ]
+}
