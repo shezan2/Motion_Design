@@ -377,6 +377,48 @@
    "status": "active",
    "created": "2026-11-29T12:34:34+00:00",
    "updated": "2026-11-29T12:34:34+00:00"
+  },
+  {
+   "id": "L0019",
+   "type": "avoid",
+   "rule": "No room tone, hiss or noise bed under the sound effects or the voice; between sounds the track is clean.",
+   "why": "remove that white noise also (2 Dec, how-to-book voiceover cut)",
+   "check": "quietest 0.5 s windows between cues measure below -60 dBFS RMS",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-12-03",
+     "project": "telegram-bot"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-12-03T07:47:23+00:00",
+   "updated": "2026-12-03T07:47:23+00:00"
+  },
+  {
+   "id": "L0020",
+   "type": "preference",
+   "rule": "Guide reels for Outtakes are one series: the same title slot, numbered green circle, screen card, finger taps and end lockup; the step count goes in the hook.",
+   "why": "how to book in 4 steps approved (2 Dec); the Telegram tutorial follows it (3 Dec)",
+   "check": "hook line reads 'IN N STEPS.' on the green highlight; steps use the same slot",
+   "scope": {
+    "kinds": [],
+    "channels": []
+   },
+   "sources": [
+    {
+     "date": "2026-12-03",
+     "project": "telegram-bot"
+    }
+   ],
+   "seen": 1,
+   "status": "active",
+   "created": "2026-12-03T07:47:23+00:00",
+   "updated": "2026-12-03T07:47:23+00:00"
   }
  ]
 }
