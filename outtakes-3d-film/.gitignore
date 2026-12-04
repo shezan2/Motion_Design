@@ -1,0 +1,7 @@
+# rendered frame sequences and logs (rebuild with edit/3d/scene.py)
+preview/**/*.png
+preview/*.log
+render/
+*.blend
+*.blend1
+__pycache__/

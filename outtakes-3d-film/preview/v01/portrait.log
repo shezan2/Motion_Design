@@ -1,0 +1,27 @@
+00:00.643  cycles           | WARNING CUEW initialization failed: Error opening the library
+/home/user/Motion_Design/outtakes-3d-film/edit/3d/scene.py:230: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/home/user/Motion_Design/outtakes-3d-film/edit/3d/scene.py:168: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:07.195  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0000.png'
+00:11.568  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0001.png'
+00:15.511  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0002.png'
+00:19.577  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0003.png'
+00:23.939  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0004.png'
+00:28.236  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0005.png'
+00:32.472  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0006.png'
+00:36.868  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0007.png'
+00:41.124  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0008.png'
+00:44.945  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0009.png'
+00:48.738  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0010.png'
+00:52.636  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0011.png'
+00:56.437  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0012.png'
+01:00.630  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0013.png'
+01:05.313  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0014.png'
+01:09.809  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0015.png'
+01:14.245  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0016.png'
+01:18.977  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0017.png'
+01:23.681  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0018.png'
+01:28.308  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0019.png'
+01:33.059  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0020.png'
+01:38.025  render           | Saved: '/home/user/Motion_Design/outtakes-3d-film/preview/v01/portrait/f_0021.png'

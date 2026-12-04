@@ -1,0 +1,255 @@
+{
+  "_note": "Single source of truth for timing. Frames at 30 fps. Scene (edit/3d/scene.py), type overlay (edit/comp/comp.py) and SFX (edit/sound/) all read this file.",
+  "fps": 30,
+  "frames": 900,
+  "beats": [
+    {
+      "id": "B1",
+      "name": "Lights",
+      "start": 0,
+      "end": 120
+    },
+    {
+      "id": "B2",
+      "name": "Frozen moments",
+      "start": 120,
+      "end": 270
+    },
+    {
+      "id": "B3",
+      "name": "The search",
+      "start": 270,
+      "end": 450
+    },
+    {
+      "id": "B4",
+      "name": "Grand or private",
+      "start": 450,
+      "end": 630
+    },
+    {
+      "id": "B5",
+      "name": "The lens",
+      "start": 630,
+      "end": 750
+    },
+    {
+      "id": "B6",
+      "name": "The badge",
+      "start": 750,
+      "end": 900
+    }
+  ],
+  "floodlights_on": [
+    14,
+    30,
+    46,
+    62
+  ],
+  "print_clicks": [
+    126,
+    146,
+    166,
+    184,
+    200,
+    214
+  ],
+  "swirl": [
+    244,
+    300
+  ],
+  "ring_exit": [
+    450,
+    482
+  ],
+  "giant_rise": [
+    470,
+    506
+  ],
+  "small_click": 508,
+  "lens_rise": [
+    634,
+    668
+  ],
+  "dive": [
+    668,
+    742
+  ],
+  "iris_close": [
+    708,
+    742
+  ],
+  "final_click": 742,
+  "cut": 750,
+  "badge_land": [
+    750,
+    786
+  ],
+  "circle_glow": [
+    770,
+    810
+  ],
+  "text": [
+    {
+      "lines": [
+        "THE GAME",
+        "HAPPENS ONCE."
+      ],
+      "in": 74,
+      "out": 114,
+      "slot": "upper"
+    },
+    {
+      "lines": [
+        "EVERY SIDELINE SHOT",
+        "STARTS WITH A SEARCH."
+      ],
+      "in": 306,
+      "out": 438,
+      "slot": "upper"
+    },
+    {
+      "lines": [
+        "GRAND",
+        "OR PRIVATE."
+      ],
+      "in": 518,
+      "out": 616,
+      "slot": "upper",
+      "land_x": 1400
+    },
+    {
+      "lines": [
+        "STORIES TOLD",
+        "THROUGH FRAMES."
+      ],
+      "in": 798,
+      "out": null,
+      "slot": "lower"
+    },
+    {
+      "cta": [
+        "Find a photographer at ",
+        "outtakes.sg"
+      ],
+      "in": 834,
+      "out": null,
+      "slot": "cta"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "t": 14,
+      "kind": "flood_on",
+      "note": "stadium floodlight bank slams on: deep electrical clunk + short shutter click"
+    },
+    {
+      "t": 30,
+      "kind": "flood_on"
+    },
+    {
+      "t": 46,
+      "kind": "flood_on"
+    },
+    {
+      "t": 62,
+      "kind": "flood_on"
+    },
+    {
+      "t": 14,
+      "kind": "hum_start",
+      "note": "floodlight hum bed fades in, low and constant until 750, ducked under hits"
+    },
+    {
+      "t": 126,
+      "kind": "shutter"
+    },
+    {
+      "t": 146,
+      "kind": "shutter"
+    },
+    {
+      "t": 166,
+      "kind": "shutter"
+    },
+    {
+      "t": 184,
+      "kind": "shutter"
+    },
+    {
+      "t": 200,
+      "kind": "shutter"
+    },
+    {
+      "t": 214,
+      "kind": "shutter"
+    },
+    {
+      "t": 244,
+      "kind": "whoosh_long",
+      "dur": 56,
+      "note": "prints swirl into the ring around the centre circle"
+    },
+    {
+      "t": 450,
+      "kind": "whoosh",
+      "dur": 30,
+      "note": "ring prints fly up and away"
+    },
+    {
+      "t": 476,
+      "kind": "low_hit",
+      "note": "giant print rises like a stadium screen, soft low thud with a 1 s tail"
+    },
+    {
+      "t": 508,
+      "kind": "shutter"
+    },
+    {
+      "t": 634,
+      "kind": "riser_mech",
+      "dur": 34,
+      "note": "giant lens rises out of the centre spot: mechanical servo + low riser"
+    },
+    {
+      "t": 668,
+      "kind": "whoosh_long",
+      "dur": 70,
+      "note": "camera dives into the lens"
+    },
+    {
+      "t": 708,
+      "kind": "iris_ratchet",
+      "dur": 34,
+      "note": "aperture blades close: fine mechanical ratchet ticks"
+    },
+    {
+      "t": 742,
+      "kind": "shutter_big",
+      "note": "the last click, louder, then 0.25 s of near silence"
+    },
+    {
+      "t": 750,
+      "kind": "logo_hit",
+      "note": "the cut to the badge: low hit with 0.8 s tail + airy sparkle"
+    },
+    {
+      "t": 772,
+      "kind": "shimmer",
+      "dur": 40,
+      "note": "centre circle glows green"
+    },
+    {
+      "t": 798,
+      "kind": "tick_soft"
+    },
+    {
+      "t": 834,
+      "kind": "tick_soft"
+    }
+  ],
+  "ambience": {
+    "kind": "stadium_night",
+    "note": "very low distant crowd murmur / wind room tone from 0 to 900, never digital silence"
+  }
+}
