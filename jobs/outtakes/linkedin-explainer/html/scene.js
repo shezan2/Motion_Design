@@ -18,11 +18,13 @@
   const T = {
     // hook: the viewfinder hunts, then locks on the ball; the title builds; then the problem replaces it
     hunt1: 4, hunt2: 24, hunt3: 46, focus: 54, h1: 6, h2: 13, pb: 105,
+    // the problem, shown: three DMs go out, one 'Seen', the typing dots start and stop; no answer
+    dm1: 119, dm2: 130, dm3: 141, seen: 151, typing: 156, typingEnd: 171,
     // turn: the lock floods the frame with light, the brackets open into the screen card; OUTTAKES
     turn: 185, s0: 200,
     // for athletes and teams
     c1: 290, tapCard: 384, profile: 387,
-    c2: 387, swoop1: 405, swoop1End: 429, swoop2: 452, swoop2End: 470, tapBook: 477, sheet: 480,
+    c2: 387, swoop1: 405, swoop1End: 429, swoop2: 452, swoop2End: 470, tapBook: 477, sheetIn: 481, sheet: 491,
     c3: 480, toDates: 497, toDatesEnd: 517, tapDate: 540, vswitch: 577, checkout: 585,
     c4: 580, glide: 615, glideEnd: 635, mark: 640, markLen: 14, hswitch1: 686, dash: 696,
     // for photographers
@@ -54,10 +56,10 @@
   // the proof grid: mixed sports, never two of one sport side by side (L0003); the hero returns in the centre
   const TILES = [['rugby3', 0.55, 0.5], ['bball', 0.45, 0.62], ['padel', 0.45, 0.45],
                  ['floorball', 0.45, 0.55], ['hero', 0.45, 0.6], ['sepak', 0.45, 0.4],
-                 ['silat', 0.5, 0.6], ['rugby6', 0.5, 0.6], ['football2', 0.6, 0.6]];
+                 ['silat', 0.5, 0.6], ['rugby6', 0.5, 0.6], ['football2', 0.55, 0.55]];
   const FILES = { hero: 'assets/shutterfiq-football-night.jpg', rugby3: 'assets/teaser-more-3.jpg', bball: 'assets/char-basketball-kid.jpg',
                   padel: 'assets/teaser-more-14.jpg', floorball: 'assets/char-floorball-huddle.jpg', sepak: 'assets/teaser-more-15.jpg',
-                  silat: 'assets/teaser-more-2.jpg', rugby6: 'assets/teaser-more-6.jpg', football2: 'assets/ajshotzs-football-brazil6.jpg',
+                  silat: 'assets/teaser-more-2.jpg', rugby6: 'assets/teaser-more-6.jpg', football2: 'assets/sukishotz-football-celebration.jpg',
                   grid: 'plates/grid_long.jpg', profile: 'plates/profile_long.jpg', checkout: 'plates/checkout_long.jpg',
                   sheet45: 'plates/sheet_45.jpg', sheet100: 'plates/sheet_100.jpg', dash: 'plates/dash.jpg' };
   const TILE = { x0: 60, y0: 560, w: 312, h: 235, gap: 12 };
@@ -68,16 +70,16 @@
   const CAM = {
     grid: [[T.turn, 1194, 1231, 0.39], [T.c1, 1194, 1240, 0.41, 'lin'], [T.c1 + 32, 1193, 1405, 1.0, 'SCR'], [T.profile, 1193, 1415, 1.05, 'lin']],
     profile: [[T.profile, 522, 1150, 0.92], [T.swoop1, 532, 1160, 0.96, 'lin'], [T.swoop1End, 1930, 1975, 1.0, 'io', 0.36],
-              [T.swoop2, 1930, 1962, 1.05, 'lin'], [T.swoop2End, 524, 1300, 1.0, 'io', 0.4], [T.sheet, 526, 1305, 1.02, 'lin']],
+              [T.swoop2, 1930, 1962, 1.05, 'lin'], [T.swoop2End, 524, 1300, 1.0, 'io', 0.4], [T.sheetIn, 526, 1305, 1.02, 'lin']],
     sheet: [[T.sheet, 447.5, 600, 1.0], [T.toDates, 447.5, 612, 1.02, 'lin'], [T.toDatesEnd, 447.5, 760, 1.04, 'io'], [T.vswitch, 447.5, 770, 1.06, 'lin']],
     checkout: [[T.checkout, 1754, 900, 1.08], [T.glide, 1754, 920, 1.1, 'lin'], [T.glideEnd, 1754, 1500, 1.1, 'io'], [T.hswitch1, 1754, 1506, 1.12, 'lin']],
     dash: [[T.dash, 384, 790, 1.22], [T.hswitch2, 390, 800, 1.3, 'lin']],
     tg: [[T.tg, 523, 1111, 0.95], [T.proof, 523, 1118, 0.98, 'lin']],
   };
-  const SEGS = [['grid', T.turn, T.profile], ['profile', T.profile, T.sheet], ['sheet', T.sheet, T.vswitch], ['vs', T.vswitch, T.checkout],
+  const SEGS = [['grid', T.turn, T.profile], ['profile', T.profile, T.sheetIn], ['ps', T.sheetIn, T.sheet], ['sheet', T.sheet, T.vswitch], ['vs', T.vswitch, T.checkout],
                 ['checkout', T.checkout, T.hswitch1], ['hs1', T.hswitch1, T.dash], ['dash', T.dash, T.hswitch2], ['hs2', T.hswitch2, T.tg],
                 ['tg', T.tg, T.end]];
-  const SWITCH = { vs: ['sheet', 'checkout', 'v'], hs1: ['checkout', 'dash', 'h'], hs2: ['dash', 'tg', 'h'] };
+  const SWITCH = { ps: ['profile', 'sheet', 'v'], vs: ['sheet', 'checkout', 'v'], hs1: ['checkout', 'dash', 'h'], hs2: ['dash', 'tg', 'h'] };
   const BG = { grid: COL.page, profile: COL.page, sheet: COL.sheet, checkout: COL.page, dash: COL.dash, tg: COL.tg };
   const TGMAP = [[T.tg, 140], [T.tg + 11, 151], [T.tg + 23, 163], [T.end, 200]];
   const TAPS = [
@@ -257,6 +259,40 @@
     ctx.restore();
   }
 
+  // ------------------------------------------------------------------ the problem, shown: DMs with no answer
+  const DMS = [['Hi! Do you shoot floorball?', 'dm1'], ['How much for one match?', 'dm2'], ['Free this Saturday?', 'dm3']];
+  function drawDMs(ctx, f) {
+    if (f < T.dm1 - 1 || f > T.turn + 4) return;
+    const out = C.easeInCubic(prog(f, T.turn - 8, 10)), drift = -0.5 * (f - T.dm1) - 60 * out;
+    const R = 980, px = 30, bh = 84, gap = 22, y0 = 640;
+    ctx.save(); ctx.globalAlpha = 1 - out;
+    if (out > 0.01) ctx.filter = `blur(${8 * out * E.scale}px)`;
+    DMS.forEach(([t, key], i) => {
+      const t0 = T[key]; if (f < t0) return;
+      const u = C.SETTLE_SOFT(prog(f, t0, 10)), a = C.easeOutCubic(prog(f, t0, 4));
+      const spr = E.cache.dm[i], bw = spr.tw + px * 2, y = y0 + i * (bh + gap) + drift + 24 * (1 - C.easeOutCubic(prog(f, t0, 8)));
+      ctx.save(); ctx.globalAlpha *= a; ctx.translate(R, y + bh / 2); ctx.scale(mix(0.82, 1, u), mix(0.82, 1, u)); ctx.translate(-R, -(y + bh / 2));
+      ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.beginPath();
+      ctx.roundRect(R - bw, y, bw, bh, [bh / 2, bh / 2, 10, bh / 2]); ctx.fill();
+      ctx.drawImage(spr.c, R - bw + px - spr.pad, y + bh / 2 - spr.h / 2, spr.w, spr.h);
+      ctx.restore();
+    });
+    const ySeen = y0 + 3 * (bh + gap) - 6 + drift;                  // 'Seen' under the last one
+    if (f >= T.seen) blit(ctx, E.cache.seen, R - E.cache.seen.tw / 2 - 4, ySeen + 14, 1, 0.8 * C.easeOutCubic(prog(f, T.seen, 6)), 0);
+    if (f >= T.typing && f < T.typingEnd + 6) {                     // their typing dots start ... and stop
+      const a = C.easeOutCubic(prog(f, T.typing, 5)) * (1 - C.easeInCubic(prog(f, T.typingEnd, 6)));
+      const s = mix(0.8, 1, C.SETTLE_SOFT(prog(f, T.typing, 10))), x0 = 100, y = ySeen + 62, bw = 150, h = 76;
+      ctx.save(); ctx.globalAlpha *= a; ctx.translate(x0, y + h / 2); ctx.scale(s, s); ctx.translate(-x0, -(y + h / 2));
+      ctx.fillStyle = 'rgba(70,72,78,0.92)'; ctx.beginPath(); ctx.roundRect(x0, y, bw, h, [h / 2, h / 2, h / 2, 10]); ctx.fill();
+      for (let k = 0; k < 3; k++) {
+        const ph = 0.5 + 0.5 * Math.sin((f - T.typing) / 2.2 - k * 1.1);
+        ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.55 * ph})`; ctx.beginPath(); ctx.arc(x0 + 43 + k * 32, y + h / 2 - 5 * ph, 10, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   // ------------------------------------------------------------------ the card content
   function page(x, im, cam, w, h, ox = 0, oy = 0, sx = 0, sy = 0, clip = null) {
     const k = cam.z, cx = PAD + w / 2 + sx, cy = PAD + h / 2 + sy;
@@ -308,7 +344,7 @@
     if (dir === 'h') { drawSeg(x, from, a[1] - 0.01, w, h, -off, 0); drawSeg(x, to, a[2], w, h, D - off, 0); }
     else { drawSeg(x, from, a[1] - 0.01, w, h, 0, -off); drawSeg(x, to, a[2], w, h, 0, D - off); }
   }
-  function drawCardAt(ctx, f, rect, contentAlpha = 1, photo = null) {
+  function drawCardAt(ctx, f, rect, contentAlpha = 1, photo = null, photoA = 1) {
     const sg = segAt(f); if (!sg) return;
     const [seg, a, b] = sg, w = CARD.w, h = CARD.h;
     const [c, x] = tmp('card', w + PAD * 2, h + PAD * 2);
@@ -329,8 +365,7 @@
     ctx.fillStyle = BG[seg] || COL.page; rr(ctx, rect.x, rect.y, rect.w, rect.h, rect.r); ctx.fill();
     ctx.restore();
     ctx.save(); rr(ctx, rect.x, rect.y, rect.w, rect.h, rect.r); ctx.clip();
-    if (photo) { cover(ctx, IMG[photo[0]], rect.x, rect.y, rect.w, rect.h, photo[1], photo[2], 1.0); }
-    else {
+    if (!photo || photoA < 1) {
       const K = len > 3 ? Math.min(28, Math.ceil(len / 3)) : 1;
       const ux = len > 0 ? vx / Math.hypot(vx, vy) : 0, uy = len > 0 ? vy / Math.hypot(vx, vy) : 0;
       for (let i = 0; i < K; i++) {
@@ -340,6 +375,7 @@
                       rect.x - PAD * k + ux * s, rect.y - PAD * k + uy * s, (w + PAD * 2) * k, (h + PAD * 2) * k);
       }
     }
+    if (photo) { ctx.globalAlpha = photoA; cover(ctx, IMG[photo[0]], rect.x, rect.y, rect.w, rect.h, photo[1], photo[2], 1.0); }
     ctx.restore();
     ctx.save(); rr(ctx, rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2, rect.r - 1);
     ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
@@ -482,6 +518,7 @@
       if (f < T.proof) drawCardAt(ctx, f, rect, u);
     }
     drawBrackets(ctx, f);
+    drawDMs(ctx, f);
     drawHookTitle(ctx, f);
     if (f >= T.turn) { for (const tp of TAPS) drawFinger(ctx, tp, f); drawSlot(ctx, f); }
     if (f >= T.proof - 2) {                                // proof: a dark panel rises; the card shrinks into the centre tile
@@ -490,7 +527,7 @@
       if (f >= T.proof) {
         const m = C.MORPH(prog(f, T.proof, 14)), tr = tileRect(4);
         const rect = { x: mix(CARD.x, tr.x, m), y: mix(CARD.y, tr.y, m), w: mix(CARD.w, tr.w, m), h: mix(CARD.h, tr.h, m), r: mix(CARD.r, 18, m) };
-        if (f < T.proof + 14) drawCardAt(ctx, f, rect, 1, f >= T.proof + 7 ? TILES[4] : null);
+        if (f < T.proof + 14) drawCardAt(ctx, f, rect, 1, f >= T.proof + 3 ? TILES[4] : null, C.easeInOutCubic(prog(f, T.proof + 3, 8)));
         drawProof(ctx, f);
       }
     }
@@ -507,6 +544,8 @@
       const tpx = fit(STEPS.map((s) => s.title), 'OT Wordmark', 940, 96);
       E.cache.title = STEPS.map((s, k) => textSprite([[[s.title, COL.ink]]], k === 0 ? Math.min(124, Math.round(tpx * 1.35)) : tpx, 'OT Wordmark', 22));
       E.cache.sub = STEPS.map((s) => textSprite([[[s.sub, COL.sub]]], 32, 'OT Body Medium', 16));
+      E.cache.dm = DMS.map(([t]) => Object.assign(textSprite([[[t, COL.ink]]], 38, 'OT Body Medium', 12), { pad: 12 + 38 * 0.1 }));
+      E.cache.seen = textSprite([[['Seen', '#ffffff']]], 26, 'OT Body Medium', 8);
       E.cache.chips = {};
       for (const s of STEPS) if (s.chip && !E.cache.chips[s.chip]) E.cache.chips[s.chip] = textSprite([[[s.chip, COL.ink]]], 26, 'OT Label', 10);
       E.cache.onboard = textSprite([[['PHOTOGRAPHERS ONBOARD', '#ffffff']]], 76, 'OT Wordmark', 20);

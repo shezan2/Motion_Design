@@ -111,6 +111,11 @@ place("pop", T["focus"], -6, 1.45, 0.0, what="focus lock on the ball: the photo 
 place("tick", T["focus"] + 3, -14, 1.6, 0.0, what="focus confirm double-beep")
 # ---------------------------------------------------------------- the problem
 whoosh(mid(T["pb"], T["pb"] + 12), -12, 1.05, 0.0, "the hook rolls out, the problem rolls in")
+for k, r in (("dm1", 1.45), ("dm2", 1.5), ("dm3", 1.55)):
+    place("pop", T[k] + 1, -11, r, 0.35, what=f"a DM goes out ({k})")
+place("tick", T["seen"] + 1, -19, 1.4, 0.35, what="Seen")
+place("tick", T["typing"] + 1, -20, 1.2, -0.35, what="their typing dots start")
+place("tick", T["typingEnd"] + 2, -22, 0.9, -0.35, what="... and stop: no answer")
 # ---------------------------------------------------------------- the turn: the lock floods the frame, the card opens
 whoosh(T["turn"] + 12, -5, 0.9, 0.0, "the light floods out from the ball, the brackets open into the card", big=True)
 place("pop", T["turn"] + 13, -6, 1.0, 0.0, what="the card opens inside the brackets")
@@ -124,7 +129,7 @@ place("tick", T["c2"] + 17, -13, 1.08, 0.0, what="SEE THE WORK rolls in")
 whoosh(mid(T["swoop1"], T["swoop1End"]), -9, 1.05, 0.3, "swoop across to the portfolio and prices")
 whoosh(mid(T["swoop2"], T["swoop2End"]), -9, 0.95, -0.3, "swoop back to the Book button")
 place("tap", T["tapBook"], -2.5, 1.0, 0.0, what="tap Book")
-place("pop", T["sheet"] + 2, -12, 1.3, 0.0, what="the booking sheet comes up")
+whoosh(mid(T["sheetIn"], T["sheet"]), -9, 1.1, 0.0, "the profile pushes up, the booking sheet comes in")
 place("tick", T["c3"] + 17, -13, 1.0, 0.0, what="BOOK IN ONE PLACE rolls in")
 whoosh(mid(T["toDates"], T["toDatesEnd"]), -13, 1.2, 0.1, "glide down to the dates")
 place("tap", T["tapDate"], -2.5, 0.97, 0.15, what="tap a free date")

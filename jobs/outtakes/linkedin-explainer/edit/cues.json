@@ -76,6 +76,60 @@
    "what": "the hook rolls out, the problem rolls in"
   },
   {
+   "t": 4.0,
+   "frame": 120.0,
+   "sound": "pop",
+   "gain_db": -11.0,
+   "rate": 1.45,
+   "anchor": "onset",
+   "what": "a DM goes out (dm1)"
+  },
+  {
+   "t": 4.367,
+   "frame": 131.0,
+   "sound": "pop",
+   "gain_db": -11.0,
+   "rate": 1.5,
+   "anchor": "onset",
+   "what": "a DM goes out (dm2)"
+  },
+  {
+   "t": 4.733,
+   "frame": 142.0,
+   "sound": "pop",
+   "gain_db": -11.0,
+   "rate": 1.55,
+   "anchor": "onset",
+   "what": "a DM goes out (dm3)"
+  },
+  {
+   "t": 5.067,
+   "frame": 152.0,
+   "sound": "tick",
+   "gain_db": -19.0,
+   "rate": 1.4,
+   "anchor": "onset",
+   "what": "Seen"
+  },
+  {
+   "t": 5.233,
+   "frame": 157.0,
+   "sound": "tick",
+   "gain_db": -20.0,
+   "rate": 1.2,
+   "anchor": "onset",
+   "what": "their typing dots start"
+  },
+  {
+   "t": 5.767,
+   "frame": 173.0,
+   "sound": "tick",
+   "gain_db": -22.0,
+   "rate": 0.9,
+   "anchor": "onset",
+   "what": "... and stop: no answer"
+  },
+  {
    "t": 6.567,
    "frame": 197.0,
    "sound": "whoosh_big",
@@ -175,13 +229,13 @@
    "what": "tap Book"
   },
   {
-   "t": 16.067,
-   "frame": 482.0,
-   "sound": "pop",
-   "gain_db": -12.0,
-   "rate": 1.3,
-   "anchor": "onset",
-   "what": "the booking sheet comes up"
+   "t": 16.2,
+   "frame": 486.0,
+   "sound": "whoosh",
+   "gain_db": -9.0,
+   "rate": 1.1,
+   "anchor": "peak",
+   "what": "the profile pushes up, the booking sheet comes in"
   },
   {
    "t": 16.567,
