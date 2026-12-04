@@ -1,0 +1,78 @@
+{
+ "fps": 30,
+ "duration_s": 38.0,
+ "beats": [
+  {
+   "id": "hook",
+   "frame": 0
+  },
+  {
+   "id": "focus_lock",
+   "frame": 54
+  },
+  {
+   "id": "problem",
+   "frame": 105
+  },
+  {
+   "id": "turn",
+   "frame": 185
+  },
+  {
+   "id": "outtakes",
+   "frame": 200
+  },
+  {
+   "id": "find",
+   "frame": 290
+  },
+  {
+   "id": "tap_card",
+   "frame": 384
+  },
+  {
+   "id": "see",
+   "frame": 387
+  },
+  {
+   "id": "tap_book",
+   "frame": 477
+  },
+  {
+   "id": "book",
+   "frame": 480
+  },
+  {
+   "id": "tap_date",
+   "frame": 540
+  },
+  {
+   "id": "held",
+   "frame": 580
+  },
+  {
+   "id": "photographers",
+   "frame": 690
+  },
+  {
+   "id": "telegram",
+   "frame": 818
+  },
+  {
+   "id": "proof",
+   "frame": 910
+  },
+  {
+   "id": "count",
+   "frame": 960
+  },
+  {
+   "id": "tagline",
+   "frame": 1040
+  },
+  {
+   "id": "lockup",
+   "frame": 1092
+  }
+ ]
+}

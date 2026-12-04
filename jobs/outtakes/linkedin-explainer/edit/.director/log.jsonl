@@ -1,0 +1,2 @@
+{"ts": "2026-12-04T05:45:49+00:00", "action": "init", "msg": "project initialised (motion)", "files": ["edit/", "edit/.director/", "edit/ref/", "cache/", "preview/", "final/", "logs/", ".gitignore", "edit/.director/state.json", "edit/.director/style.lock.json"]}
+{"ts": "2026-12-04T05:45:50+00:00", "action": "lessons-recalled", "msg": "16 lessons + 0 profile rules + 181 shipped house rules -> edit/lessons.md", "lessons": ["L0019", "L0002", "L0008", "L0009", "L0010", "L0013", "L0020", "L0001", "L0003", "L0004", "L0016", "L0005", "L0006", "L0007", "L0011", "L0012"]}
