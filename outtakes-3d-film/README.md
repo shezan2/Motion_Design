@@ -20,7 +20,7 @@ The circle carries the whole film: floodlight, then lens, then aperture, then th
 
 | Time | Beat | Picture | Type |
 |---|---|---|---|
-| 0–4 s | Lights | Floodlight banks slam on, one per click, behind the goal | THE GAME / HAPPENS ONCE. |
+| 0–4 s | Lights | Floodlight banks slam on, one per click, as the camera passes under the crossbar | THE GAME / HAPPENS ONCE. |
 | 4–9 s | Frozen moments | Each shutter click freezes a moment as a glossy print in the air; the camera glides through | none |
 | 9–15 s | The search | The prints swirl into a ring around the centre circle; the camera orbits | EVERY SIDELINE SHOT / STARTS WITH A SEARCH. |
 | 15–21 s | Grand or private | A giant print rises like a stadium screen; a small print of a kids' game flashes in close | GRAND / OR PRIVATE. |
@@ -45,8 +45,8 @@ The circle carries the whole film: floodlight, then lens, then aperture, then th
 ```bash
 pip install bpy==5.3.0 scipy opencv-python-headless pillow fonttools brotli   # Blender as a Python module
 cd edit/3d
-python scene.py -- --format portrait  --out ../../render/portrait  --samples 16      # PNG frames (16-bit)
-python scene.py -- --format landscape --out ../../render/landscape --samples 16
+python scene.py -- --format portrait  --out ../../render/portrait  --scale 0.75 --samples 10   # PNG frames (16-bit)
+python scene.py -- --format landscape --out ../../render/landscape --scale 0.75 --samples 10
 python scene.py -- --format portrait --out /tmp/look --still 100,380,880 --scale 0.5 --samples 12   # quick look stills
 python scene.py -- --format portrait --out . --no-render --save-blend                  # open the scene in Blender
 cd ../sound && python3 sfx_build.py
@@ -54,4 +54,15 @@ cd ../comp && python3 comp.py --format portrait --frames ../../render/portrait -
     --out ../../final/outtakes-stories-told-through-frames-9x16.mp4
 ```
 
-Renders resume: frames that already exist are skipped, so a stopped render can simply be started again.
+Renders resume: frames that already exist are skipped, so a stopped render can simply be started again. `render/run_finals.sh` runs both renders and both finishing passes in order.
+
+**Render settings:**
+- Cycles on a 4-core CPU, no GPU.
+- Rendered at 0.75 scale: 810×1440 portrait and 1440×810 landscape.
+- 10 samples, adaptive sampling, OpenImageDenoise using albedo and normal passes.
+- Motion blur at shutter 0.5.
+- The finishing pass upscales with Lanczos to 1080×1920 and 1920×1080 before the grade, grain and type.
+
+**Speed:** a full-resolution frame takes about 60 s here. Rendering both formats at that size would take about 30 hours; at 0.75 scale it is about 14 hours. On a GPU machine, run with `--scale 1 --samples 24` for native 1080p.
+
+**Sound:** −14 LUFS integrated, true peak −1.7 dBTP, room tone at −30 LUFS so that quiet passages never drop to silence.

@@ -41,10 +41,10 @@
     }
   ],
   "floodlights_on": [
-    14,
-    30,
-    46,
-    62
+    6,
+    22,
+    38,
+    54
   ],
   "print_clicks": [
     126,
@@ -95,8 +95,8 @@
         "THE GAME",
         "HAPPENS ONCE."
       ],
-      "in": 74,
-      "out": 114,
+      "in": 58,
+      "out": 124,
       "slot": "upper"
     },
     {
@@ -132,31 +132,31 @@
         "Find a photographer at ",
         "outtakes.sg"
       ],
-      "in": 834,
+      "in": 815,
       "out": null,
       "slot": "cta"
     }
   ],
   "sfx_cues": [
     {
-      "t": 14,
+      "t": 6,
       "kind": "flood_on",
       "note": "stadium floodlight bank slams on: deep electrical clunk + short shutter click"
     },
     {
-      "t": 30,
+      "t": 22,
       "kind": "flood_on"
     },
     {
-      "t": 46,
+      "t": 38,
       "kind": "flood_on"
     },
     {
-      "t": 62,
+      "t": 54,
       "kind": "flood_on"
     },
     {
-      "t": 14,
+      "t": 6,
       "kind": "hum_start",
       "note": "floodlight hum bed fades in, low and constant until 750, ducked under hits"
     },
@@ -244,7 +244,7 @@
       "kind": "tick_soft"
     },
     {
-      "t": 834,
+      "t": 815,
       "kind": "tick_soft"
     }
   ],

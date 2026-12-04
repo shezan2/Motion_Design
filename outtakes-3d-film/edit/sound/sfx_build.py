@@ -20,8 +20,8 @@ PAD = int(1.5 * SR)                      # render tail, cropped at the end
 N = NS + PAD
 FR = SR / FPS
 rng = np.random.default_rng(20261204)
-TARGET_LUFS, TP_CEIL = -16.0, -1.5
-BED_LUFS = -40.0
+TARGET_LUFS, TP_CEIL = -14.0, -1.5
+BED_LUFS = -30.0  # room tone loud enough that quiet passages never play as silence on a phone
 
 STEMS = {k: np.zeros((2, N)) for k in ("amb", "hits", "shutters", "whooshes")}
 PLACED = []   # (kind, frame, stem, mono signal, start index, transient?)
@@ -347,7 +347,7 @@ def build():
         elif k == "shimmer":
             place("hits", shimmer(c["dur"] / FPS), t, 0.17, 0.0, kind=k, transient=False, pre_frames=1.5)
         elif k == "tick_soft":
-            place("hits", tick_soft(1900 if t < 820 else 2300), t, 0.15, 0.1 if t < 820 else -0.1, kind=k)
+            place("hits", tick_soft(1900 if t < 810 else 2300), t, 0.6, 0.1 if t < 820 else -0.1, kind=k)
         # hum_start handled in ambience
 
     # pre-hit pull-down on all non-ambience stems (shutter_big itself exempt): 742 click, then ~0.25 s near-silence
@@ -388,14 +388,14 @@ def build():
 def main():
     bed, hum = build()
     tmp = HERE / ".tmp_measure.wav"
-    # set bed to -40 LUFS (measured), hum about 4 dB under it
+    # set bed to BED_LUFS (measured), hum 1 dB over it
     def trim(x): return x[:, :NS]
     for _ in range(3):
         write24(tmp, trim(bed)); b = lufs(tmp)[0]
         bed *= 10 ** ((BED_LUFS - b) / 20)
         if abs(b - BED_LUFS) < 0.1: break
     write24(tmp, trim(hum)); hm = lufs(tmp)[0]
-    hum *= 10 ** ((BED_LUFS - 3.0 - hm) / 20)
+    hum *= 10 ** ((BED_LUFS + 1.0 - hm) / 20)
     amb = bed + hum
     sfx = STEMS["hits"] + STEMS["shutters"] + STEMS["whooshes"]
 

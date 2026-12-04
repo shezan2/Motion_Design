@@ -496,7 +496,7 @@ def print_material(name, img_path):
     return m, p
 
 
-PAPER_BACK = principled("PaperBack", "#17191c", rough=0.55)
+PAPER_BACK = principled("PaperBack", "#55585d", rough=0.6)
 
 
 def make_print(name, img, width):
@@ -552,8 +552,8 @@ def orbit(f0, f1, r, a0, a1, z0, z1, tgt, lens, n=6):
 
 
 KA = [
-    (0, (4.6, -61.0, 1.45), (0.0, -20, 2.4), 25, 30, 4.0),
-    (60, (3.9, -54.0, 1.75), (0.0, -10, 2.9), 26, 30, 4.0),
+    (0, (2.9, -61.0, 1.45), (0.0, -20, 2.4), 25, 30, 4.0),
+    (60, (2.2, -54.0, 1.75), (0.0, -10, 2.9), 26, 30, 4.0),
     (120, (2.6, -44.0, 2.3), (0.0, 0, 3.2), 28, None, 3.2),
     (195, (1.3, -30.0, 2.9), (0.0, 6, 3.2), 28, None, 2.8),
     (244, (0.4, -19.0, 3.3), (0.0, 6, 3.0), 28, None, 2.8),
@@ -597,7 +597,7 @@ def build_cam_channels(keys):
 
 CA = build_cam_channels(KA)
 B6_D_END = 8.45 if PORTRAIT else 11.6
-B6_D_START = 25.3 if PORTRAIT else 25.3
+B6_D_START = 13.6  # badge 5.2 m wide fills ~39% of the short side at the cut, the same as the closed aperture
 BADGE_C = Vector((0.0, 0.0, 5.4))
 
 
@@ -702,8 +702,8 @@ IRIS_Z = -4.2
 NBL = 9
 IRIS_MAT = new_mat("Blade")
 nt = IRIS_MAT.node_tree; p = nt.nodes.get("Principled BSDF")
-p.inputs["Base Color"].default_value = hexc("#1a1b1f"); p.inputs["Metallic"].default_value = 0.45
-p.inputs["Roughness"].default_value = 0.38
+p.inputs["Base Color"].default_value = hexc("#1a1b1f"); p.inputs["Metallic"].default_value = float(os.environ.get("OT_BMET", 0.75))
+p.inputs["Roughness"].default_value = float(os.environ.get("OT_BROUGH", 0.3))
 try:
     p.inputs["Anisotropic"].default_value = 0.6
 except Exception:
@@ -711,12 +711,12 @@ except Exception:
 bt = nt.nodes.new("ShaderNodeTexCoord"); bs = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(bt.outputs["Object"], bs.inputs[0])
 edge = nt.nodes.new("ShaderNodeMath"); edge.operation = "LESS_THAN"; edge.inputs[1].default_value = 0.022
 nt.links.new(bs.outputs["X"], edge.inputs[0])
-em_e = nt.nodes.new("ShaderNodeMath"); em_e.operation = "MULTIPLY"; em_e.inputs[1].default_value = 0.6
+em_e = nt.nodes.new("ShaderNodeMath"); em_e.operation = "MULTIPLY"; em_e.inputs[1].default_value = float(os.environ.get("OT_BEDGE", 0.25))
 nt.links.new(edge.outputs[0], em_e.inputs[0])
 p.inputs["Emission Color"].default_value = hexc("#dfe6f0")
 nt.links.new(em_e.outputs[0], p.inputs["Emission Strength"])
 grd = nt.nodes.new("ShaderNodeMapRange"); grd.inputs["From Min"].default_value = 0.0; grd.inputs["From Max"].default_value = 3.0
-grd.inputs["To Min"].default_value = 0.34; grd.inputs["To Max"].default_value = 0.10
+grd.inputs["To Min"].default_value = float(os.environ.get("OT_BHI", 0.12)); grd.inputs["To Max"].default_value = float(os.environ.get("OT_BLO", 0.035))
 nt.links.new(bs.outputs["X"], grd.inputs["Value"])
 cr = nt.nodes.new("ShaderNodeCombineColor"); nt.links.new(grd.outputs[0], cr.inputs[0]); nt.links.new(grd.outputs[0], cr.inputs[1]); nt.links.new(grd.outputs[0], cr.inputs[2])
 nt.links.new(cr.outputs[0], p.inputs["Base Color"])
@@ -911,7 +911,7 @@ def face_cam_yaw(pos, campos):
 
 
 # B2 prints: born on the clicks, ahead of the camera, alternating sides
-B2_SLOTS = [6, 4, 7, 5, 8, 3]  # ring slots they fly to (front arc, the side they come from)
+B2_SLOTS = [11, 0, 10, 1, 9, 2]  # near arc, on the side they come from: they overtake the camera and settle ahead of it
 b2_objs = []
 for i, name in enumerate(B2_PHOTOS):
     c = TL["print_clicks"][i]
@@ -938,10 +938,10 @@ def b2_pose_fn(i):
         a += i * 3
         if f <= a:
             return p0, e0, s0
-        u = prog(f, a, b + i * 2, "softInOut")
+        u = prog(f, a, b + i * 2, "glide")
         rp, re = ring_pose(j, f)
         # arc the path a little upward so prints swirl rather than slide
-        mid_lift = Vector((0, 0, 1.6 * math.sin(math.pi * u)))
+        mid_lift = Vector((0, 0, 0.7 * math.sin(math.pi * u)))
         p = p0.lerp(rp, u) + mid_lift
         e = Euler((lerp(e0.x, re.x, u), 0, lerp(e0.z, unwrap(e0.z, re.z), u)))
         if f >= TL["ring_exit"][0]:
@@ -978,7 +978,7 @@ for i, (ob, pp, c, *_r) in enumerate(b2_objs):
                 [f for f in FRAMES if c - 1 <= f <= c + 20])
 
 # ring extras: fly in from above and outside during the swirl
-ring_extra_slots = [9, 10, 11, 0, 1, 2]
+ring_extra_slots = [6, 4, 7, 5, 8, 3]  # far arc: they float down in view, filling the frame while the near prints overtake the camera
 for i, name in enumerate(RING_EXTRA):
     ob, pp, hh = make_print(f"Print_{name}", os.path.join(TEX, name + ".jpg"), 2.9)
     j = ring_extra_slots[i]
@@ -991,7 +991,7 @@ for i, name in enumerate(RING_EXTRA):
         rp, re = ring_pose(j, f)
         u = prog(f, t0, t0 + 44, "softLand")
         out = Vector((rp.x, rp.y, 0)).normalized()
-        p = rp + (out * 14 + Vector((0, 0, 16))) * (1 - u)
+        p = rp + (out * 11 + Vector((0, 0, 6.5))) * (1 - u)
         e = Euler((re.x + (1 - u) * math.radians(50), 0, re.z - (1 - u) * math.radians(80)))
         return p, e, Vector((1, 1, 1))
     vis(ob, t0, TL["ring_exit"][1] + 12)
@@ -1047,7 +1047,7 @@ def lens_fn(f):
 for ob in [LENS] + list(LENS.children):
     pass
 for ch in LENS.children:
-    vis(ch, l0 - 1, CUT)
+    vis(ch, (l1 + 1) if ch in BLADES else (l0 - 1), CUT)  # blades only once the lens has settled: they reach past the barrel and would poke through the pitch during the overshoot
 cross = next(f for f in range(l0, l1 + 2) if lens_fn(f)[0].z >= 0.0)
 for ob in LID:
     ob.hide_render = False; ob.keyframe_insert("hide_render", frame=-1)
@@ -1086,12 +1086,12 @@ for ob in (BGLOW, BKEY):
 
 def badge_fn(f):
     u = prog(f, CUT, CUT + 36, "snapSettle")
-    roll = math.radians(-14) * (1 - u)
+    roll = math.radians(-8) * (1 - u)
     return BADGE_C, Euler((math.pi / 2, roll, 0)), Vector((1, 1, 1))
 
 
 bake_obj(BADGE, badge_fn, frames=[f for f in BAKE_FRAMES if f >= CUT - 1])
-bake_socket(bem.inputs["Strength"], lambda f: 0.9 + 1.4 * math.exp(-max(f - CUT, 0) / 3.0) * (1 if f >= CUT else 0),
+bake_socket(bem.inputs["Strength"], lambda f: 0.9 + 0.7 * math.exp(-max(f - CUT, 0) / 3.0) * (1 if f >= CUT else 0),
             [f for f in FRAMES if f >= CUT - 1])
 c0, c1 = TL["circle_glow"]
 circp = CIRCLE.node_tree.nodes.get("Principled BSDF")

@@ -172,7 +172,14 @@ class Type:
         lay.putalpha(Image.fromarray(a.astype(np.uint8)))
         y = int(cy - size * 1.1 + (1 - u) * 18)
         canvas.alpha_composite(lay, (0, y))
-        shadow.alpha_composite(lay, (0, y))
+        # thin body copy needs a denser halo than the display type: shadow drawn with a wide stroke
+        sl = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sl)
+        sw = max(2, int(size * 0.28))
+        sd.text((x0, size * 0.4), parts[0] + parts[1], font=ft, fill=(0, 0, 0, 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
+        sa = np.array(sl.split()[3], np.float32) * u
+        sl.putalpha(Image.fromarray(sa.astype(np.uint8)))
+        shadow.alpha_composite(sl, (0, y))
 
     def render(self, f):
         W, H, P = self.W, self.H, self.P
@@ -184,7 +191,7 @@ class Type:
                 if not P and len(lines) == 2 and len(" ".join(lines)) <= 22:
                     pass
                 if P:
-                    cy = {"upper": 470, "lower": 1330}[item["slot"]]
+                    cy = {"upper": 470, "lower": 1290}[item["slot"]]
                     maxw, maxsize = 900, 210
                     if item["slot"] == "lower":
                         maxsize = 150
@@ -200,12 +207,12 @@ class Type:
                 self.statement(canvas, shadow, lines, f, item["in"], item["out"], cy, maxw, maxsize, cx=cx)
             else:
                 if P:
-                    self.cta(canvas, shadow, item["cta"], f, item["in"], 1530, 50)
+                    self.cta(canvas, shadow, item["cta"], f, item["in"], 1440, 54)  # above the bottom 380 px Reels/TikTok UI zone
                 else:
-                    self.cta(canvas, shadow, item["cta"], f, item["in"], 910, 44)
+                    self.cta(canvas, shadow, item["cta"], f, item["in"], 905, 46)
         # soft dark halo under the type so it reads over light (never a box)
         sh = shadow.split()[3].filter(ImageFilter.GaussianBlur(28 if P else 22))
-        sh = Image.fromarray((np.array(sh, np.float32) * 0.55).astype(np.uint8))
+        sh = Image.fromarray((np.array(sh, np.float32) * 0.66).astype(np.uint8))
         return canvas, sh
 
 
@@ -249,7 +256,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--audio")
     ap.add_argument("--range", default=None)
-    ap.add_argument("--crf", default="14")
+    ap.add_argument("--crf", default="16")
     a = ap.parse_args()
     P = a.format == "portrait"
     W, H = (1080, 1920) if P else (1920, 1080)
@@ -263,7 +270,7 @@ def main():
            "-i", "-"]
     if a.audio:
         cmd += ["-ss", str(r0 / TL["fps"]), "-i", a.audio]
-    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", a.crf, "-pix_fmt", "yuv420p", "-profile:v", "high",
+    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", a.crf, "-maxrate", "20M", "-bufsize", "40M", "-pix_fmt", "yuv420p", "-profile:v", "high",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart"]
     if a.audio:
         cmd += ["-c:a", "aac", "-b:a", "320k", "-shortest"]
