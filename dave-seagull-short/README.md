@@ -1,27 +1,50 @@
-# Dave Got Paid in Seagull: how to make it
+# Dave Got Paid in Seagull
 
-The script, cast, sets and shot plan are in [SCRIPT.md](SCRIPT.md). This page covers how to build and render the film on a Mac.
+A 66-second vertical (1080×1920, 30 fps) comedy short for Outtakes. The story, cast and shot plan are in [SCRIPT.md](SCRIPT.md). The film is built with the look of the [cartoon-3d-short skill](https://github.com/mromidev/claude-animated-shorts): flat pen-drawn characters inside a low-poly three.js world, rendered by Remotion.
 
-Render on the Mac, not in a cloud session: the skill draws every frame on the graphics card, and cloud machines have none (minutes on a recent Mac, hours in the cloud).
+## What's here
 
-## 1. Install the skill
+| Path | What it is |
+|---|---|
+| `src/videos/seagull/film.ts` | The timeline: 28 shots, cameras, staging, kicks and flashes, all timed to `voice/words.json` |
+| `src/videos/seagull/world.ts`, `sets.ts` | The 3D world: pitch, bedroom, doorstep, lounge, street with the Outtakes shop, studio |
+| `src/videos/seagull/stage.ts`, `art.ts` | Characters (Dave, the seagull, the captain, Mum and others) and canvas-drawn props and phone screens |
+| `src/videos/seagull/Seagull.tsx` | The composition: post chain (ink, lens blur, bloom, grade), one-word captions, end card |
+| `src/videos/bridge/` | Shared pieces adapted from the skill's template (pen drawing, cards, ink and grade passes; MIT, see `audio/LICENSE-cartoon-3d-short`) |
+| `voice/` | Narration takes, the final `voice.wav` and per-word timings `words.json` |
+| `audio/sound.py` | Music, sound effects and the final mix (uses the skill's `dsp.py`, `instruments.py`, `sfx_gen.py`; MIT licence in `audio/LICENSE-cartoon-3d-short`) |
+| `scripts/stills.mjs` | Renders chosen frames as PNGs for checking framings |
+
+## Build it
+
+Needs Node, Python 3 with `numpy` and `scipy`, and ffmpeg.
 
 ```bash
-git clone https://github.com/mromidev/claude-animated-shorts.git ~/.claude/skills/cartoon-3d-short
+cd dave-seagull-short
+npm install
+
+# sound: writes audio/mix.wav (about 4 minutes)
+python3 audio/sound.py
+
+# picture at 720×1280 (about 35 minutes on a 4-core cloud machine with software WebGL; much faster on a Mac)
+npx remotion render SeagullShort out/seagull.mp4 \
+  --scale=0.6666666666666666 --props='{"post":{"dpr":0.6666666666666666}}' \
+  --concurrency=4 --timeout=240000
+
+# mux
+ffmpeg -i out/seagull.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/dave-got-paid-in-seagull.mp4
 ```
 
-You also need Node, Python 3 (with `numpy` and `scipy`) and ffmpeg: `brew install node python ffmpeg`, then `pip3 install numpy scipy`.
+For full 1080×1920, drop the `--scale` and `--props` flags (about 2.5× slower).
 
-## 2. Start a local Claude Code session
+Check framings without a full render:
 
-In the Claude desktop app, start a **Claude Code** session that runs **locally**, in this repository's folder, then paste:
+```bash
+node scripts/stills.mjs out/stills 0.5 30 300 900 1500   # frame numbers
+```
 
-> Use the cartoon-3d-short skill to make the short in `dave-seagull-short/SCRIPT.md`. Create a new Remotion project in `dave-seagull-short/` for it. Follow SCRIPT.md for the story, cast, sets, shot plan and captions (captions ON, one word at a time). Start with the 10-second test described at the end of SCRIPT.md, using a placeholder voice, and show me the frames and the render time before going further.
+## Notes
 
-## 3. Things to know
-
-- **Disk space.** Every Remotion bundle copies the project's `public/` folder into a temp folder and never deletes it. The skill's author filled 60+ GB this way. Point `REMOTION_TMP` (and `TMPDIR`) at a folder you can clear, and delete old `remotion-webpack-bundle-*` folders there between projects.
-- **3D props.** The skill loads free CC0 props (trees, lanterns, stalls) from Kenney's kits into `public/<name>/kenney/`. They are not in the skill's repository: download the kits from kenney.nl. Without them the scene still renders, with fewer props.
-- **Voice.** The final voice comes from ElevenLabs (spends credits) or any voice you record. Make `words.json` with per-word timings, then hand-fix them. Everything is timed to it.
-- **Brand.** Outtakes colors are in `outtakes-launch-video/src/brand.ts` (background `#111113`, cream `#f0ebe4`, accent green `#74f260`). Fonts are in `outtakes-launch-lottie/brand/fonts/` (`ot-wordmark.ttf` for the end-card wordmark, `ot-display.ttf` for the captions).
-- **Originality.** The skill ships reference frames from another channel for style study only. Never copy its scripts, characters or shots, and never publish those frames.
+- `remotion.config.ts` uses software WebGL (`swangle`) and the preinstalled Chromium when it finds the cloud browser, and the GPU (`angle`) elsewhere.
+- Every Remotion bundle copies `public/` into a temp folder and never deletes it. Clear old `remotion-webpack-bundle-*` folders now and then.
+- The skill's reference frames from another channel were used for style study only; the story, characters and shots here are original.
