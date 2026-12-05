@@ -21,8 +21,8 @@ and one continuous move for the ending.
   - Accent #94FF83 and badge green #AFFC92.
   - Barlow Condensed Black Italic (display type, extruded in 3D) and Archivo (CTA).
   - The badge texture is cut from the logo, not redrawn.
-- **Photos:** the collective's photos from the live site (35 portfolio images at 2048 px, 25 used after removing avatars,
-  photographers' logos and non-sport shots) plus the 16 from the earlier capture.
+- **Photos:** the collective's photos from the live site (35 portfolio images at 2048 px, 23 used after removing avatars,
+  photographers' logos, caption overlays and non-sport shots) plus the 16 from the earlier capture.
 
 ## The film (120 BPM, a beat is 15 frames)
 
