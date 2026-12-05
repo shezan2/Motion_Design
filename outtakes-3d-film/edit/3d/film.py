@@ -761,7 +761,7 @@ def build_punch(sh):
     cam = make_cam(35)
     D = 10.0
     vw, vh = vis_wh(35, D)
-    cardstyle = burst and var % 3 == 1
+    cardstyle = False
     if cardstyle:
         path = os.path.join(PRINTS, sh["photo"] + ".jpg")
         cw, ch = fit_card(path, vw * (0.96 if P else 0.7), vh * 0.8)
@@ -869,20 +869,21 @@ def build_once_corridor(sh):
             pos = Vector((xx, yy, zz))
             rot = (math.radians(90 + (-6 if zz > 0 else 6)), 0, math.radians(-side * 38))
         c = card_obj(f"print{i}", path, cw, ch, 0.012)
+        vis(c, sh["dive"][0] + 8, None)   # nothing beside ONCE. until the camera is through the O
         c.location = pos
         c.rotation_mode = "XYZ"
         c.rotation_euler = rot
 
-        def fb(t, f=f):
+        def fb(t, f=f, last=last):
             if t < f:
                 return {'["bright"]': 0.035}
-            return {'["bright"]': 1.0 + 5.0 * math.exp(-(t - f) / 2.2)}
+            return {'["bright"]': (0.95 + 0.9 * math.exp(-(t - f) / 2.2)) if last else 1.0 + 5.0 * math.exp(-(t - f) / 2.2)}
         bake(c, fb, max(a, f - 3), min(b, f + 14))
         c["bright"] = 0.035
         c.keyframe_insert('["bright"]', frame=a - 1)
         # the flash spills onto the corridor
         fl = disc_light(f"flash{i}", pos + Vector((0, -0.8, 0.6)), pos, 0.4, 0.0, (1, 0.98, 0.95), kind="POINT")
-        bake_val(fl.data, "energy", lambda t, f=f: 0.0 if t < f else 900.0 * math.exp(-(t - f) / 2.0), max(a, f - 2), min(b, f + 10))
+        bake_val(fl.data, "energy", lambda t, f=f, last=last: 0.0 if t < f else (150.0 if last else 900.0) * math.exp(-(t - f) / 2.0), max(a, f - 2), min(b, f + 10))
     for k in range(6):
         disc_light(f"ceil{k}", (0, 4 + k * 5, 2.2), (0, 4 + k * 5, 0), 2.5, 40, (0.7, 0.8, 1.0))
     rnd = random.Random(11)
@@ -900,10 +901,11 @@ def build_once_corridor(sh):
         xx = (-1, 1, -1, 1)[slot] * rnd.uniform(0.95, 1.5) * (1.0 if P else 1.4)
         zz = (0.75, -0.7, -0.65, 0.8)[slot] * rnd.uniform(0.8, 1.25)
         c = card_obj(f"amb{k}", path, cw, ch, 0.01, face_mat=amb_mats[nm])
+        vis(c, sh["dive"][0] + 8, None)
         c.location = (xx, yy, zz)
         c.rotation_mode = "XYZ"
         c.rotation_euler = (math.radians(90 + rnd.uniform(-12, 12)), math.radians(rnd.uniform(-10, 10)), math.radians(-math.copysign(1, xx) * rnd.uniform(25, 50)))
-        c["bright"] = 0.55
+        bake(c, lambda t: {'["bright"]': 0.55 * ramp(t, sh["dive"][0], sh["dive"][0] + 8)}, a - 1, sh["dive"][0] + 9, step=1.0)
         yy += rnd.uniform(0.55, 0.95)
         k += 1
 
@@ -917,12 +919,14 @@ def build_bullet(sh):
     card.rotation_mode = "XYZ"
     card.rotation_euler = (math.radians(90), 0, 0)
     card["bright"] = 0.95
-    r = 3.3 if P else 2.5
+    r = 3.3 if P else 3.1
     aim_z = 0.55 if P else 0.18
+    if not P:
+        cam.data.shift_x = -0.2   # print sits right of centre, the type owns the left third
 
     def fn(t):
-        e = 0.9 * out_expo((t - a) / 50.0) + 0.1 * ramp(t, a, b)
-        ang = math.radians(lerp(-78, -4, e))
+        e = 0.5 * out_expo((t - a) / 30.0) + 0.5 * io_sine(ramp(t, a, b))
+        ang = math.radians(lerp(-78, 16, e))
         z = lerp(0.9, 0.2, e)
         pos = (r * math.sin(ang), -r * math.cos(ang), z)
         return {"location": pos, "rotation_quaternion": look_q(pos, (0, 0, aim_z if P else 0.0))}
@@ -935,7 +939,7 @@ def build_bullet(sh):
     if P:
         lines, s = stack(cam, ["NO", "RETAKES."], D, 0.84, 0.55, name="w")
     else:
-        lines, s = stack(cam, ["NO", "RETAKES."], D, 0.36, 0.24, xc=-0.52, name="w")
+        lines, s = stack(cam, ["NO", "RETAKES."], D, 0.36, 0.24, xc=-0.52 + 2 * cam.data.shift_x, name="w")
     for (grp, ln), (word, t_in) in zip(lines, sh["words"]):
         slam(grp, ln, t_in, None, D, f_end=b, vh=vh)
 
@@ -1056,9 +1060,9 @@ def build_hero(sh):
     pl.parent = cam
 
     def fn(t):
-        u = io_sine((t - a) / float(b - a))
-        s = lerp(1.0, 1.075, u)
-        return {"location": (0, lerp(0, -0.015 * vh, u), -D), "scale": (s, s, s)}
+        u = out_cubic((t - a) / float(b - a))
+        s = lerp(1.0, 1.16, u)
+        return {"location": (0, lerp(0, -0.03 * vh, u), -D), "scale": (s, s, s), "rotation_euler": (0, 0, math.radians(lerp(0, 1.2, u)))}
     bake(pl, fn, a - 1, b)
 
 
@@ -1081,7 +1085,7 @@ def build_grand(sh):
     fr.rotation_mode = "XYZ"
     fr.rotation_euler = (math.radians(90), 0, 0)
     fr.location = (0, yM + 0.22, Hm / 2 + 0.6)
-    floor_m = mat_principled("floor", (0.008, 0.009, 0.011), rough=0.32, spec=0.45)
+    floor_m = mat_principled("floor", (0.006, 0.007, 0.009), rough=0.42, spec=0.3)
     fl = plane_obj("floor", 400, 400, floor_m)
     fl.location = (0, 0, 0)
     # floodlight banks behind the screen
@@ -1095,8 +1099,10 @@ def build_grand(sh):
                 q.rotation_mode = "XYZ"
                 q.rotation_euler = (math.radians(90), 0, 0)
                 q.location = (side * (Wm / 2 + 5 + i * 1.1), yM + 6, Hm + 3 + j * 0.75)
-        disc_light(f"flood{side}", (side * (Wm / 2 + 6), yM + 6, Hm + 3), (0, 4, 0), 6, 90000, (0.92, 0.96, 1.0))
-    disc_light("front", (-7, -4, 9), (0, 8, 2), 6, 2600, (1, 0.96, 0.92))
+        fl_l = disc_light(f"flood{side}", (side * (Wm / 2 + 6), yM + 6, Hm + 3), (0, 4, 0), 6, 90000, (0.92, 0.96, 1.0))
+        fl_l.visible_glossy = False   # the floor keeps the lamp heads' reflections but no white sheen behind the type
+    fr_l = disc_light("front", (-7, -4, 9), (0, 8, 2), 6, 2600, (1, 0.96, 0.92))
+    fr_l.visible_glossy = False
     # GRAND. on the floor in front of the screen
     yT = 8.0
     dist = yT + 3.2
@@ -1283,18 +1289,22 @@ def build_frames_badge(sh):
     vis(badge, sh["land"][-1] + int(len(LNS[-1][1].glyphs) * 0.6) + 1, None)
     # letters fall away (all but the dot), one after another
     rnd = random.Random(9)
-    allg = [gg for _, ln in LNS for gg in ln.glyphs]
+    allg = []
+    for li, (_, ln) in enumerate(LNS):
+        for gg in sorted(ln.glyphs, key=lambda o: o["rest"][0]):
+            allg.append((li, gg))
     f0, f1 = sh["fall"]
-    for gg in allg:
-        ts = rnd.uniform(f0, f1 - 8)
+    N = len(allg)
+    for k, (li, gg) in enumerate(allg):
+        ts = f0 + (f1 - 10 - f0) * (k / max(1, N - 1)) ** 0.9 + rnd.uniform(-0.4, 0.4)
         r0 = Vector(gg["rest"])
-        spin = rnd.uniform(-0.4, 0.4)
+        spin = rnd.uniform(-1, 1)
 
         def ff(t, ts=ts, r0=r0, spin=spin):
             u = max(0.0, t - ts)
-            gdrop = 0.05 * ch_ * u * u
-            return {"location": (r0.x + spin * 0.03 * ch_ * u, r0.y - gdrop, r0.z - 0.12 * ch_ * u),
-                    "rotation_euler": (math.radians(-6 * u), math.radians(spin * 3 * u), math.radians(spin * 2.5 * u))}
+            gdrop = 0.06 * ch_ * u * u
+            return {"location": (r0.x, r0.y - gdrop, r0.z - 0.25 * ch_ * u),
+                    "rotation_euler": (math.radians(-9 * u), 0, math.radians(spin * 1.5 * u))}
         bake(gg, ff, ts - 1, ts + 14)
         gg.hide_render = True
         gg.keyframe_insert("hide_render", frame=int(ts) + 14)

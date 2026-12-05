@@ -8,7 +8,7 @@ import glob, os
 import numpy as np
 from PIL import Image, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKIP = {"p02", "p05", "p07", "p13", "p16", "p17", "p21", "p25", "p28", "p31"}  # avatars, photographer logos, overlays, non-sport
+SKIP = {"p02", "p05", "p07", "p13", "p16", "p17", "p21", "p25", "p28", "p31", "p06", "p22"}  # avatars, photographer logos, caption overlays, matted prints, non-sport
 PAPER = (239, 238, 233)
 os.makedirs(os.path.join(HERE, "plates"), exist_ok=True); os.makedirs(os.path.join(HERE, "prints"), exist_ok=True)
 
