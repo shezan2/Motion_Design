@@ -46,6 +46,7 @@ ap.add_argument("--shots", default=None)
 ap.add_argument("--still", default=None)
 ap.add_argument("--scale", type=float, default=1.0)
 ap.add_argument("--samples", type=int, default=16)
+ap.add_argument("--gpu", action="store_true", help="render on the GPU (OptiX, CUDA, HIP, Metal or oneAPI, whichever is present)")
 A = ap.parse_args(argv)
 P = A.format == "portrait"
 W, H = (1080, 1920) if P else (1920, 1080)
@@ -120,6 +121,30 @@ def bez(p1x, p1y, p2x, p2y):
 SC = None
 
 
+def use_gpu():
+    """Enable the first GPU backend this machine has (factory settings are reloaded per shot, so this runs each time)."""
+    cp = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+        try:
+            cp.compute_device_type = kind
+            cp.get_devices()
+        except Exception:
+            continue
+        devs = [d for d in cp.devices if d.type == kind]
+        if devs:
+            for d in cp.devices:
+                d.use = d.type == kind
+            if not GPU_SAID:
+                print("GPU:", kind, ", ".join(d.name for d in devs), flush=True)
+                GPU_SAID.append(1)
+            return True
+    print("GPU: none found, rendering on the CPU", flush=True)
+    return False
+
+
+GPU_SAID = []
+
+
 def new_scene():
     global SC
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -129,7 +154,7 @@ def new_scene():
     SC = sc
     sc.render.engine = "CYCLES"
     cy = sc.cycles
-    cy.device = "CPU"
+    cy.device = "GPU" if A.gpu and use_gpu() else "CPU"
     cy.samples = A.samples
     cy.use_adaptive_sampling = True
     cy.adaptive_threshold = 0.035

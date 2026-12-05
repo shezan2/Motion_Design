@@ -57,7 +57,7 @@ and one continuous move for the ending.
 ```bash
 pip install bpy==5.3.0 scipy opencv-python-headless pillow
 cd edit/3d && python prep_tex.py
-python film.py -- --format portrait  --out ../../render/portrait            # 16-bit PNG frames, resumable
+python film.py -- --format portrait  --out ../../render/portrait            # 16-bit PNG frames, resumable (add --gpu to use a graphics card)
 python film.py -- --format landscape --out ../../render/landscape
 python film.py -- --format portrait --out /tmp/look --still 60,300,850 --scale 0.33 --samples 6   # quick look
 python film.py -- --format portrait --out ../../render/portrait --shots S07  # one shot only
