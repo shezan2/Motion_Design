@@ -1,7 +1,10 @@
-# rendered frame sequences and logs (rebuild with edit/3d/scene.py)
+# rendered frame sequences and logs (rebuild with edit/3d/film.py)
 preview/**/*.png
 preview/*.log
 render/
 *.blend
 *.blend1
 __pycache__/
+# generated photo library (python3 edit/3d/prep_tex.py rebuilds it from tex/ and photos/)
+edit/3d/plates/
+edit/3d/prints/

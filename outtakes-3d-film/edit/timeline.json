@@ -1,255 +1,609 @@
 {
-  "_note": "Single source of truth for timing. Frames at 30 fps. Scene (edit/3d/scene.py), type overlay (edit/comp/comp.py) and SFX (edit/sound/) all read this file.",
-  "fps": 30,
-  "frames": 900,
-  "beats": [
-    {
-      "id": "B1",
-      "name": "Lights",
-      "start": 0,
-      "end": 120
-    },
-    {
-      "id": "B2",
-      "name": "Frozen moments",
-      "start": 120,
-      "end": 270
-    },
-    {
-      "id": "B3",
-      "name": "The search",
-      "start": 270,
-      "end": 450
-    },
-    {
-      "id": "B4",
-      "name": "Grand or private",
-      "start": 450,
-      "end": 630
-    },
-    {
-      "id": "B5",
-      "name": "The lens",
-      "start": 630,
-      "end": 750
-    },
-    {
-      "id": "B6",
-      "name": "The badge",
-      "start": 750,
-      "end": 900
-    }
-  ],
-  "floodlights_on": [
-    6,
-    22,
-    38,
-    54
-  ],
-  "print_clicks": [
-    126,
-    146,
-    166,
-    184,
-    200,
-    214
-  ],
-  "swirl": [
-    244,
-    300
-  ],
-  "ring_exit": [
-    450,
-    482
-  ],
-  "giant_rise": [
-    470,
-    506
-  ],
-  "small_click": 508,
-  "lens_rise": [
-    634,
-    668
-  ],
-  "dive": [
-    668,
-    742
-  ],
-  "iris_close": [
-    708,
-    742
-  ],
-  "final_click": 742,
-  "cut": 750,
-  "badge_land": [
-    750,
-    786
-  ],
-  "circle_glow": [
-    770,
-    810
-  ],
-  "text": [
-    {
-      "lines": [
-        "THE GAME",
-        "HAPPENS ONCE."
-      ],
-      "in": 58,
-      "out": 124,
-      "slot": "upper"
-    },
-    {
-      "lines": [
-        "EVERY SIDELINE SHOT",
-        "STARTS WITH A SEARCH."
-      ],
-      "in": 306,
-      "out": 438,
-      "slot": "upper"
-    },
-    {
-      "lines": [
-        "GRAND",
-        "OR PRIVATE."
-      ],
-      "in": 518,
-      "out": 616,
-      "slot": "upper",
-      "land_x": 1400
-    },
-    {
-      "lines": [
-        "STORIES TOLD",
-        "THROUGH FRAMES."
-      ],
-      "in": 798,
-      "out": null,
-      "slot": "lower"
-    },
-    {
-      "cta": [
-        "Find a photographer at ",
-        "outtakes.sg"
-      ],
-      "in": 815,
-      "out": null,
-      "slot": "cta"
-    }
-  ],
-  "sfx_cues": [
-    {
-      "t": 6,
-      "kind": "flood_on",
-      "note": "stadium floodlight bank slams on: deep electrical clunk + short shutter click"
-    },
-    {
-      "t": 22,
-      "kind": "flood_on"
-    },
-    {
-      "t": 38,
-      "kind": "flood_on"
-    },
-    {
-      "t": 54,
-      "kind": "flood_on"
-    },
-    {
-      "t": 6,
-      "kind": "hum_start",
-      "note": "floodlight hum bed fades in, low and constant until 750, ducked under hits"
-    },
-    {
-      "t": 126,
-      "kind": "shutter"
-    },
-    {
-      "t": 146,
-      "kind": "shutter"
-    },
-    {
-      "t": 166,
-      "kind": "shutter"
-    },
-    {
-      "t": 184,
-      "kind": "shutter"
-    },
-    {
-      "t": 200,
-      "kind": "shutter"
-    },
-    {
-      "t": 214,
-      "kind": "shutter"
-    },
-    {
-      "t": 244,
-      "kind": "whoosh_long",
-      "dur": 56,
-      "note": "prints swirl into the ring around the centre circle"
-    },
-    {
-      "t": 450,
-      "kind": "whoosh",
-      "dur": 30,
-      "note": "ring prints fly up and away"
-    },
-    {
-      "t": 476,
-      "kind": "low_hit",
-      "note": "giant print rises like a stadium screen, soft low thud with a 1 s tail"
-    },
-    {
-      "t": 508,
-      "kind": "shutter"
-    },
-    {
-      "t": 634,
-      "kind": "riser_mech",
-      "dur": 34,
-      "note": "giant lens rises out of the centre spot: mechanical servo + low riser"
-    },
-    {
-      "t": 668,
-      "kind": "whoosh_long",
-      "dur": 70,
-      "note": "camera dives into the lens"
-    },
-    {
-      "t": 708,
-      "kind": "iris_ratchet",
-      "dur": 34,
-      "note": "aperture blades close: fine mechanical ratchet ticks"
-    },
-    {
-      "t": 742,
-      "kind": "shutter_big",
-      "note": "the last click, louder, then 0.25 s of near silence"
-    },
-    {
-      "t": 750,
-      "kind": "logo_hit",
-      "note": "the cut to the badge: low hit with 0.8 s tail + airy sparkle"
-    },
-    {
-      "t": 772,
-      "kind": "shimmer",
-      "dur": 40,
-      "note": "centre circle glows green"
-    },
-    {
-      "t": 798,
-      "kind": "tick_soft"
-    },
-    {
-      "t": 815,
-      "kind": "tick_soft"
-    }
-  ],
-  "ambience": {
-    "kind": "stadium_night",
-    "note": "very low distant crowd murmur / wind room tone from 0 to 900, never digital silence"
+ "_note": "Single source of truth (v2, Nike-style cut). 30 fps, 120 BPM = 15 frames per beat. Picture (edit/3d/film.py), finishing (edit/comp/comp.py) and sound (edit/sound/sfx_build.py) all read this file.",
+ "fps": 30,
+ "frames": 900,
+ "bpm": 120,
+ "beat": 15,
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "photo_word",
+   "in": 0,
+   "out": 30,
+   "photo": "p12",
+   "words": [
+    [
+     "THE GAME",
+     2
+    ]
+   ],
+   "push": [
+    1.1,
+    1.0
+   ],
+   "roll": [
+    -2.0,
+    0.0
+   ],
+   "dim": 0.62
+  },
+  {
+   "id": "S02",
+   "kind": "photo_word",
+   "in": 30,
+   "out": 45,
+   "photo": "p27",
+   "words": [
+    [
+     "HAPPENS",
+     30
+    ]
+   ],
+   "slide": true,
+   "dim": 0.6
+  },
+  {
+   "id": "S03",
+   "kind": "once_corridor",
+   "in": 45,
+   "out": 150,
+   "word": "ONCE.",
+   "land": 45,
+   "dive": [
+    68,
+    92
+   ],
+   "brake": [
+    92,
+    140
+   ],
+   "corridor": [
+    "celebrate-run",
+    "p09",
+    "tackle-night",
+    "p01",
+    "p14",
+    "p29",
+    "kids-duel",
+    "p11",
+    "p04",
+    "point-orange",
+    "p26",
+    "stretch-ball"
+   ],
+   "flashes": [
+    90,
+    97,
+    105,
+    112,
+    120,
+    127,
+    135,
+    142
+   ]
+  },
+  {
+   "id": "S05a",
+   "kind": "punch",
+   "in": 150,
+   "out": 158,
+   "photo": "p01",
+   "var": 0
+  },
+  {
+   "id": "S05b",
+   "kind": "punch",
+   "in": 158,
+   "out": 165,
+   "photo": "p09",
+   "var": 1
+  },
+  {
+   "id": "S05c",
+   "kind": "punch",
+   "in": 165,
+   "out": 173,
+   "photo": "p04",
+   "var": 2
+  },
+  {
+   "id": "S05d",
+   "kind": "punch",
+   "in": 173,
+   "out": 180,
+   "photo": "p14",
+   "var": 3
+  },
+  {
+   "id": "S05e",
+   "kind": "punch",
+   "in": 180,
+   "out": 188,
+   "photo": "p29",
+   "var": 4
+  },
+  {
+   "id": "S05f",
+   "kind": "punch",
+   "in": 188,
+   "out": 195,
+   "photo": "p11",
+   "var": 5
+  },
+  {
+   "id": "S05g",
+   "kind": "punch",
+   "in": 195,
+   "out": 203,
+   "photo": "p26",
+   "var": 6
+  },
+  {
+   "id": "S05h",
+   "kind": "punch",
+   "in": 203,
+   "out": 210,
+   "photo": "p24",
+   "var": 7
+  },
+  {
+   "id": "S06",
+   "kind": "bullet",
+   "in": 210,
+   "out": 270,
+   "photo": "sepak-takraw",
+   "words": [
+    [
+     "NO",
+     212
+    ],
+    [
+     "RETAKES.",
+     225
+    ]
+   ]
+  },
+  {
+   "id": "S07",
+   "kind": "wall",
+   "in": 270,
+   "out": 390,
+   "target": "p32",
+   "words": [
+    [
+     "EVERY",
+     270
+    ],
+    [
+     "SIDELINE",
+     278
+    ],
+    [
+     "SHOT",
+     285
+    ]
+   ],
+   "words_out": 313,
+   "words2": [
+    [
+     "STARTS WITH",
+     330
+    ],
+    [
+     "A SEARCH.",
+     345
+    ]
+   ],
+   "words2_out": 366,
+   "rush": [
+    270,
+    292
+   ],
+   "scan": [
+    312,
+    358
+   ],
+   "found": 360,
+   "zoom": [
+    366,
+    390
+   ]
+  },
+  {
+   "id": "S08",
+   "kind": "hero",
+   "in": 390,
+   "out": 450,
+   "photo": "p32"
+  },
+  {
+   "id": "S09",
+   "kind": "grand",
+   "in": 450,
+   "out": 510,
+   "photo": "team-backs",
+   "word": "GRAND."
+  },
+  {
+   "id": "S10",
+   "kind": "private",
+   "in": 510,
+   "out": 570,
+   "photo": "heart-hands",
+   "words": [
+    [
+     "OR",
+     516
+    ],
+    [
+     "PRIVATE.",
+     524
+    ]
+   ]
+  },
+  {
+   "id": "S11_00",
+   "kind": "punch",
+   "in": 570,
+   "out": 580,
+   "photo": "celebrate-fists",
+   "var": 100,
+   "burst": true
+  },
+  {
+   "id": "S11_01",
+   "kind": "punch",
+   "in": 580,
+   "out": 589,
+   "photo": "p20",
+   "var": 101,
+   "burst": true
+  },
+  {
+   "id": "S11_02",
+   "kind": "punch",
+   "in": 589,
+   "out": 597,
+   "photo": "basketball",
+   "var": 102,
+   "burst": true
+  },
+  {
+   "id": "S11_03",
+   "kind": "punch",
+   "in": 597,
+   "out": 605,
+   "photo": "p30",
+   "var": 103,
+   "burst": true
+  },
+  {
+   "id": "S11_04",
+   "kind": "punch",
+   "in": 605,
+   "out": 612,
+   "photo": "p19",
+   "var": 104,
+   "burst": true
+  },
+  {
+   "id": "S11_05",
+   "kind": "punch",
+   "in": 612,
+   "out": 619,
+   "photo": "smile-orange",
+   "var": 105,
+   "burst": true
+  },
+  {
+   "id": "S11_06",
+   "kind": "punch",
+   "in": 619,
+   "out": 625,
+   "photo": "p06",
+   "var": 106,
+   "burst": true
+  },
+  {
+   "id": "S11_07",
+   "kind": "punch",
+   "in": 625,
+   "out": 631,
+   "photo": "p10",
+   "var": 107,
+   "burst": true
+  },
+  {
+   "id": "S11_08",
+   "kind": "punch",
+   "in": 631,
+   "out": 636,
+   "photo": "p34",
+   "var": 108,
+   "burst": true
+  },
+  {
+   "id": "S11_09",
+   "kind": "punch",
+   "in": 636,
+   "out": 641,
+   "photo": "number-10",
+   "var": 109,
+   "burst": true
+  },
+  {
+   "id": "S11_10",
+   "kind": "punch",
+   "in": 641,
+   "out": 645,
+   "photo": "p03",
+   "var": 110,
+   "burst": true
+  },
+  {
+   "id": "S11_11",
+   "kind": "punch",
+   "in": 645,
+   "out": 649,
+   "photo": "p23",
+   "var": 111,
+   "burst": true
+  },
+  {
+   "id": "S11_12",
+   "kind": "punch",
+   "in": 649,
+   "out": 653,
+   "photo": "p35",
+   "var": 112,
+   "burst": true
+  },
+  {
+   "id": "S11_13",
+   "kind": "punch",
+   "in": 653,
+   "out": 656,
+   "photo": "motion-blur",
+   "var": 113,
+   "burst": true
+  },
+  {
+   "id": "S11_14",
+   "kind": "punch",
+   "in": 656,
+   "out": 659,
+   "photo": "p33",
+   "var": 114,
+   "burst": true
+  },
+  {
+   "id": "S11_15",
+   "kind": "punch",
+   "in": 659,
+   "out": 662,
+   "photo": "p15",
+   "var": 115,
+   "burst": true
+  },
+  {
+   "id": "S11_16",
+   "kind": "punch",
+   "in": 662,
+   "out": 665,
+   "photo": "p08",
+   "var": 116,
+   "burst": true
+  },
+  {
+   "id": "S11_17",
+   "kind": "punch",
+   "in": 665,
+   "out": 668,
+   "photo": "portrait-flare",
+   "var": 117,
+   "burst": true
+  },
+  {
+   "id": "S11_18",
+   "kind": "punch",
+   "in": 668,
+   "out": 670,
+   "photo": "p18",
+   "var": 118,
+   "burst": true
+  },
+  {
+   "id": "S11_19",
+   "kind": "punch",
+   "in": 670,
+   "out": 672,
+   "photo": "team-talk",
+   "var": 119,
+   "burst": true
+  },
+  {
+   "id": "S11_20",
+   "kind": "punch",
+   "in": 672,
+   "out": 674,
+   "photo": "p12",
+   "var": 120,
+   "burst": true
+  },
+  {
+   "id": "S11_21",
+   "kind": "punch",
+   "in": 674,
+   "out": 676,
+   "photo": "kids-duel",
+   "var": 121,
+   "burst": true
+  },
+  {
+   "id": "S11_22",
+   "kind": "punch",
+   "in": 676,
+   "out": 678,
+   "photo": "p32",
+   "var": 122,
+   "burst": true
+  },
+  {
+   "id": "S11_23",
+   "kind": "punch",
+   "in": 678,
+   "out": 680,
+   "photo": "p01",
+   "var": 123,
+   "burst": true
+  },
+  {
+   "id": "S11_24",
+   "kind": "punch",
+   "in": 680,
+   "out": 682,
+   "photo": "sepak-takraw",
+   "var": 124,
+   "burst": true
+  },
+  {
+   "id": "S11_25",
+   "kind": "punch",
+   "in": 682,
+   "out": 684,
+   "photo": "p09",
+   "var": 125,
+   "burst": true
+  },
+  {
+   "id": "S11_26",
+   "kind": "punch",
+   "in": 684,
+   "out": 686,
+   "photo": "p14",
+   "var": 126,
+   "burst": true
+  },
+  {
+   "id": "S11_27",
+   "kind": "punch",
+   "in": 686,
+   "out": 688,
+   "photo": "p27",
+   "var": 127,
+   "burst": true
+  },
+  {
+   "id": "S11_28",
+   "kind": "punch",
+   "in": 688,
+   "out": 690,
+   "photo": "p24",
+   "var": 128,
+   "burst": true
+  },
+  {
+   "id": "S12",
+   "kind": "frames_badge",
+   "in": 690,
+   "out": 900,
+   "lines_p": [
+    "STORIES",
+    "TOLD",
+    "THROUGH",
+    "FRAMES"
+   ],
+   "lines_l": [
+    "STORIES TOLD",
+    "THROUGH FRAMES"
+   ],
+   "land": [
+    690,
+    697,
+    705,
+    712
+   ],
+   "fill_photos": [
+    [
+     "p20",
+     712
+    ],
+    [
+     "p04",
+     727
+    ],
+    [
+     "p23",
+     742
+    ],
+    [
+     "p11",
+     757
+    ]
+   ],
+   "fall": [
+    746,
+    766
+   ],
+   "dolly": [
+    752,
+    780
+   ],
+   "flip": [
+    768,
+    780
+   ],
+   "sweep": [
+    796,
+    826
+   ]
   }
+ ],
+ "flash": [
+  [
+   45,
+   1.0,
+   4
+  ],
+  [
+   450,
+   0.85,
+   3
+  ],
+  [
+   690,
+   0.0,
+   0
+  ],
+  [
+   780,
+   0.55,
+   4
+  ]
+ ],
+ "shake": [
+  [
+   45,
+   1.0
+  ],
+  [
+   450,
+   1.2
+  ],
+  [
+   780,
+   0.5
+  ]
+ ],
+ "whiteout": [
+  676,
+  690
+ ],
+ "cta": {
+  "parts": [
+   "Find a photographer at ",
+   "outtakes.sg"
+  ],
+  "in": 800
+ }
 }

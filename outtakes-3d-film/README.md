@@ -1,68 +1,69 @@
-# Outtakes 3D brand film: "Stories told through frames"
+# Outtakes 3D brand film v2: "The game happens once"
 
-A 30-second brand film for **Outtakes** ([outtakes.sg](https://outtakes.sg)), aimed at clients who want a sports photographer. It is rendered in **Blender 5.3 (Cycles)** and uses no website or app interface.
+A 30-second, Nike-style brand film for **Outtakes** ([outtakes.sg](https://outtakes.sg)), aimed at clients booking a sports
+photographer. Every shot is a 3D scene rendered in **Blender 5.3 (Cycles)**. There is no website or app interface.
 
-- **Formats:** 1080×1920 master for Reels, TikTok and Shorts, and a separate 1920×1080 cut. Both are 30 fps and exactly 30.0 s.
-- **Sound:** sound effects only, synthesised locally. Shutter clicks set the rhythm, with floodlight clunks, whooshes, an iris ratchet and a low hit for the logo.
+v2 replaces the first cut, which the client rejected as slow, boring and cheap-looking at the 25 s transition. This version is
+built around a 120 BPM pulse: 46 shots, hard cuts on the beat, 3D type slams, the collective's real photos as the hero material,
+and one continuous move for the ending.
+
+- **Formats:** 1080×1920 master for Reels, TikTok and Shorts, and a 1920×1080 cut composed for its own frame. Both are 30 fps,
+  exactly 30.0 s.
+- **Sound:** sound effects only, synthesised locally:
+  - **Pulse:** ball-thump kicks, stadium stomp-claps, and camera shutters as hats.
+  - **Moments:** a referee whistle, crowd roar, type hits and whooshes.
+  - **Loudness:** −14 LUFS, true peak −1.7 dBTP.
 - **Copy:**
-  - From the live site (captured 4 Dec 2026): "Every sideline shot starts with a search", "Grand or private" and "Stories told through frames".
-  - New: "The game happens once".
+  - From the live site: "Every sideline shot starts with a search", "Grand or private", "Stories told through frames".
+  - New: "The game happens once" and "No retakes".
   - CTA: "Find a photographer at outtakes.sg".
 - **Brand:**
-  - Accent green #94FF83, sampled from the site's CSS.
-  - The badge's green #AFFC92, taken from the logo.
-  - Type is the site's own: Barlow Condensed Black Italic for display, Archivo for body text.
-  - The badge is cut from the logo itself, not redrawn.
+  - Accent #94FF83 and badge green #AFFC92.
+  - Barlow Condensed Black Italic (display type, extruded in 3D) and Archivo (CTA).
+  - The badge texture is cut from the logo, not redrawn.
+- **Photos:** the collective's photos from the live site (35 portfolio images at 2048 px, 25 used after removing avatars,
+  photographers' logos and non-sport shots) plus the 16 from the earlier capture.
 
-## The film
+## The film (120 BPM, a beat is 15 frames)
 
-The circle carries the whole film: floodlight, then lens, then aperture, then the centre circle, then the badge.
-
-| Time | Beat | Picture | Type |
+| Time | Shots | Picture | Type |
 |---|---|---|---|
-| 0–4 s | Lights | Floodlight banks slam on, one per click, as the camera passes under the crossbar | THE GAME / HAPPENS ONCE. |
-| 4–9 s | Frozen moments | Each shutter click freezes a moment as a glossy print in the air; the camera glides through | none |
-| 9–15 s | The search | The prints swirl into a ring around the centre circle; the camera orbits | EVERY SIDELINE SHOT / STARTS WITH A SEARCH. |
-| 15–21 s | Grand or private | A giant print rises like a stadium screen; a small print of a kids' game flashes in close | GRAND / OR PRIVATE. |
-| 21–25 s | The lens | A giant lens rises out of the centre spot; the camera dives in; the aperture closes on the last click | none |
-| 25–30 s | The badge | Match cut: the aperture's green circle becomes the OUTTAKES badge over the glowing centre circle | STORIES TOLD / THROUGH FRAMES. · Find a photographer at outtakes.sg |
+| 0–1.5 s | S01–S02 | Full-bleed photos slammed by type, on a whistle | THE GAME / HAPPENS |
+| 1.5–5 s | S03 | ONCE. lands on a white flash and hit. The camera dives through the O (a white wipe) into a corridor of prints, each exposed by a flash on the 8ths, then brakes to a stop in front of one print | ONCE. |
+| 5–7 s | S05a–h | Eight hard cuts on the 8ths, each a punch, slide or tilt | none |
+| 7–9 s | S06 | Bullet time: the camera orbits a sepak takraw print frozen mid-kick | NO / RETAKES. |
+| 9–13 s | S07 | Rush back to reveal a wall of about 200 prints. A light scans it, one print is found and framed in green, and the camera zooms into it | EVERY / SIDELINE / SHOT · STARTS WITH / A SEARCH. |
+| 13–15 s | S08 | The found photo, full frame; the crowd swells | none |
+| 15–17 s | S09 | Low angle: a photo standing like a stadium screen behind floodlights | GRAND. |
+| 17–19 s | S10 | Sudden quiet: a small print in shallow focus, a ball bouncing | OR / PRIVATE. |
+| 19–23 s | S11 | 29 accelerating cuts (10 frames down to 2) on a motor-drive shutter, into a whiteout and a beat of silence | none |
+| 23–30 s | S12 | The last line lands letter by letter, with FRAMES filled by photos. The letters fall away and the camera pushes into the green full stop, which flips into the OUTTAKES badge. Light sweep, then the CTA | STORIES / TOLD / THROUGH / FRAMES. · Find a photographer at outtakes.sg |
 
 ## Files
 
 | Path | What |
 |---|---|
 | `final/` | the delivered MP4s |
-| `edit/timeline.json` | every timing in one place: beats, clicks, type in and out, sound cues. Change it here and the other files follow |
-| `edit/3d/scene.py` | the whole Blender scene, built procedurally (stadium, floodlights and haze, prints, lens and iris, badge, camera) |
-| `edit/3d/tex/` | the print textures (the collective's photos with a paper border) |
-| `edit/comp/comp.py` | finishing pass: grade, bloom, vignette, grain and the type, then encode |
-| `edit/sound/sfx_build.py` | the sound-effects synthesiser; it writes `sfx_mix.wav` and the stems |
-| `edit/brand/` | the site capture, the fonts and the logo badge texture |
-| `edit/ref/references.md` | the reference research |
+| `edit/timeline.json` | every timing in one place: shots, words, flashes, shakes, whiteout, CTA. Picture, finishing and sound all read it |
+| `edit/3d/film.py` | every shot, built procedurally in Blender (type, prints, wall, corridor, badge, cameras) |
+| `edit/3d/prep_tex.py` | builds `plates/` (full-bleed photos) and `prints/` (photos with a paper border) from `tex/` and `photos/` |
+| `edit/3d/photos/` | the live site's portfolio photos (`urls.txt` lists their source paths on outtakes.sg) |
+| `edit/comp/comp.py` | finishing pass: grade, bloom, flash frames, impact shake, whiteout, grain, CTA, encode |
+| `edit/sound/sfx_build.py` | the sound synthesiser; writes `sfx_mix.wav` and stems |
+| `edit/brand/` | site capture, fonts, logo badge texture |
 
 ## Rebuild
 
 ```bash
-pip install bpy==5.3.0 scipy opencv-python-headless pillow fonttools brotli   # Blender as a Python module
-cd edit/3d
-python scene.py -- --format portrait  --out ../../render/portrait  --scale 0.75 --samples 10   # PNG frames (16-bit)
-python scene.py -- --format landscape --out ../../render/landscape --scale 0.75 --samples 10
-python scene.py -- --format portrait --out /tmp/look --still 100,380,880 --scale 0.5 --samples 12   # quick look stills
-python scene.py -- --format portrait --out . --no-render --save-blend                  # open the scene in Blender
-cd ../sound && python3 sfx_build.py
-cd ../comp && python3 comp.py --format portrait --frames ../../render/portrait --audio ../sound/sfx_mix.wav \
-    --out ../../final/outtakes-stories-told-through-frames-9x16.mp4
+pip install bpy==5.3.0 scipy opencv-python-headless pillow
+cd edit/3d && python prep_tex.py
+python film.py -- --format portrait  --out ../../render/portrait            # 16-bit PNG frames, resumable
+python film.py -- --format landscape --out ../../render/landscape
+python film.py -- --format portrait --out /tmp/look --still 60,300,850 --scale 0.33 --samples 6   # quick look
+python film.py -- --format portrait --out ../../render/portrait --shots S07  # one shot only
+cd ../sound && python sfx_build.py
+cd ../comp && python comp.py --format portrait --frames ../../render/portrait --audio ../sound/sfx_mix.wav \
+    --out ../../final/outtakes-the-game-happens-once-9x16.mp4
 ```
 
-Renders resume: frames that already exist are skipped, so a stopped render can simply be started again. `render/run_finals.sh` runs both renders and both finishing passes in order.
-
-**Render settings:**
-- Cycles on a 4-core CPU, no GPU.
-- Rendered at 0.75 scale: 810×1440 portrait and 1440×810 landscape.
-- 10 samples, adaptive sampling, OpenImageDenoise using albedo and normal passes.
-- Motion blur at shutter 0.5.
-- The finishing pass upscales with Lanczos to 1080×1920 and 1920×1080 before the grade, grain and type.
-
-**Speed:** a full-resolution frame takes about 60 s here. Rendering both formats at that size would take about 30 hours; at 0.75 scale it is about 14 hours. On a GPU machine, run with `--scale 1 --samples 24` for native 1080p.
-
-**Sound:** −14 LUFS integrated, true peak −1.7 dBTP, room tone at −30 LUFS so that quiet passages never drop to silence.
+Each shot is its own small scene, so shots can be rendered, re-rendered or resumed on their own. Frames that already exist are skipped.
