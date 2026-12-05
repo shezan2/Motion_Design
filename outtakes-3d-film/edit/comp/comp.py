@@ -37,10 +37,10 @@ def grade(x, W, H):
     """x: float32 sRGB 0..1 from Blender (Standard view) -> graded sRGB 0..1."""
     lum = x @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     # bloom: highlights spread at three radii (flood heads, flashes, the badge rim, white type edges)
-    hi = np.clip((lum - 0.86) / 0.14, 0, 1)[..., None] * x
+    hi = np.clip((lum - 0.9) / 0.1, 0, 1)[..., None] * x
     small = cv2.resize(hi, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     bloom = np.zeros_like(small)
-    for sig, w in ((2.0, 0.34), (8, 0.26), (24, 0.22)):
+    for sig, w in ((2.0, 0.16), (8, 0.18), (24, 0.2)):
         bloom += w * cv2.GaussianBlur(small, (0, 0), sig)
     x = x + cv2.resize(bloom, (W, H), interpolation=cv2.INTER_LINEAR) * np.array([0.95, 1.0, 1.03], np.float32)
     # contrast: firm S-curve, shoulder roll-off, blacks resting on a deep tint (never #000)

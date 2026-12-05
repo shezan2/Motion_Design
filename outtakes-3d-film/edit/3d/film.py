@@ -123,7 +123,7 @@ SC = None
 def new_scene():
     global SC
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    FONT.clear(); _PAPER.clear(); IMGS.clear()
+    FONT.clear(); _PAPER.clear(); IMGS.clear(); SIDE.clear()
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
     sc = bpy.context.scene
     SC = sc
@@ -333,9 +333,9 @@ def mat_principled(name, rgb, rough=0.5, metal=0.0, emit=0.0, emit_rgb=None, coa
     return m
 
 
-def mat_type(name="type", emit=0.55):
-    """White display type: lit glossy face with a soft self-glow so it always reads as clean white."""
-    return mat_principled(name, (0.86, 0.87, 0.88), rough=0.32, emit=emit, emit_rgb=(1, 1, 1), coat=0.6)
+def mat_type(name="type", emit=0.3):
+    """White display type: lit face with a soft self-glow, kept below clipping so edges stay crisp under bloom."""
+    return mat_principled(name, (0.78, 0.79, 0.8), rough=0.4, emit=emit, emit_rgb=(1, 1, 1), coat=0.25)
 
 
 def mat_green(name="green", emit=0.9, rgb=GREEN):
@@ -518,6 +518,8 @@ def text_mesh(body, extrude=0.07, bevel=0.012):
     cu.size = 1.0
     cu.extrude = extrude
     cu.bevel_depth = bevel
+    cu.offset = -bevel          # bevel rounds the edge inward: glyphs keep the font's true weight and open counters
+    cu.space_character = 1.05   # a little tracking so the Black weight's letters don't merge
     cu.bevel_resolution = 2
     cu.resolution_u = 5
     cu.align_x = "LEFT"
@@ -570,6 +572,15 @@ def smooth(me):
             p.use_smooth = True
 
 
+SIDE = {}
+
+
+def side_mat():
+    if "m" not in SIDE:
+        SIDE["m"] = mat_principled("type_side", (0.06, 0.065, 0.075), rough=0.5, coat=0.2)
+    return SIDE["m"]
+
+
 class Line:
     """A line of display type split into glyph objects (exact kerning from the font), centred on the cap box.
 
@@ -611,6 +622,13 @@ class Line:
             if mat_from and gi >= mat_from[0] and chars[gi] != ".":
                 m = mat_from[1]
             gm.materials.append(m)
+            if chars[gi] != ".":
+                # dark extrusion walls: the letter fronts read as clean shapes from any angle instead of merging with lit sides
+                gm.materials.append(side_mat())
+                gm.update()
+                for poly in gm.polygons:
+                    if abs(poly.normal.z) < 0.6:
+                        poly.material_index = 1
             ob = link(bpy.data.objects.new(f"{name}_{gi}_{chars[gi]}", gm))
             ob["rest"] = (gxc, gyc, 0.0)
             ob["char"] = chars[gi]
@@ -732,7 +750,7 @@ def build_photo_word(sh):
     p0, p1 = sh.get("push", [1.08, 1.0])
     r0, r1 = sh.get("roll", [0.0, 0.0])
     at = sh["words"][0][1]
-    dim = sh.get("dim", 0.6)
+    dim = sh.get("dim", 0.45)
     slide = sh.get("slide", False)
 
     def fn_pl(t):
@@ -806,7 +824,7 @@ def build_punch(sh):
 def build_once_corridor(sh):
     a, b = sh["in"], sh["out"]
     cam = make_cam(32)
-    tmat = mat_type("type_once", emit=0.5)
+    tmat = mat_type("type_once", emit=0.28)
     D0 = 10.0
     vw0, vh0 = vis_wh(32, D0)
     fw = 0.84 if P else 0.6
@@ -953,7 +971,7 @@ def build_bullet(sh):
     if P:
         lines, s = stack(cam, ["NO", "RETAKES."], D, 0.84, 0.55, name="w")
     else:
-        lines, s = stack(cam, ["NO", "RETAKES."], D, 0.36, 0.24, xc=-0.52 + 2 * cam.data.shift_x, name="w")
+        lines, s = stack(cam, ["NO", "RETAKES."], D, 0.34, 0.24, xc=-0.57 + 2 * cam.data.shift_x, name="w")
     for (grp, ln), (word, t_in) in zip(lines, sh["words"]):
         slam(grp, ln, t_in, None, D, f_end=b, vh=vh)
 
@@ -1123,7 +1141,7 @@ def build_grand(sh):
     vw, vh = vis_wh(lens, dist)
     fw = 0.8 if P else 0.5
     s = em_scale_for(sh["word"], fw * vw)
-    tm = mat_type("type_grand", emit=0.45)
+    tm = mat_type("type_grand", emit=0.22)
     ln = Line(sh["word"], s, tm, name="grand", extrude=0.2, bevel=0.009, mats={".": mat_green("dot")})
     grp = empty("grandG", None, (0, yT, ln.h / 2))
     grp.rotation_euler = (math.radians(90), 0, 0)
@@ -1211,7 +1229,7 @@ def build_frames_badge(sh):
     ch_ = cap_h(s)
     pitch = ch_ * 1.2
     n = len(lines)
-    tmat = mat_type("type_end", emit=0.5)
+    tmat = mat_type("type_end", emit=0.28)
     WYC = [0.5 + ((n - 1) / 2 * pitch - (n - 1) * pitch) / vh]
     # photo-filled letters for the last line (window-mapped: the photo stays put while the letters move)
     fm = bpy.data.materials.new("framesfill")
