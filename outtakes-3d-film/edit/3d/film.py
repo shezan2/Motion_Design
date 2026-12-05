@@ -931,6 +931,20 @@ def build_bullet(sh):
         pos = (r * math.sin(ang), -r * math.cos(ang), z)
         return {"location": pos, "rotation_quaternion": look_q(pos, (0, 0, aim_z if P else 0.0))}
     bake(cam, fn, a - 1, b)
+    # a dim field of prints behind the hero, so the orbit reads as parallax
+    rnd = random.Random(21)
+    allp = [n for n in sorted(os.path.splitext(n)[0] for n in os.listdir(PRINTS)) if n != sh["photo"]]
+    for k in range(34):
+        nm = allp[rnd.randrange(len(allp))]
+        pth = os.path.join(PRINTS, nm + ".jpg")
+        bw, bh = fit_card(pth, 0.9, 0.7)
+        ang = math.radians(rnd.uniform(-75, 75))
+        rad = rnd.uniform(4.0, 9.0)
+        bc = card_obj(f"bg{k}", pth, bw, bh, 0.01)
+        bc.location = (rad * math.sin(ang), 1.2 + rad * math.cos(ang), rnd.uniform(-3.4, 4.2) if P else rnd.uniform(-1.8, 2.6))
+        bc.rotation_mode = "XYZ"
+        bc.rotation_euler = (math.radians(90 + rnd.uniform(-10, 10)), math.radians(rnd.uniform(-8, 8)), -ang * 0.6 + math.radians(rnd.uniform(-15, 15)))
+        bc["bright"] = rnd.uniform(0.06, 0.16)
     disc_light("key", (-2.5, -2.5, 2.2), (0, 0, 0), 2.5, 260, (1, 0.96, 0.92))
     disc_light("rim", (1.8, 2.0, 1.5), (0, 0, 0), 2.0, 420, (0.7, 0.85, 1.0))
     disc_light("fill", (2.5, -1.5, -1.0), (0, 0, 0), 2.0, 80, (0.6, 0.75, 1.0))
