@@ -1161,7 +1161,7 @@ def build_private(sh):
     card.rotation_mode = "XYZ"
     card["bright"] = 0.92
     d = 0.62 if P else 0.95
-    aim = (0, 0, -0.012 if P else 0.0)
+    aim = (0, 0, -0.02 if P else 0.0)
 
     def fc(t):
         e = out_expo((t - a) / 14.0)
@@ -1172,12 +1172,12 @@ def build_private(sh):
 
     def fcam(t):
         u = (t - a) / float(b - a)
-        pos = Vector((lerp(0.01, -0.006, u), -d * lerp(1.0, 0.94, io_sine(u)), 0.004))
+        pos = Vector((lerp(0.01, -0.006, u), -d * lerp(1.0, 0.985, io_sine(u)), 0.004))
         return {"location": pos, "rotation_quaternion": look_q(pos, aim)}
     bake(cam, fcam, a - 1, b)
     cam.data.dof.use_dof = True
-    cam.data.dof.focus_distance = d * 0.97
-    cam.data.dof.aperture_fstop = 2.0
+    cam.data.dof.focus_distance = d * 0.975
+    cam.data.dof.aperture_fstop = 2.4
     disc_light("warm", (-0.35, -0.45, 0.35), (0, 0, 0), 0.35, 9.0, (1.0, 0.86, 0.7))
     disc_light("rim", (0.2, 0.3, 0.25), (0, 0, 0), 0.2, 3.0, (0.75, 0.85, 1.0))
     rnd = random.Random(5)
@@ -1187,8 +1187,8 @@ def build_private(sh):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.03, location=(rnd.uniform(-1.6, 1.6), rnd.uniform(2.5, 5.5), rnd.uniform(-1.3, 1.6)), segments=12, ring_count=6)
         o = bpy.context.object
         o.data.materials.append(bm if i % 3 else bm2)
-    # OR PRIVATE. : small, soft, below the print
-    D = d * 0.97
+    # OR PRIVATE. : small, soft, below the print; held well in front of it so the swaying print never cuts the type
+    D = d * 0.93
     vw, vh = vis_wh(lens, D)
     if P:
         lines, s = stack(cam, ["OR", "PRIVATE."], D, 0.5, -0.66, name="w")
