@@ -1,0 +1,463 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CredShields explainer</title>
+<style>
+@font-face{font-family:"Brico";src:url(fonts/bricolage-grotesque-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Brico";src:url(fonts/bricolage-grotesque-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Brico";src:url(fonts/bricolage-grotesque-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Brico";src:url(fonts/bricolage-grotesque-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Plex";src:url(fonts/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;background:#030A06;overflow:hidden}
+#stage{position:absolute;left:0;top:0;overflow:hidden;background:#030A06;transform-origin:0 0}
+#stage *{box-sizing:border-box}
+.abs{position:absolute;left:0;top:0;will-change:transform,opacity,filter}
+#glow{position:absolute;inset:0}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(120,255,4,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,4,.05) 1px,transparent 1px);background-size:72px 72px}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.chip{position:absolute;display:flex;align-items:center;gap:22px;padding:0 28px;border-radius:20px;font-family:Plex;font-weight:500;color:#D8FEE5;background:rgba(10,26,12,.92);border:2px solid rgba(120,255,4,.22);white-space:nowrap}
+.chip .ic{flex:none;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.chip .tx{flex:1;overflow:hidden}
+.wchip{position:absolute;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:14px;font-family:Plex;font-weight:500;font-size:25px;color:#ffb3ba;background:rgba(40,8,12,.85);border:2px solid rgba(255,77,94,.45);white-space:nowrap}
+.head{position:absolute;left:0;width:100%;text-align:center;font-family:Brico;font-weight:800;color:#fff;letter-spacing:-.025em;line-height:1.02}
+.head .ln{display:block;white-space:nowrap}
+.head .w{display:inline-block;will-change:transform,opacity,filter}
+.lime{color:#78FF04}.red{color:#FF4D5E}.tert{color:#D8FEE5}
+#term{position:absolute;border-radius:28px;background:rgba(6,16,8,.96);border:2px solid rgba(120,255,4,.35);box-shadow:0 30px 120px rgba(56,255,126,.12),0 0 0 1px rgba(0,0,0,.4) inset;overflow:hidden}
+#term .bar{height:74px;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:2px solid rgba(120,255,4,.14);font-family:Plex;font-size:26px;color:#A3A3A3}
+#term .dot{width:16px;height:16px;border-radius:50%;background:#1e3a24}
+#term .body{padding:30px 40px;font-family:Plex;font-size:34px;line-height:58px;color:#D8FEE5;white-space:pre}
+#term .tl{position:relative}
+#term .hl{position:absolute;left:-16px;right:-16px;top:2px;bottom:2px;border-radius:12px;background:rgba(120,255,4,.16);border:2px solid rgba(120,255,4,.6)}
+#card{position:absolute;border-radius:30px;background:rgba(8,20,10,.97);border:2px solid rgba(120,255,4,.55);box-shadow:0 30px 140px rgba(56,255,126,.16);overflow:hidden}
+#card .in{position:absolute;left:0;top:0;width:860px;padding:44px 48px}
+.badge{display:inline-block;font-family:Plex;font-weight:600;font-size:26px;letter-spacing:.06em;padding:8px 16px;border-radius:10px;margin-right:12px}
+.step{display:flex;align-items:center;gap:20px;font-family:Brico;font-weight:500;font-size:36px;color:#D8FEE5;height:70px}
+.ck{width:44px;height:44px;border-radius:50%;background:rgba(120,255,4,.15);border:2px solid #78FF04;display:grid;place-items:center}
+#cta{position:absolute;display:flex;align-items:center;gap:18px;padding:0 44px;height:104px;border-radius:52px;background:#78FF04;color:#030A06;font-family:Brico;font-weight:700;font-size:42px;white-space:nowrap}
+.url{position:absolute;width:100%;left:0;text-align:center;font-family:Plex;font-weight:500;font-size:40px;color:#D8FEE5;letter-spacing:.01em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <div id="grid" class="abs"></div>
+  <div id="cam">
+    <div id="chips" class="abs" style="width:100%;height:100%"></div>
+    <svg id="probes" class="abs" style="overflow:visible"></svg>
+    <div id="wall" class="abs" style="width:100%;height:100%"></div>
+    <svg id="sweep" class="abs" style="overflow:visible"></svg>
+    <div id="surv" class="abs" style="width:100%;height:100%"></div>
+    <div id="term"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/credshields-one · zsh</span></div><div class="body" id="tbody"></div></div>
+    <div id="card"><div class="in" id="cin"></div></div>
+    <svg id="arcs" class="abs" style="overflow:visible"></svg>
+    <div id="logo" class="abs"></div>
+    <div id="cta" class="abs" style="overflow:hidden"><span id="shine" style="position:absolute;top:-20px;bottom:-20px;width:120px;left:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 100%)"></span><span style="position:relative">Book a security audit</span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#030A06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div id="url" class="url abs">credshields.com</div>
+  </div>
+  <div id="heads" class="abs" style="width:100%;height:100%"></div>
+</div>
+<script>
+'use strict';
+// ---------------------------------------------------------------- format
+const Q = new URLSearchParams(location.search);
+const LAND = true;
+const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920, FPS = 30, DUR = 30.0;
+const SCALE = Math.max(0.1, Math.min(2, parseFloat(Q.get('scale') || '1')));
+// layout per format (portrait: Reels safe zone x 80..930, y 270..1500)
+const L = LAND ? {
+  CX: 960, headY: 205, headSize: 92, subY: 312, objS: 0.82, chipStart: 400,
+  objY: 640, chipW: 640, chipH: 88, chipPitch: 108, chipTop: 380, chipBot: 1010,
+  wallCols: 5, wallRows: 6, wallTop: 375, wallW: 330, wallH: 60, wallGapX: 22, wallGapY: 20,
+  termW: 980, termY: 650, cardW: 860, cardY: 660, scopeY: 230, kwY: 352, arcY: 770, arcK: 0.85,
+  statY: 250, logoW: 760, logoY: 410, ctaY: 745, urlY: 855
+} : {
+  CX: 530, headY: 520, headSize: 92, subY: 700, objS: 1, chipStart: 860,
+  objY: 1060, chipW: 620, chipH: 92, chipPitch: 114, chipTop: 760, chipBot: 1500,
+  wallCols: 3, wallRows: 9, wallTop: 760, wallW: 290, wallH: 62, wallGapX: 18, wallGapY: 18,
+  termW: 900, termY: 1100, cardW: 860, cardY: 1120, scopeY: 520, kwY: 650, arcY: 1290, arcK: 1,
+  statY: 560, logoW: 700, logoY: 860, ctaY: 1210, urlY: 1320
+};
+// ---------------------------------------------------------------- maths
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+function bez(x1, y1, x2, y2) { // cubic-bezier(x1,y1,x2,y2) as a function of x
+  return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x;
+    for (let i = 0; i < 8; i++) { const cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x;
+      const d = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(d) < 1e-6) break; t = clamp(t - cx / d); }
+    return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3; }; }
+// Ozen per-role eases (reference/ozen/craft.md §3)
+const E = { glide: bez(.40, .67, .76, 1), soft: bez(.35, .06, .65, .94), land: bez(.28, 1, .72, .93), snap: bez(.14, 1, .24, .95),
+  whip: bez(.28, .67, .5, 1), gin: bez(.58, 0, .96, .95), exit: bez(.4, 0, .67, .16), pop: bez(.29, .12, .29, 1.41), lin: (x) => clamp(x) };
+const P = (t, t0, dur, ease = E.land) => ease(clamp((t - t0) / dur));   // eased progress
+const F = (n) => n / FPS;                                               // frames -> seconds
+function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+function noise(x) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u) * 2 - 1; }
+const mixHex = (a, b, k) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(lerp(v, pb[i], k))).join(',')})`; };
+function tf(el, { x = 0, y = 0, s = 1, sx = null, sy = null, r = 0, o = 1, b = 0, extra = '' } = {}) {
+  el.style.transform = `translate(${x}px,${y}px) scale(${sx ?? s},${sy ?? s}) rotate(${r}deg)`;
+  el.style.opacity = o; el.style.filter = b > 0.05 ? `blur(${b}px)` : 'none'; el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+}
+const $ = (id) => document.getElementById(id);
+const stage = $('stage');
+stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.transform = `scale(${SCALE})`;
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+// ---------------------------------------------------------------- timeline (seconds) — one place to retime
+const T = {
+  h1in: 0.0, h1out: 2.70,
+  h2in: 2.90, probes: 3.05, h2out: 5.00,
+  wall: 4.88, h3in: 5.30, h3out: 8.40,
+  sweep: 8.50, h4in: 8.85, h4out: 11.05, gather: 10.40,
+  term: 11.05, h5in: 11.30, type: 11.85, lines: 13.10, hl: 15.55, h5out: 16.45,
+  card: 16.55, h6in: 16.80, sub: 18.70, verify: 19.25, h6out: 20.60,
+  tick: 20.65, scope: 21.05, swaps: [21.05, 21.85, 22.60, 23.35], scopeOut: 24.05,
+  stat1: 24.15, stat2: 25.65, statOut: 27.25,
+  logo: 27.30, word: 27.70, cta: 28.20, url: 28.42
+};
+
+// ---------------------------------------------------------------- headlines
+const heads = $('heads');
+function makeHead(lines, size, y) {
+  const el = document.createElement('div'); el.className = 'head'; el.style.fontSize = size + 'px';
+  el.style.top = (y - size * lines.length * 0.51) + 'px';
+  if (L.CX !== W / 2) { el.style.left = (L.CX - W / 2) + 'px'; }
+  const words = [];
+  for (const ln of lines) { const d = document.createElement('span'); d.className = 'ln';
+    for (const [i, part] of ln.entries()) { const [txt, cls] = Array.isArray(part) ? part : [part, ''];
+      for (const [j, w] of txt.split(' ').entries()) { const s = document.createElement('span'); s.className = 'w ' + cls; s.textContent = w; d.appendChild(s); words.push(s);
+        d.appendChild(document.createTextNode(' ')); } }
+    el.appendChild(d); }
+  heads.appendChild(el); return { el, words };
+}
+function playHead(h, t, tin, tout, { stagger = 4, rise = 46, exitUp = 34 } = {}) {
+  h.words.forEach((w, i) => {
+    const pi = P(t, tin + F(i * stagger), F(11), E.land);
+    const po = P(t, tout - F(8) + F(i * 1.5), F(8), E.gin);
+    const drift = (t - tin) * -4;      // living hold: 4 px/s creep
+    tf(w, { y: (1 - pi) * rise - po * exitUp + drift, o: pi * (1 - po), b: (1 - pi) * 14 + po * 12, s: lerp(0.96, 1, pi) });
+  });
+}
+const HS = L.headSize;
+const ONE = LAND;   // landscape sets statements on one line
+const H1 = makeHead(ONE ? [['You ship', ['faster', 'lime'], 'than ever.']] : [['You ship'], [['faster', 'lime'], 'than ever.']], HS, L.headY);
+const H2 = makeHead([['So do', ['attackers.', 'red']]], HS * 1.12, L.headY);
+const H3 = makeHead(ONE ? [['Scanners flag what', ['might', 'red'], 'break.']] : [['Scanners flag what'], [['might', 'red'], 'break.']], HS, L.headY);
+const H4 = makeHead(ONE ? [['CredShields proves', ["what's real.", 'lime']]] : [['CredShields proves'], [["what's real.", 'lime']]], HS, L.headY);
+const H5 = makeHead(ONE ? [[['AI agents', 'lime'], 'attack like pentesters.']] : [[['AI agents', 'lime'], 'attack'], ['like pentesters.']], HS * 0.9, L.headY - (LAND ? 0 : 20));
+const H6 = makeHead(ONE ? [[['Proof,', 'lime'], 'not possibility.']] : [[['Proof,', 'lime'], 'not'], ['possibility.']], HS * 1.05, L.headY);
+const SUB = makeHead([[['Verified by human experts.', 'tert']]], LAND ? 52 : 46, L.subY + (LAND ? 0 : 6));
+SUB.el.style.fontWeight = 600; SUB.el.style.letterSpacing = '-0.01em';
+const SC = makeHead([['Audits for']], LAND ? 64 : 64, L.scopeY); SC.el.style.fontWeight = 600;
+const KW = ['smart contracts', 'dApps & protocols', 'web & mobile apps', 'APIs & cloud'].map((k) => {
+  const h = makeHead([[[k, 'lime']]], LAND ? 104 : 84, L.kwY); return h; });
+// stats
+function makeStat(num, label) { const n = makeHead([[[num, 'lime']]], LAND ? 200 : 176, L.statY); const l = makeHead([[label]], LAND ? 56 : 48, L.statY + (LAND ? 150 : 132)); l.el.style.fontWeight = 600; return { n, l }; }
+const ST1 = makeStat('200+', 'security audits completed');
+const ST2 = makeStat('$10B+', 'in value protected');
+
+// ---------------------------------------------------------------- S01/S02 deploy chips
+const CHIPS = ['feat: vault withdraw', 'build #1284 passed', 'deploy → mainnet', 'fix: oracle rounding', 'release v2.14.0', 'api: /membership',
+  'feat: bridge relayer', 'build #1285 passed', 'deploy → prod', 'feat: staking rewards', 'infra: rollout eu-1', 'fix: auth refresh',
+  'feat: swap router', 'build #1286 passed', 'deploy → mainnet', 'feat: payouts v2', 'fix: nonce reuse', 'release v2.15.0'];
+const chipEls = CHIPS.map((txt, i) => {
+  const c = document.createElement('div'); c.className = 'chip'; c.style.width = L.chipW + 'px'; c.style.height = L.chipH + 'px'; c.style.fontSize = '28px';
+  c.innerHTML = `<span class="ic" style="width:40px;height:40px;border:2px solid rgba(216,254,229,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D8FEE5" stroke-width="2.4"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-4 3.5-10 5"/></svg></span><span class="tx">${txt}</span><span class="ic st" style="width:44px;height:44px;background:rgba(120,255,4,.16);border:2px solid #78FF04;color:#78FF04;font-size:26px">✓</span>`;
+  $('chips').appendChild(c); return { el: c, st: c.querySelector('.st'), latched: -1 };
+});
+// scroll: fast at frame 0, settles to a creep (integral of a decaying speed)
+const scrollAt = (t) => 1100 * (1 - Math.exp(-t / 0.55)) + 46 * t;
+const speedAt = (t) => (1100 / 0.55) * Math.exp(-t / 0.55) + 46;
+const chipY = (i, t) => L.chipStart + i * L.chipPitch - scrollAt(Math.min(t, 4.6)) - Math.max(0, t - 4.6) * 20;
+const chipX = () => L.CX - L.chipW / 2;
+// probes: which chip each probe hits, and when
+const probes = [];
+for (let k = 0; k < 9; k++) {
+  const tl = T.probes + 0.32 + k * 0.17 + hash(k + 3) * 0.08;          // latch time
+  // pick a chip that is on screen at tl
+  let ci = -1; for (let i = 0; i < CHIPS.length; i++) { const yy = chipY(i, tl); if (yy > L.chipTop + 20 && yy < L.chipBot - 60 && !probes.some((p) => p.ci === i)) { ci = i; if (hash(k * 7 + i) > 0.45) break; } }
+  if (ci < 0) continue;
+  const side = k % 2 ? 1 : -1;
+  const sx = L.CX + side * (W * 0.62 + hash(k) * 120), sy = lerp(L.chipTop - 300, L.chipBot + 200, hash(k + 11));
+  probes.push({ ci, tl, t0: tl - 0.42, sx, sy, side });
+}
+const probeG = sv('g', {}, $('probes'));
+const probeEls = probes.map(() => ({ trail: sv('path', { fill: 'none', stroke: '#FF4D5E', 'stroke-width': 4, 'stroke-linecap': 'round' }, probeG),
+  dot: sv('circle', { r: 9, fill: '#FF4D5E' }, probeG) }));
+function probePos(p, t) {
+  const k = E.whip(clamp((t - p.t0) / (p.tl - p.t0)));
+  const tx = chipX() + L.chipW - 50, ty = chipY(p.ci, Math.min(t, p.tl)) + L.chipH / 2;
+  const mx = lerp(p.sx, tx, 0.5) + p.side * 120, my = lerp(p.sy, ty, 0.5) - 160;
+  const u = 1 - k; return [u * u * p.sx + 2 * u * k * mx + k * k * tx, u * u * p.sy + 2 * u * k * my + k * k * ty];
+}
+
+// ---------------------------------------------------------------- S03 wall of "maybe" findings
+const WALL = ['reentrancy?', 'access control?', 'unchecked call?', 'overflow?', 'weak auth?', 'price oracle?', 'IDOR?',
+  'tx.origin?', 'front-running?', 'SSRF?', 'open redirect?', 'rate limit?', 'sig replay?', 'delegatecall?', 'XSS?', 'flash loan?'];
+const wallEls = [];
+const wallX0 = L.CX - (L.wallCols * L.wallW + (L.wallCols - 1) * L.wallGapX) / 2;
+for (let r = 0; r < L.wallRows; r++) for (let c = 0; c < L.wallCols; c++) {
+  const i = r * L.wallCols + c; const e = document.createElement('div'); e.className = 'wchip';
+  e.style.width = L.wallW + 'px'; e.style.height = L.wallH + 'px';
+  e.innerHTML = `<span style="color:#FF4D5E;font-weight:600">⚠</span><span>${WALL[(r * 7 + c * 3 + (r % 2) * 5) % WALL.length]}</span>`;
+  $('wall').appendChild(e); e._orig = e.innerHTML;
+  const x = wallX0 + c * (L.wallW + L.wallGapX), y = L.wallTop + r * (L.wallH + L.wallGapY);
+  const dc = Math.hypot((c - (L.wallCols - 1) / 2) * 1.4, r - 2.2);
+  wallEls.push({ el: e, orig: e.innerHTML, state: 'w', x, y, r, c, i, tin: T.wall + 0.05 + dc * 0.055 + hash(i) * 0.08 });
+}
+// the three that are real (validated by the sweep)
+const REAL = LAND ? [[1, 1], [3, 3], [4, 0]] : [[2, 0], [4, 1], [6, 1]];
+const realIdx = REAL.map(([r, c]) => r * L.wallCols + c);
+const REALTXT = ['reentrancy: exploitable', 'access control: exploitable', 'price oracle: exploitable'];
+const SURV_W = 490;
+// sweep arc
+const SW_R = LAND ? 2600 : 1500;
+const sweepPath = sv('path', { fill: 'none', stroke: '#78FF04', 'stroke-width': 12, 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 18px #38FF7E) drop-shadow(0 0 40px rgba(56,255,126,.6))' }, $('sweep'));
+const sweepWash = sv('path', { fill: 'rgba(120,255,4,0.07)' }, $('sweep'));
+const sweepY = (t) => lerp(-260, H + 260, P(t, T.sweep, 1.15, E.soft));
+function arcPath(cx, cy, r, a0, a1) { // angles in degrees, 0 = up, clockwise
+  const p = (a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+// arc's y at a given x (the arc is a circle of radius SW_R, top point at (CX, yTop))
+const arcYAt = (x, yTop) => yTop + SW_R - Math.sqrt(Math.max(0, SW_R * SW_R - (x - L.CX) ** 2));
+// survivors (copies of the real chips that travel into the terminal)
+const survEls = realIdx.map((wi, k) => { const e = document.createElement('div'); e.className = 'wchip';
+  e.style.width = SURV_W + 'px'; e.style.height = L.wallH + 'px'; e.style.color = '#D8FEE5'; e.style.background = 'rgba(10,30,12,.95)'; e.style.border = '2px solid #78FF04';
+  e.style.boxShadow = '0 0 30px rgba(120,255,4,.35)'; e.innerHTML = `<span style="color:#78FF04;font-weight:600">✓</span><span>${REALTXT[k]}</span>`; $('surv').appendChild(e); return e; });
+
+// ---------------------------------------------------------------- S05 terminal
+const CMD = '$ cs-one pentest --target app.acme.io';
+const TL = [['[recon]   ', '#A3A3A3', '1,284 endpoints mapped'], ['[attack]  ', '#FF4D5E', '14 attack paths'], ['[validate]', '#78FF04', ' 3 exploited'],
+  ['          ', '#A3A3A3', ' 2 dropped, not real'], ['[report]  ', '#D8FEE5', 'fixes attached']];
+const tbody = $('tbody');
+const cmdEl = document.createElement('div'); cmdEl.className = 'tl'; tbody.appendChild(cmdEl);
+const lineEls = TL.map(([tag, col, txt], i) => { const d = document.createElement('div'); d.className = 'tl';
+  d.innerHTML = (i === 2 ? '<span class="hl"></span>' : '') + `<span style="position:relative;color:${col}">${tag}</span><span style="position:relative${i === 3 ? ';color:#6b8a72' : ''}"> ${txt}</span>`; tbody.appendChild(d); return d; });
+const hlEl = lineEls[2].querySelector('.hl');
+const caret = document.createElement('span'); caret.textContent = '▋'; caret.style.color = '#78FF04';
+const TERM_H = 74 + 60 + 58 * 6;
+// ---------------------------------------------------------------- S06 finding card
+$('cin').innerHTML = `
+ <div><span class="badge" style="background:rgba(255,77,94,.15);color:#FF4D5E;border:2px solid rgba(255,77,94,.5)">CRITICAL</span><span class="badge" style="background:rgba(120,255,4,.14);color:#78FF04;border:2px solid rgba(120,255,4,.55)">VALIDATED</span></div>
+ <div id="ctitle" style="font-family:Brico;font-weight:700;font-size:50px;color:#fff;margin:26px 0 18px;letter-spacing:-.02em">Paid membership bypass</div>
+ <div class="step"><span class="ck">${ckSvg(26)}</span>Plan changed via the API</div>
+ <div class="step"><span class="ck">${ckSvg(26)}</span>Paid features unlocked</div>
+ <div class="step"><span class="ck">${ckSvg(26)}</span>Evidence and fix attached</div>
+ <div id="cfoot" style="margin-top:26px;padding-top:26px;border-top:2px solid rgba(120,255,4,.18);display:flex;align-items:center;justify-content:space-between">
+   <span style="font-family:Brico;font-weight:700;font-size:40px;color:#fff">Retest: <span class="lime">patch verified</span></span>
+   <svg id="bigck" width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38" fill="rgba(120,255,4,.16)" stroke="#78FF04" stroke-width="4"/><path id="bigckp" d="M24 43 L37 56 L61 30" fill="none" stroke="#78FF04" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+ </div>`;
+function ckSvg(s) { return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#78FF04" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`; }
+const cardKids = [...$('cin').children];
+const stepCks = [...$('cin').querySelectorAll('.step .ck')];
+const CARD_H = 600;
+let BIGCK_OFF = [770, 550];
+
+// ---------------------------------------------------------------- S07-S09 arcs (the carrier) and logo
+const arcsG = sv('g', {}, $('arcs'));
+const tickEl = sv('path', { d: 'M-34 2 L-10 26 L36 -24', fill: 'none', stroke: '#78FF04', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'filter:drop-shadow(0 0 12px rgba(56,255,126,.9))' }, arcsG);
+// official logo (never redrawn): mark and wordmark revealed with masks
+const VB = [58, 94, 342, 142];
+const TICKV = [127, 221];                         // the mark's check tick, logo viewBox units                     // cropped viewBox of credshields_white_logo.svg
+const LOGO_SC = L.logoW / VB[2];
+const MARK_C = [(63 + 191.7) / 2 - VB[0], (101.5 + 230.4) / 2 - VB[1]];   // mark centre inside the crop
+let logoSvgEl = null, markMask = null, wordMask = null;
+async function loadLogo() {
+  const txt = await (await fetch('assets/credshields_white_logo.svg')).text();
+  const doc = new DOMParser().parseFromString(txt, 'image/svg+xml'); const paths = [...doc.querySelectorAll('path')].map((p) => p.getAttribute('d'));
+  const s = sv('svg', { width: L.logoW, height: VB[3] * LOGO_SC, viewBox: VB.join(' '), style: 'overflow:visible' });
+  const defs = sv('defs', {}, s);
+  const mm = sv('mask', { id: 'mm', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 500, height: 400 }, defs);
+  markMask = sv('circle', { cx: TICKV[0], cy: TICKV[1], r: 0, fill: 'white' }, mm);
+  const wm = sv('mask', { id: 'wm', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 500, height: 400 }, defs);
+  wordMask = sv('rect', { x: 205, y: 80, width: 0, height: 170, fill: 'white' }, wm);
+  const gm = sv('g', { mask: 'url(#mm)', style: 'filter:drop-shadow(0 0 6px rgba(56,255,126,.55))' }, s);
+  paths.slice(0, 2).forEach((d) => sv('path', { d, fill: '#FFFFFF' }, gm));
+  const gw = sv('g', { mask: 'url(#wm)' }, s);
+  paths.slice(2).forEach((d) => sv('path', { d, fill: '#FFFFFF' }, gw));
+  $('logo').appendChild(s); logoSvgEl = s;
+}
+const logoLeft = L.CX - L.logoW / 2, logoTop = L.logoY - VB[3] * LOGO_SC / 2;
+const markPx = [logoLeft + MARK_C[0] * LOGO_SC, logoTop + MARK_C[1] * LOGO_SC];   // mark centre on stage
+const markSize = 129 * LOGO_SC;
+
+// ---------------------------------------------------------------- render
+function render(t) {
+  // camera: one group; slow pushes per scene + a tiny drift so no frame is dead
+  const push = t < 2.8 ? lerp(1.0, 1.035, P(t, 0, 2.8, E.lin)) : t < 5.0 ? 1.035 + 0.01 * P(t, 2.8, 2.2, E.lin)
+    : t < 8.4 ? lerp(1.045, 1.0, P(t, 5.0, 0.5, E.whip)) + 0.035 * P(t, 5.5, 2.9, E.lin)
+    : t < 11.05 ? 1.035 - 0.035 * P(t, 8.4, 0.8, E.soft)
+    : t < 16.55 ? 1 + 0.085 * P(t, 11.05, 5.5, E.lin)
+    : t < 20.65 ? lerp(1.085, 1.0, P(t, 16.55, 0.45, E.soft)) + 0.025 * P(t, 16.9, 3.75, E.lin)
+    : lerp(1.025, 1.0, P(t, 20.65, 0.5, E.soft)) + 0.02 * P(t, 21.0, 6.0, E.lin) - 0.02 * P(t, T.logo, 0.6, E.soft) + 0.03 * P(t, T.cta, DUR - T.cta, E.lin);
+  $('cam').style.transform = `translate(${noise(t * 0.35) * 3}px,${noise(t * 0.3 + 9) * 3}px) scale(${push})`;
+  $('grid').style.transform = `translate(0px,${-(t * 14) % 72}px)`;
+  $('grid').style.opacity = 0.9 - 0.4 * P(t, 26.8, 0.8, E.soft);
+  // light: one source from below; red while the threat grows, lime once CredShields enters
+  const red = P(t, 3.3, 1.2, E.soft) * (1 - P(t, 8.9, 0.7, E.soft));
+  const gI = lerp(0.20, 0.30, P(t, 9.0, 1.0, E.soft)) + 0.05 * P(t, 27.0, 0.8, E.soft) + 0.02 * noise(t * 0.8);
+  const gc = mixHex('#38FF7E', '#FF4D5E', red);
+  $('glow').style.background = `radial-gradient(${W * 1.25}px ${H * 0.5}px at ${L.CX}px ${H + 60}px, ${gc.replace('rgb', 'rgba').replace(')', `,${gI})`)} 0%, rgba(3,10,6,0) 70%), radial-gradient(${W * 0.9}px ${H * 0.35}px at ${L.CX}px ${-H * 0.05}px, rgba(120,255,4,0.05) 0%, rgba(3,10,6,0) 70%)`;
+
+  // --- headlines
+  playHead(H1, t, T.h1in, T.h1out, { stagger: 3 });
+  playHead(H2, t, T.h2in, T.h2out);
+  playHead(H3, t, T.h3in, T.h3out);
+  playHead(H4, t, T.h4in, T.h4out);
+  playHead(H5, t, T.h5in, T.h5out);
+  playHead(H6, t, T.h6in, T.h6out);
+  playHead(SUB, t, T.sub, T.h6out, { rise: 24 });
+  playHead(SC, t, T.scope, T.scopeOut);
+  KW.forEach((h, i) => { const tin = T.swaps[i] + (i === 0 ? 0.12 : 0), tout = i < 3 ? T.swaps[i + 1] + F(2) : T.scopeOut;
+    h.words.forEach((w, j) => { const pi = P(t, tin + F(j * 2), F(9), E.snap), po = P(t, tout - F(7), F(7), E.gin);
+      tf(w, { y: (1 - pi) * 70 - po * 60, o: pi * (1 - po), b: (1 - pi) * 12 + po * 10 }); }); });
+  for (const [st, t0, t1] of [[ST1, T.stat1, T.stat2], [ST2, T.stat2, T.statOut]]) {
+    const pi = P(t, t0, F(10), E.snap), po = P(t, t1 - F(8), F(8), E.gin);
+    const v = P(t, t0, F(20), E.glide); st.n.words[0].style.fontVariantNumeric = 'tabular-nums';
+    st.n.words[0].textContent = st === ST1 ? `${Math.round(200 * v)}+` : `$${Math.round(10 * v)}B+`;
+    tf(st.n.words[0], { y: (1 - pi) * 60 - po * 50, o: pi * (1 - po), b: (1 - pi) * 14 + po * 12, s: lerp(0.9, 1, pi) * (1 + 0.05 * P(t, t0 + F(10), t1 - t0, E.lin)) });
+    playHead(st.l, t, t0 + F(5), t1, { rise: 30 });
+  }
+
+  // --- S01/S02 deploy chips
+  const sp = speedAt(t), cOut = P(t, 4.85, 0.35, E.exit);
+  chipEls.forEach((c, i) => {
+    const y = chipY(i, t), x = chipX();
+    const vis = clamp((y - (L.chipTop - 120)) / 160) * clamp((L.chipBot - L.chipH - y) / 160);
+    const latch = probes.find((p) => p.ci === i);
+    const lk = latch ? P(t, latch.tl, F(4), E.lin) : 0;
+    if (lk > 0.5) { c.el.style.borderColor = 'rgba(255,77,94,.85)'; c.st.textContent = '!'; c.st.style.color = '#FF4D5E'; c.st.style.borderColor = '#FF4D5E'; c.st.style.background = 'rgba(255,77,94,.18)';
+      c.el.style.background = `rgba(${lerp(10, 50, lk)},${lerp(26, 10, lk)},${lerp(12, 14, lk)},.92)`; }
+    else { c.el.style.borderColor = 'rgba(120,255,4,.22)'; c.st.textContent = '✓'; c.st.style.color = '#78FF04'; c.st.style.borderColor = '#78FF04'; c.st.style.background = 'rgba(120,255,4,.16)'; c.el.style.background = 'rgba(10,26,12,.92)'; }
+    const hit = latch ? Math.max(0, 1 - Math.abs(t - latch.tl - F(1)) * 10) : 0;
+    const jit = latch && t > latch.tl ? noise(t * 18 + i) * 3 : 0;
+    // exit: column bursts apart into the wall
+    const dir = (i % 2 ? 1 : -1);
+    tf(c.el, { x: x + jit + cOut * dir * 260, y: y - cOut * 80, o: vis * (1 - cOut), b: Math.min(9, sp / 420) + cOut * 16, s: 1 + hit * 0.04 - cOut * 0.3 });
+  });
+  // probes
+  probes.forEach((p, k) => { const e = probeEls[k]; const live = t >= p.t0 && t < p.tl + F(3);
+    if (!live) { e.dot.setAttribute('opacity', 0); e.trail.setAttribute('opacity', 0); return; }
+    const pts = []; for (let j = 0; j < 7; j++) pts.push(probePos(p, Math.max(p.t0, t - j * 0.022)));
+    const [x, y] = pts[0]; e.dot.setAttribute('cx', x); e.dot.setAttribute('cy', y); e.dot.setAttribute('opacity', 1);
+    e.trail.setAttribute('d', 'M' + pts.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L')); e.trail.setAttribute('opacity', 0.55);
+  });
+  $('probes').style.filter = 'drop-shadow(0 0 10px rgba(255,77,94,.9))';
+
+  // --- S03/S04 wall, sweep, survivors
+  const sy = sweepY(t);
+  const sweepOn = t > T.sweep - 0.05 && t < T.sweep + 1.3;
+  sweepPath.setAttribute('d', arcPath(L.CX, sy + SW_R, SW_R, -62, 62)); sweepPath.setAttribute('opacity', sweepOn ? 1 : 0);
+  sweepWash.setAttribute('d', arcPath(L.CX, sy + SW_R, SW_R, -62, 62) + ` L${L.CX + W} ${sy - 400} L${L.CX - W} ${sy - 400} Z`); sweepWash.setAttribute('opacity', sweepOn ? 0.0 : 0);
+  wallEls.forEach((w) => {
+    const pi = P(t, w.tin, F(6), E.snap);
+    const real = realIdx.indexOf(w.i);
+    const crossT = (() => { // when the sweep passes this chip's top edge
+      let lo = T.sweep, hi = T.sweep + 1.15; for (let it = 0; it < 18; it++) { const mid = (lo + hi) / 2; if (arcYAt(w.x + L.wallW / 2, sweepY(mid)) < w.y + L.wallH / 2) lo = mid; else hi = mid; } return hi; })();
+    const passed = P(t, crossT + F(1), F(9), E.soft);
+    const jit = t > w.tin + 0.2 && t < crossT ? noise(t * 9 + w.i * 3.1) * 2 : 0;
+    const flick = 0.75 + 0.25 * (noise(t * 6 + w.i * 13) > 0.6 ? 1 : 0);
+    if (real >= 0) {
+      const g = P(t, crossT, F(5), E.lin);
+      w.el.style.borderColor = g > 0.5 ? '#78FF04' : 'rgba(255,77,94,.45)'; w.el.style.color = g > 0.5 ? '#D8FEE5' : '#ffb3ba';
+      w.el.style.background = g > 0.5 ? 'rgba(10,30,12,.95)' : 'rgba(40,8,12,.85)';
+      const want = g > 0.5 ? 'v' : 'w'; if (w.state !== want) { w.state = want; w.el.innerHTML = g > 0.5 ? `<span style="color:#78FF04;font-weight:600">✓</span><span>${REALTXT[real]}</span>` : w.orig; }
+      const hide = t > T.gather ? 1 : 0;
+      tf(w.el, { x: w.x + jit - (SURV_W - L.wallW) / 2 * g * (w.c === 0 ? 0 : w.c === L.wallCols - 1 ? 2 : 1), y: w.y, o: pi * (1 - hide), s: lerp(0.6, 1, pi) * (1 + 0.06 * Math.max(0, 1 - Math.abs(t - crossT - 0.1) * 8)) });
+      w.el.style.width = (L.wallW + (SURV_W - L.wallW) * g) + 'px';
+    } else {
+      tf(w.el, { x: w.x + jit + passed * (w.c - (L.wallCols - 1) / 2) * 30, y: w.y + passed * 170, o: pi * (1 - passed) * flick, b: (1 - pi) * 6 + passed * 14, s: lerp(0.6, 1, pi) - passed * 0.12, r: passed * (hash(w.i) - 0.5) * 16 });
+    }
+  });
+  // survivors gather into one point, then the terminal opens out of them
+  survEls.forEach((e, k) => { const w = wallEls[realIdx[k]];
+    const g = P(t, T.gather, 0.55, E.soft), shrink = P(t, T.term - 0.1, F(8), E.gin);
+    const tx = L.CX - SURV_W / 2, ty = L.termY - 120 + k * (L.wallH + 16);
+    const on = t > T.gather && t < T.term + F(8);
+    tf(e, { x: lerp(w.x, tx, g), y: lerp(w.y, ty, g), s: lerp(1, 1.18, g) * (1 - 0.7 * shrink), o: on ? 1 - shrink : 0, b: shrink * 8 });
+  });
+
+  // --- S05 terminal
+  const tIn = P(t, T.term, F(12), E.land), tMorph = P(t, T.card, F(13), E.soft);
+  const term = $('term');
+  term.style.width = L.termW + 'px'; term.style.height = TERM_H + 'px';
+  const termOn = t > T.term && t < T.card + F(14);
+  tf(term, { x: L.CX - L.termW / 2, y: L.termY - TERM_H / 2 + (1 - tIn) * 40, s: L.objS * lerp(0.4, 1, tIn) * (1 - 0.05 * tMorph), o: termOn ? tIn * (1 - tMorph) : 0, b: (1 - tIn) * 10 + tMorph * 6 });
+  const nType = clamp(Math.floor((t - T.type) * 30 * 1.15), 0, CMD.length);
+  cmdEl.textContent = CMD.slice(0, nType); if (t < T.lines + 0.2 && Math.floor(t * 2.2) % 2 === 0) cmdEl.appendChild(caret);
+  lineEls.forEach((d, i) => { const pl = P(t, T.lines + i * 0.42, F(6), E.land); tf(d, { x: (1 - pl) * -18, o: pl }); });
+  const hl = P(t, T.hl, F(6), E.land); hlEl.style.opacity = hl; hlEl.style.transform = `scaleX(${lerp(0.6, 1, hl)})`; hlEl.style.transformOrigin = 'left center';
+
+  // --- S06 card: grows out of the highlighted terminal line
+  const card = $('card');
+  const lineY = L.termY + (74 + 30 + 58 * 3 + 29 - TERM_H / 2) * L.objS;   // centre of the [validate] line
+  const cw = lerp(L.termW - 48, L.cardW, tMorph), ch = lerp(58, CARD_H, tMorph);
+  const cy = lerp(lineY, L.cardY, tMorph);
+  const cOutCard = P(t, T.tick - 0.05, F(10), E.exit);
+  const cardOn = t > T.card && t < T.tick + F(12);
+  card.style.width = cw + 'px'; card.style.height = ch + 'px'; card.style.borderRadius = lerp(12, 30, tMorph) + 'px';
+  card.style.background = `rgba(8,20,10,${lerp(0.4, 0.97, tMorph)})`;
+  tf(card, { x: L.CX - cw / 2, y: cy - ch / 2 + cOutCard * 120, o: cardOn ? 1 - cOutCard : 0, b: cOutCard * 14, s: L.objS * (1 - cOutCard * 0.08) });
+  cardKids.forEach((k, i) => { const pk = P(t, T.card + 0.38 + i * F(4), F(9), E.land); tf(k, { y: (1 - pk) * 26, o: pk }); });
+  stepCks.forEach((ck, i) => { const pc = P(t, T.card + 1.0 + i * 0.3, F(7), E.snap); ck.style.transform = `scale(${lerp(0.4, 1, pc)})`; ck.style.opacity = pc; });
+  const vd = P(t, T.verify, F(9), E.soft); $('bigckp').setAttribute('stroke-dashoffset', 1 - vd); $('bigckp').style.opacity = t >= T.tick ? 0 : 1;
+  const stamp = P(t, T.verify + F(8), F(10), E.pop); $('bigck').style.transform = `scale(${t > T.verify + F(8) ? lerp(0.86, 1, stamp) : 1})`;
+
+  // --- S07-S09 the card's tick becomes the tick of the official mark; the mark builds around it, then settles into the lockup
+  const bigck = { x: L.CX + (BIGCK_OFF[0] - L.cardW / 2) * L.objS, y: L.cardY + (BIGCK_OFF[1] - CARD_H / 2) * L.objS };   // card-footer tick centre (measured)
+  const BIG = (LAND ? 300 : 380) / markSize;                     // mark scale while it carries S07-S08
+  const settle = P(t, T.logo, F(20), E.soft);
+  const ls = lerp(BIG, 1, settle);
+  const mcx = lerp(L.CX, markPx[0], settle), mcy = lerp(L.arcY, markPx[1], settle);   // mark centre on stage
+  const tickStage = [mcx + (TICKV[0] - VB[0] - MARK_C[0]) * LOGO_SC * ls, mcy + (TICKV[1] - VB[1] - MARK_C[1]) * LOGO_SC * ls];
+  const fly = P(t, T.tick, F(15), E.whip);
+  const tickOn = t > T.tick - F(1) && t < T.tick + F(24);
+  const tx = lerp(bigck.x, tickStage[0], fly), ty = lerp(bigck.y, tickStage[1], fly);
+  arcsG.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${lerp(84 * 0.55 / 70 * L.objS, 0.32 * BIG * LOGO_SC, fly).toFixed(4)})`);
+  tickEl.setAttribute('opacity', tickOn ? 1 - P(t, T.tick + F(14), F(8), E.lin) : 0);
+  if (t < T.tick + F(2)) arcsG.setAttribute('transform', `translate(${bigck.x.toFixed(2)} ${bigck.y.toFixed(2)}) scale(${(84 * 0.55 / 70 * L.objS).toFixed(4)})`);
+  if (logoSvgEl) {
+    const lg = $('logo');
+    const ox = MARK_C[0] * LOGO_SC, oy = MARK_C[1] * LOGO_SC;
+    lg.style.transformOrigin = `${ox}px ${oy}px`;
+    const creep = 1 + 0.07 * P(t, T.tick + 0.5, 6.2, E.lin) * (1 - settle);                 // living hold
+    const spring = t > T.logo + F(20) ? lerp(0.97, 1, P(t, T.logo + F(20), F(10), E.pop)) : 1;
+    tf(lg, { x: mcx - ox, y: mcy - oy, s: ls * creep * spring, o: t >= T.tick + F(10) ? 1 : 0 });
+    const rv = P(t, T.tick + F(12), F(16), E.land); markMask.setAttribute('r', 175 * rv);
+    const wp = P(t, T.word, F(12), E.land); wordMask.setAttribute('width', 200 * wp);
+    const gl = 0.6 + 0.3 * P(t, T.tick + 0.6, 0.5, E.soft) + 0.1 * Math.sin((t - T.tick) * 2.2);
+    lg.style.filter = `drop-shadow(0 0 ${10 * gl}px rgba(120,255,4,${0.28 * gl})) drop-shadow(0 0 ${56 * gl}px rgba(56,255,126,${0.22 * gl}))`;
+  }
+  const cp = P(t, T.cta, F(12), E.snap);
+  const ctaW = $('cta').offsetWidth || 560;
+  tf($('cta'), { x: L.CX - ctaW / 2, y: L.ctaY - 52 + (1 - cp) * 50, o: cp, b: (1 - cp) * 10, s: lerp(0.94, 1, cp) });
+  const sh = P(t, T.cta + 0.85, F(13), E.soft); $('shine').style.transform = `translateX(${lerp(-160, ctaW + 40, sh)}px) skewX(-18deg)`; $('shine').style.opacity = sh > 0 && sh < 1 ? 1 : 0;
+  const up = P(t, T.url, F(10), E.land);
+  tf($('url'), { x: L.CX - W / 2, y: L.urlY + (1 - up) * 30, o: up, b: (1 - up) * 8 });
+  return true;
+}
+
+// ---------------------------------------------------------------- director contract (render.mjs)
+const ready = (async () => {
+  await document.fonts.load('800 80px Brico'); await document.fonts.load('700 80px Brico'); await document.fonts.load('600 80px Brico'); await document.fonts.load('500 40px Brico');
+  await document.fonts.load('500 30px Plex'); await document.fonts.load('600 30px Plex'); await document.fonts.load('400 30px Plex');
+  for (const f of ['800 80px Brico', '500 30px Plex']) if (!document.fonts.check(f)) throw new Error('font not usable: ' + f);
+  await loadLogo();
+  { render(T.verify + 1.0); const rb = $('bigck').getBoundingClientRect(), rc = $('cin').getBoundingClientRect(); const k = rc.width / 860;
+    BIGCK_OFF = [(rb.left - rc.left) / k + 42, (rb.top - rc.top) / k + 42]; }
+  $('probes').setAttribute('width', W); $('probes').setAttribute('height', H);
+  render(0);
+  return { width: Math.round(W * SCALE / 2) * 2, height: Math.round(H * SCALE / 2) * 2, fps: FPS, duration: DUR, scale: SCALE };
+})();
+window.__director = { ready, renderFrame: render, seek: render };
+if (Q.get('t')) ready.then(() => render(parseFloat(Q.get('t'))));
+if (Q.get('play') === '1') ready.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+</script>
+</body>
+</html>

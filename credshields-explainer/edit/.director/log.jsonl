@@ -1,0 +1,17 @@
+{"ts": "2026-12-05T06:28:23+00:00", "action": "init", "msg": "project initialised (motion)", "files": ["edit/", "edit/.director/", "edit/ref/", "cache/", "preview/", "final/", "logs/", ".gitignore", "edit/.director/state.json", "edit/.director/style.lock.json"]}
+{"ts": "2026-12-05T06:28:23+00:00", "action": "lessons-recalled", "msg": "0 lessons + 0 profile rules + 181 shipped house rules -> edit/lessons.md"}
+{"ts": "2026-12-05T06:28:23+00:00", "action": "lessons-recalled", "msg": "0 lessons + 0 profile rules + 181 shipped house rules -> edit/lessons.md"}
+{"ts": "2026-12-05T06:37:35+00:00", "action": "new-preview", "msg": "preview/v01"}
+{"ts": "2026-12-05T06:43:21+00:00", "action": "new-preview", "msg": "preview/v02"}
+{"ts": "2026-12-05T06:47:37+00:00", "action": "new-preview", "msg": "preview/v03"}
+{"ts": "2026-12-05T06:54:15+00:00", "action": "new-preview", "msg": "preview/v04"}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "note", "msg": "Engine: HTML/SVG deterministic page (html/film.html) rendered via html-starter render.mjs in parallel chunks", "reason": "neon glow on near-black needs CSS blur/glow; official SVG logo animated directly; Lottie toolkit adds no benefit here"}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "note", "msg": "Carrier changed from drawn arcs to the official mark", "reason": "v01 stills: concentric arcs + tick read as a Wi-Fi icon; the card's verified tick now becomes the logo's own tick"}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "note", "msg": "Logo kept white (official variant), lime only as glow", "reason": "brand guidelines ship only white/black logo variants; recolouring a logo is off-brand"}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "note", "msg": "Copy and stats taken verbatim from credshields.com (200+ audits, $10B+ protected, Proof not possibility, cs-one terminal)", "reason": "never invent stats; client to confirm before publishing"}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "note", "msg": "Fonts: Bricolage Grotesque (headlines) + IBM Plex Mono (UI), OFL via fontsource", "reason": "live site uses Bricolage for headings and Plex in its tokens; brand guide's Open Sans is the document face"}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "lock-style", "msg": "9 value(s)", "changes": [{"key": "ground", "old": null, "new": "#030A06", "status": "draft"}, {"key": "accent", "old": null, "new": "#78FF04", "status": "draft"}, {"key": "glow", "old": null, "new": "#38FF7E", "status": "draft"}, {"key": "tint", "old": null, "new": "#D8FEE5", "status": "draft"}, {"key": "threat", "old": null, "new": "#FF4D5E", "status": "draft"}, {"key": "font_display", "old": null, "new": "Bricolage Grotesque 800", "status": "draft"}, {"key": "font_ui", "old": null, "new": "IBM Plex Mono 500", "status": "draft"}, {"key": "fps", "old": null, "new": 30, "status": "draft"}, {"key": "lufs", "old": null, "new": -14, "status": "draft"}]}
+{"ts": "2026-12-05T06:54:32+00:00", "action": "skip", "msg": "script: brief: SFX only, no voiceover (user's answer)", "gate": "script"}
+{"ts": "2026-12-05T06:54:33+00:00", "action": "skip", "msg": "animatic: 30 s Studio film without VO: style frames + contact sheets instead", "gate": "animatic"}
+{"ts": "2026-12-05T07:03:39+00:00", "action": "new-preview", "msg": "preview/v05"}
+{"ts": "2026-12-05T07:13:38+00:00", "action": "new-preview", "msg": "preview/v06"}

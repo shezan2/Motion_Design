@@ -1,0 +1,17 @@
+{
+  "name": "credshields-explainer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CredShields 30 s explainer: deterministic HTML/SVG film rendered frame by frame.",
+  "type": "module",
+  "scripts": {
+    "render:9x16": "./par.sh ../out/silent-9x16.mp4 port 4",
+    "render:16x9": "sed \"s/const LAND = Q.get('fmt') === 'land';/const LAND = true;/\" film.html > film-land.html && ./par.sh ../out/silent-16x9.mp4 land 4",
+    "verify": "node render.mjs --page film.html --out ../out/verify.mp4 --from 0 --to 1 --scale 0.25 --verify-seek --force"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "puppeteer-core": "25.13.0"
+  }
+}

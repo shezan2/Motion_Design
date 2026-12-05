@@ -1,0 +1,50 @@
+{
+ "schema": "director.style-lock/1",
+ "values": {
+  "ground": {
+   "value": "#030A06",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "accent": {
+   "value": "#78FF04",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "glow": {
+   "value": "#38FF7E",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "tint": {
+   "value": "#D8FEE5",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "threat": {
+   "value": "#FF4D5E",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "font_display": {
+   "value": "Bricolage Grotesque 800",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "font_ui": {
+   "value": "IBM Plex Mono 500",
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "fps": {
+   "value": 30,
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  },
+  "lufs": {
+   "value": -14,
+   "status": "draft",
+   "set": "2026-12-05T06:54:32+00:00"
+  }
+ }
+}

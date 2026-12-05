@@ -18,6 +18,10 @@ A photographer gets the shot, then spends days chasing payment over DMs. Outtake
 - **Want the latest film?** Use the Lottie edition. Start with [`OUTTAKES.md`](outtakes-launch-lottie/OUTTAKES.md), which lists all 13 scenes.
 - **Want the original build?** The Remotion edition has a 7-beat breakdown and an easy way to edit copy and dates in one file. See its [README](outtakes-launch-video/README.md).
 
+## CredShields explainer
+
+[`credshields-explainer`](credshields-explainer/): a 30 s motion-design explainer for [CredShields](https://credshields.com) (AI-led security audits and pentesting). It was built as a deterministic HTML/SVG film with sound effects only, in a 9:16 master plus a re-composed 16:9 cut. Start with its [README](credshields-explainer/README.md).
+
 ## Other branches
 
 The W5 Recovery Club website that used to live on `main` is saved on the [`website`](../../tree/website) branch.

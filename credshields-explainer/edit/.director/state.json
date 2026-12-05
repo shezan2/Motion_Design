@@ -1,0 +1,63 @@
+{
+ "schema": "director.project/1",
+ "name": "credshields-explainer",
+ "kind": "motion",
+ "created": "2026-12-05T06:28:23+00:00",
+ "gates": {
+  "brief": {
+   "status": "pending",
+   "history": []
+  },
+  "concept": {
+   "status": "pending",
+   "history": []
+  },
+  "script": {
+   "at": "2026-12-05T06:54:32+00:00",
+   "note": "brief: SFX only, no voiceover (user's answer)",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-12-05T06:54:32+00:00",
+     "note": "brief: SFX only, no voiceover (user's answer)",
+     "status": "skipped"
+    }
+   ]
+  },
+  "design": {
+   "status": "pending",
+   "history": []
+  },
+  "storyboard": {
+   "status": "pending",
+   "history": []
+  },
+  "animatic": {
+   "at": "2026-12-05T06:54:33+00:00",
+   "note": "30 s Studio film without VO: style frames + contact sheets instead",
+   "status": "skipped",
+   "history": [
+    {
+     "at": "2026-12-05T06:54:33+00:00",
+     "note": "30 s Studio film without VO: style frames + contact sheets instead",
+     "status": "skipped"
+    }
+   ]
+  },
+  "rough": {
+   "status": "pending",
+   "history": []
+  },
+  "preview": {
+   "status": "pending",
+   "history": []
+  },
+  "final": {
+   "status": "pending",
+   "history": []
+  }
+ },
+ "todo": [],
+ "next": null,
+ "updated": "2026-12-05T06:54:33+00:00"
+}

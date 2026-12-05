@@ -1,0 +1,323 @@
+{
+ "fps": 30,
+ "duration_s": 30.0,
+ "cues": [
+  {
+   "id": "room_tone",
+   "t_s": 0.0,
+   "file": "sfx/fs-426767-apartment-room-tone-wav.ogg",
+   "gain_db": -18,
+   "anchor": "onset",
+   "loop_to_s": 30.0
+  },
+  {
+   "id": "hook_scroll",
+   "t_s": 0.0,
+   "file": "sfx/kenney-interface-scroll-001.ogg",
+   "gain_db": -6,
+   "anchor": "onset"
+  },
+  {
+   "id": "hook_woosh",
+   "t_s": 0.02,
+   "file": "sfx/fs-683101-quick-woosh.ogg",
+   "gain_db": -5,
+   "anchor": "onset"
+  },
+  {
+   "id": "deploy_tick0",
+   "t_s": 0.75,
+   "file": "sfx/fs384187.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "deploy_tick1",
+   "t_s": 1.35,
+   "file": "sfx/fs384187.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "deploy_tick2",
+   "t_s": 1.95,
+   "file": "sfx/fs384187.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "h2_swipe",
+   "t_s": 2.96,
+   "file": "sfx/fs-702773-swipe-wav.ogg",
+   "gain_db": -9,
+   "anchor": "peak"
+  },
+  {
+   "id": "probe_bed",
+   "t_s": 3.2,
+   "file": "sfx/kenney-sci-computernoise-001.ogg",
+   "gain_db": -20,
+   "anchor": "onset",
+   "dur_s": 1.9,
+   "fade_s": 0.6
+  },
+  {
+   "id": "probe_hit0",
+   "t_s": 3.42,
+   "file": "sfx/kenney-interface-glitch-002.ogg",
+   "gain_db": -7,
+   "anchor": "onset"
+  },
+  {
+   "id": "probe_hit1",
+   "t_s": 3.755,
+   "file": "sfx/kenney-interface-glitch-002.ogg",
+   "gain_db": -7,
+   "anchor": "onset"
+  },
+  {
+   "id": "probe_hit2",
+   "t_s": 4.123,
+   "file": "sfx/kenney-interface-glitch-002.ogg",
+   "gain_db": -7,
+   "anchor": "onset"
+  },
+  {
+   "id": "probe_hit3",
+   "t_s": 4.466,
+   "file": "sfx/kenney-interface-glitch-002.ogg",
+   "gain_db": -7,
+   "anchor": "onset"
+  },
+  {
+   "id": "wall_pop",
+   "t_s": 5.1,
+   "file": "sfx/fs-824189-pop-in-sfx.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "wall_riser",
+   "t_s": 6.1,
+   "file": "sfx/fs-685256-riser-sound-effect-short-wav.ogg",
+   "gain_db": -13,
+   "anchor": "onset"
+  },
+  {
+   "id": "sweep_glitch",
+   "t_s": 8.45,
+   "file": "sfx/fs-856168-cyberpunk-glitch-hologram-tran.ogg",
+   "gain_db": -10,
+   "anchor": "onset"
+  },
+  {
+   "id": "sweep_swoosh",
+   "t_s": 8.95,
+   "file": "sfx/fs-169867-swoosh.ogg",
+   "gain_db": -7,
+   "anchor": "peak"
+  },
+  {
+   "id": "drop0",
+   "t_s": 8.98,
+   "file": "sfx/kenney-interface-drop-001.ogg",
+   "gain_db": -15,
+   "anchor": "onset"
+  },
+  {
+   "id": "drop1",
+   "t_s": 9.25,
+   "file": "sfx/kenney-interface-drop-001.ogg",
+   "gain_db": -15,
+   "anchor": "onset"
+  },
+  {
+   "id": "validated",
+   "t_s": 9.062,
+   "file": "sfx/kenney-digital-twotone1.ogg",
+   "gain_db": -10,
+   "anchor": "onset"
+  },
+  {
+   "id": "gather",
+   "t_s": 10.6,
+   "file": "sfx/fs-683101-quick-woosh.ogg",
+   "gain_db": -9,
+   "anchor": "peak"
+  },
+  {
+   "id": "term_open",
+   "t_s": 11.05,
+   "file": "sfx/kenney-interface-maximize-001.ogg",
+   "gain_db": -7,
+   "anchor": "onset"
+  },
+  {
+   "id": "typing",
+   "t_s": 11.85,
+   "file": "sfx/fs-416777-digital-typing-wav.ogg",
+   "gain_db": -12,
+   "anchor": "onset",
+   "dur_s": 1.05,
+   "fade_s": 0.1
+  },
+  {
+   "id": "line0",
+   "t_s": 13.1,
+   "file": "sfx/kenney-ui-rollover2.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "line1",
+   "t_s": 13.52,
+   "file": "sfx/kenney-ui-rollover2.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "line2",
+   "t_s": 13.94,
+   "file": "sfx/kenney-ui-rollover2.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "line3",
+   "t_s": 14.36,
+   "file": "sfx/kenney-ui-rollover2.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "line4",
+   "t_s": 14.78,
+   "file": "sfx/kenney-ui-rollover2.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "highlight",
+   "t_s": 15.55,
+   "file": "sfx/kenney-interface-click-001.ogg",
+   "gain_db": -8,
+   "anchor": "onset"
+  },
+  {
+   "id": "card_morph",
+   "t_s": 16.55,
+   "file": "sfx/kenney-interface-maximize-005.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "step0",
+   "t_s": 17.55,
+   "file": "sfx/kenney-interface-select-002.ogg",
+   "gain_db": -6,
+   "anchor": "onset"
+  },
+  {
+   "id": "step1",
+   "t_s": 17.85,
+   "file": "sfx/kenney-interface-select-002.ogg",
+   "gain_db": -6,
+   "anchor": "onset"
+  },
+  {
+   "id": "step2",
+   "t_s": 18.15,
+   "file": "sfx/kenney-interface-select-002.ogg",
+   "gain_db": -6,
+   "anchor": "onset"
+  },
+  {
+   "id": "verified",
+   "t_s": 19.5,
+   "file": "sfx/kenney-interface-confirmation-002.ogg",
+   "gain_db": -5,
+   "anchor": "onset"
+  },
+  {
+   "id": "verified_thud",
+   "t_s": 19.52,
+   "file": "sfx/kenney-impact-impactsoft-heavy-000.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "tick_fly",
+   "t_s": 20.8,
+   "file": "sfx/fs-683101-quick-woosh.ogg",
+   "gain_db": -7,
+   "anchor": "peak"
+  },
+  {
+   "id": "mark_reveal",
+   "t_s": 21.07,
+   "file": "sfx/kenney-impact-impactsoft-heavy-000.ogg",
+   "gain_db": -7,
+   "anchor": "onset"
+  },
+  {
+   "id": "swap0",
+   "t_s": 21.88,
+   "file": "sfx/kenney-interface-click-001.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "swap1",
+   "t_s": 22.63,
+   "file": "sfx/kenney-interface-click-001.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "swap2",
+   "t_s": 23.38,
+   "file": "sfx/kenney-interface-click-001.ogg",
+   "gain_db": -12,
+   "anchor": "onset"
+  },
+  {
+   "id": "stat1",
+   "t_s": 24.15,
+   "file": "sfx/fs-511418-data-reveal-sound.ogg",
+   "gain_db": -12,
+   "anchor": "onset",
+   "dur_s": 0.75,
+   "fade_s": 0.2
+  },
+  {
+   "id": "stat2",
+   "t_s": 25.65,
+   "file": "sfx/fs-511418-data-reveal-sound.ogg",
+   "gain_db": -12,
+   "anchor": "onset",
+   "dur_s": 0.75,
+   "fade_s": 0.2
+  },
+  {
+   "id": "logo_swoosh",
+   "t_s": 27.55,
+   "file": "sfx/fs-264777-swoosh.ogg",
+   "gain_db": -10,
+   "anchor": "peak"
+  },
+  {
+   "id": "logo_hit",
+   "t_s": 27.77,
+   "file": "sfx/fs-177242-cinematic-impact.ogg",
+   "gain_db": -9,
+   "anchor": "onset"
+  },
+  {
+   "id": "cta_pop",
+   "t_s": 28.25,
+   "file": "sfx/fs-824189-pop-in-sfx.ogg",
+   "gain_db": -6,
+   "anchor": "onset"
+  }
+ ]
+}
