@@ -8,7 +8,7 @@ import fs from "node:fs";
 const CLOUD = "/opt/pw-browsers/chromium_headless_shell", cloud = fs.existsSync(CLOUD);
 const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: path.join(root, "public") });
 const inputProps = { post: { dpr: Number(scale) } };
-const opts = { serveUrl, id: "SeagullShort", inputProps, ...(cloud ? { browserExecutable: CLOUD } : {}), chromiumOptions: { gl: cloud ? "swangle" : "angle" }, timeoutInMilliseconds: 240000 };
+const opts = { serveUrl, id: process.env.COMP ?? "SeagullShort", inputProps, ...(cloud ? { browserExecutable: CLOUD } : {}), chromiumOptions: { gl: cloud ? "swangle" : "angle" }, timeoutInMilliseconds: 240000 };
 const composition = await selectComposition(opts);
 for (const f of frames) {
   const t0 = Date.now();

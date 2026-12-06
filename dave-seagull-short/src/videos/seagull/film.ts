@@ -9,44 +9,12 @@ import {
 } from "./art";
 import { fxStars } from "../bridge/toon";
 
-export const FPS = 30;
+import { FPS, Shot, C, creep, keys, pop, on, flap, toward, glide, sine, lerp, l3, clamp01, makeFilm } from "./kit";
+
 export const W = WORDS as { w: string; s: number; e: number }[];
 const w = (i: number) => W[i].s;
 const L = 2 / FPS;
 export const VOICE_END = 63.62;
-export const END_CARD = 2.6;
-export const TOTAL = Math.round((VOICE_END + END_CARD) * FPS);
-
-export type Cam = { pos: V3; look: V3; fov: number; roll?: number };
-export type LightName = "day" | "night" | "indoor" | "studio";
-export type Shot = {
-  name: string; t0: number; set: SetName; light: LightName;
-  cam: (t: number) => Cam;
-  dof?: number; focus?: (t: number) => V3;
-  stage: (S: Stage, t: number) => void;
-  studio?: string; lid?: (t: number) => number; doors?: (t: number) => number;
-};
-
-// ---------------- helpers ----------------
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
-const sine = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(u));
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const l3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
-const C = (pos: V3, look: V3, fov = 38, roll = 0): Cam => ({ pos, look, fov, roll });
-const mixC = (a: Cam, b: Cam, k: number): Cam => ({ pos: l3(a.pos, b.pos, k), look: l3(a.look, b.look, k), fov: lerp(a.fov, b.fov, k), roll: lerp(a.roll ?? 0, b.roll ?? 0, k) });
-/** a slow creep from A to B across [t0, t1] (sine ease), the reference "every hold pushes in" */
-const creep = (t0: number, t1: number, A: Cam, B: Cam) => (t: number) => mixC(A, B, sine((t - t0) / (t1 - t0)));
-/** keyed glides: [time, cam, dur] */
-const keys = (k: [number, Cam, number?][]) => (t: number) => {
-  let c = k[0][1];
-  for (let i = 1; i < k.length; i++) { const [tk, ck, d = 0.8] = k[i]; if (t < tk) break; c = mixC(c, ck, glide((t - tk) / d)); }
-  return c;
-};
-/** pop-in scale for effects: overshoot then settle (0 before t0) */
-const pop = (t: number, t0: number, d = 0.25) => { const u = (t - t0) / d; if (u <= 0) return 0; if (u >= 1) return 1; return u < 0.6 ? 1.2 * sine(u / 0.6) : 1.2 - 0.2 * sine((u - 0.6) / 0.4); };
-const on = (t: number, a: number, b = 1e9) => t >= a && t < b;
-const flap = (t: number) => Math.sin(t * 16);
 
 // ---------------- staging shortcuts ----------------
 const davePos: V3 = [17, 0, -12];
@@ -55,13 +23,9 @@ const gullHeld = (S: Stage, x: number, z: number, cam: V3, o: Parameters<Stage["
   const dx = cam[0] - x, dz = cam[2] - z, n = Math.hypot(dx, dz) || 1;
   S.gull({ pose: "held", ...o }, x + (dx / n) * 0.16, y, z + (dz / n) * 0.16, size);
 };
-const toward = (x: number, z: number, cam: V3, d: number): [number, number] => {
-  const dx = cam[0] - x, dz = cam[2] - z, n = Math.hypot(dx, dz) || 1;
-  return [x + (dx / n) * d, z + (dz / n) * d];
-};
 
 // ---------------- shots ----------------
-export const SHOTS: Shot[] = [
+const SHOTS: Shot[] = [
   // 1a: the hook. Low hero angle on Dave, camera raised. "greatest sports photo" -> shutter + white flash.
   {
     name: "hook", t0: 0, set: "pitch", light: "day", dof: 5,
@@ -278,7 +242,7 @@ export const SHOTS: Shot[] = [
   },
   // 8b: smash cut: the drawer is empty except a feather
   {
-    name: "drawer", t0: w(120) - L, set: "bed", light: "night",
+    name: "drawer", t0: w(120) - L, set: "bed", light: "night", drawer: true,
     cam: creep(w(120), w(127), C([1.6, 2.0, 1.05], [1.6, 0.56, 0.6], 40), C([1.6, 1.8, 0.95], [1.6, 0.56, 0.6], 38)),
     stage: (S) => S.fx("feather", 200, 300, feather, 1.62, 0.585, 0.55, 0.14, 0.21, { face: "flat", rot: 0.5 }),
   },
@@ -385,18 +349,8 @@ export const SHOTS: Shot[] = [
     },
   },
 ];
-SHOTS.forEach((s, i) => { if (i && s.t0 <= SHOTS[i - 1].t0) throw new Error(`shot ${s.name} starts before ${SHOTS[i - 1].name}`); });
-
-export const shotAt = (t: number) => { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t0) i++; return SHOTS[i]; };
-export const shotEnd = (s: Shot) => { const i = SHOTS.indexOf(s); return i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : VOICE_END; };
-
-// impacts: the frame offset flips sign every frame and decays over 7 frames
-export const KICKS: [number, number][] = [[w(29) - L, 0.5], [w(107) - 0.12, 1], [w(111) - 0.12, 1], [w(114) - 0.12, 1.4], [w(120) - L, 1.2],
+const KICKS: [number, number][] = [[w(29) - L, 0.5], [w(107) - 0.12, 1], [w(111) - 0.12, 1], [w(114) - 0.12, 1.4], [w(120) - L, 1.2],
   [w(149) - L + 0.16, 1.3], [w(171) - L, 1.6], [w(184) - L, 0.9]];
-export const kickAt = (t: number) => {
-  let a = 0;
-  for (const [t0, g] of KICKS) { const n = Math.floor((t - t0) * FPS + 1e-6); if (n >= 0 && n < 7) a += g * (n % 2 ? -1 : 1) * (1 - n / 7) ** 1.5; }
-  return a;
-};
-/** white flashes (start, frames): the hook's shutter and "One frame." */
-export const FLASHES: [number, number][] = [[w(5) - L, 4], [w(43) - L, 3]];
+const FLASHES: [number, number][] = [[w(5) - L, 4], [w(43) - L, 3]];
+
+export const SEAGULL = makeFilm("seagull", SHOTS, W, VOICE_END, KICKS, FLASHES, /seagull|seen|outtakes|garlic|bread|birds|march|exposure|seventy|three|backup/i);

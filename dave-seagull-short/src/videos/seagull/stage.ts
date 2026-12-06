@@ -31,7 +31,10 @@ export const CLIENT = (v: number): Outfit => [
   { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "hair", hair: "#a5642e", dress: "#f08a2c" },
   { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2b2d36", hat: "cap", cap: "#22a7b6", skin: "#ffe2c2" },
 ][v % 3] as Outfit;
-const SEED: Record<string, number> = { dave: 3, captain: 6, mum: 2, keeper: 5, baker: 4 };
+/** episode 2: the ex (long hair) and her new boyfriend (green football kit) */
+export const MEL: Outfit = { jacket: "#f2b8c6", pants: "#3b5b9a", boots: "#f4f1ea", hat: "long", hair: "#2b2016", skin: "#f5d3b0", dress: "#f2b8c6", buttons: "#d98ea2" };
+export const BF: Outfit = { jacket: "#2b9a5b", pants: "#f4f1ea", boots: "#2b2d36", hat: "hair", hair: "#1d1a17", skin: "#d9a77c", buttons: "#1f7a46", build: "stout" };
+const SEED: Record<string, number> = { dave: 3, captain: 6, mum: 2, keeper: 5, baker: 4, mel: 7, bf: 8 };
 
 /** eyelids: blink every 2-3.6 s for 4 frames (half / shut / shut / half), deterministic per character */
 const LID = [0.5, 1, 1, 0.5];

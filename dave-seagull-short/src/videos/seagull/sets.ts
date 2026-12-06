@@ -65,6 +65,27 @@ const wallpaper = (key: string, base: string, stripe: string) => ctex(key, 512, 
   g.fillStyle = stripe; for (let x = 0; x < 512; x += 64) g.fillRect(x, 0, 18, 512);
 });
 const draw = (key: string, w: number, h: number, fn: (p: Pen) => void) => ctex(key, w, h, (g) => fn(new Pen(g)));
+/** an HDB slab facade: floors of windows, corridor bands, laundry poles with clothes, block number up top */
+const hdbFacade = (p: Pen, wall: string, floors: number, num: number) => {
+  const g = p.g, W = g.canvas.width, H = g.canvas.height, fh = (H - 40) / floors;
+  g.fillStyle = wall; g.fillRect(0, 0, W, H);
+  g.fillStyle = "rgba(0,0,0,0.08)"; for (let x = 0; x < W; x += 128) g.fillRect(x + 60, 0, 8, H);
+  g.fillStyle = "#3a4458"; g.font = "900 26px Inter, sans-serif"; g.textAlign = "center"; g.fillText("BLK " + num, W / 2, 30);
+  for (let f = 0; f < floors; f++) {
+    const y = 40 + f * fh;
+    g.fillStyle = "rgba(255,255,255,0.55)"; g.fillRect(0, y + fh - 6, W, 6);
+    for (let k = 0; k < 8; k++) {
+      const x = 14 + k * (W - 28) / 8, ww = (W - 28) / 8 - 16, r = Math.sin(num * 7.1 + f * 3.3 + k * 1.7);
+      g.fillStyle = r > 0.6 ? "#f6e3a3" : "#4d5d78"; g.fillRect(x, y + fh * 0.22, ww, fh * 0.5);
+      g.strokeStyle = "#2b2d36"; g.lineWidth = 3; g.strokeRect(x, y + fh * 0.22, ww, fh * 0.5);
+      if (r < -0.55) { // laundry pole with clothes
+        g.fillStyle = "#c9ccd2"; g.fillRect(x - 4, y + fh * 0.2, ww + 8, 3);
+        ["#e2453c", "#3d7fd6", "#f2c94c", "#ffffff"].forEach((cc, j) => { g.fillStyle = cc; g.fillRect(x + 2 + j * ww / 4, y + fh * 0.2 + 3, ww / 5, fh * 0.28); });
+      }
+    }
+  }
+};
+
 
 export class Sets {
   groups: Record<SetName, THREE.Group>;
@@ -72,6 +93,8 @@ export class Sets {
   wardL: THREE.Group; wardR: THREE.Group; // door yaw
   drawer: THREE.Group;
   studioMat: THREE.MeshLambertMaterial;
+  /** HDB blocks behind the pitch (the Singapore episodes) */
+  hdb!: THREE.Group;
   lampBulb: THREE.Mesh;
   constructor() {
     const mk = () => new THREE.Group();
@@ -121,6 +144,18 @@ export class Sets {
         const g = new THREE.IcosahedronGeometry(1, 1); g.scale(r, h, r * 0.8);
         const m = new THREE.Mesh(g, col("hill", "#7fb35a")); m.position.set(x, -2, z); m.receiveShadow = true; R.add(m);
       }
+      // HDB blocks: slab blocks in pastel paint with rows of windows and laundry poles (hidden unless an episode asks)
+      this.hdb = new THREE.Group(); R.add(this.hdb);
+      const hb = new Batch();
+      const blocks: [number, number, number, number, string][] = [[-34, -66, 26, 34, "#f2d6a2"], [-4, -74, 30, 44, "#bfe0e6"], [28, -64, 24, 30, "#f3c1b6"], [56, -40, 20, 38, "#d6e8b8"], [-62, -44, 22, 28, "#e6d2ef"]];
+      blocks.forEach(([x, z, w, h, c], i) => {
+        B(hb, x - w / 2, 0, z - 6, x + w / 2, h, z + 6, col("hdbWall" + i, c));
+        B(hb, x - w / 2 - 0.4, h, z - 6.4, x + w / 2 + 0.4, h + 1.0, z + 6.4, col("hdbRoof", "#e9e3d2"));
+        const face = new THREE.Mesh(quad(V(x - w / 2, 0, z + 6.03), V(x + w / 2, 0, z + 6.03), V(x + w / 2, h, z + 6.03), V(x - w / 2, h, z + 6.03)),
+          texMat("hdbFace" + i, draw("hdbFace" + i, 512, Math.round((512 * h) / w), (p) => hdbFacade(p, c, Math.round(h / 3), 100 + i * 37))));
+        face.receiveShadow = true; this.hdb.add(face);
+      });
+      hb.build(this.hdb);
     }
     // ---------------- bedroom (night) ----------------
     {
@@ -262,7 +297,7 @@ export class Sets {
     // ---------------- studio backdrop ----------------
     {
       const R = this.groups.studio;
-      this.studioMat = twoTone(new THREE.MeshLambertMaterial({ color: "#d9d2f0" }));
+      this.studioMat = twoTone(new THREE.MeshLambertMaterial({ color: "#d9d2f0", side: THREE.DoubleSide })); // the cove is seen from its inside
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), this.studioMat); fl.receiveShadow = true; R.add(fl);
       // curved cove: a quarter cylinder joining floor and wall (no visible seam)
       const cove = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 60, 16, 1, true, Math.PI, Math.PI / 2).rotateZ(Math.PI / 2), this.studioMat);

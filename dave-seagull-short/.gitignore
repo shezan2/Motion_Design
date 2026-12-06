@@ -2,3 +2,4 @@ node_modules
 out
 audio/mix.wav
 audio/__pycache__
+audio/mix-dumped.wav

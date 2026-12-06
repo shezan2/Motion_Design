@@ -6,8 +6,8 @@ import { LIGHTS, LOOK, LightPreset } from "../bridge/lights";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Sets, ORIGIN } from "./sets";
-import { SHOTS, Shot, LightName, FPS, shotAt, shotEnd, kickAt, Cam } from "./film";
-import { Stage, Card, V3, contactDraw } from "./stage";
+import { Film, Shot, LightName, FPS, Cam } from "./kit";
+import { Stage, V3, contactDraw } from "./stage";
 
 const LP: Record<LightName, LightPreset> = {
   day: LIGHTS.day,
@@ -15,9 +15,11 @@ const LP: Record<LightName, LightPreset> = {
     charTint: [1.0, 0.84, 0.66], charShade: 0.84, sideTint: [0.82, 0.82, 0.98], actorShadow: false, fog: "#1b2550", fogNear: 60, fogFar: 500, sunCol: "#ffcf9e" },
   indoor: { ...LIGHTS.day, az: 50, el: 42, lit: [1.5, 1.38, 1.15], shade: [0.4, 0.36, 0.44], lift: [0.05, 0.05, 0.08], charTint: [1.0, 0.96, 0.9], fogNear: 60, fogFar: 500 },
   studio: { ...LIGHTS.day, az: 35, el: 52, lit: [1.42, 1.4, 1.34], shade: [0.55, 0.53, 0.64], lift: [0.04, 0.04, 0.06], charTint: [1.0, 0.98, 0.96], fogNear: 80, fogFar: 600 },
+  /** softer, warmer shade so saturated backdrops (yellow, pink) do not band blue on the cove */
+  studio2: { ...LIGHTS.day, az: 35, el: 52, lit: [1.3, 1.28, 1.24], shade: [0.86, 0.82, 0.82], lift: [0.05, 0.04, 0.04], charTint: [1.0, 0.98, 0.96], fogNear: 80, fogFar: 600 },
 };
 /** unlit prop cards are multiplied by this per light (screens are not) */
-const TINT: Record<LightName, [number, number, number]> = { day: [1, 1, 1], night: [0.9, 0.78, 0.64], indoor: [0.98, 0.95, 0.9], studio: [1, 1, 1] };
+const TINT: Record<LightName, [number, number, number]> = { day: [1, 1, 1], night: [0.9, 0.78, 0.64], indoor: [0.98, 0.95, 0.9], studio: [1, 1, 1], studio2: [1, 1, 1] };
 export const gradeOf = (l: LightName): "day" | "golden" => (l === "night" ? "golden" : "day");
 
 const UNIT = (() => { const g = new THREE.PlaneGeometry(1, 1); g.translate(0, 0.5, 0); return g; })();
@@ -36,7 +38,7 @@ export class World {
   private sunCache = new Map<string, THREE.Vector3>();
   private v = new THREE.Vector3();
 
-  constructor() {
+  constructor(private film: Film) {
     const R = this.root;
     for (const g of Object.values(this.sets.groups)) R.add(g);
     this.skyMat = new THREE.ShaderMaterial({
@@ -56,7 +58,7 @@ export class World {
   }
 
   private camOf(s: Shot, t: number): Cam {
-    const c = s.cam(t), o = this.originOf(s), a = kickAt(t);
+    const c = s.cam(t), o = this.originOf(s), a = this.film.kickAt(t);
     let look = add(c.look, o), roll = c.roll ?? 0;
     const pos = add(c.pos, o);
     if (a) {
@@ -69,16 +71,17 @@ export class World {
   private originOf(s: Shot) { return ORIGIN[s.set]; }
   /** camera-relative sun, frozen per shot: mean view direction turned by az toward screen right, lifted by el */
   private shotSun(s: Shot, L: LightPreset) {
-    let v = this.sunCache.get(s.name);
+    const id = this.film.id + "|" + s.name;
+    let v = this.sunCache.get(id);
     if (v) return v;
     let fx = 0, fz = 0;
-    const t1 = shotEnd(s);
+    const t1 = this.film.shotEnd(s);
     for (let i = 0; i <= 6; i++) { const c = s.cam(s.t0 + ((t1 - s.t0) * i) / 6); const x = c.look[0] - c.pos[0], z = c.look[2] - c.pos[2], n = Math.hypot(x, z) || 1; fx += x / n; fz += z / n; }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
     const az = THREE.MathUtils.degToRad(L.az), el = THREE.MathUtils.degToRad(L.el);
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
-    this.sunCache.set(s.name, v);
+    this.sunCache.set(id, v);
     return v;
   }
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root, UNIT)); return this.actors[i]; }
@@ -86,13 +89,14 @@ export class World {
 
   /** pose the world for frame f; returns the shot and the focus point for the lens */
   update(f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const t = f / FPS, s = shotAt(t), L = LP[s.light], o = this.originOf(s);
+    const t = f / FPS, s = this.film.shotAt(t), L = LP[s.light], o = this.originOf(s);
     // ---- sets ----
     for (const [k, g] of Object.entries(this.sets.groups)) g.visible = k === s.set;
     this.sets.laptopLid.rotation.x = s.lid ? s.lid(t) : 1.75;
     const dr = s.doors ? s.doors(t) : 0;
     this.sets.wardL.rotation.y = -dr; this.sets.wardR.rotation.y = dr;
-    this.sets.drawer.visible = s.name === "drawer";
+    this.sets.drawer.visible = !!s.drawer;
+    this.sets.hdb.visible = this.film.id !== "seagull";
     if (s.studio) this.sets.studioMat.color.set(s.studio);
     // ---- camera ----
     const c = this.camOf(s, t);
@@ -169,4 +173,3 @@ export class World {
     return { shot: s, focus, light: s.light };
   }
 }
-export { SHOTS };

@@ -37,9 +37,12 @@ export type Gull = {
   lanyard?: boolean;  // twist: tiny staff lanyard
   strap?: boolean;    // camera strap in the beak
   sweat?: boolean;
+  mynah?: boolean;    // the Singapore cousin: brown body, black head, yellow eye patch and legs
+  boot?: boolean;     // carrying a football boot in its beak
 };
 const WHITE = "#fbfbf7", GREY = "#a9b2bd", DARK = "#2a2d36", BEAK = "#f3c33b", LEG = "#f0934a";
 export const seagull = (p: Pen, o: Gull = {}) => {
+  const M = !!o.mynah, Wb = M ? "#5e4030" : WHITE, Wh = M ? "#2a2523" : WHITE, Gw = M ? "#4b3328" : GREY, Lg = M ? "#f2c230" : LEG;
   const { pose = "stand", flap = 0, gulp = 0, open = 0, blink = 0, look = 0, lanyard = false, strap = false } = o;
   p.ol = 11;
   const by = pose === "fly" ? 330 : 360;
@@ -48,12 +51,12 @@ export const seagull = (p: Pen, o: Gull = {}) => {
     const dang = pose === "held" ? 1 : 0;
     for (const dx of [-26, 14]) {
       const hx = 290 + dx, fx = hx + 4 + dang * 8, fy = 548 - dang * 30;
-      p.line([[hx, 440], [fx, fy]], LEG, 12);
-      p.poly([[fx - 6, fy - 6], [fx + 44, fy + 2], [fx + 30, fy + 14], [fx - 10, fy + 12]], LEG, 8);
+      p.line([[hx, 440], [fx, fy]], Lg, 12);
+      p.poly([[fx - 6, fy - 6], [fx + 44, fy + 2], [fx + 30, fy + 14], [fx - 10, fy + 12]], Lg, 8);
     }
   }
   // tail
-  p.poly([[150, by - 30], [40, by - 70], [52, by - 10], [44, by + 34], [150, by + 40]], WHITE);
+  p.poly([[150, by - 30], [40, by - 70], [52, by - 10], [44, by + 34], [150, by + 40]], M ? Wh : WHITE);
   p.poly([[64, by - 58], [40, by - 70], [52, by - 10], [44, by + 34], [72, by + 22]], DARK, 0);
   // far wing when flying
   const wingUp = (s: number): P2[] => {
@@ -61,18 +64,18 @@ export const seagull = (p: Pen, o: Gull = {}) => {
     const tip: P2 = [250 + 40 * Math.cos(rad(-a)), by - 40 - 230 * Math.sin(rad(a + 70))];
     return [[210, by - 40], [320, by - 50], [tip[0] + 90, tip[1] + 20], tip];
   };
-  if (pose === "fly") { const w = wingUp(0.6); p.poly(w, shade(GREY, 0.85)); }
+  if (pose === "fly") { const w = wingUp(0.6); p.poly(w, shade(Gw, 0.85)); }
   // body
   const body = ell(290, by, 170, 104, -6);
-  p.poly(body, WHITE);
-  p.clip(body, () => { p.poly(ell(260, by + 70, 200, 50), "#e6e8ee", 0); });
+  p.poly(body, Wb);
+  p.clip(body, () => { p.poly(ell(260, by + 70, 200, 50), M ? "#6f4d3a" : "#e6e8ee", 0); });
   p.poly(body, null);
   // neck + head
   const hx = 430, hy = by - 150;
-  p.poly([[360, by - 70], [hx - 40, hy + 20], [hx + 40, hy + 30], [440, by - 30]], WHITE, 0);
+  p.poly([[360, by - 70], [hx - 40, hy + 20], [hx + 40, hy + 30], [440, by - 30]], Wh, 0);
   if (gulp > 0) { // the swallowed thing travels down the throat: a lump
     const ly = hy + 60 + gulp * 70, lx = hx - 10 - gulp * 40;
-    p.poly(ell(lx, ly, 52 * (0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, gulp * 1.2))) + 20, 46), WHITE);
+    p.poly(ell(lx, ly, 52 * (0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, gulp * 1.2))) + 20, 46), Wh);
   }
   p.path([[360, by - 70], [hx - 52, hy + 20]], false); p.g.lineWidth = 11; p.g.strokeStyle = INK; p.g.stroke();
   p.path([[440, by - 30], [hx + 44, hy + 34]], false); p.g.stroke();
@@ -80,11 +83,12 @@ export const seagull = (p: Pen, o: Gull = {}) => {
   const bo = open * 26;
   p.poly([[hx + 60, hy + 14], [hx + 160, hy + 26 - bo * 0.3], [hx + 150, hy + 36], [hx + 62, hy + 40]], BEAK);
   p.poly([[hx + 62, hy + 40], [hx + 148, hy + 38 + bo], [hx + 132, hy + 56 + bo], [hx + 60, hy + 52]], BEAK);
-  p.dot(hx + 126, hy + 46 + bo * 0.8, 9, "#e2453c");
+  if (!M) p.dot(hx + 126, hy + 46 + bo * 0.8, 9, "#e2453c");
   const head = ell(hx, hy, 84, 74, -8);
-  p.poly(head, WHITE);
+  p.poly(head, Wh);
   // eye: the calm, unblinking stare. Round eye, small pupil, flat heavy lid line = deadpan.
   const ex = hx + 30, ey = hy - 12;
+  if (M) p.poly(ell(ex - 12, ey + 4, 40, 30, -10), "#f2c230", 6); // the mynah's yellow eye patch
   if (blink >= 1) p.stroke([[ex - 22, ey], [ex + 22, ey]], 9);
   else {
     p.ell(ex, ey, 22, 22, "#fffdf0", 6);
@@ -92,7 +96,7 @@ export const seagull = (p: Pen, o: Gull = {}) => {
     p.dot(ex + px, ey + 2, 9.5, INK);
     const lid = 0.38 + 0.6 * blink;
     p.g.save(); p.path(ell(ex, ey, 22, 22), true); p.g.clip();
-    p.g.fillStyle = mix(WHITE, GREY, 0.35); p.g.fillRect(ex - 30, ey - 30, 60, 60 * lid * 0.55 + 4);
+    p.g.fillStyle = M ? "#e0b52a" : mix(WHITE, GREY, 0.35); p.g.fillRect(ex - 30, ey - 30, 60, 60 * lid * 0.55 + 4);
     p.g.restore();
     p.stroke([[ex - 26, ey - 22 + 36 * lid * 0.55], [ex + 26, ey - 24 + 36 * lid * 0.55]], 9);
   }
@@ -100,9 +104,10 @@ export const seagull = (p: Pen, o: Gull = {}) => {
   if (pose === "fly") p.poly(wingUp(1), GREY);
   else {
     const w: P2[] = [[180, by - 50], [300, by - 66], [390, by - 30], [360, by + 30], [240, by + 46], [120, by + 10]];
-    p.poly(w, GREY);
+    p.poly(w, Gw);
     p.poly([[150, by - 10], [120, by + 10], [170, by + 30], [210, by + 24]], DARK, 0);
-    p.stroke([[220, by - 10], [330, by - 30]], 4, shade(GREY, 0.75));
+    if (M) p.poly(ell(250, by + 6, 34, 16, -8), "#f4f1ea", 4); // white wing flash
+    p.stroke([[220, by - 10], [330, by - 30]], 4, shade(Gw, 0.75));
   }
   if (lanyard) {
     p.stroke([[hx - 60, hy + 40], [hx - 20, by - 10], [hx + 26, hy + 50]], 7, "#5a55d3");
@@ -110,6 +115,10 @@ export const seagull = (p: Pen, o: Gull = {}) => {
     p.poly(rr(hx - 36, by - 6, hx - 4, by + 6, 2), GREEN, 0);
   }
   if (strap) p.line([[hx + 110, hy + 44], [hx + 80, hy + 140], [hx + 20, hy + 190]], "#2b2d36", 10);
+  if (o.boot) { // a football boot dangling from the beak by its laces
+    p.stroke([[hx + 140, hy + 40], [hx + 120, hy + 120]], 5, "#f4f1ea");
+    p.g.save(); p.g.translate(hx + 40, hy + 110); p.g.rotate(0.35); boot(p, true); p.g.restore();
+  }
   if (o.sweat) p.ell(hx - 80, hy - 70, 10, 16, "#9fd4ff", 4);
 };
 
@@ -465,3 +474,71 @@ export const ball = (p: Pen) => {
 export const smallPhone = (p: Pen, col = "#9fe7ff") => { p.ol = 7; p.poly(rr(90, 10, 190, 170, 16), "#1f2027"); p.poly(rr(100, 24, 180, 156, 8), col, 0); };
 /** 600 x 200 typing dots */
 export const typing = (p: Pen, t: number) => { p.ol = 8; p.poly(rr(160, 30, 440, 170, 70), "#ffffff"); for (let i = 0; i < 3; i++) p.dot(230 + i * 70, 100 - 14 * Math.max(0, Math.sin(t * 9 - i)), 20, "#8b919e"); };
+
+// ---------------- "Dave Gets Dumped" (episode 2) ----------------
+/** football boot, drawn at the current origin (about 180 x 110 units, toe to the right); alone = also on its own canvas */
+export const boot = (p: Pen, inBeak = false) => {
+  p.ol = 7;
+  p.poly([[0, 20], [60, 14], [100, 40], [170, 52], [178, 84], [0, 84]], "#e2453c");
+  p.poly([[0, 84], [178, 84], [172, 96], [6, 96]], "#2b2d36", 6);
+  for (const x of [30, 80, 130]) p.poly([[x, 96], [x + 12, 96], [x + 10, 108], [x + 2, 108]], "#c9ccd2", 4);
+  p.stroke([[60, 30], [90, 48]], 5, "#ffffff"); p.stroke([[50, 40], [80, 56]], 5, "#ffffff");
+  p.poly([[110, 50], [160, 62], [156, 74], [106, 64]], "#ffffff", 0);
+  if (!inBeak) void 0;
+};
+/** 220 x 140 canvas holding a boot */
+export const bootCard = (p: Pen) => { p.g.save(); p.g.translate(20, 14); boot(p); p.g.restore(); };
+/** the goodbye sticker inside a chat (drawn at x, y, size s): a little blob waving, "BYE" */
+const byeSticker = (p: Pen, x: number, y: number, s: number) => {
+  const g = p.g; g.save(); g.translate(x, y); g.scale(s / 200, s / 200);
+  p.ol = 7;
+  p.poly(ell(100, 110, 74, 66), "#ffd36b");
+  p.dot(76, 100, 7); p.dot(124, 100, 7);
+  p.stroke([[80, 132], [100, 142], [120, 132]], 6);
+  p.poly(ell(168, 70, 20, 26, 20), "#ffd36b");
+  for (const [dx, dy] of [[194, 40], [206, 60]]) p.stroke([[dx, dy], [dx + 12, dy - 8]], 5);
+  text(p, "BYE", 100, 196, 46, INK, 900);
+  g.restore();
+};
+/** a chat thread (600 x 1100 phone). msgs: [fromMe, text]; text "@bye" is the sticker. title = who it is with */
+export const phoneChat2 = (p: Pen, msgs: [boolean, string][], title = "Mel", avatar = "#e46a9a", typingDots = -1) => phoneFrame(p, (x0, y0, x1, y1) => {
+  const g = p.g;
+  g.fillStyle = "#e8eef5"; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.fillStyle = "#4f8fd8"; g.fillRect(x0, y0, x1 - x0, 170);
+  p.ell(110, 130, 30, 30, avatar, 4); text(p, title, 160, 130, 36, "#ffffff", 800, "left");
+  let y = 220;
+  for (const [me, s] of msgs) {
+    if (s === "@bye") { byeSticker(p, x0 + 40, y, 200); y += 250; continue; }
+    const lines = wrap(s, 17), h = 40 + lines.length * 44, w = 400;
+    const bx0 = me ? x1 - 30 - w : x0 + 30, col = me ? "#d9f7c6" : "#ffffff";
+    p.poly(rr(bx0, y, bx0 + w, y + h, 26), col, 5);
+    lines.forEach((l, k) => text(p, l, bx0 + 26, y + 42 + k * 44, 34, INK, 700, "left"));
+    y += h + 26;
+  }
+  if (typingDots >= 0) { p.poly(rr(x0 + 30, y, x0 + 190, y + 80, 40), "#ffffff", 5); for (let i = 0; i < 3; i++) p.dot(x0 + 70 + i * 40, y + 40 - 10 * Math.max(0, Math.sin(typingDots * 9 - i)), 10, "#8b919e"); }
+});
+/** 600 x 150 booking notification */
+export const bookingToast = (p: Pen, n: number) => {
+  p.ol = 8;
+  p.poly(rr(10, 10, 590, 140, 40), "#ffffff");
+  p.ell(80, 75, 36, 36, GREEN, 0);
+  p.stroke([[64, 76], [76, 88], [98, 62]], 9, BG);
+  text(p, "New booking", 136, 56, 40, INK, 900, "left");
+  text(p, "Match day package", 136, 104, 30, "#4a4f5c", 600, "left");
+  text(p, "#" + n, 560, 75, 40, "#8b919e", 800, "right");
+};
+/** 620 x 280 stamp: PAID IN FULL */
+export const paidStamp = (p: Pen) => {
+  p.ol = 0;
+  p.poly(rr(20, 20, 600, 260, 30), "rgba(0,0,0,0)", 0);
+  p.g.lineWidth = 16; p.g.strokeStyle = "#1f9d55"; p.path(rr(20, 20, 600, 260, 30), true); p.g.stroke();
+  text(p, "PAID", 310, 110, 110, "#1f9d55", 900);
+  text(p, "IN FULL", 310, 200, 64, "#1f9d55", 900);
+};
+/** 300 x 360 location sign, e.g. BISHAN */
+export const placeSign = (p: Pen, name: string, col = "#2b7a4b") => {
+  p.ol = 8;
+  p.poly(rr(140, 150, 160, 350, 4), "#8b919e");
+  p.poly(rr(10, 20, 290, 170, 18), col);
+  text(p, name, 150, 98, 60, "#ffffff", 900);
+};

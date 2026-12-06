@@ -12,9 +12,12 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../bridge/grade";
 import { World, gradeOf } from "./world";
-import { TOTAL, FPS, VOICE_END, FLASHES, W } from "./film";
+import { Film, FPS } from "./kit";
+import { SEAGULL } from "./film";
+import { DUMPED } from "./dumped";
 
-export const SEAGULL_FRAMES = TOTAL;
+export const SEAGULL_FRAMES = SEAGULL.total;
+export const DUMPED_FRAMES = DUMPED.total;
 const BG = "#111113", CREAM = "#f0ebe4", GREEN = "#74f260";
 
 // ---------------- fonts (brand display + wordmark), loaded before anything draws ----------------
@@ -48,7 +51,7 @@ const makeBloom = () => {
 };
 const fwd = new THREE.Vector3();
 
-const Inner: React.FC = () => {
+const Inner: React.FC<{ film: Film }> = ({ film }) => {
   const f = useCurrentFrame();
   const { camera, scene, advance } = useThree();
   // software WebGL: the composer outputs nothing on a tab's first frame, so warm it with two extra renders
@@ -59,7 +62,7 @@ const Inner: React.FC = () => {
     const h = delayRender("warm up the composer");
     requestAnimationFrame(() => { advance(performance.now()); requestAnimationFrame(() => { advance(performance.now()); continueRender(h); }); });
   }, [f, advance]);
-  const world = useMemo(() => new World(), []);
+  const world = useMemo(() => new World(film), [film]);
   const on = useMemo(post, []);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
@@ -96,8 +99,8 @@ const Inner: React.FC = () => {
 
 // ---------------- captions: one word at a time, bold, low centre ----------------
 const clean = (s: string) => s.replace(/["“”]/g, "").replace(/[.,:;]+$/g, "").replace(/…$/, "...");
-const Caption: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / FPS;
+const Caption: React.FC<{ f: number; film: Film }> = ({ f, film }) => {
+  const t = f / FPS, W = film.words;
   let i = -1;
   for (let k = 0; k < W.length; k++) if (t >= W[k].s - 1 / FPS) i = k;
   if (i < 0) return null;
@@ -105,7 +108,7 @@ const Caption: React.FC<{ f: number }> = ({ f }) => {
   if (t > Math.min(nx, W[i].e + 0.45)) return null;
   const age = t - (W[i].s - 1 / FPS), s = interpolate(age, [0, 0.07, 0.14], [0.82, 1.08, 1], { extrapolateRight: "clamp" });
   const word = clean(W[i].w);
-  const hot = /seagull|seen|outtakes|garlic|bread|birds|march|exposure|seventy|three|backup/i.test(word);
+  const hot = film.hot.test(word);
   return (
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: "70%" }}>
       <div style={{
@@ -118,8 +121,8 @@ const Caption: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // ---------------- end card ----------------
-const EndCard: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / FPS - VOICE_END, a = interpolate(t, [0, 0.35], [0, 1], { extrapolateRight: "clamp" });
+const EndCard: React.FC<{ f: number; film: Film }> = ({ f, film }) => {
+  const t = f / FPS - film.voiceEnd, a = interpolate(t, [0, 0.35], [0, 1], { extrapolateRight: "clamp" });
   const up = interpolate(t, [0.15, 0.6], [40, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const b = interpolate(t, [0.5, 0.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
@@ -133,27 +136,29 @@ const EndCard: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
-export const SeagullShort: React.FC = () => {
+const Short: React.FC<{ film: Film }> = ({ film }) => {
   const f = useCurrentFrame();
   const fonts = useFonts();
   const t = f / FPS;
   if (!fonts) return null;
   let flash = 0;
-  for (const [t0, n] of FLASHES) { const k = f - Math.round(t0 * FPS); if (k >= 0 && k < n) flash = 1 - k / n; }
-  const end = t >= VOICE_END;
+  for (const [t0, n] of film.flashes) { const k = f - Math.round(t0 * FPS); if (k >= 0 && k < n) flash = 1 - k / n; }
+  const end = t >= film.voiceEnd;
   return (
     <AbsoluteFill style={{ background: BG }}>
-      {!end || t < VOICE_END + 0.4 ? (
+      {!end || t < film.voiceEnd + 0.4 ? (
         <AbsoluteFill>
           <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
             gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 1500 }}>
-            <Inner />
+            <Inner film={film} />
           </ThreeCanvas>
         </AbsoluteFill>
       ) : null}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      {!end && <Caption f={f} />}
-      {end && <EndCard f={f} />}
+      {!end && <Caption f={f} film={film} />}
+      {end && <EndCard f={f} film={film} />}
     </AbsoluteFill>
   );
 };
+export const SeagullShort: React.FC = () => <Short film={SEAGULL} />;
+export const DumpedShort: React.FC = () => <Short film={DUMPED} />;
