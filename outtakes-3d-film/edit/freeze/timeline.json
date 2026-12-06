@@ -1,0 +1,19 @@
+{
+  "_note": "Outtakes 'Freeze.' (15 s, 9:16). Frames at 30 fps; 120 BPM, a beat is 15 frames. Picture, finishing and sound all read this file.",
+  "fps": 30,
+  "frames": 450,
+  "bpm": 120,
+  "beat": 15,
+  "shots": [
+    {"id": "A", "scene": "sepak",    "in": 0,   "out": 150},
+    {"id": "B", "scene": "rugby",    "in": 150, "out": 285},
+    {"id": "C", "scene": "football", "in": 285, "out": 450}
+  ],
+  "clicks": [15, 165, 300, 405],
+  "whips": [[132, 150], [150, 165], [268, 285], [285, 300]],
+  "words": {"freeze": [15, 54], "game": 409, "once": 413},
+  "flash": [[15, 1.0, 4], [165, 0.4, 3], [300, 0.4, 3], [405, 0.9, 4]],
+  "shake": [[15, 0.9], [165, 0.45], [300, 0.45], [405, 0.8]],
+  "whiteout": [9000, 9001],
+  "cta": {"parts": ["Find a photographer at ", "outtakes.sg"], "in": 422}
+}

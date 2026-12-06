@@ -67,3 +67,41 @@ cd ../comp && python comp.py --format portrait --frames ../../render/portrait --
 ```
 
 Each shot is its own small scene, so shots can be rendered, re-rendered or resumed on their own. Frames that already exist are skipped.
+
+---
+
+# "Freeze." (15 s Reel)
+
+A 15-second, 9:16 Reel built from three real photos on outtakes.sg (sepak takraw, rugby, football; sources in
+`edit/freeze/photos/urls.txt`). Each photo starts flat. On a shutter click time freezes: the colour drains from the
+background, dust hangs in the air and the camera swings round the frozen moment, so the player and the ball stand out in
+3D in front of the print. A whip carries you to the next photo. On the last photo the layers glide back into the print,
+the shutter fires once more, and the print falls away under "THE GAME HAPPENS ONCE." and the CTA.
+
+- **Format:** 1080×1920, 30 fps, exactly 15.0 s (450 frames). Sound effects only, −14 LUFS.
+- **Timing (120 BPM):**
+  - Clicks at 0.5 s, 5.5 s, 10 s and 13.5 s.
+  - FREEZE. lands on the first click.
+  - The end line lands at 13.6 s, the CTA at 14.1 s.
+- **How the 3D works:**
+  - `seg.py` cuts out the player and ball: MediaPipe MagicTouch with point prompts, then matting for clean edges.
+  - `prep_layers.py` fills the background where they stood. The filled patch darkens on the click, so it reads as the shadow the flash throws.
+  - In `freeze.py` every layer floats in front of the print, scaled so the home camera sees exactly the original photo.
+
+| Path | What |
+|---|---|
+| `final/outtakes-freeze-9x16.mp4` | the delivered Reel |
+| `edit/freeze/timeline.json` | clicks, whips, words, flashes, shakes, CTA |
+| `edit/freeze/layers.json` | the point prompts for each cut-out layer |
+| `edit/freeze/freeze.py` | the three layered scenes, cameras and type (helpers from `edit/3d/film.py`) |
+| `edit/freeze/freeze_sfx.py` | the sound (voices from `edit/sound/sfx_build.py`) |
+| `edit/freeze/freeze_comp.py` | the finishing pass (`edit/comp/comp.py` driven by this timeline) |
+
+```bash
+cd edit/freeze
+pip install mediapipe pymatting opencv-python-headless   # cut-outs only; put magic_touch.tflite in models/ (URL in seg.py)
+python prep_layers.py
+python freeze.py -- --out ../../render/freeze --samples 16
+python freeze_sfx.py
+python freeze_comp.py --format portrait --frames ../../render/freeze --audio sound/sfx_mix.wav --out ../../final/outtakes-freeze-9x16.mp4
+```

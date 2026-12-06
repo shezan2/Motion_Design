@@ -1,0 +1,8 @@
+{
+  "_note": "Point prompts (normalised x, y) for each cut-out layer; layer order is back to front.",
+  "sepak":    {"photo": "sepak.png",    "layers": {"player": [[0.6,0.5],[0.38,0.3],[0.47,0.8],[0.62,0.39],[0.45,0.65]],
+                                                   "ball":   [[0.555,0.24]]}},
+  "rugby":    {"photo": "rugby.png",    "layers": {"player": [[0.47,0.13],[0.45,0.35],[0.35,0.52],[0.62,0.6],[0.55,0.75],[0.71,0.91],[0.75,0.68],[0.2,0.4],[0.64,0.72]]}},
+  "football": {"photo": "football.png", "layers": {"player": [[0.47,0.3],[0.47,0.6],[0.6,0.9],[0.2,0.42],[0.62,0.12],[0.85,0.6],[0.38,0.72]],
+                                                   "ball":   [[0.24,0.67]]}}
+}
