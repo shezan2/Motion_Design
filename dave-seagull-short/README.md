@@ -1,11 +1,11 @@
-# Dave: comedy shorts for Outtakes
+# Han: comedy shorts for Outtakes
 
-Vertical (1080×1920, 30 fps) comedy shorts for Outtakes, starring Dave.
+Vertical (1080×1920, 30 fps) comedy shorts for Outtakes, starring Han, a sports photographer in Singapore. Other characters take local names (Suki, Rudy, Kim).
 
 | Episode | Length | Composition | Script |
 |---|---|---|---|
-| 1. Dave Got Paid in Seagull | 66 s | `SeagullShort` | [SCRIPT.md](SCRIPT.md) |
-| 2. Dave Gets Dumped (Singapore) | 33 s | `DumpedShort` | [SCRIPT-ep2-dumped.md](SCRIPT-ep2-dumped.md) |
+| Han Gets Dumped (series episode 1) | 33 s | `DumpedShort` | [SCRIPT-ep2-dumped.md](SCRIPT-ep2-dumped.md) |
+| Pilot, not in the series: Dave Got Paid in Seagull | 66 s | `SeagullShort` | [SCRIPT.md](SCRIPT.md) |
  The film is built with the look of the [cartoon-3d-short skill](https://github.com/mromidev/claude-animated-shorts): flat pen-drawn characters inside a low-poly three.js world, rendered by Remotion.
 
 ## What's here

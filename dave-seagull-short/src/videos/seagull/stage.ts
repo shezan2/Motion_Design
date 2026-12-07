@@ -19,7 +19,8 @@ const q = (v: number, n = 60) => Math.round(v * n) / n;
 const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
 
 // ---------------- cast ----------------
-export const DAVE: Outfit = { jacket: "#3d7fd6", pants: "#3a3f55", boots: "#5a3b2a", hat: "hair", hair: "#6b4a2b", lanyard: "#5a55d3", buttons: "#2f5fa8" };
+/** Han, the series lead */
+export const HAN: Outfit = { jacket: "#3d7fd6", pants: "#3a3f55", boots: "#5a3b2a", hat: "hair", hair: "#6b4a2b", lanyard: "#5a55d3", buttons: "#2f5fa8" };
 export const CAPTAIN: Outfit = { jacket: "#d23b3b", pants: "#f4f1ea", boots: "#2b2d36", hat: "hair", hair: "#2b2016", skin: "#f5c9a0", sash: "#f2c94c", buttons: "#a82a2a", build: "stout" };
 export const MUM: Outfit = { jacket: "#c25a7a", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#c9ccd2", dress: "#c25a7a", skin: "#ecd0b6" };
 export const KEEPER: Outfit = { jacket: "#f2d23c", pants: "#2b2d36", boots: "#2b2d36", hat: "cap", cap: "#2b2d36", skin: "#c99067" };
@@ -31,10 +32,10 @@ export const CLIENT = (v: number): Outfit => [
   { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "hair", hair: "#a5642e", dress: "#f08a2c" },
   { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#2b2d36", hat: "cap", cap: "#22a7b6", skin: "#ffe2c2" },
 ][v % 3] as Outfit;
-/** episode 2: the ex (long hair) and her new boyfriend (green football kit) */
-export const MEL: Outfit = { jacket: "#f2b8c6", pants: "#3b5b9a", boots: "#f4f1ea", hat: "long", hair: "#2b2016", skin: "#f5d3b0", dress: "#f2b8c6", buttons: "#d98ea2" };
-export const BF: Outfit = { jacket: "#2b9a5b", pants: "#f4f1ea", boots: "#2b2d36", hat: "hair", hair: "#1d1a17", skin: "#d9a77c", buttons: "#1f7a46", build: "stout" };
-const SEED: Record<string, number> = { dave: 3, captain: 6, mum: 2, keeper: 5, baker: 4, mel: 7, bf: 8 };
+/** Suki, the ex (long hair), and Rudy, her new boyfriend (green football kit) */
+export const SUKI: Outfit = { jacket: "#f2b8c6", pants: "#3b5b9a", boots: "#f4f1ea", hat: "long", hair: "#2b2016", skin: "#f5d3b0", dress: "#f2b8c6", buttons: "#d98ea2" };
+export const RUDY: Outfit = { jacket: "#2b9a5b", pants: "#f4f1ea", boots: "#2b2d36", hat: "hair", hair: "#1d1a17", skin: "#d9a77c", buttons: "#1f7a46", build: "stout" };
+const SEED: Record<string, number> = { han: 3, dave: 3, captain: 6, mum: 2, keeper: 5, baker: 4, suki: 7, rudy: 8 };
 
 /** eyelids: blink every 2-3.6 s for 4 frames (half / shut / shut / half), deterministic per character */
 const LID = [0.5, 1, 1, 0.5];

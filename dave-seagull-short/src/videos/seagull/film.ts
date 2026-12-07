@@ -1,7 +1,7 @@
 // The film's timeline: 22 shots locked to the narration's word timings (words.json, seconds into voice.wav).
 // Every reaction lands 2 frames before its word (L). Coordinates are local to each shot's set (sets.ts).
 import WORDS from "./words.json";
-import { Stage, V3, DAVE, CAPTAIN, MUM, KEEPER, RED, BLUE, BAKER, CLIENT } from "./stage";
+import { Stage, V3, HAN, CAPTAIN, MUM, KEEPER, RED, BLUE, BAKER, CLIENT } from "./stage";
 import { SetName } from "./sets";
 import {
   phonePost, phoneChat, phoneDMs, outtakesPage, signedUp, photoPrint, lensCap, memCard, feather, invoice, trophy, suitcase,
@@ -31,7 +31,7 @@ const SHOTS: Shot[] = [
     name: "hook", t0: 0, set: "pitch", light: "day", dof: 5,
     cam: creep(0, 2.9, C([15.65, 0.45, -10.75], [17, 1.25, -12.1], 40), C([15.95, 0.5, -11.05], [17, 1.28, -12.08], 38)),
     stage: (S, t) => {
-      S.person("dave", DAVE, { mode: "stand", prop: "camera", expr: t < w(3) - L ? "smile" : "grin", facing: -1 }, ...davePos);
+      S.person("han", HAN, { mode: "stand", prop: "camera", expr: t < w(3) - L ? "smile" : "grin", facing: -1 }, ...davePos);
       for (const [x, z, v] of [[-2, -20, 0], [4, -14, 1], [-6, -10, 2]] as const) S.person("p" + v, v % 2 ? BLUE(v) : RED(v), { mode: "stand", look: 0 }, x, 0, z);
     },
   },
@@ -39,14 +39,14 @@ const SHOTS: Shot[] = [
   {
     name: "paid", t0: w(9) - L, set: "pitch", light: "day", dof: 12,
     cam: creep(w(9), w(12), C([16.05, 1.62, -11.0], [17, 1.6, -12.05], 30), C([16.25, 1.62, -11.2], [17, 1.6, -12.05], 29)),
-    stage: (S) => S.person("dave", DAVE, { mode: "stand", prop: "hold", expr: "relief", facing: -1 }, ...davePos),
+    stage: (S) => S.person("han", HAN, { mode: "stand", prop: "hold", expr: "relief", facing: -1 }, ...davePos),
   },
   // 1c: "...with a seagull." Medium: Dave holds the seagull like a trophy. It stares into the lens.
   {
     name: "gull-trophy", t0: w(12) - L, set: "pitch", light: "day", dof: 10,
     cam: creep(w(12), w(15), C([15.35, 1.15, -10.35], [17, 1.05, -12.05], 34), C([15.6, 1.15, -10.65], [17, 1.05, -12.05], 33)),
     stage: (S, t) => {
-      S.person("dave", DAVE, { mode: "stand", prop: "hug", expr: "neutral", facing: -1 }, ...davePos);
+      S.person("han", HAN, { mode: "stand", prop: "hug", expr: "neutral", facing: -1 }, ...davePos);
       gullHeld(S, davePos[0], davePos[2], S.cam, { look: 2, open: on(t, w(14) - L, w(14) + 0.3) ? 1 : 0 });
     },
   },
@@ -58,7 +58,7 @@ const SHOTS: Shot[] = [
       S.person("captain", CAPTAIN, { mode: "stand", expr: "stern" }, -0.4, 0, -7.4);
       S.person("keeper", KEEPER, { mode: "stand", expr: "neutral", tilt: 2 * Math.sin(t * 3) }, 0, 0, -19.4);
       [-8, -5.5, -3, 3, 5.5, 8].forEach((x, i) => S.person("p" + i, i % 2 ? BLUE(i) : RED(i), { mode: "stand" }, x, 0, -5 + (i % 2) * 0.4));
-      S.person("dave", DAVE, { mode: "stand", prop: "camera", expr: "stern", facing: -1 }, ...davePos);
+      S.person("han", HAN, { mode: "stand", prop: "camera", expr: "stern", facing: -1 }, ...davePos);
       [-2, -0.4, 1.6].forEach((x, i) => S.gull({ look: i - 1 }, x, 2.5, -20, 0.6, { mirror: i === 2 }));
     },
   },
@@ -66,7 +66,7 @@ const SHOTS: Shot[] = [
   {
     name: "shutter", t0: w(20) - L, set: "pitch", light: "day", dof: 12,
     cam: keys([[w(20) - L, C([15.5, 1.5, -13.35], [17, 1.45, -12.1], 34)], [w(26) - L, C([16.15, 1.52, -12.85], [17, 1.47, -12.1], 32), 0.5]]),
-    stage: (S, t) => S.person("dave", DAVE, { mode: "stand", prop: "camera", expr: t < w(26) - L ? "stern" : "pained", facing: -1 }, ...davePos),
+    stage: (S, t) => S.person("han", HAN, { mode: "stand", prop: "camera", expr: t < w(26) - L ? "stern" : "pained", facing: -1 }, ...davePos),
   },
   // 2c: slow-motion side angle: the kick, the ball, the keeper mid-sneeze, a seagull straight through the net
   {
@@ -111,7 +111,7 @@ const SHOTS: Shot[] = [
     cam: creep(w(45), w(50), C([0, 1.2, 0.6], [0.02, 1.12, -2.4], 32), C([0, 1.18, 0.0], [0.02, 1.12, -2.4], 31)),
     stage: (S, t) => {
       const likes = t < 16.0 ? 0 : t < 16.27 ? 1 : t < w(48) - L ? 2 : 3;
-      S.person("dave", DAVE, { mode: "sit", prop: "hold", expr: t < w(49) - L ? "relief" : "nervous" }, 0, 0.33, -2.62, { blob: false });
+      S.person("han", HAN, { mode: "sit", prop: "hold", expr: t < w(49) - L ? "relief" : "nervous" }, 0, 0.33, -2.62, { blob: false });
       S.fx("post" + likes, 600, 1100, (p) => phonePost(p, likes), 0.2, 0.9, -2.05, 0.24, 0.44, { glow: true, face: "cam", rot: -0.12 });
       for (const [tt, x] of [[16.0, 0.08], [16.27, 0.34], [w(48) - L, 0.2]] as const)
         if (on(t, tt, tt + 0.6)) { const s = 0.16 * pop(t, tt, 0.15), up = (t - tt) * 0.3; S.fx("heart", 220, 220, heartPop, x, 1.12 + up, -2.0, s, s, { glow: true }); }
@@ -152,7 +152,7 @@ const SHOTS: Shot[] = [
     name: "typing", t0: w(61) - L, set: "bed", light: "night", dof: 8, lid: () => 1.75,
     cam: creep(w(61), w(66), C([0.9, 1.25, 0.6], [0, 1.0, -2.2], 34), C([0.6, 1.22, 0.1], [0, 1.02, -2.2], 33)),
     stage: (S, t) => {
-      S.person("dave", DAVE, { mode: "sit", prop: "hold", expr: "relief", headTilt: 3 * Math.sin(t * 6), look: 0.5 }, 0, 0.33, -2.62, { blob: false });
+      S.person("han", HAN, { mode: "sit", prop: "hold", expr: "relief", headTilt: 3 * Math.sin(t * 6), look: 0.5 }, 0, 0.33, -2.62, { blob: false });
       S.fx("typing" + (((t * 8) | 0) % 6), 600, 200, (p) => typing(p, (((t * 8) | 0) % 6) / 8 * 6), 0.1, 1.62, -1.9, 0.42, 0.14, { glow: true });
     },
   },
@@ -187,7 +187,7 @@ const SHOTS: Shot[] = [
       S.fx("cal" + day, 320, 360, (p) => calendar(p, "OCT", day), -0.4, 1.9, -2.96, 0.36, 0.4, { face: 0 });
       const ex = w(78) - L, gb = w(85) - L, closing = t > 28.95;
       const twitch = on(t, w(83) - L, w(83) + 0.4) ? 7 * ((Math.round(t * 30) % 2) * 2 - 1) : 0;
-      S.person("dave", DAVE, { mode: "sit", prop: "hold", expr: t < w(83) - L ? "relief" : t < gb ? "nervous" : closing ? "neutral" : "stern", headTilt: twitch }, 0, 0.33, -2.62, { blob: false });
+      S.person("han", HAN, { mode: "sit", prop: "hold", expr: t < w(83) - L ? "relief" : t < gb ? "nervous" : closing ? "neutral" : "stern", headTilt: twitch }, 0, 0.33, -2.62, { blob: false });
       if (t >= ex) { const s = pop(t, ex, 0.2); S.fx("b1", 760, 300, (p) => bubble(p, ["Can you do it", "for exposure?"]), 0.14, 1.66, -2.0, 0.5 * s, 0.2 * s, { glow: true }); }
       if (t >= gb) { const s = pop(t, gb, 0.2); S.fx("b2", 760, 300, (p) => bubble(p, ["...for half a", "garlic bread?"]), -0.12, 1.9, -1.95, 0.5 * s, 0.2 * s, { glow: true }); }
     },
@@ -198,7 +198,7 @@ const SHOTS: Shot[] = [
     cam: creep(w(94), w(102), C([-0.2, 1.35, 4.0], [0.4, 1.15, -1.4], 40), C([-0.1, 1.35, 3.3], [0.35, 1.15, -1.4], 39)),
     stage: (S, t) => {
       const give = w(99) - L, gone = t - (give + 0.4);
-      S.person("dave", DAVE, { mode: "stand", prop: t < give ? null : "hug", expr: t < give ? "relief" : "neutral", headTilt: t < give ? 0 : 6 }, -0.1, 0.12, -2.0);
+      S.person("han", HAN, { mode: "stand", prop: t < give ? null : "hug", expr: t < give ? "relief" : "neutral", headTilt: t < give ? 0 : 6 }, -0.1, 0.12, -2.0);
       if (t < give) {
         S.person("captain", CAPTAIN, { mode: "stand", prop: "hug", expr: "neutral", headTilt: 10 }, 0.85, 0, -0.9);
         gullHeld(S, 0.85, -0.9, S.cam, { look: -1 }, 0.8);
@@ -228,7 +228,7 @@ const SHOTS: Shot[] = [
         if (on(t, b, b + 0.6)) gulp = (t - b) / 0.6;
       });
       S.gull({ gulp, open, look: t > w(114) ? 2 : 0 }, gx, gy, gz, sz);
-      S.person("dave", DAVE, { mode: "sit", expr: t < w(107) ? "neutral" : t < w(114) ? "nervous" : "shock" }, -0.45, 0.33, -2.62, { blob: false });
+      S.person("han", HAN, { mode: "sit", expr: t < w(107) ? "neutral" : t < w(114) ? "nervous" : "shock" }, -0.45, 0.33, -2.62, { blob: false });
     },
   },
   // 8a: "Luckily, Dave had a backup." Hope.
@@ -236,7 +236,7 @@ const SHOTS: Shot[] = [
     name: "backup", t0: w(115) - L, set: "bed", light: "night", dof: 6,
     cam: creep(w(115), w(120), C([0.75, 1.5, 3.0], [1.15, 1.45, -0.55], 38), C([0.8, 1.5, 2.5], [1.15, 1.48, -0.55], 37)),
     stage: (S, t) => {
-      S.person("dave", DAVE, { mode: "stand", expr: t < w(119) - L ? "smile" : "relief_open", look: 0.6 }, 1.0, 0, -0.6);
+      S.person("han", HAN, { mode: "stand", expr: t < w(119) - L ? "smile" : "relief_open", look: 0.6 }, 1.0, 0, -0.6);
       if (t >= w(119) - L) { const s = pop(t, w(119) - L, 0.2); S.fx("thought", 700, 560, thoughtDrive, 1.45, 2.05, -0.45, 0.6 * s, 0.48 * s, { glow: true }); }
     },
   },
@@ -252,7 +252,7 @@ const SHOTS: Shot[] = [
     cam: keys([[w(127) - L, C([-0.3, 0.7, 3.2], [-0.1, 1.2, -1], 40)], [w(130) - L, C([0.1, 1.0, 2.4], [0.2, 1.35, -1], 38), 1.2], [w(135) - L, C([0.3, 1.45, 1.3], [0.3, 1.5, -1.2], 36), 0.6]]),
     stage: (S, t) => {
       S.fx("dms", 600, 1100, phoneDMs, 0.3, 1.18, -1.2, 1.25, 2.29, { face: 0, glow: true });
-      S.person("dave", DAVE, { mode: "stand", expr: "nervous", headTilt: -8, look: 0.8 }, -0.55, 0, -0.7, { scale: 0.55 });
+      S.person("han", HAN, { mode: "stand", expr: "nervous", headTilt: -8, look: 0.8 }, -0.55, 0, -0.7, { scale: 0.55 });
       void t;
     },
   },
@@ -294,9 +294,9 @@ const SHOTS: Shot[] = [
     cam: creep(w(172), w(179), C([0, 1.25, 2.8], [0, 1.05, -2.1], 42), C([0, 1.25, 2.3], [0, 1.05, -2.1], 41)),
     stage: (S, t) => {
       const g = w(175) - L;
-      S.person("dave", DAVE, { mode: "stand", prop: "phone", expr: t < g ? "grin" : "neutral", headTilt: t < g ? 0 : 5 }, -0.42, 0, -2.2);
+      S.person("han", HAN, { mode: "stand", prop: "phone", expr: t < g ? "grin" : "neutral", headTilt: t < g ? 0 : 5 }, -0.42, 0, -2.2);
       const [x, z] = toward(-0.42, -2.2, S.cam, 0.25);
-      S.fx("welcome", 900, 1300, (p) => signedUp(p, "dave"), x + 0.12, 1.62, z, 0.22, 0.32, { glow: true, face: "cam" });
+      S.fx("welcome", 900, 1300, (p) => signedUp(p, "han"), x + 0.12, 1.62, z, 0.22, 0.32, { glow: true, face: "cam" });
       if (t >= g) { const s = pop(t, g, 0.2); S.gull({ lanyard: true, look: 2 }, 0.45, 0, -2.0, 0.85 * s, { mirror: true, blob: true }); }
     },
   },
@@ -329,7 +329,7 @@ const SHOTS: Shot[] = [
     cam: (t) => { const dx = -1.4 + (t - (w(194) - L)) * 1.0; return C([dx + 0.45, 1.2, 2.6], [dx + 0.45, 0.95, -1.6], 40); },
     stage: (S, t) => {
       const dx = -1.4 + (t - (w(194) - L)) * 1.0;
-      S.person("dave", DAVE, { mode: "stroll", phase: t * 1.7, prop: "hug", expr: "pained" }, dx, 0, -1.6);
+      S.person("han", HAN, { mode: "stroll", phase: t * 1.7, prop: "hug", expr: "pained" }, dx, 0, -1.6);
       const [x, z] = toward(dx, -1.6, S.cam, 0.22);
       ["#c25a7a", "#3a6f9a", "#e8b462"].forEach((c, i) => S.fx("case" + i, 300, 300, (p) => suitcase(p, c), x + (i - 1) * 0.04, 0.72 + i * 0.22, z + 0.01 * i, 0.34 - i * 0.04, 0.34 - i * 0.04, { face: "cam", rot: (i - 1) * 0.08 }));
       S.gull({ lanyard: true, look: 0 }, dx + 0.95, 0.02 * Math.abs(Math.sin(t * 9)), -1.5, 0.8, { blob: true });
@@ -341,7 +341,7 @@ const SHOTS: Shot[] = [
     cam: creep(w(198), VOICE_END, C([-0.12, 1.25, 2.3], [-0.14, 1.1, -1.4], 40), C([-0.1, 1.22, 1.7], [-0.12, 1.1, -1.45], 38)),
     stage: (S, t) => {
       const seen = w(204) - L;
-      S.person("dave", DAVE, { mode: "stand", prop: "hold", expr: t < 62.4 ? "smile" : "neutral", look: 0.8 }, -0.5, 0, -1.0, { blink: t < seen - 0.3 });
+      S.person("han", HAN, { mode: "stand", prop: "hold", expr: t < 62.4 ? "smile" : "neutral", look: 0.8 }, -0.5, 0, -1.0, { blink: t < seen - 0.3 });
       const k = sine((t - 60.6) / 0.9);
       S.fx("invoice", 360, 460, invoice, lerp(-0.28, -0.05, k), lerp(1.08, 1.02, k), lerp(-0.9, -1.45, k), 0.2, 0.26, { face: "cam", rot: lerp(-0.1, 0.12, k) });
       const blink = on(t, seen, seen + 4 / 30) ? [0.5, 1, 1, 0.5][Math.min(3, Math.floor((t - seen) * 30))] : 0;

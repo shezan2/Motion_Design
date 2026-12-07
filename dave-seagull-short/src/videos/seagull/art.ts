@@ -297,7 +297,7 @@ const phoneFrame = (p: Pen, inner: (x0: number, y0: number, x1: number, y1: numb
 export const phonePost = (p: Pen, likes: number) => phoneFrame(p, (x0, y0, x1, y1) => {
   const g = p.g;
   g.fillStyle = "#ffffff"; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-  p.ell(110, 150, 34, 34, "#3d7fd6", 4); text(p, "dave_shoots_sport", 160, 150, 30, INK, 800, "left");
+  p.ell(110, 150, 34, 34, "#3d7fd6", 4); text(p, "han_shoots_sport", 160, 150, 30, INK, 800, "left");
   g.save(); g.translate(60, 210); g.scale(480 / 520, 480 / 520); photoPrint(new Pen(g)); g.restore();
   p.ol = 10;
   heartAt(p, 110, 700, likes > 0 ? "#ff5a78" : "#ffffff");
@@ -336,7 +336,7 @@ export const phoneDMs = (p: Pen) => phoneFrame(p, (x0, y0, x1, y1) => {
   const g = p.g;
   g.fillStyle = "#ffffff"; g.fillRect(x0, y0, x1 - x0, y1 - y0);
   text(p, "Messages", 80, 130, 44, INK, 900, "left");
-  const names = ["Sunday FC", "Mum", "Mum (2)", "u14 Tigers", "Gary", "Sunglasses Bot", "Netball club", "Unknown", "Swim squad"];
+  const names = ["Sunday FC", "Mum", "Mum (2)", "u14 Tigers", "Kim", "Sunglasses Bot", "Netball club", "Unknown", "Swim squad"];
   names.forEach((n, i) => {
     const y = 210 + i * 96;
     p.ell(110, y + 34, 32, 32, ["#d23b3b", "#7b5ac9", "#7b5ac9", "#f08a2c", "#3d7fd6", "#b8c2cf", "#2b7a4b", "#8b919e", "#22a7b6"][i], 4);
@@ -346,7 +346,7 @@ export const phoneDMs = (p: Pen) => phoneFrame(p, (x0, y0, x1, y1) => {
   });
 });
 /** the Outtakes profile page (shop window screen), 900 x 1300. state: 0 page, 1 "Book" pressed, 2 "Paid" tick */
-export const outtakesPage = (p: Pen, state: number, who: "dave" | "gull" = "dave") => {
+export const outtakesPage = (p: Pen, state: number, who: "han" | "gull" = "han") => {
   const g = p.g;
   p.ol = 10;
   g.fillStyle = BG; g.fillRect(0, 0, 900, 1300);
@@ -358,9 +358,9 @@ export const outtakesPage = (p: Pen, state: number, who: "dave" | "gull" = "dave
   p.poly(rr(60, 250, 840, 700, 30), "#23202a", 0);
   g.save(); g.translate(90, 280); g.scale(720 / 520, 380 / 420); photoPrint(new Pen(g)); g.restore();
   p.ol = 10;
-  p.ell(160, 720, 70, 70, who === "dave" ? "#3d7fd6" : "#fbfbf7", 8);
+  p.ell(160, 720, 70, 70, who === "han" ? "#3d7fd6" : "#fbfbf7", 8);
   if (who === "gull") { p.poly([[200, 712], [250, 720], [200, 734]], BEAK, 5); p.dot(180, 704, 8); }
-  text(p, who === "dave" ? "Dave" : "The Seagull", 250, 760, 54, "#ffffff", 900, "left");
+  text(p, who === "han" ? "Han" : "The Seagull", 250, 760, 54, "#ffffff", 900, "left");
   text(p, "Sports photographer · Football", 250, 812, 30, "rgba(255,255,255,0.62)", 600, "left");
   // package card
   p.poly(rr(60, 870, 840, 1060, 30), CREAM, 0);
@@ -378,7 +378,7 @@ export const outtakesPage = (p: Pen, state: number, who: "dave" | "gull" = "dave
   } else text(p, "Book", 450, by + 62, 56, BG, 900);
 };
 /** sign-up screen (twist), 900 x 1300 */
-export const signedUp = (p: Pen, who: "dave" | "gull") => {
+export const signedUp = (p: Pen, who: "han" | "gull") => {
   const g = p.g;
   g.fillStyle = BG; g.fillRect(0, 0, 900, 1300);
   p.ol = 10;
@@ -386,7 +386,7 @@ export const signedUp = (p: Pen, who: "dave" | "gull") => {
   p.ell(450, 560, 190, 190, GREEN, 0);
   p.stroke([[370, 560], [430, 620], [540, 490]], 34, BG);
   text(p, "Welcome,", 450, 860, 64, "#ffffff", 800);
-  text(p, who === "dave" ? "Dave" : "Seagull", 450, 950, 86, GREEN, 900);
+  text(p, who === "han" ? "Han" : "Seagull", 450, 950, 86, GREEN, 900);
 };
 
 // ---------------- set dressing ----------------
@@ -501,7 +501,7 @@ const byeSticker = (p: Pen, x: number, y: number, s: number) => {
   g.restore();
 };
 /** a chat thread (600 x 1100 phone). msgs: [fromMe, text]; text "@bye" is the sticker. title = who it is with */
-export const phoneChat2 = (p: Pen, msgs: [boolean, string][], title = "Mel", avatar = "#e46a9a", typingDots = -1) => phoneFrame(p, (x0, y0, x1, y1) => {
+export const phoneChat2 = (p: Pen, msgs: [boolean, string][], title = "Suki", avatar = "#e46a9a", typingDots = -1) => phoneFrame(p, (x0, y0, x1, y1) => {
   const g = p.g;
   g.fillStyle = "#e8eef5"; g.fillRect(x0, y0, x1 - x0, y1 - y0);
   g.fillStyle = "#4f8fd8"; g.fillRect(x0, y0, x1 - x0, 170);
