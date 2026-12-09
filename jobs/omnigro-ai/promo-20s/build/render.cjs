@@ -5,7 +5,7 @@
 //   node build/render.cjs cues audio/cues.json              # write the SFX cue list from the timeline
 //
 // Every frame is a pure function of time (FILM.render(t)), so any frame or range can be re-rendered alone.
-// Workers: JOBS=3 (default). Sub-frames: SUB=4 (180-degree shutter), SUB=1 for a fast draft. CUT=vo renders the voiced cut (v3).
+// Workers: JOBS=3 (default). Sub-frames: SUB=4 (180-degree shutter), SUB=1 for a fast draft. CUT=vo renders the voiced cut (v3). FMT=portrait renders the 9:16 re-compose (film_9x16.html).
 const { chromium } = require('playwright');
 const http = require('http');
 const fs = require('fs');
@@ -13,7 +13,8 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const JOB = path.resolve(__dirname, '..');
-const W = 1920, H = 1080, FPS = 30, TOTAL = 600;
+const PORTRAIT = process.env.FMT === 'portrait';
+const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 1920 : 1080, FPS = 30, TOTAL = 600;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css' };
 
 function serve() {
@@ -32,7 +33,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('pageerror:', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/build/film.html${process.env.CUT ? '?cut=' + process.env.CUT : ''}`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${port}/build/${PORTRAIT ? 'film_9x16.html' : 'film.html'}${process.env.CUT ? '?cut=' + process.env.CUT : ''}`, { waitUntil: 'load' });
   await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); FILM.init(); });
   return page;
 }
