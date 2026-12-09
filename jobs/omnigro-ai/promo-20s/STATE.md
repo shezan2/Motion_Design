@@ -116,3 +116,7 @@ Copy and numbers live in `build/film.html` (`QUERY`, the headline spans) so a ch
 - Shezan generated the ElevenLabs take from the v2 voiceover prompt (`audio/vo/omnigro-vo-take1.mp3`). Placed by `build/vo_v3.py`; the voiced picture is `film.html?cut=vo` (render with `CUT=vo`), which differs from v2 only in frames 246-284 (pilot caption earlier) and 510-599 (end card a second earlier).
 - Fit edit: last line trimmed to the URL (the full line does not fit after the logo hit in 20 s). Line 5 at 1.04x.
 - Rebuild: `python3 build/vo_v3.py`; frames: copy the v2 frames and `CUT=vo SUB=4 node build/render.cjs frames <dir> 246 285` and `... 510 600`; encode like v1 with `audio/vo_v3_mix.wav`.
+
+## 9:16 (9 Dec)
+- Re-composed, not cropped: `build/film_9x16.html` (render with `FMT=portrait`, plus `CUT=vo` for the voiced cut). Everything that must be read sits inside the Instagram/TikTok safe zone (x 80-940, y 260-1500): two-line prompt box, 760 px answer card with a smaller camera push, three-line headlines, the five platform pills stacked, +451% at 250 px with the trend line up the right edge, lockup scaled to 190 px.
+- Files: `out/omnigro-promo-9x16-v3-vo.mp4` (+ `.srt`) and `out/omnigro-promo-9x16-v2.mp4` (SFX only). Same audio and timeline as 16:9. look.py: G0/G2/G3 pass on both; -14.8 LUFS / -1.5 dBTP (voiced), -14.3 / -1.3 (SFX).
