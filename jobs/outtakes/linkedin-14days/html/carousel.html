@@ -1,0 +1,195 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Outtakes: 14 days carousel</title>
+<style>
+  @font-face { font-family: 'OT Display'; src: url('../../linkedin-explainer/html/fonts/ot-display.ttf'); }
+  @font-face { font-family: 'OT Wordmark'; src: url('../../linkedin-explainer/html/fonts/ot-wordmark.ttf'); }
+  @font-face { font-family: 'OT Label'; src: url('../../linkedin-explainer/html/fonts/ot-label.ttf'); }
+  @font-face { font-family: 'OT Body'; src: url('../../linkedin-explainer/html/fonts/ot-body.ttf'); }
+  @font-face { font-family: 'OT Body Medium'; src: url('../../linkedin-explainer/html/fonts/ot-body-medium.ttf'); }
+
+  :root {
+    --ground: #e5e9ec; --ink: #121214; --green: #4bff2c; --sub: #5b6168; --dark: #0f0f11;
+    --pad: 80px;
+  }
+  @page { size: 1080px 1350px; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden; box-sizing: border-box;
+    break-after: page; page-break-after: always;
+  }
+  .light { background: var(--ground); color: var(--ink); }
+  .dark  { background: var(--dark); color: #fff; }
+
+  /* the header every slide carries */
+  .top { position: absolute; top: 64px; left: var(--pad); right: var(--pad); z-index: 5;
+         display: flex; justify-content: space-between; align-items: center; }
+  .wm  { font-family: 'OT Wordmark'; font-size: 46px; line-height: 1; letter-spacing: 0.5px; }
+  .pg  { font-family: 'OT Label'; font-size: 28px; opacity: 0.6; }
+  .foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 64px; z-index: 5;
+          display: flex; justify-content: space-between; align-items: center;
+          font-family: 'OT Label'; font-size: 28px; opacity: 0.6; }
+
+  .label { font-family: 'OT Label'; font-size: 34px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .num   { font-family: 'OT Wordmark'; line-height: 0.82; letter-spacing: -2px; }
+  .head  { font-family: 'OT Display'; text-transform: uppercase; line-height: 1.02; }
+  .body  { font-family: 'OT Body'; font-size: 40px; line-height: 1.32; }
+  .mark  { background: linear-gradient(transparent 58%, var(--green) 58%, var(--green) 92%, transparent 92%);
+           padding: 0 6px; margin: 0 -6px; }
+
+  /* viewfinder brackets: the brand's framing device */
+  .vf { position: absolute; pointer-events: none; }
+  .vf i { position: absolute; width: 64px; height: 64px; border-color: currentColor; border-style: solid; border-width: 0; }
+  .vf i:nth-child(1) { left: 0; top: 0; border-left-width: 8px; border-top-width: 8px; }
+  .vf i:nth-child(2) { right: 0; top: 0; border-right-width: 8px; border-top-width: 8px; }
+  .vf i:nth-child(3) { left: 0; bottom: 0; border-left-width: 8px; border-bottom-width: 8px; }
+  .vf i:nth-child(4) { right: 0; bottom: 0; border-right-width: 8px; border-bottom-width: 8px; }
+
+  .center { position: absolute; left: var(--pad); right: var(--pad); top: 0; bottom: 0;
+            display: flex; flex-direction: column; justify-content: center; }
+
+  /* 01 cover */
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .cover .shade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,15,17,0.55) 0%, rgba(15,15,17,0) 18%, rgba(15,15,17,0) 34%, rgba(15,15,17,0.88) 62%, #0f0f11 80%); }
+  .cover .txt { position: absolute; left: var(--pad); right: var(--pad); bottom: 150px; z-index: 4; }
+
+  /* 04 the growth bars */
+  .bars { margin-top: 64px; display: grid; grid-template-columns: 210px 1fr; row-gap: 26px; align-items: center; }
+  .bars .bl { font-family: 'OT Label'; font-size: 32px; color: var(--sub); }
+  .bar { height: 92px; border-radius: 14px; display: flex; align-items: center; justify-content: flex-end; padding-right: 26px;
+         box-sizing: border-box; font-family: 'OT Wordmark'; font-size: 64px; }
+
+  /* 05 sports grid */
+  .grid { position: absolute; left: var(--pad); right: var(--pad); top: 560px; bottom: 140px;
+          display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: cover; border-radius: 18px; display: block; }
+
+  /* 07 messages */
+  .msgs { margin-top: 70px; display: flex; flex-direction: column; gap: 34px; }
+  .bubble { max-width: 760px; background: #fff; color: var(--ink); border-radius: 40px; padding: 34px 44px 36px;
+            font-family: 'OT Body Medium'; font-size: 46px; line-height: 1.25; position: relative; }
+  .bubble.l { align-self: flex-start; border-bottom-left-radius: 10px; }
+  .bubble.r { align-self: flex-end; border-bottom-right-radius: 10px; background: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- 01 cover -->
+<section class="slide dark cover">
+  <img src="../../public-launch/html/assets/teaser-more-15.jpg" alt="">
+  <div class="shade"></div>
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">01 / 08</span></div>
+  <div class="vf" style="color: var(--green); left: 300px; top: 150px; width: 520px; height: 430px;"><i></i><i></i><i></i><i></i></div>
+  <div class="txt">
+    <div class="num" style="font-size: 330px; color: var(--green);">14 DAYS</div>
+    <div class="head" style="font-size: 92px; margin-top: 18px;">OF OUTTAKES.</div>
+    <div class="body" style="color: rgba(255,255,255,0.8); margin-top: 30px;">Two weeks since launch. Here's how it's going.</div>
+  </div>
+  <div class="foot" style="opacity: 0.8;"><span>outtakes.sg</span><span>Swipe &rarr;</span></div>
+</section>
+
+<!-- 02 visits -->
+<section class="slide light">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">02 / 08</span></div>
+  <div class="center">
+    <div class="label" style="color: var(--sub);">In our first 14 days</div>
+    <div class="num" style="font-size: 330px; margin-top: 34px;">21,000+</div>
+    <div class="head" style="font-size: 74px; margin-top: 44px;"><span class="mark">Visits</span> to outtakes.sg</div>
+    <div class="body" style="color: var(--sub); margin-top: 36px; max-width: 860px;">Athletes, teams and photographers came to see what the platform is about.</div>
+  </div>
+</section>
+
+<!-- 03 sign-ups -->
+<section class="slide dark">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">03 / 08</span></div>
+  <div class="center">
+    <div class="label" style="color: rgba(255,255,255,0.6);">In our first 14 days</div>
+    <div class="num" style="font-size: 480px; color: var(--green); margin-top: 34px;">115</div>
+    <div class="head" style="font-size: 74px; margin-top: 44px;">Accounts created</div>
+    <div class="body" style="color: rgba(255,255,255,0.7); margin-top: 36px; max-width: 860px;">Photographers signing up to get booked. Athletes and teams signing up to book them.</div>
+  </div>
+</section>
+
+<!-- 04 photographers -->
+<section class="slide light">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">04 / 08</span></div>
+  <div class="center">
+    <div class="label" style="color: var(--sub);">Photographers on the platform</div>
+    <div class="num" style="font-size: 480px; margin-top: 34px;">73</div>
+    <div class="head" style="font-size: 74px; margin-top: 44px;">Up from <span class="mark">50</span> on launch day</div>
+    <div class="bars">
+      <span class="bl">Launch day</span>
+      <div class="bar" style="width: 68.5%; background: #c9ced3; color: var(--ink);">50</div>
+      <span class="bl">Day 14</span>
+      <div class="bar" style="width: 100%; background: var(--green); color: var(--ink);">73</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 sports -->
+<section class="slide dark">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">05 / 08</span></div>
+  <div style="position: absolute; left: var(--pad); right: var(--pad); top: 170px; display: flex; align-items: flex-end; gap: 40px;">
+    <div class="num" style="font-size: 330px; color: var(--green);">26</div>
+    <div style="padding-bottom: 14px;">
+      <div class="head" style="font-size: 74px;">Sports</div>
+      <div class="body" style="color: rgba(255,255,255,0.7); margin-top: 16px; font-size: 36px;">From football and floorball<br>to sepak takraw and silat.</div>
+    </div>
+  </div>
+  <div class="grid">
+    <img src="../../linkedin-explainer/html/assets/sukishotz-football-celebration.jpg" alt="" style="object-position: 50% 40%;">
+    <img src="../../public-launch/html/assets/teaser-more-14.jpg" alt="" style="object-position: 50% 35%;">
+    <img src="../../linkedin-explainer/html/assets/char-floorball-huddle.jpg" alt="" style="object-position: 50% 55%;">
+    <img src="../../public-launch/html/assets/teaser-more-2.jpg" alt="" style="object-position: 50% 60%;">
+    <img src="../../public-launch/html/assets/teaser-more-15.jpg" alt="" style="object-position: 50% 25%;">
+    <img src="../../linkedin-explainer/html/assets/char-basketball-kid.jpg" alt="" style="object-position: 50% 60%;">
+    <img src="../../public-launch/html/assets/teaser-more-3.jpg" alt="" style="object-position: 45% 50%;">
+    <img src="../../public-launch/html/assets/shutterfiq-football-red10.jpg" alt="" style="object-position: 50% 50%;">
+    <img src="../../public-launch/html/assets/teaser-more-1.jpg" alt="" style="object-position: 50% 50%;">
+  </div>
+  <div class="foot"><span>Shot by Outtakes photographers</span><span></span></div>
+</section>
+
+<!-- 06 bookings -->
+<section class="slide light">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">06 / 08</span></div>
+  <div class="center">
+    <div class="label" style="color: var(--sub);">In our first 14 days</div>
+    <div class="num" style="font-size: 480px; margin-top: 34px;">39</div>
+    <div class="head" style="font-size: 74px; margin-top: 44px;"><span class="mark">Bookings</span> started</div>
+    <div class="body" style="color: var(--sub); margin-top: 36px; max-width: 860px;">Athletes and teams picking a photographer, a package and a date, all in one place.</div>
+  </div>
+</section>
+
+<!-- 07 feedback -->
+<section class="slide dark">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">07 / 08</span></div>
+  <div class="center">
+    <div class="label" style="color: rgba(255,255,255,0.6);">What people are saying</div>
+    <div class="msgs">
+      <div class="bubble l">outtakes.sg comes in to save the day</div>
+      <div class="bubble r">this is actually amazing stuff man 🥹</div>
+      <div class="bubble l">gonna make life so much easier</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 next -->
+<section class="slide light">
+  <div class="top"><span class="wm">OUTTAKES</span><span class="pg">08 / 08</span></div>
+  <div class="center">
+    <div class="head" style="font-size: 92px;">Day 14.<br>Just getting<br>started.</div>
+    <div class="body" style="margin-top: 56px; max-width: 880px;"><b style="font-family: 'OT Body Medium'; font-weight: normal;">Athletes and teams:</b> find and book a photographer by sport, budget and date.</div>
+    <div class="body" style="margin-top: 22px; max-width: 880px;"><b style="font-family: 'OT Body Medium'; font-weight: normal;">Photographers:</b> free to join. You set the prices.</div>
+    <div style="margin-top: 80px; align-self: flex-start; background: var(--dark); color: var(--green); border-radius: 24px; padding: 30px 46px 26px;">
+      <span class="head" style="font-size: 72px;">outtakes.sg</span>
+    </div>
+  </div>
+  <div class="foot"><span>Stories told through frames.</span><span></span></div>
+</section>
+
+</body>
+</html>
