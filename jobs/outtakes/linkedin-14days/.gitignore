@@ -1,0 +1,2 @@
+# rendered slides and PDF (rebuild with: node html/render.mjs)
+out/
