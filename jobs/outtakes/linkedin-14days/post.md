@@ -28,6 +28,8 @@ The messages have meant even more than the numbers. One photographer told us it'
 If you shoot sport in Singapore, Outtakes is free to join and you set your own prices.
 If you play, find your photographer at outtakes.sg.
 
+Huge credit to Ammar for building the platform. Every search, booking and payout runs on what Ammar built.
+
 Thank you to every photographer who signed up before launch day. We're just getting started.
 
 #Singapore #SportsPhotography #Startups
@@ -35,4 +37,5 @@ Thank you to every photographer who signed up before launch day. We're just gett
 
 Notes:
 - "One photographer told us": change to "One athlete" or "Someone" if that quote came from a client.
-- Tag the people behind it (co-founders, early photographers) in the post or the first comment.
+- Tag Ammar: on LinkedIn, type "@" before the name and pick Ammar's profile, so the name becomes a tag.
+- Tag the other people behind it (early photographers) in the post or the first comment.
