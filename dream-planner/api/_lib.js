@@ -3,10 +3,22 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { put, get, del, BlobPreconditionFailedError } from '@vercel/blob';
 
-// Local development stores documents as files when no Blob token is set.
-const LOCAL = !process.env.BLOB_READ_WRITE_TOKEN && process.env.BLOOM_LOCAL_STORE;
+// Blob access: a read-write token, or (newer stores) BLOB_STORE_ID plus the
+// OIDC token Vercel sends with each request in the x-vercel-oidc-token header.
+const HAS_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+// Local development stores documents as files when no Blob store is set.
+const LOCAL = !HAS_BLOB && process.env.BLOOM_LOCAL_STORE;
+const reqCtx = new AsyncLocalStorage();
+// Call at the start of every handler.
+export function useRequest(req) { reqCtx.enterWith({ oidc: req.headers.get('x-vercel-oidc-token') || '' }); }
+function blobAuth() {
+  const oidcToken = reqCtx.getStore()?.oidc || process.env.VERCEL_OIDC_TOKEN;
+  const storeId = process.env.BLOB_STORE_ID;
+  return oidcToken && storeId ? { oidcToken, storeId } : {};
+}
 const SECRET = process.env.AUTH_SECRET || (LOCAL ? 'local-dev-secret' : '');
 
 export class Conflict extends Error { constructor() { super('conflict'); this.conflict = true; } }
@@ -20,7 +32,7 @@ export async function readDoc(key) {
       return { data: JSON.parse(t), etag: md5(t) };
     } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
   }
-  const r = await get(key, { access: 'private', useCache: false });
+  const r = await get(key, { access: 'private', useCache: false, ...blobAuth() });
   if (!r || r.statusCode !== 200) return null;
   const text = await new Response(r.stream).text();
   return { data: JSON.parse(text), etag: r.blob.etag };
@@ -38,7 +50,7 @@ export async function writeDoc(key, data, { etag = null, create = false } = {}) 
     await fs.writeFile(path.join(LOCAL, key), body);
     return md5(body);
   }
-  const opts = { access: 'private', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60 };
+  const opts = { ...blobAuth(), access: 'private', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60 };
   if (etag) opts.ifMatch = etag; else if (!create) opts.allowOverwrite = true;
   try {
     const r = await put(key, body, opts);
@@ -51,7 +63,7 @@ export async function writeDoc(key, data, { etag = null, create = false } = {}) 
 
 export async function deleteDoc(key) {
   if (LOCAL) { await fs.rm(path.join(LOCAL, key), { force: true }); return; }
-  await del(key);
+  await del(key, blobAuth());
 }
 
 // ---------- passwords ----------
@@ -115,5 +127,5 @@ export async function body(req) {
   try { return await req.json(); } catch { return null; }
 }
 
-export const configured = () => Boolean(SECRET && (LOCAL || process.env.BLOB_READ_WRITE_TOKEN));
+export const configured = () => Boolean(SECRET && (LOCAL || HAS_BLOB));
 export const publicUser = (u) => ({ name: u.name, email: u.email, created: u.created });

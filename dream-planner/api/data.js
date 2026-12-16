@@ -1,9 +1,10 @@
 // The planner itself: one private document per account.
-import { readDoc, writeDoc, currentUser, json, body, Conflict } from './_lib.js';
+import { readDoc, writeDoc, currentUser, json, body, Conflict, useRequest } from './_lib.js';
 
 const MAX = 3_500_000; // bytes, below the platform's request limit
 
 export async function GET(req) {
+  useRequest(req);
   const me = await currentUser(req);
   if (!me) return json({ error: 'Please sign in.' }, 401);
   const doc = await readDoc('data/' + me.id + '.json');
@@ -11,6 +12,7 @@ export async function GET(req) {
 }
 
 export async function PUT(req) {
+  useRequest(req);
   const me = await currentUser(req);
   if (!me) return json({ error: 'Please sign in.' }, 401);
   const b = await body(req);

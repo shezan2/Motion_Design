@@ -3,19 +3,21 @@
 import crypto from 'node:crypto';
 import {
   readDoc, writeDoc, deleteDoc, hashPassword, checkPassword, sessionCookie, clearCookie,
-  currentUser, json, body, userKey, OWNER_KEY, configured, publicUser, Conflict,
+  currentUser, json, body, userKey, OWNER_KEY, configured, publicUser, Conflict, useRequest,
 } from './_lib.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LOCK_AFTER = 8, LOCK_MS = 15 * 60 * 1000;
 
 export async function GET(req) {
+  useRequest(req);
   if (!configured()) return json({ user: null, setup: false, available: false });
   const [u, owner] = await Promise.all([currentUser(req), readDoc(OWNER_KEY)]);
   return json({ user: u ? publicUser(u) : null, setup: !owner, available: true });
 }
 
 export async function POST(req) {
+  useRequest(req);
   if (!configured()) return json({ error: 'Accounts are not set up on this server.' }, 503);
   const b = await body(req);
   if (!b || typeof b.action !== 'string') return json({ error: 'Bad request.' }, 400);

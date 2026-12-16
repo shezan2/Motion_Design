@@ -22,7 +22,7 @@ Without the environment variables below, the site still works, but everything is
 ## Deploy on Vercel
 
 1. Set **Root Directory** to `dream-planner`. There is no build step.
-2. Under Storage, create a **Blob** store with **private** access and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
+2. Under Storage, create a **Blob** store with **private** access and connect it to the project. This adds `BLOB_STORE_ID` (or, for older stores, `BLOB_READ_WRITE_TOKEN`). Either works.
 3. Add `AUTH_SECRET`, a long random string, for Production and Preview.
 4. Redeploy.
 
