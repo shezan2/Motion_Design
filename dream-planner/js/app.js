@@ -53,18 +53,48 @@ const btnCheck = (a, id, on, label, sub = '') => `<button class="check" data-a="
 const editBtn = (a, id, label) => `<button class="iconbtn" data-a="${a}" data-id="${esc(id)}" aria-label="Edit ${esc(label)}">${PEN}</button>`;
 const ringSvg = (frac, big, small, id = '') => `<svg class="ring" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" stroke="rgba(255,255,255,.16)"/><circle class="fg"${id ? ` id="${id}"` : ''} cx="70" cy="70" r="56" stroke-dasharray="351.9" stroke-dashoffset="${(351.9 * (1 - clamp(frac, 0, 1))).toFixed(1)}"/><text x="70" y="74"${id ? ` id="${id}T"` : ''}>${esc(big)}</text><text x="70" y="94" class="s">${esc(small)}</text></svg>`;
 
-function score(date) {
-  const s = S(), st = s.settings, d = dayOf(s, date), parts = [];
-  if (cardOn('sleep')) parts.push(d.sleep == null ? 0 : d.sleep >= st.sleepMin && d.sleep <= st.sleepMax ? 1 : d.sleep >= st.sleepMin - 1 && d.sleep <= st.sleepMax + 1 ? 0.6 : 0.3);
-  if (cardOn('water')) parts.push(Math.min(d.water / (st.waterGoal || 8), 1));
-  if (cardOn('supps') && s.supps.length) parts.push(s.supps.filter((x) => d.taken[x.id]).length / s.supps.length);
-  if (cardOn('study')) { parts.push(Math.min(d.q / (st.qGoal || 1), 1)); parts.push(Math.min(d.focus / (st.studyGoal || 1), 1)); }
-  if (cardOn('reading')) parts.push(Math.min(d.reading / (st.readGoal || 1), 1));
-  if (cardOn('steps')) parts.push(Math.min(d.steps / (st.stepGoal || 1), 1));
+// One part per Today card that is switched on and has something to measure.
+// Each part: { id, label, v (0..1), next (what would raise it, or '') }.
+function scoreParts(date = today()) {
+  const s = S(), st = s.settings, d = dayOf(s, date), P = [];
+  const add = (id, label, v, next) => P.push({ id, label, v: clamp(v, 0, 1), next: v >= 1 ? '' : next });
+  const left = (n, one, many) => `${n.toLocaleString('en')} more ${n === 1 ? one : many}`;
+  if (cardOn('sleep')) {
+    const v = d.sleep == null ? 0 : d.sleep >= st.sleepMin && d.sleep <= st.sleepMax ? 1 : d.sleep >= st.sleepMin - 1 && d.sleep <= st.sleepMax + 1 ? 0.6 : 0.3;
+    add('sleep', 'Sleep', v, d.sleep == null ? 'Log last night\'s sleep' : 'Aim for ' + st.sleepMin + '–' + st.sleepMax + ' h tonight');
+  }
+  if (cardOn('water')) { const g = st.waterGoal || 8; add('water', 'Water', d.water / g, 'Drink ' + left(Math.max(1, g - d.water), 'glass', 'glasses')); }
+  if (cardOn('study') || cardOn('focus')) {
+    const qs = st.qGoal ? Math.min(d.q / st.qGoal, 1) : null, an = st.ankiGoal ? Math.min((d.anki || 0) / st.ankiGoal, 1) : null, mn = st.studyGoal ? Math.min(d.focus / st.studyGoal, 1) : null;
+    const xs = (cardOn('study') ? [qs, an, mn] : [mn]).filter((x) => x != null);
+    if (xs.length) {
+      const v = xs.reduce((x, y) => x + y, 0) / xs.length;
+      const opts = [[qs, () => left(Math.max(1, st.qGoal - d.q), 'question', 'questions')], [an, () => left(Math.max(1, st.ankiGoal - (d.anki || 0)), 'Anki review', 'Anki reviews')], [mn, () => left(Math.max(1, st.studyGoal - d.focus), 'study minute', 'study minutes')]]
+        .filter(([x], i) => x != null && x < 1 && (cardOn('study') || i === 2)).sort((x, y) => x[0] - y[0]);
+      add('study', 'Study', v, opts.length ? opts[0][1]() : '');
+    }
+  }
   const hs = activeHabits(date);
-  if (cardOn('habits') && hs.length) parts.push(hs.filter((h) => d.habits[h.id]).length / hs.length);
-  if (cardOn('mood')) parts.push(d.mood ? 1 : 0);
-  return parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100) : 0;
+  if (cardOn('habits') && hs.length) { const n = hs.filter((h) => d.habits[h.id]).length; add('habits', 'Habits', n / hs.length, left(hs.length - n, 'habit', 'habits') + ' to tick off'); }
+  if (cardOn('tasks')) {
+    const rel = s.tasks.filter((x) => x.due && x.due <= date && (!x.done || x.done === date));
+    if (rel.length) { const n = rel.filter((x) => x.done === date).length; add('tasks', 'To do', n / rel.length, left(rel.length - n, 'task', 'tasks') + ' due'); }
+  }
+  if (cardOn('weight')) add('weight', 'Weigh-in', s.weights.some((w) => w.date === date) ? 1 : 0, 'Log today\'s weight');
+  if (cardOn('mood')) add('mood', 'Mood', (d.mood ? 0.6 : 0) + (String(d.journal || '').trim() ? 0.4 : 0), d.mood ? 'Write one line about today' : 'Pick how you feel today');
+  if (cardOn('supps') && s.supps.length) { const miss = s.supps.filter((x) => !d.taken[x.id]); add('supps', 'Supplements', 1 - miss.length / s.supps.length, miss.length ? 'Take ' + miss[0].name + (miss.length > 1 ? ` and ${miss.length - 1} more` : '') : ''); }
+  if (cardOn('steps') && st.stepGoal) add('steps', 'Steps', d.steps / st.stepGoal, left(Math.max(1, st.stepGoal - d.steps), 'step', 'steps'));
+  if (cardOn('reading') && st.readGoal) add('reading', 'Reading', d.reading / st.readGoal, left(Math.max(1, st.readGoal - d.reading), 'page', 'pages'));
+  if (cardOn('spend') && st.budget > 0) {
+    const dt = parseYmd(date), allow = st.budget / new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate();
+    const spent = s.spend.filter((x) => x.date === date).reduce((a, x) => a + x.amt, 0);
+    add('spend', 'Budget', spent <= allow ? 1 : 1 - (spent - allow) / allow, 'Over today\'s budget by ' + money(spent - allow));
+  }
+  return P;
+}
+function score(date) {
+  const P = scoreParts(date);
+  return P.length ? Math.round(P.reduce((a, p) => a + p.v, 0) / P.length * 100) : 0;
 }
 
 /* ================= changes, undo, toast ================= */
@@ -142,7 +172,7 @@ function renderChrome() {
   $('hello').textContent = `${h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'}, ${st.name || 'Ifru'} · ${LONGDAYS[now.getDay()]} ${now.getDate()} ${MON[now.getMonth()]}`;
   const v = VIEWS.find((x) => x[0] === view);
   $('vtitle').textContent = view === 'today' ? 'Today' : v[2];
-  $('scoreBox').hidden = view !== 'today';
+  $('scoreBox').hidden = true; // the score has its own card on Today
   $('score').innerHTML = `${score(today())}<sup>%</sup>`;
   $('undo').disabled = !undoStack.length;
   const a = $('acct');
@@ -284,9 +314,37 @@ const CARD_HTML = {
   },
 };
 
+const GRADES = [[100, 'A perfect day'], [85, 'Outstanding'], [60, 'A great day'], [30, 'Building momentum'], [1, 'Warming up'], [0, 'A fresh start']];
+let scoreSeen = false;
+function scoreCard() {
+  const anim = !scoreSeen; scoreSeen = true;
+  const t = today(), st = ST(), P = scoreParts(t), sc = score(t);
+  if (!P.length) return `<article class="card scorecard"><div class="sc-text"><p class="sc-k">Today's score</p><h2>No score yet</h2><p class="sub">Turn on some cards in Me &amp; settings, and your score builds as you use them.</p></div></article>`;
+  const ago = (n) => S().scores[ymd(addDays(new Date(), -n))];
+  const past = [1, 2, 3, 4, 5, 6, 7].map(ago).filter((x) => x != null);
+  const avg = past.length ? Math.round(past.reduce((a, b) => a + b, 0) / past.length) : null;
+  const y = ago(1);
+  const grade = GRADES.find(([min]) => sc >= min)[1];
+  const won = sc >= st.medalAt;
+  const sub = sc === 0 ? 'Every tap on the cards below adds to it.' : sc === 100 ? 'Everything on your page is done. Rest well.' : won ? 'You\'ve earned today\'s medal. Anything more is a bonus.' : `${st.medalAt - sc}% more for today's medal.`;
+  const next = P.filter((p) => p.v < 1 && p.next).sort((a, b) => a.v - b.v).slice(0, 3);
+  const R = 62, C = 2 * Math.PI * R;
+  return `<article class="card scorecard${won ? ' won' : ''}" aria-labelledby="scH">
+   <div class="sc-main">
+    <svg class="sc-ring" viewBox="0 0 160 160" role="img" aria-label="Today's score: ${sc} out of 100">
+     <defs><linearGradient id="scg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0ea"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+     <circle cx="80" cy="80" r="${R}" class="sc-track"/><circle cx="80" cy="80" r="${R}" class="sc-fg${anim ? ' anim' : ''}" stroke="url(#scg)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - sc / 100)).toFixed(1)}"/>
+     <text x="80" y="88" class="sc-num">${sc}</text><text x="80" y="110" class="sc-of">of 100</text></svg>
+    <div class="sc-text"><p class="sc-k">Today's score</p><h2 id="scH">${grade}</h2><p class="sub">${sub}</p>
+     <div class="sc-meta">${won ? `<span class="sc-tag gold">${medalIc} Medal earned</span>` : ''}${avg != null ? `<span class="sc-tag">7-day average ${avg}%</span>` : ''}${y != null && y !== sc ? `<span class="sc-tag">${sc > y ? '↑' : '↓'} ${Math.abs(sc - y)} on yesterday</span>` : ''}</div></div>
+   </div>
+   <div class="sc-parts" role="list" aria-label="What makes up your score">${P.map((p) => `<button class="sc-part" role="listitem" data-a="scoreJump" data-id="${p.id}" aria-label="${esc(p.label)}: ${Math.round(p.v * 100)}%. Go to card"><span class="sc-l">${esc(p.label)}</span><span class="sc-bar"><i style="width:${(p.v * 100).toFixed(0)}%"></i></span><b>${Math.round(p.v * 100)}%</b></button>`).join('')}</div>
+   ${next.length ? `<div class="sc-next"><p class="sc-k">Next best steps</p><div class="pills">${next.map((p) => `<button class="pill small" data-a="scoreJump" data-id="${p.id}">${esc(p.next)}</button>`).join('')}</div></div>` : ''}
+  </article>`;
+}
 function viewToday() {
-  const cards = ST().cards.filter((c) => c.on && CARD_HTML[c.id]).map((c) => CARD_HTML[c.id]()).join('');
-  return todayAgenda() + `<div class="grid">${cards}</div><div class="btns" style="margin-top:16px"><button class="pill" data-a="customize">Choose and reorder cards</button></div>`;
+  const cards = ST().cards.filter((c) => c.on && CARD_HTML[c.id]).map((c) => CARD_HTML[c.id]().replace('<article class="card', `<article id="card-${c.id}" class="card`)).join('');
+  return scoreCard() + todayAgenda() + `<div class="grid">${cards}</div><div class="btns" style="margin-top:16px"><button class="pill" data-a="customize">Choose and reorder cards</button></div>`;
 }
 function afterToday() { if ($('dial')) { drawDial(dayOf(S()).sleep); bindDial(); } }
 
@@ -905,6 +963,11 @@ document.addEventListener('change', (e) => {
 const SUPP_SUGG = [['Vitamin D', '09:00'], ['Iron', '09:00'], ['Omega-3', '13:00'], ['B12', '09:00'], ['Magnesium', '21:30']];
 const H = {
   tour: () => openTour(),
+  scoreJump: (id) => {
+    const el = $('card-' + (id === 'study' && !cardOn('study') ? 'focus' : id)); if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  },
   more: () => openEditor({ title: 'All pages', extra: `<div class="list">${VIEWS.map(([id, l]) => `<a class="navlink" href="#${id}" onclick="document.getElementById('dlg').close()"${id === view ? ' aria-current="page"' : ''}>${icon(id)}${l}</a>`).join('')}</div>` }),
   customize: () => openEditor({ title: 'Today page cards', extra: `<div id="cardListDlg">${cardList()}</div>` }),
   cardOn: (id, el) => act((s) => { s.settings.cards.find((c) => c.id === id).on = el.checked; }),
@@ -1064,6 +1127,7 @@ function route() {
   const h = location.hash.slice(1);
   const next = RENDER[h] ? h : 'today';
   const changed = next !== view; view = next;
+  if (changed) scoreSeen = false;
   render();
   if (changed) window.scrollTo(0, 0);
 }
