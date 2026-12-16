@@ -6,6 +6,7 @@ import {
   store, CARDS, AREAS, EVENT_KINDS, blankDay, dayOf, mutDay, commit, boot, auth, resolveLogin, replaceAll,
   startSyncLoop, loadLocal, normalize,
 } from './store.js';
+import { initOnboard, syncGate, openTour } from './onboard.js';
 
 const S = () => store.S;
 const ST = () => store.S.settings;
@@ -873,7 +874,7 @@ function viewMe() {
   <div class="stack"><article class="card"><div class="ch">Today page</div><p class="sub">Show, hide and reorder the cards on Today.</p>${cardList()}</article>
    <article class="card"><div class="ch">Your data</div><p class="sub">Download a copy of everything, or restore from a copy.</p>
     <div class="btns"><button class="pill" data-a="export">Download a backup</button><label class="pill" for="importFile" style="cursor:pointer">Restore from a backup</label><input type="file" id="importFile" accept="application/json,.json" hidden></div>
-    <div class="btns"><button class="pill danger" data-a="wipe">Start fresh</button></div></article></div></div>`;
+    <div class="btns"><button class="pill" data-a="tour">Run the welcome setup again</button><button class="pill danger" data-a="wipe">Start fresh</button></div></article></div></div>`;
 }
 function cardList() {
   const cs = ST().cards;
@@ -903,6 +904,7 @@ document.addEventListener('change', (e) => {
 /* ================= click and form handlers ================= */
 const SUPP_SUGG = [['Vitamin D', '09:00'], ['Iron', '09:00'], ['Omega-3', '13:00'], ['B12', '09:00'], ['Magnesium', '21:30']];
 const H = {
+  tour: () => openTour(),
   more: () => openEditor({ title: 'All pages', extra: `<div class="list">${VIEWS.map(([id, l]) => `<a class="navlink" href="#${id}" onclick="document.getElementById('dlg').close()"${id === view ? ' aria-current="page"' : ''}>${icon(id)}${l}</a>`).join('')}</div>` }),
   customize: () => openEditor({ title: 'Today page cards', extra: `<div id="cardListDlg">${cardList()}</div>` }),
   cardOn: (id, el) => act((s) => { s.settings.cards.find((c) => c.id === id).on = el.checked; }),
@@ -995,6 +997,12 @@ function addEventFrom(text) {
   return true;
 }
 
+function askChoice() {
+  openEditor({ title: 'Two planners found', intro: 'This device has planner data from before you signed in, and your account has a planner too.', saveLabel: 'Combine both', save: () => { resolveLogin('merge'); toast('Combined and synced'); }, extra: '<button type="button" class="pill" id="useAcct">Use my account\'s planner only</button>' });
+  $('useAcct').onclick = () => { resolveLogin('account'); $('dlg').close(); toast('Signed in'); };
+  $('edCancel').hidden = true;
+}
+initOnboard({ toast: (m) => toast(m), onChoice: askChoice });
 const F = {
   quickTask: (f, d) => { const t = String(d.get('t')).trim(); if (t) addTaskFrom(t, false); },
   addTask: (f, d) => { const t = String(d.get('t')).trim(); if (t) addTaskFrom(t, d.get('p')); },
@@ -1017,12 +1025,7 @@ const F = {
     const r = await auth(action, { email: d.get('email'), password: d.get('password'), name: d.get('name') });
     btn.disabled = false;
     if (r.error) { $('authErr').textContent = r.error; return; }
-    if (r.choice) {
-      openEditor({ title: 'Two planners found', intro: 'This device has planner data from before you signed in, and your account has a planner too.', saveLabel: 'Combine both', save: () => { resolveLogin('merge'); toast('Combined and synced'); }, extra: '<button type="button" class="pill" id="useAcct">Use my account\'s planner only</button>' });
-      $('useAcct').onclick = () => { resolveLogin('account'); $('dlg').close(); toast('Signed in'); };
-      $('edCancel').hidden = true;
-      return;
-    }
+    if (r.choice) { askChoice(); return; }
     toast(action === 'signup' ? 'Welcome, your planner is saved to your account' : 'Signed in');
     location.hash = '#today';
   },
@@ -1055,6 +1058,7 @@ function render() {
   $('view').innerHTML = v();
   if (after) after();
   if (keepJournal) { const j = document.querySelector('[data-journal]'); if (j) { j.focus(); j.setSelectionRange(j.value.length, j.value.length); } }
+  syncGate();
 }
 function route() {
   const h = location.hash.slice(1);

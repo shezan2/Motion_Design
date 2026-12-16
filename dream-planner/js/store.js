@@ -32,7 +32,7 @@ export function blank() {
     settings: {
       name: 'Ifru', units: 'kg', height: null, wake: '06:30', sleepMin: 7, sleepMax: 9, waterGoal: 8, glassMl: 250,
       readGoal: 20, stepGoal: 8000, weightGoal: null, budget: 0, currency: '$', medalAt: 70, qGoal: 40, ankiGoal: 100, studyGoal: 120,
-      qbank: 'Question bank', gradDate: null, focusLen: 25,
+      qbank: 'Question bank', gradDate: null, focusLen: 25, onboarded: false,
       cats: ['Food', 'Transport', 'Books & kit', 'Shopping', 'Bills', 'Fun', 'Health', 'Other'],
       cards: CARDS.map(([id]) => ({ id, on: !OFF_BY_DEFAULT.includes(id) })),
     },
@@ -80,7 +80,7 @@ function fromV1(j) {
 
 // ---------- saving ----------
 const LS = 'ifru-planner-v2', LS_SYNC = 'ifru-planner-sync', LS_V1 = 'bloom-planner-2027';
-export const store = { S: null, user: null, etag: null, base: null, available: false, setup: false, status: 'Saved on this device', onChange: () => {}, onStatus: () => {} };
+export const store = { S: null, user: null, etag: null, base: null, available: false, setup: false, booted: false, status: 'Saved on this device', onChange: () => {}, onStatus: () => {} };
 
 function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
@@ -165,6 +165,7 @@ export async function boot() {
     else if (store.etag) { store.etag = null; store.base = null; saveLocal(); }
     status(store.user ? 'Saved to your account' : store.available ? 'Saved on this device. Sign in to sync.' : 'Saved on this device');
   } catch { store.available = false; }
+  store.booted = true;
   store.onChange();
 }
 
