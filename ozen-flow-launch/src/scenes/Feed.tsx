@@ -15,12 +15,12 @@ const T1 = 1.25; // scroll lands
 const D = 4400;
 
 // Momentum scroll: fast at first, decelerating to a stop on the hero card.
-const scrollP = (t: number) => {
+export const scrollP = (t: number) => {
   if (t >= T1) return 0;
   const s = Math.max(0, (t - T0) / (T1 - T0));
   return -D * Math.pow(1 - s, 5);
 };
-const scrollV = (t: number) => {
+export const scrollV = (t: number) => {
   if (t >= T1) return 0;
   const s = Math.max(0, (t - T0) / (T1 - T0));
   return (D * 5 * Math.pow(1 - s, 4)) / (T1 - T0);
@@ -82,7 +82,7 @@ export const Feed: React.FC<{ t: number }> = ({ t }) => {
   const l1b = r(t, 1.4, 1.85, 0, 1, E.out); // "Motion" in
   const l3 = t < 1.55 ? 1 : r(t, 1.55, 1.71, 1, 2, E.in); // "scrolled." out
   const l3b = r(t, 1.65, 2.1, 0, 1, E.out); // "watched." in
-  const exit = (d: number) => (t < 2.62 + d ? 0 : r(t, 2.62 + d, 2.86 + d, 0, 1, E.in));
+  const exit = (d: number) => (t < 2.68 + d ? 0 : r(t, 2.68 + d, 2.9 + d, 0, 1, E.in));
   const LH = 172;
   const size = 160;
 

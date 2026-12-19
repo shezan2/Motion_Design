@@ -2,9 +2,11 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile } from "remotion";
 import { E, r, spring, useT } from "./anim";
 import { DURATION, LOOP_AT, MONTAGE, punchAt, toScene } from "./timing";
+
+const END_T = toScene(LOOP_AT); // scene time of the end card when the loop tail starts
 import { Montage } from "./scenes/Montage";
 import { Aurora, C, Grain } from "./components";
-import { Feed } from "./scenes/Feed";
+import { Feed, scrollP, scrollV } from "./scenes/Feed";
 import { Build } from "./scenes/Build";
 import { Turn } from "./scenes/Turn";
 import { Reveal } from "./scenes/Reveal";
@@ -28,7 +30,13 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
   const inMontage = film >= MONTAGE[0] && film < MONTAGE[1];
   const bgOn = t >= 3;
   // a slow push-in under everything, plus a punch on each main hit
-  const push = 1 + 0.02 * spring(T, 0, 24, 1) + punchAt(film);
+  const push = 1 + 0.02 * spring(film, 0, 24, 1) + punchAt(film); // film, not T: no jump at the loop
+  // loop tail: the end card scrolls away like one more post in the feed, at the feed's own speed
+  // and blur, so the seam back to frame 1 reads as a single flick of the thumb
+  const tail = T >= LOOP_AT;
+  const flick = tail ? -(scrollP(t) - scrollP(toScene(LOOP_AT - DURATION))) : 0;
+  const flickBlur = tail ? Math.min(22, scrollV(t) / 380) : 0;
+  const endT = END_T + (T - LOOP_AT);
 
   return (
     <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
@@ -40,6 +48,21 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
         {inMontage && <Montage m={film - MONTAGE[0]} />}
         {t >= 19.9 && <Reveal t={t} />}
       </AbsoluteFill>
+      {tail && (
+        <AbsoluteFill style={{ transform: `translateY(${flick}px)`, filter: flickBlur > 0.3 ? "url(#vblurEnd)" : undefined }}>
+          <svg width={0} height={0} style={{ position: "absolute" }}>
+            <filter id="vblurEnd" x="-5%" y="-30%" width="110%" height="160%">
+              <feGaussianBlur stdDeviation={`0 ${flickBlur.toFixed(2)}`} />
+            </filter>
+          </svg>
+          <AbsoluteFill style={{ background: C.bg }}>
+            <Aurora rise={riseAt(endT)} w={1920} h={1080} />
+          </AbsoluteFill>
+          <AbsoluteFill style={{ transform: `scale(${1 + 0.02 * spring(LOOP_AT, 0, 24, 1)})` }}>
+            <Reveal t={endT} />
+          </AbsoluteFill>
+        </AbsoluteFill>
+      )}
       {/* soft vignette */}
       <AbsoluteFill
         style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%)" }}

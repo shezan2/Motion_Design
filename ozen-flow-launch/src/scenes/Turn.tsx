@@ -173,8 +173,31 @@ const Product: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// The ad's copy and button; the montage re-uses it so its first frame is the ads, unchanged
+export const AdFace: React.FC<{ w: number; opacity?: number }> = ({ w, opacity = 1 }) => (
+  <div style={{ position: "absolute", left: 24, right: 24, bottom: 24, opacity }}>
+    <div style={{ ...head(w > 280 ? 34 : 30), letterSpacing: "-0.03em", marginBottom: 14 }}>Your ad here.</div>
+    <div
+      style={{
+        display: "inline-flex",
+        height: 40,
+        padding: "0 18px",
+        alignItems: "center",
+        borderRadius: 20,
+        background: C.cream,
+        color: "#111",
+        fontFamily: FONT,
+        fontWeight: 500,
+        fontSize: 18,
+      }}
+    >
+      Get started
+    </div>
+  </div>
+);
+
 // Three ad sizes, each the same ad re-laid out
-const ADS = [
+export const ADS = [
   { w: 300, h: 300, x: FX - 330, t: 17.55 },
   { w: 300, h: 375, x: FX, t: 17.8 },
   { w: 252, h: 448, x: FX + 300, t: 18.05 },
@@ -206,25 +229,7 @@ const Ads: React.FC<{ t: number }> = ({ t }) => {
             }}
           >
             <Aurora rise={0.62 + 0.25 * shift} w={a.w} h={a.h} />
-            <div style={{ position: "absolute", left: 24, right: 24, bottom: 24 }}>
-              <div style={{ ...head(a.w > 280 ? 34 : 30), letterSpacing: "-0.03em", marginBottom: 14 }}>Your ad here.</div>
-              <div
-                style={{
-                  display: "inline-flex",
-                  height: 40,
-                  padding: "0 18px",
-                  alignItems: "center",
-                  borderRadius: 20,
-                  background: C.cream,
-                  color: "#111",
-                  fontFamily: FONT,
-                  fontWeight: 500,
-                  fontSize: 18,
-                }}
-              >
-                Get started
-              </div>
-            </div>
+            <AdFace w={a.w} />
           </div>
         );
       })}
@@ -235,7 +240,7 @@ const Ads: React.FC<{ t: number }> = ({ t }) => {
 export const Turn: React.FC<{ t: number }> = ({ t }) => {
   const { w, h, rad } = frameAt(t);
   const split = r(t, 17.35, 17.6, 0, 1, E.in); // the single frame hands over to three ads
-  const listOut = r(t, 19.2, 19.6, 0, 1, E.in);
+  const listOut = r(t, 18.7, 19.15, 0, 1, E.inOut); // gone before the montage takes over at 19.25
   const active = SERVICES.reduce((acc, s, i) => (t >= s.t ? i : acc), 0);
   const frameIn = r(t, 9.5, 9.7, 0, 1, E.linear);
 

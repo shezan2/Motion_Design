@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { E, lerp, r, spring } from "../anim";
 import { Aurora, C, Heart, Star } from "../components";
+import { ADS, AdFace } from "./Turn";
 
 // The tile wall: 1.7 s between the services and the logo. The three ads multiply into a wall of
 // 45 frames that re-cut on every quarter-beat, then the wall implodes into the point the star
@@ -39,7 +40,16 @@ export const Montage: React.FC<{ m: number }> = ({ m }) => {
       const s = centre ? 1 : spring(m, 0.04 + d, 0.36, 0.72);
       if (s <= 0.001) continue;
       const seed = col * 37 + row * 53 + b * 71;
-      const hue = (((seed % 44) + 44) % 44) - 22; // stay inside the Ozen palette
+      // the three ads become the centre row: same size, place, colour and copy on the first frame,
+      // then they ease into tile shape as the wall grows around them
+      const ad = centre ? ADS[col + 1] : null;
+      const morph = ad ? r(m, 0.0, 0.24, 1, 0, E.inOut) : 0;
+      const w = ad ? lerp(TW, ad.w, morph) : TW;
+      const h = ad ? lerp(TH, ad.h, morph) : TH;
+      const ox = ad ? (ad.x - 1300 - col * PX) * morph : 0;
+      const first = ad && b === 0;
+      const hue = first ? 0 : (((seed % 44) + 44) % 44) - 22; // stay inside the Ozen palette
+      const rise = first ? 0.87 : 0.55 + (0.4 * (((seed % 5) + 5) % 5)) / 4;
       const kind = (((col + row + b) % 4) + 4) % 4;
       const beatScale = 1 - 0.07 * hit * (b > 0 ? 1 : 0);
       tiles.push(
@@ -47,20 +57,31 @@ export const Montage: React.FC<{ m: number }> = ({ m }) => {
           key={`${row}:${col}`}
           style={{
             position: "absolute",
-            left: col * PX - TW / 2,
-            top: row * PY - TH / 2,
-            width: TW,
-            height: TH,
+            left: col * PX + ox - w / 2,
+            top: row * PY - h / 2,
+            width: w,
+            height: h,
             borderRadius: 26,
             overflow: "hidden",
             transform: `scale(${s * beatScale})`,
-            boxShadow: "0 20px 50px rgba(0,0,0,0.45)",
+            boxShadow: "0 30px 70px rgba(0,0,0,0.5)",
           }}
         >
-          <div style={{ position: "absolute", inset: 0, filter: `hue-rotate(${hue}deg)` }}>
-            <Aurora rise={0.55 + 0.4 * (((seed % 5) + 5) % 5) / 4} w={TW} h={TH} />
+          <div style={{ position: "absolute", inset: 0, filter: hue ? `hue-rotate(${hue}deg)` : undefined }}>
+            <Aurora rise={rise} w={w} h={h} />
           </div>
-          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: m < 0.12 && centre ? 0 : 1 }}>
+          {ad && m < 0.25 && <AdFace w={ad.w} opacity={r(m, 0.03, 0.15, 1, 0, E.out)} />}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: ad && b === 0 ? r(m, 0.1, 0.22, 0, 1, E.out) : 1,
+              transform: ad && b === 0 ? `scale(${0.6 + 0.4 * spring(m, 0.1, 0.3, 0.7)})` : undefined,
+            }}
+          >
             <Icon kind={kind} />
           </div>
         </div>,
