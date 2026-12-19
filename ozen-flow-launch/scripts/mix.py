@@ -250,9 +250,9 @@ while True:
     k += 1
 
 # the loop flick: the end card scrolls away and the feed scrolls in; this wraps into frame 1
-place("riser", T["loopAt"] + 0.02, -12, at="peak")  # a breath in, then the flick
-place("reverse", T["loopAt"], -6, at="end")
-place("whoosh", T["loopAt"] + 0.05, -4, at="peak")
+place("riser", T["loopAt"] + 0.1, -12, at="peak")  # a breath in, then the flick
+place("reverse", T["loopAt"] + 0.12, -6, at="end")
+place("whoosh", T["loopAt"] + 0.17, -4, at="peak")
 place("swish", T["loopAt"] + 0.02, -15)
 
 # ================================================================ room + master

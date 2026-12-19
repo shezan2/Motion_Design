@@ -27,7 +27,7 @@
 | 11 | 14.8–17.9 | **Peak** | The point flares into the Ö's star; the arc rises; the Ö focus-pulls in; umlauts drop; ZEN slides out; the wordmark turns chrome | (logo) | "Introducing Ozen Flow." (lands on "Flow") | Deep warm impact, a bloom under the build, two soft chrome taps, reverse air into a chrome glint |
 | 12 | 17.9–20.4 | **Peak** | "Flow" in heat-gradient type; tagline | Flow / Motion design that captures attention. | "Motion design that captures attention." | Sub swell on "Flow"; a lighter 120 BPM groove starts |
 | 13 | 20.4–23.95 | **End** | Lockup lifts; send cue; URL pill | Send this to whoever runs your launch. / ozendigital.co | "Send this to whoever runs your launch." | Kick on the send line, pluck on the URL, groove under it, a riser breathing in |
-| 14 | 23.95–24.2 | **Loop** | The end card scrolls up and away at the feed's own speed and blur, revealing the feed exactly where frame 0 picks up | Static gets scrolled. | — | The flick whoosh, which carries across the seam into frame 1 |
+| 14 | 23.95–24.2 | **Loop** | The end card rounds its corners like a post and is flicked up and away (accelerating, with motion blur), revealing the feed exactly where frame 0 picks up | Static gets scrolled. | — | The flick whoosh, which carries across the seam into frame 1 |
 
 Text pace: lines stay at or under 17 characters a second and 42 a line. The opening lines were given 0.2 s more in v3: "Motion gets watched." reads for about 1.1 s from its first word, every other card 1.2 s or more.
 
