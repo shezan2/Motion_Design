@@ -49,9 +49,11 @@ export function syncGate() {
       setTimeout(() => { if (!gateMode) { g.hidden = true; g.innerHTML = ''; } }, reduced() ? 0 : 450);
     }
   }
-  const covered = !!gateMode;
-  [app, tabs].forEach((el) => { if (el) el.inert = covered || tourOpen; });
-  document.documentElement.classList.toggle('locked', covered || tourOpen);
+  // Hide the planner behind the sign-in screen and the setup. This uses a class, not the inert
+  // attribute: Safari can leave text fields unable to take typing after inert is removed.
+  const covered = !!gateMode || tourOpen;
+  [app, tabs].forEach((el) => { if (el) { el.removeAttribute('inert'); if (covered) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); } });
+  document.documentElement.classList.toggle('locked', covered);
   if (!gateMode && store.booted && store.S && !store.S.settings.onboarded && !tourOpen) openTour();
 }
 
@@ -285,7 +287,8 @@ function finish(skipped) {
   const el = $('tour');
   const close = () => {
     el.classList.add('out');
-    setTimeout(() => { el.hidden = true; el.innerHTML = ''; el.className = ''; tourOpen = false; syncGate(); store.onChange(); }, reduced() ? 0 : 450);
+    tourOpen = false; store.onChange(); // reveal the planner while the setup fades out
+    setTimeout(() => { if (!tourOpen) { el.hidden = true; el.innerHTML = ''; el.className = ''; } }, reduced() ? 0 : 450);
     if (location.hash !== '#today') location.hash = '#today';
   };
   if (skipped) { close(); opts.toast('You can run setup again from Me & settings.'); return; }
