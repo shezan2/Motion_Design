@@ -103,7 +103,7 @@ export const Reveal: React.FC<{ t: number }> = ({ t }) => {
   // end card: the lockup lifts, the send line arrives
   const lift = r(t, 25.95, 26.6, 0, 1, E.inOut);
   const flowK = t < 25.95 ? r(t, 23.35, 23.85, 0, 1, E.out) : 1;
-  const tagK = t < 25.85 ? r(t, 23.85, 24.35, 0, 1, E.out) : r(t, 25.85, 26.05, 1, 2, E.in);
+  const tagK = t < 25.97 ? r(t, 23.6, 24.05, 0, 1, E.out) : r(t, 25.97, 26.12, 1, 2, E.in);
   const sendK = r(t, 26.35, 26.85, 0, 1, E.out);
   const url = spring(t, 27.05, 0.5, 0.7);
 

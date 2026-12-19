@@ -1,6 +1,6 @@
-# Ozen Flow launch film: beat plan (draft for approval)
+# Ozen Flow launch film: beat plan
 
-**Frame.** 16:9, 30 s, master rendered at 120 fps (posted at 60 fps). Goal: reach and authority for the Ozen Flow launch. Audience: founders and marketing leads at tech startups and small tech or finance companies who know their launch posts get scrolled past (problem-aware). Brand: Ozen.
+**Frame.** 16:9, 24 s, master rendered at 120 fps (posted at 60 fps). v2 is faster and more kinetic than the first draft: the middle runs about 1.55x faster, the camera punches in on every main hit, and a tile-wall burst cut on quarter-beats leads into the logo. Goal: reach and authority for the Ozen Flow launch. Audience: founders and marketing leads at tech startups and small tech or finance companies who know their launch posts get scrolled past (problem-aware). Brand: Ozen.
 
 **Send test.** A founder sends it to whoever runs their launch with "we need this for ours". The end card asks for exactly that send.
 
@@ -10,30 +10,31 @@
 
 **Motion system.** Every arrival uses an expo-out or SwiftUI-style spring (response and damping set per element). Morphs use one ease-in-out. Exits accelerate. Nothing moves linearly except the video scrubber. Grain updates 30 times a second so it reads as film texture, not fizz.
 
-## Beats
+## Beats (film seconds)
 
-| # | Time | Beat | Visual (first frame described as a still) | On-screen text (characters / minimum seconds) | Voiceover (VO cut only) | Sound cue (ElevenLabs) |
-|---|---|---|---|---|---|---|
-| 1 | 0.0–1.25 | **Stop** | Still: a column of flat grey "image goes here" posts, motion-blurred mid-scroll, beside "Static gets scrolled." | Static / gets / scrolled. (21 / 1.2 s) | "Static gets scrolled past." | Fast scroll whoosh; soft kick on frame 0 |
-| 2 | 1.25–3.0 | **Stay** | The scroll lands on one post, which blooms into the Ozen arc and grows to fill the frame | Motion / gets / watched. (20 / 1.2 s) | "Motion gets watched." | Scroll-stop thud; glassy bloom swell; tick as each word swaps |
-| 3 | 3.0–5.0 | **Build** | Three glass nodes pop in, links draw, a glowing packet travels the flow | Explain it. (11 / 0.6 s) | "Explain it." | One pop per node; light zip on the packet; chime on arrival |
-| 4 | 5.0–7.0 | **Build** | The nodes collapse into a dashboard; bars spring up and a line chart draws across them | Show it. (8 / 0.5 s) | "Show it." | Soft whoosh-in; rising ticks per bar; pen swipe on the line |
-| 5 | 7.0–10.0 | **Build** | The dashboard morphs into a cobalt "Launch ↗" button; a cursor presses it; rings ripple out; the label flips to "Live" | Launch it. (10 / 0.6 s) | "Launch it." | Morph swish; button click; airy ring pulse; confirm blip |
-| 6 | 10.0–12.5 | **Turn** | The button opens into a square: a mark draws itself and "Your brand" wipes in | Brand assets (12 / 0.7 s) | "Brand assets." | Low kick on the beat; stroke draw; snap on the spin |
-| 7 | 12.5–15.0 | **Turn** | The square stretches into a phone; posts scroll; a heart fills; a paper plane flies out (send) | Social posts (12 / 0.7 s) | "Social posts." | Kick; phone scroll flick; heart pop; paper-plane whoosh |
-| 8 | 15.0–17.5 | **Turn** | The phone widens to 16:9; an app window tilts flat (product-film move); a scrubber plays | Product videos (14 / 0.8 s) | "Product videos." | Kick; play click; smooth camera glide |
-| 9 | 17.5–20.0 | **Turn** | The frame splits into three ad sizes (1:1, 4:5, 9:16) of one ad; they collapse into a single point | Ad creatives (12 / 0.7 s) | "Ad creatives." | Three pops, one per size; reverse-suck into the point |
-| 10 | 20.0–23.4 | **Peak** | Dark beat. The point flares into the Ö's four-point star; the arc rises; the Ö focus-pulls in around the star; the umlauts drop on two ticks; ZEN slides out; the whole wordmark turns to chrome | (logo) | "Introducing Ozen Flow." | Silence, then a deep impact with shimmer on the star; swell under the arc; two metal ticks on the umlauts; chrome glint sweep |
-| 11 | 23.4–26.0 | **Peak** | "Flow" in heat-gradient type under the chrome wordmark; tagline below | Flow / Motion design that captures attention. (38 / 2.2 s) | "Motion design that captures attention." | Soft tonal hit on "Flow" |
-| 12 | 26.0–29.75 | **End** | The lockup lifts; send cue; URL pill | Send this to whoever runs your launch. (38 / 2.2 s); ozendigital.co | "Send this to whoever's running your next launch." | Whoosh-up; pill pop |
-| 13 | 29.75–30.0 | **Loop** | Hard cut to the grey feed flying past, which is exactly where frame 0 picks up | Static gets scrolled. | — | The scroll whoosh begins, so the loop sounds seamless |
+| # | Time | Beat | Visual | On-screen text | Sound (ElevenLabs one-shots) |
+|---|---|---|---|---|---|
+| 1 | 0.0–1.0 | **Stop** | Grey "image goes here" posts motion-blurred mid-scroll beside the headline | Static / gets / scrolled. | Scroll whoosh from frame 0 |
+| 2 | 1.0–2.4 | **Stay** | The scroll lands on one post; it blooms into the Ozen arc and fills the frame | Motion / gets / watched. | Kick + thud on the land, glassy bloom, a tick per word swap |
+| 3 | 2.4–3.7 | **Build** | Three glass nodes pop, links draw, a glowing packet runs the flow | Explain it. | Groove starts (kick, snare, hats); pop per node, zip, chime |
+| 4 | 3.7–5.0 | **Build** | Nodes collapse into a dashboard; bars spring up; the line chart draws | Show it. | Swish, ticks on the bars, zip on the line |
+| 5 | 5.0–6.9 | **Build** | Dashboard morphs into "Launch ↗"; cursor presses; rings ripple; flips to "Live" | Launch it. | Swish, button click, sonar pulse, chime |
+| 6 | 6.9–8.5 | **Turn** | Button opens into a square: a mark draws, "Your brand" wipes in | Brand assets | Kick accent, tick, swish on the spin |
+| 7 | 8.5–10.1 | **Turn** | Square becomes a phone; posts scroll; heart fills; paper plane flies out | Social posts | Kick accent, scroll whoosh, heart pop, paper-plane whoosh |
+| 8 | 10.1–11.8 | **Turn** | Phone widens to 16:9; app window tilts flat; scrubber plays | Product videos | Kick accent, play click, ticks |
+| 9 | 11.8–12.9 | **Turn** | Three ad sizes (1:1, 4:5, 9:16) pop in | Ad creatives | Three pops |
+| 10 | 12.9–14.6 | **Burst** | The ads multiply into a wall of 45 frames that re-cut on every quarter-beat while the camera pulls back and rolls, then the wall implodes to a point | — | Kick on every quarter-beat, hats, snares, a riser, then a reverse suck that ends on the cut |
+| 11 | 14.6–17.7 | **Peak** | The point flares into the Ö's star; the arc rises; the Ö focus-pulls in; umlauts drop; ZEN slides out; the wordmark turns chrome | (logo) | Deep impact with sparkle tail, two metal ticks, chrome glint |
+| 12 | 17.7–20.2 | **Peak** | "Flow" in heat-gradient type; tagline | Flow / Motion design that captures attention. | Sub hit on "Flow" |
+| 13 | 20.2–23.75 | **End** | Lockup lifts; send cue; URL pill | Send this to whoever runs your launch. / ozendigital.co | Kick + sub on the send line, pop on the URL |
+| 14 | 23.75–24.0 | **Loop** | Hard cut to the grey feed flying past, exactly where frame 0 picks up | Static gets scrolled. | The scroll whoosh restarts |
 
-Text pace: every card is at or under 17 characters a second and 42 a line, and each stays up at least 1 second.
+Text pace: lines stay at or under 17 characters a second and 42 a line. "Motion gets watched." builds over 1.0 s, word by word, and holds whole for about 0.6 s; every other card holds 1.2 s or more.
 
 ## Sound
 
-- **Beats-only cut:** no music. A sparse kick and tick pattern at 120 BPM (one beat = 0.5 s), plus one short ElevenLabs sound effect locked to each visual change. One sound per event, never layered.
-- **VO cut:** the same bed, ducked under one consistent ElevenLabs voice. Because the voice is AI-made and sounds real, that cut needs Instagram's AI label (and an honest disclosure on LinkedIn).
+- **Beats-only cut (made):** no music. Kick, snare and hat one-shots from ElevenLabs make the groove; 20 ElevenLabs sound effects sit on exact frames, one per visual change. `scripts/mix.py` places them through the same warp table as the picture, then masters to -14 LUFS with a soft limiter at -1.5 dBFS.
+- **VO cut (not made yet):** the same bed, ducked under one consistent ElevenLabs voice. Because the voice is AI-made and sounds real, that cut needs Instagram's AI label (and an honest disclosure on LinkedIn).
 
 ## Packaging
 

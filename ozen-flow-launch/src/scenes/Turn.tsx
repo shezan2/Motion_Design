@@ -265,13 +265,15 @@ export const Turn: React.FC<{ t: number }> = ({ t }) => {
             height: h,
             borderRadius: rad,
             overflow: "hidden",
-            background: t < 10 ? C.cobalt : "#141416",
+            background: "#141416",
             border: `1.5px solid ${C.glassLine}`,
             boxShadow: "0 40px 100px rgba(0,0,0,0.5)",
             opacity: frameIn * (1 - split),
             transform: `scale(${1 - 0.08 * split})`,
           }}
         >
+          {/* the launch button's blue melts away as the frame opens */}
+          <div style={{ position: "absolute", inset: 0, background: C.cobalt, opacity: r(t, 9.95, 10.35, 1, 0, E.inOut) }} />
           {t >= 10 && t < 12.6 && (
             <div style={{ position: "absolute", inset: 0, opacity: r(t, 12.25, 12.45, 1, 0, E.linear) }}>
               <Aurora rise={0.75} w={w} h={h} style={{ opacity: r(t, 9.95, 10.3, 0, 1, E.linear) }} />

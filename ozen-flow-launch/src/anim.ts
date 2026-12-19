@@ -1,8 +1,5 @@
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
-export const FPS = 120;
-export const DURATION = 30;
-
 // Time in seconds, so every timing in the film is independent of frame rate.
 export const useT = () => {
   const f = useCurrentFrame();
