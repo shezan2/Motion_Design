@@ -1,0 +1,152 @@
+{
+  "fps": 120,
+  "duration": 31,
+  "bpm": 120,
+  "t": {
+    "swipe1": 2.25,
+    "swipe2": 2.85,
+    "or": 3.65,
+    "flip": 4.3,
+    "burst": [
+      5.0,
+      5.45,
+      5.9
+    ],
+    "s3": 6.35,
+    "q": 6.55,
+    "strike": 8.62,
+    "priceIn": 8.85,
+    "spinFrom": 9.0,
+    "land10": 9.85,
+    "land1": 10.05,
+    "audience": 10.15,
+    "s4": 11.9,
+    "typeStart": 12.3,
+    "cards": [
+      13.15,
+      13.4,
+      13.65
+    ],
+    "tapCard": 14.35,
+    "profile": 14.45,
+    "tapPkg": 15.15,
+    "tapDate": 15.75,
+    "tapReq": 16.3,
+    "notif": 17.0,
+    "sheet": 17.55,
+    "tapPay": 18.2,
+    "paid": 18.6,
+    "s5": 19.6,
+    "msg": 19.95,
+    "tiles": [
+      20.35,
+      20.6,
+      20.85,
+      21.1
+    ],
+    "reply": 21.45,
+    "reacts": [
+      21.75,
+      22.0
+    ],
+    "yourTeam": 21.65,
+    "wall": 22.9,
+    "shotProperly": 23.1,
+    "s6": 25.85,
+    "logo": 26.0,
+    "cta1": 26.45,
+    "cta2": 27.6,
+    "free": 29.05,
+    "send": 29.6
+  },
+  "vo": [
+    {
+      "src": [
+        0.0,
+        2.08
+      ],
+      "at": 0.0,
+      "text": "Your best game this season..."
+    },
+    {
+      "src": [
+        2.1,
+        3.6
+      ],
+      "at": 2.05,
+      "text": "shot like this?"
+    },
+    {
+      "src": [
+        3.62,
+        5.4
+      ],
+      "at": 3.55,
+      "text": "Or... like this."
+    },
+    {
+      "src": [
+        5.4,
+        7.58
+      ],
+      "at": 6.45,
+      "text": "Think a pro costs a fortune?"
+    },
+    {
+      "src": [
+        7.6,
+        9.98
+      ],
+      "at": 8.85,
+      "text": "Team shoots start from thirty-five dollars."
+    },
+    {
+      "src": [
+        10.0,
+        11.24
+      ],
+      "at": 12.2,
+      "text": "Search by sport."
+    },
+    {
+      "src": [
+        11.24,
+        12.78
+      ],
+      "at": 14.55,
+      "text": "Book a package and a date."
+    },
+    {
+      "src": [
+        12.78,
+        14.25
+      ],
+      "at": 17.25,
+      "text": "Pay once they accept."
+    },
+    {
+      "src": [
+        14.25,
+        16.81
+      ],
+      "at": 21.6,
+      "text": "Your whole team... shot properly."
+    },
+    {
+      "src": [
+        16.81,
+        19.48
+      ],
+      "at": 26.4,
+      "text": "Book a photographer at outtakes dot S G."
+    },
+    {
+      "src": [
+        19.48,
+        20.6
+      ],
+      "at": 29.05,
+      "text": "Sign-ups are free."
+    }
+  ]
+}
