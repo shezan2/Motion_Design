@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ozen Flow ad storyboard</title><meta name="claude:search" content="Storyboard for the 35-second Ozen Flow ad: nine numbered shots with a rendered frame, timing, movement, voice line and transition for each. A person reads it to approve the film or give notes by shot number. Cream board with chrome and gradient frames; also called a shot list or animatic board.">
+<style>
+@font-face{font-family:Geist;src:url("fonts/Geist-Regular.ttf");font-weight:400}@font-face{font-family:Geist;src:url("fonts/Geist-Medium.ttf");font-weight:500 700}
+*{box-sizing:border-box}html{background:#EFEEEA}body{margin:0;color:#141414;font-family:Geist,system-ui,sans-serif;font-size:17px;line-height:1.45}
+.board{max-width:1800px;margin:0 auto;padding:clamp(20px,3vw,48px)}header{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;align-items:end;margin-bottom:44px}
+h1{margin:0;font-weight:500;font-size:clamp(44px,5.4vw,88px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}header p{margin:0;max-width:62ch;font-size:19px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:40px 24px}
+.f{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#111}.f img{display:block;width:100%;height:100%}
+.h{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px;font-size:23px;font-weight:500;letter-spacing:-.025em}.h time{margin-left:auto;font-size:16px;font-weight:400;letter-spacing:0;color:#5d5d5a;font-variant-numeric:tabular-nums;white-space:nowrap}
+dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:5px 10px}dt{color:#5d5d5a}dd{margin:0}.vo{color:#2748C0}
+</style></head><body><main class="board"><header><h1>Ozen Flow ad, storyboard</h1><p>One chrome star, the one inside the Ö, travels through the whole film. It starts as a dead grey shape on a post nobody stops for, wakes up, makes everything Ozen Flow makes, and ends as your logo. 35 seconds, 9 shots, one continuous move with no cross dissolves.</p></header><ol id="g"></ol></main>
+<script>
+const S=[
+['0.0–3.5 s','Still','Still gets scrolled past.','A wall of identical grey posts. The middle one says what everyone knows.','The wall slides up like a feed, then the camera pushes in on the middle post.','The post fills the frame and goes black. Its grey star is still there.'],
+['3.5–7.0 s','The star wakes up','So we make it move.','The same star turns from grey stone to brand chrome.','One glint runs across it, then it starts to turn, slowly at first.','The glint floods the frame with Ozen cream.'],
+['7.0–11.5 s','Motion graphics','Motion graphics that carry your message.','The star flies and pulls a ribbon of the brand gradient behind it.','The ribbon folds and curls. The camera follows the star the whole way.','The ribbon unrolls flat and becomes the gradient backdrop. Its end stiffens into a phone.'],
+['11.5–16.5 s','Product videos','Product videos that show, not tell.','An app opens up into floating layers. The interface is abstract, so there are no invented numbers.','Layers lift off one by one: chart, graph, switch, button. The phone keeps turning one way.','The layers snap shut, turn edge-on, and come round as letters.'],
+['16.5–20.5 s','Brand assets','Logos and type, brought to life.','Flat type becomes solid, with the star between the letters.','The letters press out to full depth and tilt towards the star as it spins.','The star passes the camera. Behind it, the letters have become three screens.'],
+['20.5–25.0 s','Social and digital ads','Ads made for every feed.','One film plays in three crops at once: wide, tall and square.','The star turns in sync on all three screens while the gradients move behind it.','The tall screen grows until its gradient is the whole frame.'],
+['25.0–28.5 s','The question','Tell us what you want people to feel.','The quiet moment. The star alone, with a question to the viewer.','Only the gradient drifts and the star turns. Everything else stops.','The star holds its place while the text clears.'],
+['28.5–31.0 s','The mark','(no voice, sound only)','The peak. The star turns out to be the middle of the Ö.','Two chrome arcs sweep in and lock round the star. The two dashes land: click, click.','The mark shrinks into place as the first letter of ÖZEN.'],
+['31.0–35.0 s','End card','Ozen Flow. Bring your brand to life.','ÖZEN Flow, your line from the website, and the address.','Z, E and N slide out from the mark, one band of light crosses, then it holds dead centre.','End.']];
+document.getElementById('g').innerHTML=S.map(([t,h,v,d,m,x],i)=>`<li><div class="f"><img src="frames/${i+1}.jpg" alt="Shot ${i+1}: ${d}"></div><div class="h"><span>${i+1}. ${h}</span><time>${t}</time></div><dl><dt>See</dt><dd>${d}</dd><dt>Moves</dt><dd>${m}</dd><dt>Voice</dt><dd class="vo">${v}</dd><dt>Becomes</dt><dd>${x}</dd></dl></li>`).join('');
+</script></body></html>
