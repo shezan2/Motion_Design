@@ -43,4 +43,8 @@ env_rx = mono([(0, PI / 2), (3.0, PI / 2), (3.9, .0), (6.2, .0), (7.2, 1.45), (3
 _h = [mono([(t, v[i]) for t, v in [(10.9, (1.75, -.40, .10, -.10, 1, .62)), (11.9, (.42, -.40, .06, .06, 1, .62)), (15.9, (.40, -.40, .06, .16, 1, .62)), (16.9, (1.8, -.40, .10, .30, 1, .62)), (24.0, (.18, -.22, .06, .10, 1, .9)), (25.05, (.18, -.22, .06, .12, 1, .9)), (28.4, (.20, -.24, .06, .30, 1, .86)), (29.6, (.42, -.42, .05, .40, 1, .62)), (30.6, (.42, -.42, .05, .46, 1, .62)), (31.6, (.20, .22, .09, .80, 1, .62)), (35, (.20, .22, .09, .98, 1, .62))]]) for i in range(6)]
 heat_at = lambda t: [f(t) for f in _h]
 SCR = {'ad169': (.44, -.34, .07, 1., .62), 'ad916': (.40, -.10, .08, 1., .50), 'ad11': (.42, .16, .07, 1., .62)}     # base, slope, amp, freq, spread on each ad screen
+def scr_z(t): g = grow(t); return .40 * (1 - g) - 1.1 * g + .04 * (1 + 5.6 * g)      # front of the middle screen: it backs away as it grows
+def clear(have, need, w=.02): return need + w * math.log1p(math.exp((have - need) / w)) if (have - need) / w < 30 else have
+def star_front(t): return clear(star_z(t), scr_z(t) + 1.12 * star_s(t) * abs(math.sin(star_ry(t))) + .06) if 20.58 <= t < 25.1 else star_z(t)      # a turning star never sinks into the screen behind it
+def side_front(t): return clear(.42, .05 + .57 * abs(math.sin(star_ry(t))) + .06)
 def scr_phase(t): return .05 + .16 * (t - 20.5)

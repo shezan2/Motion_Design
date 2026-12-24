@@ -77,7 +77,7 @@ def state(t):
     if t < 3.95: S[wall] = (pos, R, (k,) * 3); S[scroll] = ((0, sy, 0), (0, 0, 0), (1, 1, 1)); p = pos + q @ (Vector((0, .56 + sy, .62)) * k); S[STAR] = (p, R, (.38 * k,) * 3)
     else:
         z0 = 0.
-        x, y, z = K.star_x(t), K.star_y(t), K.star_z(t); s = K.star_s(t); rx, ry, rz = K.star_rx(t), K.star_ry(t), K.star_rz(t)
+        x, y, z = K.star_x(t), K.star_y(t), K.star_front(t); s = K.star_s(t); rx, ry, rz = K.star_rx(t), K.star_ry(t), K.star_rz(t)
         if t > 25.0:
             j = K.sm((t - 28.45) / .95); ms_ = K.mark_s(t); mx, my = K.mark_x(t), K.mark_y(t); mr = K.mark_ry(t); mz = .3 * (1 - j); x = K.mix(x, mx + SC[0] * ms_ * math.cos(mr), j); y = K.mix(y, my + SC[1] * ms_, j); z = K.mix(z, -SC[0] * ms_ * math.sin(mr), j); s = K.mix(s, ms_, j); ry += mr * j
         S[STAR] = ((x, y, z), (rx, ry, rz), (max(s, 1e-4),) * 3)
@@ -91,8 +91,8 @@ def state(t):
     if 20.4 < t < 25.2:
         gr = K.grow(t)
         for i, (g, V, n, st, (x, z)) in enumerate(SCR):
-            sc_ = Q * K.out(20.45, 21.2, 3)(t) if i == 1 else Q * (.6 + .4 * K.out(20.45, 21.2, 3)(t)); sc_ = Q * (.55 + .45 * K.out(20.45, 21.2, 3)(t)); S[g] = ((x * (.35 + .65 * K.out(20.45, 21.25, 3)(t)) + (0 if i == 1 else (-7, 0, 7)[i] * gr), -.30 + (.30 * gr if i == 1 else 0), z if i != 1 else z * (1 - gr) - .2 * gr), (0, K.scr_ry[i](t) * (1 - gr), 0), ((sc_ * (1 + 5.6 * gr) if i == 1 else sc_),) * 3)
-            if st: S[st] = ((0, 0, .42), (.12, K.star_ry(t), 0), (1.1,) * 3)
+            sc_ = Q * K.out(20.45, 21.2, 3)(t) if i == 1 else Q * (.6 + .4 * K.out(20.45, 21.2, 3)(t)); sc_ = Q * (.55 + .45 * K.out(20.45, 21.2, 3)(t)); S[g] = ((x * (.35 + .65 * K.out(20.45, 21.25, 3)(t)) + (0 if i == 1 else (-7, 0, 7)[i] * gr), -.30 + (.30 * gr if i == 1 else 0), z if i != 1 else z * (1 - gr) - 1.1 * gr), (0, K.scr_ry[i](t) * (1 - gr), 0), ((sc_ * (1 + 5.6 * gr) if i == 1 else sc_),) * 3)
+            if st: S[st] = ((0, 0, K.side_front(t)), (.12, K.star_ry(t), 0), (1.1,) * 3)
     if t > 28.4:
         S[mark] = ((K.mark_x(t), K.mark_y(t), 0), (0, K.mark_ry(t), 0), (K.mark_s(t),) * 3)
         for i, o in enumerate(ARC): k = K.arc[i](t); an = (1 - k) * 2.7; r = 1 + 2.4 * (1 - k); q = Matrix.Rotation(an, 3, 'Z') @ Vector((SC[0], SC[1], 0)); S[o] = ((SC[0] - q[0] * r, SC[1] - q[1] * r, 1.2 * (1 - k)), (0, 0, an), (r,) * 3)

@@ -26,6 +26,7 @@ def frame(f):
     if r is not None:
         r = r.astype('f4') / 255; a = r[..., 3:]; c = r[..., 2::-1] * a
         if r.shape[1] != W: c = cv2.resize(c, (W, H), interpolation=cv2.INTER_CUBIC); a = cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]
+        if 24.4 < t < 25.1: k = .6 * INK * K.smo(24.45, 24.98)(t); c = c + a * k * (1 - c)      # the ad's black becomes the stage's black
         im = np.clip(c + im * (1 - np.clip(a, 0, 1)), 0, 1)
     k = MAP.get(str(f))
     if k is not None:

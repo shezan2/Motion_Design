@@ -2,9 +2,7 @@
 
 A 35-second ad for **Ozen Flow**, Ozen Digital's motion design studio. Rendered in Blender (Cycles), with type set in the brand font.
 
-**Status: storyboard, waiting for approval.** No animation has been rendered yet.
-
-Open [`storyboard/index.html`](storyboard/index.html) for the nine shots.
+**The film: [`film/ozen-flow-ad-16x9.mp4`](film/ozen-flow-ad-16x9.mp4)** (1920 x 1080, 24 fps, 35 s). The nine-shot storyboard it was built from is in [`storyboard/index.html`](storyboard/index.html).
 
 ## The idea
 
@@ -16,6 +14,25 @@ The chrome star inside the Ö travels through the whole film. It starts as a dea
 - Font: Geist, the website's font. Colours: the brand board's gradient, plus cobalt `#2748C0`, cream `#EFEEEA` and ink `#141414`.
 - Services and the line "Bring your brand to life": the Ozen Flow page on ozendigital.co.
 - The app interface in shot 4 is abstract and invented. It shows no numbers or client names.
+
+## Sound
+
+There is no music. The voice and every sound effect were generated with ElevenLabs.
+
+- Voice: Laurel (Warm, Kind & Confident), `audio/voice/take_a.mp3`.
+- Effects: `audio/sfx/`. `tools/mix.py` places them on the same beats that drive the picture.
+- The voice is AI-made, so posts on Instagram need its AI label.
+
+## Rebuild the film
+
+Every beat, voice cue and on-screen line is in `tools/film.py`. Change it there and both picture and sound follow.
+
+```bash
+python blender/animate.py render/raw 1920 12 0 840           # about 2 hours on 4 cores as two runs side by side (OZ_THREADS=2); skips finished frames
+python tools/comp.py cues x render/cues.json 1920 && node tools/type.mjs render/cues.json render/type
+python tools/comp.py render/raw render/type render/picture.mp4 1920
+python tools/mix.py render/audio
+```
 
 ## Rebuild the storyboard frames
 
