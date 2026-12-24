@@ -1,7 +1,7 @@
 # One sentence. (Claude Opus 5.6 spec ad)
 
 A 36 second, 16:9 clay-model film built in Blender from code. No music, no voiceover, no AI image or video model. The sound effects are generated with ElevenLabs.
-**Status: storyboard approved, 720p preview rendering.**
+**Status: storyboard approved, 720p preview ready (`video/opus-5-6-ad-720p.mp4`). 1080p final waits for notes.**
 
 Spec ad. Not affiliated with Anthropic. "Claude" and the Claude mark belong to Anthropic. Don't publish it as official or run it as paid advertising without permission.
 
