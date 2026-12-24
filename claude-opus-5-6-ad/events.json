@@ -1,0 +1,198 @@
+[
+{
+"name": "blink",
+"t": 0.8
+},
+{
+"name": "word0",
+"t": 2.009
+},
+{
+"name": "word1",
+"t": 2.827
+},
+{
+"name": "word2",
+"t": 3.236
+},
+{
+"name": "word3",
+"t": 3.509
+},
+{
+"name": "stop",
+"t": 4.9
+},
+{
+"name": "swell",
+"t": 5.5
+},
+{
+"name": "press",
+"t": 6.26
+},
+{
+"name": "press.low",
+"t": 6.28
+},
+{
+"name": "box.sink",
+"t": 7.0
+},
+{
+"name": "ring0",
+"t": 7.2
+},
+{
+"name": "ring1",
+"t": 7.62
+},
+{
+"name": "ring2",
+"t": 8.04
+},
+{
+"name": "ring3",
+"t": 8.46
+},
+{
+"name": "ring4",
+"t": 8.88
+},
+{
+"name": "gallery",
+"t": 9.6
+},
+{
+"name": "gallery.low",
+"t": 9.62
+},
+{
+"name": "lamp",
+"t": 11.5
+},
+{
+"name": "page",
+"t": 11.7
+},
+{
+"name": "sweep",
+"t": 13.4
+},
+{
+"name": "bar0",
+"t": 15.5
+},
+{
+"name": "bar1",
+"t": 15.3
+},
+{
+"name": "bar2",
+"t": 15.1
+},
+{
+"name": "bar3",
+"t": 14.9
+},
+{
+"name": "bar4",
+"t": 14.7
+},
+{
+"name": "bar5",
+"t": 14.5
+},
+{
+"name": "bar6",
+"t": 14.3
+},
+{
+"name": "roof0",
+"t": 17.8
+},
+{
+"name": "roof1",
+"t": 17.6
+},
+{
+"name": "roof2",
+"t": 17.4
+},
+{
+"name": "roof3",
+"t": 17.2
+},
+{
+"name": "roof4",
+"t": 17.0
+},
+{
+"name": "roof5",
+"t": 16.8
+},
+{
+"name": "roof6",
+"t": 16.6
+},
+{
+"name": "fix.lift",
+"t": 18.75
+},
+{
+"name": "fix.land",
+"t": 19.85
+},
+{
+"name": "fix.low",
+"t": 19.87
+},
+{
+"name": "dawn",
+"t": 21.6
+},
+{
+"name": "page.out",
+"t": 20.8
+},
+{
+"name": "island",
+"t": 23.8
+},
+{
+"name": "island.low",
+"t": 25.7
+},
+{
+"name": "patter1",
+"t": 24.1
+},
+{
+"name": "patter2",
+"t": 26.4
+},
+{
+"name": "sink",
+"t": 30.1
+},
+{
+"name": "pull",
+"t": 31.3
+},
+{
+"name": "word",
+"t": 32.4
+},
+{
+"name": "word.knock",
+"t": 32.4
+},
+{
+"name": "opus",
+"t": 32.9
+},
+{
+"name": "cta",
+"t": 33.5
+}
+]

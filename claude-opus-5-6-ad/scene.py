@@ -7,15 +7,15 @@ from svgelements import Path
 OUT, WIDTH, SAMPLES, _, TIMES = kit.args(); FPS = 24
 # ---------------- every beat time, in one place ----------------
 END = 36.0
-B = dict(type0=1.9, type1=4.9, caret2btn=5.0, press=6.1, tower=6.7, step=0.42, lampon=11.4, dusk0=11.0, dusk1=12.6, page=11.6, bars=13.2, fix=18.6,
-         dawn0=20.6, dawn1=22.4, island=23.3, grow=23.5, sink=30.0, word=31.2)
+B = dict(type0=1.9, type1=4.9, caret2btn=5.0, press=6.1, tower=6.7, step=0.42, lampon=11.4, dusk0=11.0, dusk1=12.6, page=11.6, bars=14.0, fix=18.6,
+         dawn0=20.6, dawn1=22.4, island=23.3, grow=23.5, sink=30.0, word=31.5)
 sm = T.sm
 def k(t, a, d): return sm((t - a) / d)                               # soft start and landing
 def out(t, a, d): u = max(0, min(1, (t - a) / d)); return 1 - (1 - u) ** 3   # fast, then slow for longer
 def lerp(a, b, u): return a + (b - a) * u
 # ---------------- look ----------------
 sc = kit.fresh(); sc = kit.setup(WIDTH, SAMPLES, FPS); sc.render.use_motion_blur = False; sc.render.film_transparent = False; sc.cycles.max_bounces = 5
-sc.render.threads_mode = 'AUTO'; sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'
+sc.cycles.denoising_quality = 'BALANCED'; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.adaptive_threshold = 0.1; sc.render.threads_mode = 'AUTO'; sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'
 def srgb(h): h = h.lstrip('#'); return tuple(((c / 12.92) if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4) for c in (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)))
 def clay(name, hexc, rough=0.62, bump=0.12, scale=7.0, sss=0.06):   # matte modelling clay: soft thumb dents plus a fine grain
     m = kit.mat(name, srgb(hexc), rough, sss=sss); nt = m.node_tree; p = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord'); prev = None
@@ -135,7 +135,7 @@ def house(a, r, w, h, wall, roofm, born, hero=False):
     dr = [box('w', 0.03, w * 0.20, w * 0.30, INK, g, 0.01), box('w', w * 0.20, 0.03, w * 0.30, INK, g, 0.01), box('w', w * 0.20, 0.03, w * 0.30, INK, g, 0.01)]; dr[0].location = (w / 2, 0, h * 0.45); dr[1].location = (0, -w / 2, h * 0.45); dr[2].location = (0, w / 2, h * 0.45)
     houses.append(dict(g=g, h=h, p=p, born=born, hero=hero, roof=rf, wins=dr, base=g.location.copy(), rot=math.radians(m), r=r, a=m, w=w))
 HT = [1.0, 1.55, 1.25, 2.0, 1.7, 2.35, 1.4]; n = 0
-for j in range(7): house(ROW[0], 3.3 + j * 1.18, 0.74, HT[j], [CREAM, CORAL, BLUE, CREAM, GREEN, CREAM, CORAL][j], CORAL, B['bars'] + 0.24 * j, True)
+for j in range(7): house(ROW[0], 3.3 + j * 1.18, 0.74, HT[j], [CREAM, CORAL, BLUE, CREAM, GREEN, CREAM, CORAL][j], CORAL, B['bars'] + 0.2 * (6 - j), True)
 heroes = [h for h in houses]; CROOK = heroes[3]
 for (a, L) in rays:
     if a == ROW[0]: continue
@@ -172,13 +172,20 @@ CAM = T.tracks([
     (12.0, (-0.8,  0.6, 3.20,   27.0, 84,   21,  2.0)),
     (15.5, (CX * .86, CY * .86, 1.70, 23.0, 126, 34, 2.4)),
     (19.2, (CX,    CY,  1.35,   16.5, 158,  31,  1.6)),
-    (22.6, (CX * .12, CY * .12, 3.45, 34.0, 214, 31, 2.6)),
+    (22.6, (CX * .20, CY * .20, 2.9, 36.5, 214, 32, 2.6)),
     (26.0, (0.0,   0.0, 1.0,    46.0, 292,  46,  4.0)),
     (29.8, (0.0,   0.0, 0.0,    98.0, 360,  90,  9.0)),
     (33.6, (43.0,  0.0, 0.0,    285.0, 360, 90,  9.0)),
     (END,  (43.0,  0.0, 0.0,    285.0, 360, 90,  9.0))])
+def isle_scale(t): return lerp(0.07, 1, sm((t - B['island']) / 3.7))
+def reached(r): return next(i / 50 for i in range(int(B['island'] * 50), int(END * 50)) if isle_scale(i / 50) * 14.6 > min(r + 0.7, 14.4))
+def isle_top(t, r): return sm((isle_scale(t) * 14.6 - r - 0.1) / 1.6) if t >= B['island'] else 0
+for h_ in houses:
+    if not h_['hero']: h_['born'] = max(h_['born'], reached(h_['r']) + 0.1)
+trees = [(g, max(b, reached(g.location.length) + 0.15)) for g, b in trees]
 def beam_az(t): return math.radians(ROW[0]) - 2.1 + out(t, B['lampon'], 7.2) * 2.1 + 0.0   # one slow sweep that arrives on the crooked house
-def setf(t):
+def setf(t_cam):
+    t = math.floor(t_cam * 12 + 1e-4) / 12
     # sentence
     typed = k(t, B['type0'], B['type1'] - B['type0']); u = max(0.0, min(1.0, (t - B['type0']) / (B['type1'] - B['type0']))); pos = u * len(LINE); i = min(int(pos), len(LINE)); sinkbox = k(t, B['tower'] + 0.2, 1.8); boxz = -sinkbox * 0.75
     slab.location.z = SH + boxz; slab.hide_render = sinkbox >= 1
@@ -202,28 +209,28 @@ def setf(t):
     if t < B['dawn0']: sun = -128 - 22 * k(t, 0, B['dawn0'])
     else: sun = -150 + 285 * k(t, B['dawn0'], B['sink'] + 0.8 - B['dawn0']); 
     big = max(1.0, CAM(t)[3] / 26); D = 17 * big; tx = CAM(t)[0]; e = math.radians(se); key.location = (tx + D * math.cos(e) * math.cos(math.radians(sun)), D * math.cos(e) * math.sin(math.radians(sun)), D * math.sin(e)); key.rotation_quaternion = (Vector((tx, 0, 0)) - key.location).to_track_quat('-Z', 'Y')
-    key.data.size = key.data.size_y = 5.0 * big; key.data.energy = 3900 * big ** 2 * (1 - 0.965 * dusk); key.data.color = [lerp(q, w_, dusk) for q, w_ in zip((1, 0.955, 0.90), (0.45, 0.6, 1.0))]
+    key.data.size = key.data.size_y = 5.0 * big; key.data.energy = 3900 * big ** 2 * (1 - 0.965 * dusk); key.data.energy *= lerp(1, 0.76, k(t, 23, 5)); key.data.color = [lerp(q, w_, dusk) for q, w_ in zip((1, 0.955, 0.90), (0.45, 0.6, 1.0))]
     wbg.inputs[0].default_value = (lerp(1.0, 0.16, dusk), lerp(0.95, 0.24, dusk), lerp(0.89, 0.48, dusk), 1); wbg.inputs[1].default_value = lerp(0.36, 0.13, dusk)
-    if t > B['word'] - 1: g = k(t, B['word'] - 1.0, 2.2); wbg.inputs[1].default_value = lerp(0.36, 0.40, g); key.data.energy *= lerp(1, 0.86, g)
+    if t > B['word'] - 1: g = k(t, B['word'] - 1.0, 2.2); wbg.inputs[1].default_value = lerp(0.36, 0.40, g); pass
     lamp = k(t, B['lampon'], 0.7) * (1 - k(t, B['dawn0'], 1.4)); LAMP.node_tree.nodes['Emission'].inputs[1].default_value = 0.6 + 22 * lamp
     lz = tower.location.z + top.location.z + 0.48; az = beam_az(t); reach = lerp(9.0, CROOK['r'], k(t, 14, 3.5)); tilt = math.atan2(lz - 0.9, reach); beam.location = (0.5 * math.cos(az), 0.5 * math.sin(az), lz); beam.rotation_euler = Euler((math.pi / 2 - tilt, 0, az - math.pi / 2)); sd.energy = 9000 * lamp; sd.spot_size = math.radians(lerp(38, 26, k(t, 15, 3)))
     cone.location = beam.location; cone.rotation_euler = Euler((0, tilt, az)); amp.inputs[1].default_value = 0.20 * lamp; cone.hide_render = lamp < 0.01
     # page and town
-    isl = k(t, B['island'], 2.6); pg = out(t, B['page'], 1.3) * (1 - k(t, B['dawn0'], 1.5)); page.location = (PCX, PCY, -0.06 + 0.065 * pg); page.rotation_euler = (0, 0, PAGEROT); page.hide_render = pg <= 0
+    isl = k(t, B['island'], 0.9); iss = isle_scale(t); isle.scale = (iss, iss, 1); pg = out(t, B['page'], 1.3) * (1 - k(t, B['dawn0'], 1.5)); page.location = (PCX, PCY, -0.06 + 0.065 * pg); page.rotation_euler = (0, 0, PAGEROT); page.hide_render = pg <= 0
     isle.location.z = -IH / 2 - 0.02 + isl * (IH); isle.hide_render = isl <= 0; ground = max(0, isle.location.z + IH / 2) if isl > 0 else 0
     fx = k(t, B['fix'], 1.3)
     for h_ in houses:
-        q = out(t, h_['born'], 1.0); g = h_['g']; sinkh = k(t, B['sink'] - 0.5 + 0.05 * h_['r'], 1.2); full = h_['h'] + h_['p'] + 0.1; g.location = h_['base'] + Vector((0, 0, ground - (1 - q) * full - sinkh * (full + 0.5))); vis = q > 0.001 and sinkh < 1; rq = h_['rot']
+        q = out(t, h_['born'], 1.0); g = h_['g']; sinkh = k(t, B['sink'] - 0.5 + 0.05 * h_['r'], 1.2); full = h_['h'] + h_['p'] + 0.1; g.location = h_['base'] + Vector((0, 0, ground * isle_top(t, h_['r'] - (0.6 if h_['hero'] else 0)) - (1 - q) * full - sinkh * (full + 0.5))); vis = q > 0.001 and sinkh < 1; rq = h_['rot']
         if h_ is CROOK: lift = math.sin(math.pi * max(0, min(1, (t - B['fix']) / 1.3))) * 0.35; off = (1 - fx); rq += math.radians(36) * off; n_ = Vector((-math.sin(h_['rot']), math.cos(h_['rot']), 0)); g.location += n_ * -0.55 * off + Vector((0, 0, lift))
-        g.rotation_quaternion = Euler((0, 0, rq)).to_quaternion(); rfp = out(t, h_['born'] + (2.6 if h_['hero'] else 0.0), 0.9); h_['roof'].scale = (max(rfp, .01),) * 3
+        g.rotation_quaternion = Euler((0, 0, rq)).to_quaternion(); rfp = out(t, h_['born'] + (2.3 if h_['hero'] else 0.0), 0.9); h_['roof'].scale = (max(rfp, .01),) * 3
         for c_ in g.children_recursive: c_.hide_render = not vis
         for c_ in h_['roof'].children: c_.hide_render = not vis or rfp < 0.02
         for c_ in h_['wins']: c_.hide_render = not vis or rfp < 0.3
     for g, born in trees: q = out(t, born, 0.8); s2 = k(t, B['sink'], 1.2); g.location.z = ground - s2 * 1.2; g.scale = (max(q, .01),) * 3; [setattr(c_, 'hide_render', q < 0.02 or s2 >= 1) for c_ in g.children]
     # wordmark rises out of the paper
-    wq = out(t, B['word'], 1.4); wm.location = (20.5, 0, -0.2 + wq * 0.40); wm.scale = (1, 1, 1); wm.hide_render = wq <= 0
+    wq = max(0, min(1, (t - B['word']) / 1.6)); wm.rotation_euler = (0, 0.032 * (1 - wq) ** 2, 0); wm.location = (20.5, 0, -0.2 + k(t, B['word'], 0.5) * 0.40); wm.scale = (1, 1, 1); wm.hide_render = wq <= 0
     # camera
-    x, y, zc, d, azc, el, fs = CAM(t); a, e = math.radians(azc), math.radians(el); cam.location = (x + d * math.cos(e) * math.sin(a), y - d * math.cos(e) * math.cos(a), zc + d * math.sin(e)); cam.rotation_euler = Euler((math.pi / 2 - e, 0, a)); cam.data.dof.focus_distance = d; cam.data.dof.aperture_fstop = fs * 0.12
+    x, y, zc, d, azc, el, fs = CAM(t_cam); a, e = math.radians(azc), math.radians(el); cam.location = (x + d * math.cos(e) * math.sin(a), y - d * math.cos(e) * math.cos(a), zc + d * math.sin(e)); cam.rotation_euler = Euler((math.pi / 2 - e, 0, a)); cam.data.dof.focus_distance = d; cam.data.dof.aperture_fstop = fs * 0.12
 if __name__ == '__main__':
     import time; os.makedirs(OUT, exist_ok=True)
     for t in (TIMES or [i / FPS for i in range(int(END * FPS))]):

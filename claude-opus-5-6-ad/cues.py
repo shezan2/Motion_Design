@@ -1,0 +1,30 @@
+# Builds events.json and cues.json from the beat times in scene.py, so a re-timed film re-times its own sound.
+# python cues.py && python mix.py cues.json sound.wav --lib sounds --events events.json --quant 12 --len 36 --gain 10
+import re, json, os; H = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(H, 'scene.py')).read(); B = eval(re.search(r"B = (dict\(.*?\))\nsm", src, re.S).group(1)); LINE = 'Build me a lighthouse.'
+E, C = [], []
+def cue(name, t, file, db, **k): E.append(dict(name=name, t=round(t, 3))); C.append(dict(event=name, file=file, db=db, **k))
+def bed(file, a, b, db, **k): C.append(dict(type='bed', file=file, at=a, to=b, db=db, **k))
+# air under everything, then night, then morning. Real sea sounds only, nothing tonal: the brief is no music
+bed('night-sea', 0, 11.6, -21, fade_in=1.0, fade_out=1.2, lp=3500)
+bed('night-sea', B['dusk0'] - 1.4, B['dawn0'] + 1.6, -15, fade_in=2.0, fade_out=2.0, **{'from': 2})
+bed('morning-sea', B['dawn0'], 36, -15, fade_in=2.5, fade_out=2.0, env=[[B['dawn0'], 0], [30, 0], [33, -5]])
+cue('blink', 0.80, 'clay-tap', -23, pitch=.8, lp=3000)
+for i, m in enumerate(re.finditer(r'\S+', LINE)): cue(f'word{i}', B['type0'] + (B['type1'] - B['type0']) * (m.start() + .8) / len(LINE), 'clay-tap', -15 - (i % 2) * 1.5, pitch=[.92, 1.06, 1.14, .88][i % 4], pan=-.35 + .2 * i)
+cue('stop', B['type1'], 'clay-tap', -16, pitch=1.2, pan=.2)
+cue('swell', B['caret2btn'] + .5, 'soft-whoosh', -37, lp=3000)
+cue('press', B['press'] + .16, 'button-press', -12, align='peak'); cue('press.low', B['press'] + .18, 'low-thump', -19, lp=900)
+cue('box.sink', B['tower'] + .3, 'stone-slide', -21, align='start', dur=1.6, lp=2500)
+for j in range(5): cue(f'ring{j}', B['tower'] + B['step'] * j + .5, 'block-knock', -14 - .4 * j, pitch=.78 + .07 * j)
+cue('gallery', B['tower'] + B['step'] * 5 + .8, 'block-knock', -12, pitch=1.18); cue('gallery.low', B['tower'] + B['step'] * 5 + .82, 'low-thump', -19)
+cue('lamp', B['lampon'] + .1, 'lamp-on', -10); cue('page', B['page'] + .1, 'paper-slide', -17, align='start', dur=1.8)
+cue('sweep', 13.4, 'soft-whoosh', -36, lp=2200, pitch=.8)
+for j in range(7): cue(f'bar{j}', B['bars'] + .2 * (6 - j) + .3, 'block-knock', -16, pitch=[.95, 1.0, .98, 1.08, 1.04, 1.14, 1.0][j], pan=-.3 + .1 * j)
+for j in range(7): cue(f'roof{j}', B['bars'] + .2 * (6 - j) + 2.3 + .3, 'clay-tap', -19, pitch=1.0 + .05 * (j % 3), pan=-.3 + .1 * j)
+cue('fix.lift', B['fix'] + .15, 'clay-tap', -18, pitch=.85); cue('fix.land', B['fix'] + 1.25, 'block-knock', -12, pitch=.9); cue('fix.low', B['fix'] + 1.27, 'low-thump', -20)
+cue('dawn', B['dawn0'] + 1.0, 'soft-whoosh', -38, pitch=.75, lp=2600); cue('page.out', B['dawn0'] + .2, 'paper-slide', -22, align='start', dur=1.4)
+cue('island', B['island'] + .5, 'stone-slide', -17, align='start', dur=2.6, lp=2800, pitch=.85); cue('island.low', B['island'] + 2.4, 'low-thump', -15)
+cue('patter1', B['grow'] + .6, 'block-patter', -14, align='start', dur=4.2); cue('patter2', B['grow'] + 2.9, 'block-patter', -17, align='start', dur=3.2, pitch=1.15, pan=.3)
+cue('sink', B['sink'] + .1, 'stone-slide', -21, align='start', dur=1.5, lp=2200); cue('pull', B['sink'] + 1.3, 'soft-whoosh', -36, pitch=.8, lp=3000)
+cue('word', B['word'] + .9, 'low-thump', -13); cue('word.knock', B['word'] + .9, 'block-knock', -17, pitch=.8)
+cue('opus', 32.9, 'clay-tap', -17, pitch=.95); cue('cta', 33.5, 'clay-tap', -20, pitch=1.1)
+json.dump(E, open(os.path.join(H, 'events.json'), 'w'), indent=0); json.dump(C, open(os.path.join(H, 'cues.json'), 'w'), indent=0)

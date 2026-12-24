@@ -1,0 +1,370 @@
+[
+{
+"type": "bed",
+"file": "night-sea",
+"at": 0,
+"to": 11.6,
+"db": -21,
+"fade_in": 1.0,
+"fade_out": 1.2,
+"lp": 3500
+},
+{
+"type": "bed",
+"file": "night-sea",
+"at": 9.6,
+"to": 22.200000000000003,
+"db": -15,
+"fade_in": 2.0,
+"fade_out": 2.0,
+"from": 2
+},
+{
+"type": "bed",
+"file": "morning-sea",
+"at": 20.6,
+"to": 36,
+"db": -15,
+"fade_in": 2.5,
+"fade_out": 2.0,
+"env": [
+[
+20.6,
+0
+],
+[
+30,
+0
+],
+[
+33,
+-5
+]
+]
+},
+{
+"event": "blink",
+"file": "clay-tap",
+"db": -23,
+"pitch": 0.8,
+"lp": 3000
+},
+{
+"event": "word0",
+"file": "clay-tap",
+"db": -15.0,
+"pitch": 0.92,
+"pan": -0.35
+},
+{
+"event": "word1",
+"file": "clay-tap",
+"db": -16.5,
+"pitch": 1.06,
+"pan": -0.14999999999999997
+},
+{
+"event": "word2",
+"file": "clay-tap",
+"db": -15.0,
+"pitch": 1.14,
+"pan": 0.050000000000000044
+},
+{
+"event": "word3",
+"file": "clay-tap",
+"db": -16.5,
+"pitch": 0.88,
+"pan": 0.2500000000000001
+},
+{
+"event": "stop",
+"file": "clay-tap",
+"db": -16,
+"pitch": 1.2,
+"pan": 0.2
+},
+{
+"event": "swell",
+"file": "soft-whoosh",
+"db": -37,
+"lp": 3000
+},
+{
+"event": "press",
+"file": "button-press",
+"db": -12,
+"align": "peak"
+},
+{
+"event": "press.low",
+"file": "low-thump",
+"db": -19,
+"lp": 900
+},
+{
+"event": "box.sink",
+"file": "stone-slide",
+"db": -21,
+"align": "start",
+"dur": 1.6,
+"lp": 2500
+},
+{
+"event": "ring0",
+"file": "block-knock",
+"db": -14.0,
+"pitch": 0.78
+},
+{
+"event": "ring1",
+"file": "block-knock",
+"db": -14.4,
+"pitch": 0.8500000000000001
+},
+{
+"event": "ring2",
+"file": "block-knock",
+"db": -14.8,
+"pitch": 0.92
+},
+{
+"event": "ring3",
+"file": "block-knock",
+"db": -15.2,
+"pitch": 0.99
+},
+{
+"event": "ring4",
+"file": "block-knock",
+"db": -15.6,
+"pitch": 1.06
+},
+{
+"event": "gallery",
+"file": "block-knock",
+"db": -12,
+"pitch": 1.18
+},
+{
+"event": "gallery.low",
+"file": "low-thump",
+"db": -19
+},
+{
+"event": "lamp",
+"file": "lamp-on",
+"db": -10
+},
+{
+"event": "page",
+"file": "paper-slide",
+"db": -17,
+"align": "start",
+"dur": 1.8
+},
+{
+"event": "sweep",
+"file": "soft-whoosh",
+"db": -36,
+"lp": 2200,
+"pitch": 0.8
+},
+{
+"event": "bar0",
+"file": "block-knock",
+"db": -16,
+"pitch": 0.95,
+"pan": -0.3
+},
+{
+"event": "bar1",
+"file": "block-knock",
+"db": -16,
+"pitch": 1.0,
+"pan": -0.19999999999999998
+},
+{
+"event": "bar2",
+"file": "block-knock",
+"db": -16,
+"pitch": 0.98,
+"pan": -0.09999999999999998
+},
+{
+"event": "bar3",
+"file": "block-knock",
+"db": -16,
+"pitch": 1.08,
+"pan": 5.551115123125783e-17
+},
+{
+"event": "bar4",
+"file": "block-knock",
+"db": -16,
+"pitch": 1.04,
+"pan": 0.10000000000000003
+},
+{
+"event": "bar5",
+"file": "block-knock",
+"db": -16,
+"pitch": 1.14,
+"pan": 0.2
+},
+{
+"event": "bar6",
+"file": "block-knock",
+"db": -16,
+"pitch": 1.0,
+"pan": 0.3000000000000001
+},
+{
+"event": "roof0",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.0,
+"pan": -0.3
+},
+{
+"event": "roof1",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.05,
+"pan": -0.19999999999999998
+},
+{
+"event": "roof2",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.1,
+"pan": -0.09999999999999998
+},
+{
+"event": "roof3",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.0,
+"pan": 5.551115123125783e-17
+},
+{
+"event": "roof4",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.05,
+"pan": 0.10000000000000003
+},
+{
+"event": "roof5",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.1,
+"pan": 0.2
+},
+{
+"event": "roof6",
+"file": "clay-tap",
+"db": -19,
+"pitch": 1.0,
+"pan": 0.3000000000000001
+},
+{
+"event": "fix.lift",
+"file": "clay-tap",
+"db": -18,
+"pitch": 0.85
+},
+{
+"event": "fix.land",
+"file": "block-knock",
+"db": -12,
+"pitch": 0.9
+},
+{
+"event": "fix.low",
+"file": "low-thump",
+"db": -20
+},
+{
+"event": "dawn",
+"file": "soft-whoosh",
+"db": -38,
+"pitch": 0.75,
+"lp": 2600
+},
+{
+"event": "page.out",
+"file": "paper-slide",
+"db": -22,
+"align": "start",
+"dur": 1.4
+},
+{
+"event": "island",
+"file": "stone-slide",
+"db": -17,
+"align": "start",
+"dur": 2.6,
+"lp": 2800,
+"pitch": 0.85
+},
+{
+"event": "island.low",
+"file": "low-thump",
+"db": -15
+},
+{
+"event": "patter1",
+"file": "block-patter",
+"db": -14,
+"align": "start",
+"dur": 4.2
+},
+{
+"event": "patter2",
+"file": "block-patter",
+"db": -17,
+"align": "start",
+"dur": 3.2,
+"pitch": 1.15,
+"pan": 0.3
+},
+{
+"event": "sink",
+"file": "stone-slide",
+"db": -21,
+"align": "start",
+"dur": 1.5,
+"lp": 2200
+},
+{
+"event": "pull",
+"file": "soft-whoosh",
+"db": -36,
+"pitch": 0.8,
+"lp": 3000
+},
+{
+"event": "word",
+"file": "low-thump",
+"db": -13
+},
+{
+"event": "word.knock",
+"file": "block-knock",
+"db": -17,
+"pitch": 0.8
+},
+{
+"event": "opus",
+"file": "clay-tap",
+"db": -17,
+"pitch": 0.95
+},
+{
+"event": "cta",
+"file": "clay-tap",
+"db": -20,
+"pitch": 1.1
+}
+]
