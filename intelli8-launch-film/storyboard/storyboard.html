@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Storyboard</title>
+<style>
+  /* Use the brand's own font for the whole board. */
+  @font-face { font-family: Brand; src: url("../assets/fonts/manrope-latin-500-normal.woff2"); font-weight: 400; }
+  @font-face { font-family: Brand; src: url("../assets/fonts/manrope-latin-700-normal.woff2"); font-weight: 600 700; }
+  * { box-sizing: border-box; } html, body { margin: 0; background: #0e1614; color: #f2f2f4; font-family: Brand, system-ui, sans-serif; }
+  .board { width: 1920px; padding: 40px 30px; } h1 { margin: 0 0 6px; font-size: 42px; font-weight: 600; letter-spacing: -1.2px; } h1 span { color: #8a8a94; font-weight: 400; }
+  .sub { font-size: 18px; color: #b9b9c1; margin-bottom: 26px; max-width: 1700px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(4, 450px); gap: 30px 26px; }
+  .frame { position: relative; width: 450px; height: 253px; border-radius: 10px; overflow: hidden; background: #111; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .num { display: inline-flex; width: 34px; height: 34px; margin-right: 11px; border-radius: 50%; background: #f5f4ee; color: #0e1614; font-weight: 700; font-size: 18px; align-items: center; justify-content: center; }
+  .hl { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-weight: 600; font-size: 24px; letter-spacing: -0.8px; }
+  .t { font-size: 15px; color: #8fa39b; margin-top: 10px; } .b { font-size: 20px; font-weight: 600; margin: 2px 0 4px; }
+  .vo { margin-top: 6px; font-size: 16px; color: #a7d4c0; } .d { font-size: 16px; color: #b9b9c1; line-height: 1.45; }
+  .mv { margin-top: 7px; font-size: 15px; color: #ff8a63; line-height: 1.4; } .tr { margin-top: 7px; font-size: 15px; color: #2fd0de; line-height: 1.4; }
+</style></head><body>
+<div class="board"><h1>intelli8 Body Composition Scale <span>· “One number, two stories” · 36 s storyboard · v1</span></h1>
+  <div class="sub">One idea: your weight is a single number, but it hides two stories, fat and muscle. The brand’s cyan and coral ribbon tells them apart (cyan = muscle, coral = fat), and by the end it weaves into the 8. Shots 1–5 are Blender, 6–8 use the real app. Orange = what moves, cyan = how this shot becomes the next.</div>
+  <div class="grid" id="g"></div></div>
+<script>
+// [time, frame image (or ''), field colour, headline on the frame, title, VO line, description, motion, transition]
+const S = [
+ [
+  "0.0–3.5 s",
+  "frames/1.jpg",
+  "#111",
+  "",
+  "One number.",
+  "",
+  "A macro on black glass. 72.40 switches on, segment by segment.",
+  "The camera glides low over the glass and slows. A soft streak of light follows it.",
+  "The lit segments lift off the glass and stretch into two strands of colour."
+ ],
+ [
+  "3.5–8.5 s",
+  "frames/2.jpg",
+  "#111",
+  "",
+  "Two stories.",
+  "",
+  "The number holds still. Behind it the ribbon shows what the number hides.",
+  "Coral slowly narrows while cyan widens. 72.40 never changes.",
+  "The ribbon pulls away and we follow it round, straight into the product."
+ ],
+ [
+  "8.5–13.5 s",
+  "frames/3.jpg",
+  "#111",
+  "",
+  "More than weight.",
+  "",
+  "The reveal: the whole scale, lit by one soft light.",
+  "The ribbon sweeps once round the scale and tapers into the printed 8. Slow orbit to the right.",
+  "The orbit carries on as the hand bar rises off the back edge."
+ ],
+ [
+  "13.5–18.0 s",
+  "frames/4.jpg",
+  "#111",
+  "",
+  "Eight electrodes.",
+  "",
+  "The bar lifts on its cord: four foot contacts, four hand contacts.",
+  "The contacts light one at a time, 1 to 8, on a steady beat. The orbit continues.",
+  "Light runs out of the contacts and climbs, drawing a figure."
+ ],
+ [
+  "18.0–23.0 s",
+  "frames/5.jpg",
+  "#111",
+  "",
+  "Five body segments.",
+  "",
+  "Arms, trunk and legs, in the same shape as the app’s own diagram.",
+  "Each segment fills to its real demo reading: coral = fat %, for example trunk 19.1%.",
+  "The figure flattens into the diagram on a phone screen. Sage floods in behind."
+ ],
+ [
+  "23.0–28.0 s",
+  "frames/6.jpg",
+  "#111",
+  "",
+  "Fat and muscle, segment by segment.",
+  "",
+  "The real “Your Results” screen, in the brand’s light sage world.",
+  "The phone turns slowly to face us, and the results scroll on to the history screen.",
+  "We push into the history chart until its line fills the frame."
+ ],
+ [
+  "28.0–32.0 s",
+  "frames/7.jpg",
+  "#111",
+  "",
+  "Follow the change, not one number.",
+  "",
+  "The app’s own six-week body fat trend, 19.8% to 18.2%.",
+  "The line draws itself, the camera travels along it, and coral turns to cyan.",
+  "The line lifts off the chart, curls and twists into the 8."
+ ],
+ [
+  "32.0–36.0 s",
+  "frames/8.jpg",
+  "#111",
+  "",
+  "End card.",
+  "",
+  "The real logo, “Understand your body.” and intelli8.ai, with the wellness note.",
+  "The ribbon locks into the logo and the heart lands last. Perfectly still, dead centre.",
+  "End. For a loop, the 8 can open back into shot 1."
+ ]
+];
+document.getElementById('g').innerHTML = S.map(([t, img, bg, hl, b, vo, d, mv, tr], i) => `<div><div class="frame" style="background:${bg}">${img ? `<img src="${img}">` : ''}${hl ? `<div class="hl">${hl}</div>` : ''}</div>
+  <div class="t"><span class="num">${i + 1}</span>${t}</div><div class="b">${b}</div>${vo ? `<div class="vo">${vo}</div>` : ''}<div class="d">${d}</div>${mv ? `<div class="mv">${mv}</div>` : ''}<div class="tr">→ ${tr}</div></div>`).join('');
+</script></body></html>
