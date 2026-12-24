@@ -6,7 +6,7 @@ def hexc(h):
     h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c)
 def reset(w=1280, h=720, samples=48, top='#ffffff', bottom='#dddddd', ambient=0.7, amb='#ffffff', fog=None):
-    bpy.ops.wm.read_factory_settings(use_empty=True); S['mats'] = {}; S['fog'] = fog
+    bpy.ops.wm.read_factory_settings(use_empty=True); S['mats'] = {}; S['fog'] = fog; S['fogn'] = []
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
     sc.cycles.use_denoising = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .04
     sc.cycles.max_bounces = 5; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.caustics_reflective = False
@@ -20,7 +20,12 @@ def reset(w=1280, h=720, samples=48, top='#ffffff', bottom='#dddddd', ambient=0.
     a.inputs[0].default_value = (*hexc(amb), 1); a.inputs[1].default_value = ambient
     L.new(tc.outputs['Window'], sep.inputs[0]); L.new(sep.outputs['Y'], r.inputs[0]); L.new(r.outputs[0], b.inputs[0])
     L.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); L.new(a.outputs[0], mx.inputs[1]); L.new(b.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0])
-    return sc
+    S['ramp'], S['amb'] = r.color_ramp, a; return sc
+def sky(top, bottom, k=None):   # linear-rgb tuples, so shots can fade the backdrop
+    S['ramp'].elements[0].color = (*bottom, 1); S['ramp'].elements[1].color = (*top, 1)
+    if k is not None: S['amb'].inputs[1].default_value = k
+def fogcol(c):
+    for n in S['fogn']: n.inputs[0].default_value = (*c, 1)
 def mat(col, rough=.35, coat=.3, metal=0, emit=0):
     k = (col, rough, coat, metal, emit)
     if k in S['mats']: return S['mats'][k]
@@ -30,7 +35,7 @@ def mat(col, rough=.35, coat=.3, metal=0, emit=0):
     if S['fog'] and not emit:
         fc, d0, d1, mxv = S['fog']; cd = n.nodes.new('ShaderNodeCameraData'); mr = n.nodes.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'
         for i, v in ((1, d0), (2, d1), (3, 0), (4, mxv)): mr.inputs[i].default_value = v
-        e = n.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*hexc(fc), 1); x = n.nodes.new('ShaderNodeMixShader'); out = n.nodes['Material Output']
+        e = n.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*hexc(fc), 1); S['fogn'].append(e); x = n.nodes.new('ShaderNodeMixShader'); out = n.nodes['Material Output']
         n.links.new(cd.outputs['View Distance'], mr.inputs[0]); n.links.new(mr.outputs[0], x.inputs[0]); n.links.new(p.outputs[0], x.inputs[1]); n.links.new(e.outputs[0], x.inputs[2]); n.links.new(x.outputs[0], out.inputs[0])
     S['mats'][k] = m; return m
 def empty(par=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1):
