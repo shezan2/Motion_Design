@@ -58,16 +58,22 @@ def scale(display='display_full.png', glow=3.0):
     pads = []; mats = []
     for i, (px, py) in enumerate(((367.5, 502.5), (1635, 500), (367.5, 1498), (1636, 1498))):
         X, Y = F(px, py); m = steel(f'pad{i + 1}'); c = rrect(.270, .672, .1349, 20); c2 = rrect(.262, .664, .1309, 20); o = loft(f'pad{i + 1}', [(c, 0), (c, .003), (c2, .006)], m, root); o.location = (X, Y, 0); pads.append(o); mats.append(m)
-    bar = kit.empty('bar', root); Rb, L = .092, 1.80; bm = kit.mat('barskin', (.014, .015, .015), .38); prof = [(-L / 2, 0)]; e = .075
+    bar = kit.empty('bar', root); Rb, L = .092, 1.74; bm = kit.mat('barskin', (.010, .011, .011), .16, coat=.5); prof = [(-L / 2, 0)]; e = .075
     for i in range(1, 13): a = math.pi / 2 * i / 12; prof.append((-L / 2 + e * (1 - math.cos(a)), Rb - e + e * math.sin(a)) if i > 0 else (-L / 2, 0))
     prof = prof[:1] + [(-L / 2, (Rb - e) * .6)] + prof[1:]; prof += [(-x, r) for x, r in reversed(prof)]; n = 64
     V = [(x, r * math.cos(2 * math.pi * j / n), r * math.sin(2 * math.pi * j / n)) for x, r in prof for j in range(n)]; Fc = [(k * n + j, k * n + (j + 1) % n, (k + 1) * n + (j + 1) % n, (k + 1) * n + j) for k in range(len(prof) - 1) for j in range(n)]; mesh('barbody', V, Fc, bm, bar, True)
-    for i, (sx, back) in enumerate(((-1, 0), (1, 0), (-1, 1), (1, 1))):   # two contacts facing up/front as photographed; the matching pair opposite is assumed
-        m = steel(f'pad{i + 5}'); O = dense(rrect(.28, .115, .032, 10)); V = [(0, 0)]; Fc = []; k = len(O); rg = 8
-        for q in range(1, rg + 1): V += [(x * q / rg, y * q / rg) for x, y in O]
-        Fc += [(0, 1 + j, 1 + (j + 1) % k) for j in range(k)]
-        for q in range(rg - 1): Fc += [(1 + q * k + j, 1 + (q + 1) * k + j, 1 + (q + 1) * k + (j + 1) % k, 1 + q * k + (j + 1) % k) for j in range(k)]
-        a0 = math.radians(270 if back else 90); r2 = Rb + .0022; V3 = [(x + sx * .182, r2 * math.cos(a0 - y / r2), r2 * math.sin(a0 - y / r2)) for x, y in V]; o = mesh(f'pad{i + 5}', V3, Fc, m, bar, True); pads.append(o); mats.append(m)
+    def rad(x): d = L / 2 - abs(x); return Rb if d >= e else Rb - e + math.sqrt(max(0, e * e - (e - max(d, 0)) ** 2))   # bar profile, so contacts can follow the rounded ends
+    def contact(name, x0, x1, mid, half, rc, m):            # plate wrapped on the bar from x0 to x1, centred on angle `mid`, corner radius rc
+        nx, ny = 72, 22; V, Fc = [], []; us = [.5 - .5 * math.cos(math.pi * i / nx) for i in range(nx + 1)]
+        for u in us:
+            x = x0 + (x1 - x0) * u; d = min(x - x0, x1 - x); h = half - (0 if d >= rc else (rc - math.sqrt(max(0, rc * rc - (rc - d) ** 2))) / Rb); r = rad(x) + .0024
+            V += [(x, r * math.cos(mid + h * (2 * j / ny - 1)), r * math.sin(mid + h * (2 * j / ny - 1))) for j in range(ny + 1)]
+        for i in range(nx): Fc += [(i * (ny + 1) + j, (i + 1) * (ny + 1) + j, (i + 1) * (ny + 1) + j + 1, i * (ny + 1) + j + 1) for j in range(ny)]
+        o = mesh(name, V, Fc, m, bar, True); pads.append(o); mats.append(m)
+    for i, sx in enumerate((-1, 1)): contact(f'pad{i + 5}', sx * .182 - .14, sx * .182 + .14, math.pi / 2, .0575 / Rb, .032, steel(f'pad{i + 5}'))   # thumbs: two short contacts on top (product photos)
+    for i, sx in enumerate((-1, 1)):                        # fingers: two long polished plates underneath, 1% to 42% of the bar (customer photo of the underside)
+        m = kit.mat(f'pad{i + 7}', (.78, .76, .70), .17, metal=1.0); xs = sorted((sx * L * .49, sx * L * .09)); contact(f'pad{i + 7}', xs[0], xs[1], math.radians(-45), math.radians(57), .035, m)
+    for fx, fy in ((-.80, .84), (.80, .84), (-.82, -.80), (.82, -.80)): loft('foot', [([(fx + .11 * k * math.cos(t), fy + .11 * k * math.sin(t)) for t in [2 * math.pi * q / 40 for q in range(40)]], z) for k, z in ((.92, -.222), (1, -.214), (1, -.17))], body, root)
     bar.location = (0, 1.06, -.055)                                  # parked behind the glass, as in the front photo
     return dict(root=root, bar=bar, pads=pads, mats=mats, display=dm, face=fm)
 def cord(p0, p1, sag=0.0, r=.011, parent=None):
@@ -119,5 +125,5 @@ def figure(fat=None, glow=1.0, height=2.0):
     seg['trunk'] = pill('trunk', 948, 998, 309, 379, 9, 30, glassy('g_trunk', c['trunk'], glow, ft['trunk'])); seg['larm'] = pill('larm', 917, 943, 311, 369, 9, 22, glassy('g_larm', c['larm'], glow, ft['larm'])); seg['rarm'] = pill('rarm', 1003, 1029, 311, 369, 9, 22, glassy('g_rarm', c['rarm'], glow, ft['rarm'])); seg['lleg'] = pill('lleg', 947, 970, 391, 482, 9, 22, glassy('g_lleg', c['lleg'], glow, ft['lleg'])); seg['rleg'] = pill('rleg', 977, 1000, 391, 482, 9, 22, glassy('g_rleg', c['rleg'], glow, ft['rleg']))
     neutral = glassy('g_neutral', (.45, .62, .58), glow * .35); pill('head', 959, 987, 268, 300, 13.9, 26, neutral); pill('neck', 968, 978, 300, 308, 2, 9, neutral); pill('hip', 948, 998, 381, 389, 3, 18, neutral)
     return dict(root=root, seg=seg)
-def stage(col=(.010, .020, .018), rough=.32, z=-.19):
+def stage(col=(.010, .020, .018), rough=.32, z=-.222):
     m = kit.mat('floor', col, rough); o = mesh('floor', [(-30, -30, z), (30, -30, z), (30, 30, z), (-30, 30, z)], [(0, 1, 2, 3)], m); return o

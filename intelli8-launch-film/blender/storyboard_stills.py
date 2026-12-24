@@ -25,8 +25,10 @@ if '3' in which:      # hero: the ribbon sweeps round the scale and tapers into 
     begin(58, (-1.35, -4.55, 3.0), (.02, .16, .10), 5, world=.0); s = M.scale('display_weight.png', 2.2); ambience(); lx, ly = M.F(1113, 1735)
     tail = [(-4.6, 1.2, 1.5), (-2.9, 1.9, 1.25), (-1.2, 1.95, .92), (.55, 1.95, .66), (1.62, 1.25, .48), (1.72, .15, .34), (1.18, -.62, .22), (.55, -.82, .11), (lx + .06, ly + .02, .03)]
     M.ribbon(M.smooth_path(tail, 700, False), .24, 2.35, False, taper=lambda u: 1 - .86 * u ** 1.3, mats=M.ribbon_mats(.20)); save(3)
-if '4' in which:      # bar lifted, eight contacts lit
-    begin(50, (-1.55, -5.2, 3.0), (0, .22, .42), 5, world=.01); s = M.scale('display_weight.png', 2.0); ambience(); s['bar'].location = (0, .80, 1.10); s['bar'].rotation_quaternion = Quaternion((1, 0, 0), .80); M.cord((0, .99, -.05), (0, .82, 1.02)); on_pads(s, .42, col=(0, .62, .78)); save(4)
-if '5' in which:      # current climbs from the contacts, five segments fill
-    begin(46, (-.75, -6.4, 1.75), (0, .1, .84), 5, world=.0); s = M.scale('display_weight.png', 1.6); ambience(); s['bar'].location = (0, -.34, .935); s['bar'].rotation_quaternion = Quaternion((1, 0, 0), 1.0); on_pads(s, .30, col=(0, .62, .78))
-    f = M.figure(glow=.75, height=2.05); f['root'].location = (0, .05, .03); save(5)
+if '4' in which:      # bar lifted and rolled to show the long finger contacts, eight contacts lit
+    begin(50, (-1.55, -5.2, 3.0), (0, .22, .42), 5, world=0); s = M.scale('display_weight.png', 2.0); ambience(); s['bar'].location = (0, .80, 1.10); s['bar'].rotation_quaternion = Quaternion((1, 0, 0), math.radians(-172)); M.cord((0, .99, -.05), (0, .82, 1.02)); on_pads(s, .20, col=(0, .62, .78)); save(4)
+if '5' in which:      # current climbs from the contacts, five segments fill. Seen from behind the body, so its left is our left, as in the app
+    begin(46, (-.95, -6.3, 1.95), (0, .1, .84), 5, world=0); s = M.scale('display_weight.png', 1.6); ambience(); s['bar'].location = (0, .40, .87); s['bar'].rotation_quaternion = Quaternion((1, 0, 0), .75); on_pads(s, .26, col=(0, .62, .78)); M.cord((0, .99, -.05), (0, .42, .79)); light((0, -2.5, 3.2), (3, .5), 40, (0, .4, .87))
+    f = M.figure(glow=.75, height=2.05); f['root'].location = (0, -.05, .03); save(5)
+if 'bar' in which:    # check shot against the customer's photo of the underside
+    begin(70, (0, -1.0, -3.2), (0, 1.0, -.06), world=.35); M.scale('display_weight.png', 1.0); light((2, 3, -4), (4, 4), 200, (0, 1, 0)); save('ar_check')
