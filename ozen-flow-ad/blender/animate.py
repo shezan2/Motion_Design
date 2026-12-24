@@ -108,7 +108,7 @@ def still(t):       # things that are set, not blurred
         for o in ARC: o.hide_render = locked
         WHOLE.hide_render = not locked
         for i, o in enumerate(DASH): o.hide_render = t < K.EV[f'dash{i + 1}'] - .30
-    STAR.hide_render = locked or 11.45 <= t < 16.3 or 20.5 <= t < 20.8; STAR.data.materials[0] = WK if t < 5.2 else CH; SW.inputs[0].default_value = K.mix(-1.6, 1.9, K.sm((t - 3.62) / 1.15))
+    STAR.hide_render = locked or 11.45 <= t < 16.3 or 20.53 <= t < 20.8; STAR.data.materials[0] = WK if t < 5.2 else CH; SW.inputs[0].default_value = K.mix(-1.6, 1.9, K.sm((t - 3.62) / 1.15))
     dk = K.wall_dark(t)
     if t < 4:
         for m in DM: n = m.node_tree.nodes; n['DARK'].inputs[0].default_value = dk; p = n['Principled BSDF'].inputs; p['Specular IOR Level'].default_value = .5 * (1 - dk); p['Emission Strength'].default_value = dk
