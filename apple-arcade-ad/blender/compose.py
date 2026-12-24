@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 FPS, OV, CUT = 24, 3, [84, 216, 348, 480, 612]; HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../storyboard/fonts/InterDisplay-'
 src, dst = sys.argv[1:3]; W, H = Image.open(f'{src}/s1_0000.png').size
 INK = (29, 29, 31)   # text, colour, size and centre (fractions of the height), in, out, weight
-T = [('Press.', INK, .136, .15, .45, 2.0, 1), ('Roll.', (7, 64, 60), .136, .15, 4.6, 7.5, 1), ('Race.', (255,) * 3, .136, .15, 10.5, 13.3, 1), ('Wander.', (255,) * 3, .136, .15, 15.5, 18.0, 1), ('Build.', (92, 21, 55), .136, .13, 21.2, 23.9, 1),
+T = [('Press.', INK, .136, .15, 1.0, 2.05, 1), ('Roll.', (7, 64, 60), .136, .15, 4.6, 6.75, 1), ('Race.', (255,) * 3, .136, .15, 10.5, 13.3, 1), ('Wander.', (255,) * 3, .136, .15, 15.5, 18.0, 1), ('Build.', (92, 21, 55), .136, .13, 21.2, 23.9, 1),
      ('Hundreds of games. No ads.', (255,) * 3, .088, .09, 26.7, 29.3, 1), ('No in-app purchases.', (255,) * 3, .088, .185, 27.3, 29.35, 1), ('Apple Arcade', INK, .15, .66, 31.0, 99, 1), ('Press play.', INK, .068, .785, 31.55, 99, 0), ('Spec ad. Not affiliated with Apple.', (110, 62, 64), .032, .915, 31.9, 99, 0)]
 F = {}
 def ease(k): k = max(0, min(1, k)); return 1 - (1 - k) ** 3
