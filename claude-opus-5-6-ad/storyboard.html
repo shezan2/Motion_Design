@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Storyboard</title>
+<style>
+  /* Use the brand's own font for the whole board. */
+  @font-face { font-family: Brand; src: url("fonts/Newsreader-Text.ttf"); font-weight: 400; }
+  @font-face { font-family: Brand; src: url("fonts/Newsreader-Display.ttf"); font-weight: 600 700; }
+  * { box-sizing: border-box; } html, body { margin: 0; background: #1F1E1B; color: #f2f2f4; font-family: Brand, system-ui, sans-serif; }
+  .board { width: 1920px; padding: 40px 30px; } h1 { margin: 0 0 6px; font-size: 42px; font-weight: 600; letter-spacing: -1.2px; } h1 span { color: #9b968a; font-weight: 400; }
+  .sub { font-size: 21px; color: #cfcabd; margin-bottom: 26px; max-width: 1700px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(3, 602px); gap: 40px 27px; }
+  .frame { position: relative; width: 602px; height: 339px; border-radius: 10px; overflow: hidden; background: #111; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .num { position: absolute; left: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background: #D97757; color: #FAF9F5; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .hl { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-weight: 600; font-size: 24px; letter-spacing: -0.8px; }
+  .t { font-size: 15px; color: #9b968a; margin-top: 10px; } .b { font-size: 23px; font-weight: 600; margin: 2px 0 4px; }
+  .vo { margin-top: 6px; font-size: 14.5px; color: #8BA5FD; } .d { font-size: 17px; color: #cfcabd; line-height: 1.45; }
+  .mv { margin-top: 7px; font-size: 16px; color: #E9A98F; line-height: 1.4; } .tr { margin-top: 7px; font-size: 16px; color: #A9BD8B; line-height: 1.4; }
+</style></head><body>
+<div class="board"><h1>One sentence. <span>· Claude Opus 5.6 spec ad · storyboard v1 · 36 s, 16:9</span></h1>
+  <div class="sub">One lump of clay, one tabletop, one light. The caret becomes the send button, the button becomes a lighthouse, and the world it lights up turns out to be the Claude mark. One unbroken camera that only ever orbits one way and ends looking straight down. No music, no voiceover. Peach = what moves, green = how this shot becomes the next.</div>
+  <div class="grid" id="g"></div></div>
+<script>
+// [time, frame image (or ''), field colour, headline on the frame, title, VO line, description, motion, transition]
+const S = [
+  ['0.0–1.9s', 'frames/1.jpg', '#111', '', 'The caret', '', 'Macro on an empty prompt box. A clay caret blinks by sinking into the surface and rising again.', 'Slow drift back from very close, shallow focus.', 'The caret starts to travel, and letters rise behind it.'],
+  ['1.9–6.1s', 'frames/2.jpg', '#111', '', 'The sentence', '', '“Build me a lighthouse.” rises letter by letter as solid type.', 'The camera follows the caret, then the full box is in frame.', 'The caret swells from a pill into the round send button, and is pressed.'],
+  ['6.1–11.0s', 'frames/3.jpg', '#111', '', 'The build', '', 'The pressed button is the foundation. The prompt box sinks away around it.', 'Five rings telescope up, the gallery opens out, the dome lands. The camera orbits.', 'Daylight fades to dusk, and the lamp comes on.'],
+  ['11.0–16.5s', 'frames/4.jpg', '#111', '', 'The reading', '', 'The beam sweeps over a dense report: line charts, scatter, heat table, small print.', 'As light crosses the page, its bar chart stands up in 3D.', 'The bars get roofs, and the chart becomes a street.'],
+  ['16.5–20.6s', 'frames/5.jpg', '#111', '', 'The check', '', 'One house is crooked. The beam finds it and stops.', 'The house lifts, turns, and settles into line.', 'Night turns to day.'],
+  ['20.6–23.3s', 'frames/6.jpg', '#111', '', 'Dawn', '', 'The lamp goes out, the report sinks back into the paper, and the street stays standing.', 'The one light rises and starts to travel. The camera pulls back past the lighthouse.', 'The paper round the lighthouse swells, and clay streets push up through it.'],
+  ['23.3–28.0s', 'frames/7.jpg', '#111', '', 'The long haul', '', 'Houses and trees spread outwards along the streets, more and more of them.', 'The light arcs over in time-lapse, so every shadow sweeps round.', 'The camera climbs until it looks straight down.'],
+  ['28.0–31.0s', 'frames/8.jpg', '#111', '', 'The reveal', '', 'From directly above, the town is the Claude mark. No text: let the viewer find it.', 'The orbit lands upright.', 'The houses and lighthouse sink back into the clay, leaving the clean mark.'],
+  ['31.0–36.0s', 'frames/9.jpg', '#111', '', 'End card', '', 'The mark slides into the real Claude lockup as the wordmark rises from the paper.', 'Pull back, then a locked, centred hold for 2.4 s.', 'End. “Try it at claude.ai” is the call to action.'],
+];
+document.getElementById('g').innerHTML = S.map(([t, img, bg, hl, b, vo, d, mv, tr], i) => `<div><div class="frame" style="background:${bg}"><div class="num">${i + 1}</div>${img ? `<img src="${img}">` : ''}${hl ? `<div class="hl">${hl}</div>` : ''}</div>
+  <div class="t">${t}</div><div class="b">${b}</div>${vo ? `<div class="vo">${vo}</div>` : ''}<div class="d">${d}</div>${mv ? `<div class="mv">${mv}</div>` : ''}<div class="tr">→ ${tr}</div></div>`).join('');
+</script></body></html>
