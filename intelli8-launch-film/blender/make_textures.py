@@ -47,4 +47,4 @@ def display(name, weight, vals=None, status=True):
             yy = L(0, 576 + 101.5 * i)[1]; number(d, l, L(964, 0)[0], yy, 28, 82, 5, 41, (255, 255, 255)); number(d, r, L(1204, 0)[0], yy, 28, 82, 5, 41, (255, 255, 255))
     out.save(T + name)
 # values are the demo figures shown in intelli8's own app screens (dashboard + full report)
-display('display_weight.png', '72.40'); display('display_full.png', '72.40', [('18.2', '22.8'), ('80.2', '5.5'), ('60.1', '7.0')]); print('ok')
+display('display_weight.png', '72.40'); display('display_full.png', '72.40', [('18.2', '22.8'), ('80.2', '5.5'), ('60.1', '7.0')]); display('display_status.png', '    '); print('ok')
