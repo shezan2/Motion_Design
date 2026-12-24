@@ -32,6 +32,7 @@ python blender/animate.py render/raw 1920 12 0 840           # about 2 hours on 
 python tools/comp.py cues x render/cues.json 1920 && node tools/type.mjs render/cues.json render/type
 python tools/comp.py render/raw render/type render/picture.mp4 1920
 python tools/mix.py render/audio
+ffmpeg -i render/picture.mp4 -i render/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -tune film -b:v 15M -maxrate 24M -bufsize 30M -c:a aac -b:a 320k -movflags +faststart film/ozen-flow-ad-16x9.mp4
 ```
 
 ## Rebuild the storyboard frames
