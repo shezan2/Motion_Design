@@ -1,6 +1,6 @@
 # Five original little game worlds and the button. Every world is ~10 units wide, centred on the origin, z up.
 from toy import *
-CORAL, CREAM, INK = '#F7253C', '#FFF4E6', '#1B1530'
+CORAL, CREAM, INK = '#FF413B', '#FFF4E6', '#1B1530'
 def hero(r, loc, par=None, emit=0, rot=(.5, .3, 0)):   # the coral marble: three uneven gold orbit stripes, all off-centre, so its spin reads
     g = empty(par, loc, rot); ball(mat(CORAL, .16, .8 if not emit else 0, 0, emit), r, par=g); gold = mat('#FFC94D', .25, .5 if not emit else 0, 0, emit * .8)
     for z, w in ((.22, .05), (.46, .085), (.72, .04)): torus(gold, r * math.sqrt(1 - z * z) * .985, r * w, (0, 0, r * z), g)
