@@ -1,0 +1,9 @@
+// node labels.js OUTDIR  -> the numbers and captions as transparent PNGs, in the brand type (Geist Medium)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const font = fs.readFileSync(path.join(__dirname, '../outtakes-launch-video/public/fonts/geist.woff2')).toString('base64');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 300 } }); await p.setContent(`<style>@font-face{font-family:G;font-weight:100 900;src:url(data:font/woff2;base64,${font})}body{margin:0;height:300px;display:grid;place-items:center;text-align:center;font-family:G;font-weight:500;-webkit-font-smoothing:antialiased}</style><div id=t></div>`);
+  if (!await p.evaluate(async () => (await document.fonts.load('500 76px G'), document.fonts.check('500 76px G')))) throw Error('font');
+  const put = async (name, html, css) => { await p.evaluate(([h, c]) => { t.style.cssText = c; t.innerHTML = h }, [html, css]); await p.screenshot({ path: `${out}/${name}.png`, omitBackground: true }) }, T = 'font-size:98px;line-height:1.0;letter-spacing:-.05em;color:';
+  for (let i = 3; i <= 100; i++) await put('n' + i, i + '<span style="margin-left:.03em">%</span>', `font-size:236px;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:${i == 99 ? '#fff' : '#11131c'}`);
+  await put('n99d', '99<span style="margin-left:.03em">%</span>', 'font-size:236px;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:#11131c');
+  await put('hook', 'If we made<br>loading bars.', T + '#fff'); await put('any', 'Any second now.', 'font-size:60px;line-height:1;letter-spacing:-.04em;color:#c9d2f5'); await put('worth', 'Worth the wait.', T + '#11131c'); await b.close() })();
