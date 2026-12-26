@@ -91,11 +91,11 @@ def build(name, k=0., **o):                              # k: 0..1 through the s
     for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.worlds, bpy.data.curves, bpy.data.lights, bpy.data.hair_curves): [col.remove(x) for x in list(col)]
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 6, 2, 4, 2; expo = 1.; sw = (k - .5)
     if name in ('chrome', 'gold'):
-        g = name == 'gold'; logo = blade(metal((1., .70, .29, 1) if g else (.90, .91, .925, 1), .05 if g else .018, .16 if g else .055)); wall(plain((.020, .0065, .0018, 1) if g else hexc('#2748C0', .62), .42 if g else .6, .12 if g else .25))
-        a, b, c = (WARM, (1, .62, .3), WHITE) if g else (WHITE, ICE, (1., .72, .42))
+        g = name == 'gold'; logo = blade(metal((1., .60, .27, 1) if g else (.90, .91, .925, 1), .05 if g else .018, .16 if g else .055)); wall(plain((.020, .0065, .0018, 1) if g else hexc('#2748C0', .62), .42 if g else .6, .12 if g else .25))
+        a, b, c = ((1, .86, .68), (1, .60, .32), (1, .90, .78)) if g else (WHITE, ICE, (1., .72, .42))
         place(P('top', .10, .35), 78 + 34 * sw, 50, 1000, 330, 820, a, 5.5 if g else 5.); place(P('left', .14), 178 + 30 * sw, 56, 1000, 150, 560, b, 3.6, 14); place(P('low', .4), -95 + 30 * sw, 62, 1000, 150, 620, c, 2.6 if g else 2.2); place(P('right', .3, .4), -20 + 40 * sw, 58, 1000, 90, 560, a, 5., -8); place(P('sky', .5), 90, 20, 1500, 500, 260, a, .15 if g else .3)
         if not g: place(P('front', .45, .3), 118 + 60 * sw, 24, 1000, 520, 300, ICE, 1.5); place(P('low2', .4), -140, 48, 1000, 170, 480, (.35, .5, 1.), 2.4)
-        world(.55 if g else 1.3, (1., .72, .45) if g else (.8, .85, 1.)); expo = 1.05 if g else 1.
+        world(.55 if g else 1.3, (1., .64, .42) if g else (.8, .85, 1.)); expo = 1.25 if g else 1.
     if name == 'glass':
         t = NT('glass'); L = t.nt.links.new; lp = t.n('LightPath'); lw = t.n('LayerWeight', Blend=.35).outputs['Facing']; gl = t.n('BsdfGlass', IOR=o.get('ior', 1.45), Roughness=0., Color=(.97, .985, 1, 1)); mx = t.n('MixShader'); L(lp.outputs['Is Shadow Ray'], mx.inputs[0]); L(gl.outputs[0], mx.inputs[1]); L(t.n('BsdfTransparent', Color=(.80, .85, .95, 1)).outputs[0], mx.inputs[2]); L(mx.outputs[0], t.out.inputs[0]); logo = blade(t.m) if o.get('cut', 1) else puff(t.m, 1.25)
         wall(sunrise(), -420); place(P('top', .10, .35), 100 + 40 * sw, 52, 1000, 210, 420, WHITE, 11.); place(P('left', .2), 186 + 30 * sw, 66, 1000, 60, 620, WHITE, 10., 10); place(P('low', .3), -60, 66, 1000, 60, 460, WARM, 7.); world(.12, (.8, .86, 1.)); cy.max_bounces, cy.transmission_bounces, cy.glossy_bounces = 10, 9, 4
