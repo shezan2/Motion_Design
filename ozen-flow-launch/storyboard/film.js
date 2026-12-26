@@ -86,9 +86,10 @@ function dash(c, p, fill, a = 1) {
 // the Ozen metal. Dashes and logo parts are handed to CHROME (chrome.js); without WebGL2 they fall back to flat shapes
 const blade = p => ({ s: 'D', x: p.x, y: p.y, m: p.s, sx: p.sx, sy: p.sy, r: p.r, pivot: [251.5, 93.2] });
 const mark = (x, y, m, s = 'O', px = 250, py = 268) => ({ s, x, y, m, pivot: [px, py] });
+const OPT = { metal: true, grain: true, dof: [0, 0] };   // metal: false draws the flat logo. grain and dof are used by film/render.js
 function metal(c, parts, o = {}) {
-  if (typeof CHROME !== 'undefined' && CHROME.draw(c, parts, o)) return;
-  c.save(); c.globalAlpha *= o.alpha ?? 1; c.fillStyle = '#fff';
+  if (OPT.metal && typeof CHROME !== 'undefined' && CHROME.draw(c, parts, o)) return;
+  c.save(); c.globalAlpha *= o.alpha ?? 1; c.fillStyle = o.flat || '#fff';
   for (const p of parts) { c.save(); c.translate(p.x, p.y); c.rotate(p.r || 0); c.scale(p.m * (p.sx ?? 1), p.m * (p.sy ?? 1)); if (p.s === 'D') c.fill(DASH); else { c.translate(-p.pivot[0], -p.pivot[1]); if (p.s === 'O') c.fill(O); else { c.translate(62.5, 82); c.scale(1.278, 1.278); c.fill(ZEN) } } c.restore() }
   c.restore();
 }
@@ -197,20 +198,22 @@ function tile(c, i, t, X, Y, W, H, at, full) {         // arrives full screen, t
 
 // a colossal metal form, seen only where one moving light catches it. m = scale, (fx, fy) = point of the O at screen centre
 function macro(c, m, fx, fy, lx, ly, r, k, warm, tilt, turn) {
-  if (typeof CHROME !== 'undefined' && CHROME.draw(c, [mark(0, 0, m, 'O', fx, fy)], { dark: 1, warm, lamp: [lx, ly, r, 1.7 * k], tilt, depth: 24 * m, turn, expo: 1.1 })) return;
+  if (OPT.metal && typeof CHROME !== 'undefined' && CHROME.draw(c, [mark(0, 0, m, 'O', fx, fy)], { dark: 1, warm, lamp: [lx, ly, r, 1.7 * k], tilt: [tilt[0] + OPT.dof[0], tilt[1] + OPT.dof[1]], depth: 24 * m, turn, expo: 1.1 })) return;
   form(c, m, fx, fy, lx, ly, r * 1.3, k, warm);
 }
-// flat stand-in for macro()
+let soft;                                           // flat stand-in for macro()
 function form(c, m, fx, fy, lx, ly, r, k, warm) {
   c.save(); c.scale(m, m); c.translate(-fx, -fy);
   const lamp = (rad, a, tint) => { const g = c.createRadialGradient(lx, ly, 0, lx, ly, rad); g.addColorStop(0, `rgba(${tint},${a})`); g.addColorStop(.45, `rgba(${tint},${a * .38})`); g.addColorStop(1, `rgba(${tint},0)`); return g };
-  const T = '62,116,223';
-  c.fillStyle = '#0A0C14'; c.fill(O); c.save(); c.clip(O); c.fillStyle = lamp(r * 1.5, .5 * k, T); c.fillRect(-100, -100, 800, 800);
-  for (const [w, a] of [[34, .1], [22, .13], [13, .2], [6.5, .34], [2.6, .8]]) { c.lineWidth = w; c.strokeStyle = lamp(r * (w > 6 ? 1.2 : 1.45), a * k, w > 10 ? T : '255,255,255'); c.stroke(O) }
-  if (warm) { c.globalCompositeOperation = 'lighter'; c.fillStyle = lamp(r * 1.5, .85 * k * warm, '236,140,48'); c.fillRect(-100, -100, 800, 800) }
+  const w = warm || 0, tone = (p, q) => p.map((v, i) => Math.round(mix(v, q[i], w))).join(','), T = tone([62, 116, 223], [214, 128, 52]), R = tone([128, 168, 255], [255, 220, 160]), edge = tone([240, 245, 255], [255, 240, 208]);
+  c.fillStyle = '#0A0C14'; c.fill(O); c.save(); c.clip(O); c.fillStyle = lamp(r * 1.5, (.5 + .25 * w) * k, T); c.fillRect(-100, -100, 800, 800);
+  c.save(); const W = c.canvas.width, H = c.canvas.height, M = c.getTransform(); if (!soft || soft.width !== W || soft.height !== H) { soft = document.createElement('canvas'); soft.width = W; soft.height = H }   // the falloff is built as one mask, then lit once, so no rings show
+  const e = soft.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, W, H); e.setTransform(M); e.strokeStyle = 'rgba(255,255,255,.06)'; for (let i = 0; i < 26; i++) { e.lineWidth = 34 * (1 - i / 26) ** 1.6 + 2; e.stroke(O) }
+  e.globalCompositeOperation = 'source-in'; e.fillStyle = lamp(r * 1.5, k, R); e.fillRect(-300, -300, 1200, 1200); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(soft, 0, 0); c.restore();
+  c.strokeStyle = lamp(r * 1.5, k, edge); c.lineWidth = 2.4; c.stroke(O);
   c.restore(); c.restore();
 }
-const scrim = (c, x, w, y) => { const g = c.createLinearGradient(0, y, 0, y + 330); g.addColorStop(0, 'rgba(5,6,9,0)'); g.addColorStop(.5, 'rgba(5,6,9,.6)'); g.addColorStop(1, 'rgba(5,6,9,.9)'); c.fillStyle = g; c.fillRect(x, y, w, 1400) };
+const scrim = (c, x, w, y) => { y -= 110; const g = c.createLinearGradient(0, y, 0, y + 470); for (let i = 0; i <= 12; i++) { const k = i / 12; g.addColorStop(k, `rgba(5,6,9,${.9 * k * k * (3 - 2 * k)})`) } c.fillStyle = g; c.fillRect(x, y, w, 1400) };
 function lockup(c, P, q, z, f, o = {}) {           // q: mark travels to its place, z: ZEN slides out, f(at) draws "Flow", o.pair: the dashes
   const L = endLogo(P), m = mix(1.7, L.m, q), ex = L.x + (-LOGO_W / 2 + 187.5) * L.m, ey = L.y + 18 * L.m, x = mix(0, ex, q), y = mix(30, ey, q);
   const look = { pivot: [mix(0, L.x, q), y], depth: 24 * m, lift: mix(.02, .12, q), soft: mix(.12, 1.1, q), expo: mix(1.1, 1.35, q), ...o };
@@ -266,7 +269,7 @@ function draw(c, w, h, t) {
   if (n === 6) {
     const u = t + .5;
     product(c, i => { const s = i === 0 ? 20.05 : 20.3 + i * .06, q = prog(u, s, .6); return { a: clamp(q * 5), dy: (1 - E.out(q)) * 46, g: Math.max(0, E.back(prog(u, s, .5))) } }, true, u);
-    type(c, 'Your product, in Flow.', 0, 335, 78, '#fff', u, 20.45); const ps = [act(0, u, P), act(1, u, P)], fly = 1 - prog(u, 20.3, .22), m = i => ({ pivot: [ps[i].x, ps[i].y], tilt: [.3, .5 * Math.sin(u * 2.2 + i)], depth: 14 * ps[i].s, turn: .3 + .5 * Math.sin(u * 1.7), soft: .9 });
+    type(c, 'Your product, in Flow.', 0, 335, 78, '#fff', u, 20.45); const ps = [act(0, u, P), act(1, u, P)], fly = 1 - prog(u, 20.3, .22), m = i => ({ pivot: [ps[i].x, ps[i].y], tilt: [.3, .5 * Math.sin(u * 2.2 + i)], depth: 14 * ps[i].s, turn: .3 + .5 * Math.sin(u * 1.7), soft: .9, flat: i ? (u < 20.25 ? '#fff' : COBALT) : ps[0].y < -250 ? '#fff' : COBALT });
     if (fly < 1) { col = COBALT; pair = [{ ...ps[0], a: 1 - fly }] } if (fly > 0) metal(c, [blade(ps[0])], { ...m(0), alpha: fly }); metal(c, [blade({ ...ps[1], s: ps[1].s * 1.15 })], m(1));
   }
   if (n === 7) ['Launch films', 'Product videos', 'Ads for every feed', 'Living logos'].forEach((s, i) => {
@@ -297,7 +300,7 @@ function draw(c, w, h, t) {
     if (look && look.k > 0) { const on = pair.filter(p => p.a > 0); if (on.length) metal(c, on.map(blade), { ...look, alpha: look.k * on[0].a }) }
     if (n === 6 && t > 19.85) { c.font = '500 25px Geist, system-ui, sans-serif'; c.letterSpacing = '-.7px'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('Send', pair[0].x, pair[0].y + 1) }
   }
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'overlay'; c.fillStyle = c.createPattern(noise(), 'repeat'); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
+  if (OPT.grain) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'overlay'; c.fillStyle = c.createPattern(noise(), 'repeat'); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over' }
   c.restore();
 }
 

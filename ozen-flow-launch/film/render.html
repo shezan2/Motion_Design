@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<body><script src="/storyboard/logo.js"></script><script src="/storyboard/chrome-data.js"></script><script src="/storyboard/chrome.js"></script><script src="/storyboard/film.js"></script>
+<script>
+// Averages many passes per frame in linear light: true 180-degree motion blur, antialiasing, and lens blur on the macro shots.
+const TO = new Uint32Array(256).map((_, v) => Math.round((v / 255) ** 2.2 * 65535)), BACK = new Float32Array(65536).map((_, v) => (v / 65535) ** (1 / 2.2) * 255);
+const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b) } return r };
+let cv, x, acc, out, W, H, NZ;
+async function setup(w, h, metal) {
+  await document.fonts.load('500 40px Geist', 'Aa'); await CHROME.load; W = w; H = h; OPT.metal = metal; OPT.grain = false; CHROME.fine.on = true;
+  cv = document.createElement('canvas'); cv.width = w; cv.height = h; x = cv.getContext('2d', { willReadFrequently: true }); acc = new Uint32Array(w * h * 3); out = new Uint8Array(w * h * 3);
+  let s = 7; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32; NZ = new Float32Array(1 << 18).map(() => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r()));
+  return [document.fonts.check('500 40px Geist'), CHROME.ready];
+}
+const passes = t => { const m = OPT.metal; return t < 3.5 ? 6 : t < 10.5 ? (m ? 12 : 4) : t < 12 ? 2 : t < 14.7 ? (m ? 12 : 10) : t < 16.5 ? 6 : t < 19.5 ? 2 : t < 24 ? 8 : t < 29.5 ? 8 : t < 33 ? 14 : t < 36.5 ? 4 : t < 40 ? 6 : 8 };
+function frame(f, fps, post = true) {
+  const t = f / fps, n = passes(t); acc.fill(0);
+  for (let i = 0; i < n; i++) {
+    const F = CHROME.fine; F.x = halton(i + 1, 2) - .5; F.y = halton(i + 1, 3) - .5; F.z = halton(i + 1, 5);
+    const a = i * 2.39996, R = Math.sqrt((i + .5) / n) * .0085; OPT.dof = [Math.cos(a) * R, Math.sin(a) * R];
+    draw(x, W, H, Math.min(LEN - 1e-4, t + (i + .5) / n * .5 / fps)); const d = x.getImageData(0, 0, W, H).data;
+    for (let p = 0, q = 0, e = acc.length; q < e; p += 4, q += 3) { acc[q] += TO[d[p]]; acc[q + 1] += TO[d[p + 1]]; acc[q + 2] += TO[d[p + 2]] }
+  }
+  let k = (f * 48271) & 262143;                       // fresh grain every frame, strongest in the mid tones, almost none in black
+  for (let q = 0, e = acc.length; q < e; q += 3) {
+    const r = BACK[acc[q] / n | 0], g = BACK[acc[q + 1] / n | 0], b = BACK[acc[q + 2] / n | 0], l = (r * .3 + g * .59 + b * .11) / 255, z = NZ[k = (k + 1) & 262143] * (.55 + 9 * l * (1 - l)) + .5;
+    out[q] = Math.max(0, Math.min(255, r + z)); out[q + 1] = Math.max(0, Math.min(255, g + z)); out[q + 2] = Math.max(0, Math.min(255, b + z));
+    if (q % (W * 3) === 0) k = (k + 7919 * (1 + q % 11)) & 262143;
+  }
+  return post ? fetch('/frame', { method: 'POST', body: out }).then(() => 1) : 1;
+}
+</script>

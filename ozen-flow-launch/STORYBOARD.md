@@ -31,6 +31,7 @@ Open `storyboard/index.html` to play the animatic. `storyboard/film.js` draws ev
 ## Before the final build
 
 - Use the original logo from Figma. `storyboard/logo.js` is a trace of the website PNGs.
+- The final build lives in `film/` (see its README): voice and sound effects only, no music, with and without the metal.
 - The sunrise gradient is matched by eye to earlier Ozen frames. Check it against the Branding Package.
 - The product screen is a made-up sample, and the sound is a rough browser synth.
 - An AI voice needs Instagram's AI label.

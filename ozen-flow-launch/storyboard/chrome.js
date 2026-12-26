@@ -11,7 +11,7 @@ const CHROME = (() => {
     vec2 s=v.xy*res+view.xy; gl_Position=vec4(s.x*2.-1.,1.-s.y*2.,0.,1.); }`;
   const FS = `#version 300 es
   precision highp float; precision highp sampler2D; in vec2 q; in vec3 wp; out vec4 o;
-  uniform sampler2D tx; uniform vec4 box; uniform vec4 rect; uniform vec4 ps; uniform vec2 tilt; uniform float gain, side, turn, dark, expo, alpha, warm; uniform vec4 lamp; uniform vec2 eye; uniform float lift, soft;
+  uniform sampler2D tx; uniform vec4 box; uniform vec4 rect; uniform vec4 ps; uniform vec2 tilt; uniform float gain, side, turn, dark, expo, alpha, warm; uniform vec4 lamp; uniform vec2 eye; uniform float lift, soft; uniform int one;
   float T(ivec2 i){ i=clamp(i,ivec2(rect.xy),ivec2(rect.xy+rect.zw)-1); return texelFetch(tx,i,0).r; }
   vec3 S(vec2 p){ // quadratic B-spline: value and gradient, both smooth
     vec2 t=rect.xy+(p-box.xy)/(box.zw-box.xy)*rect.zw; vec2 b=floor(t); vec2 f=t-b-.5; vec2 w0=.5*(.5-f)*(.5-f),w1=.75-f*f,w2=.5*(.5+f)*(.5+f),g0=f-.5,g1=-2.*f,g2=f+.5; float v=0.;vec2 g=vec2(0);
@@ -41,7 +41,8 @@ const CHROME = (() => {
     if(side>.5) col*=.42; col+=lift*vec3(.62,.68,.80);
     if(dark>0.){ vec2 dl=(p-lamp.xy)/lamp.z; float I=exp(-dot(dl,dl)*1.1); vec3 tint=mix(vec3(.42,.62,1.25),vec3(1.3,.80,.42),warm); vec3 dk=col*tint*I*lamp.w*1.5+mix(vec3(.004,.012,.05),vec3(.05,.018,.006),warm)*(.35+2.2*I)*lamp.w; col=mix(col,dk,dark); }
     return 1.-exp(-col*expo*1.55); }
-  void main(){ vec2 q0=rect.xy+(q-box.xy)/(box.zw-box.xy)*rect.zw; if(T(ivec2(q0))<-2.5) discard; float px=.5*length(vec2(dFdx(q.x),dFdy(q.x))+0.)+.5*length(vec2(dFdx(q.y),dFdy(q.y))); px=max(px*.5,1e-4); vec2 dx=dFdx(q)*.25,dy=dFdy(q)*.25; vec3 c=vec3(0);float A=0.; if(side>.5){ float cv; vec3 s=shade(q,cv,px*2.); o=vec4(s*cv,cv)*alpha; return; }
+  void main(){ vec2 q0=rect.xy+(q-box.xy)/(box.zw-box.xy)*rect.zw; float d0=T(ivec2(q0)); if(d0<-2.5||side>.5&&d0*gain>5.) discard;   // the walls only show as a thin band at the outline
+     float px=.5*length(vec2(dFdx(q.x),dFdy(q.x))+0.)+.5*length(vec2(dFdx(q.y),dFdy(q.y))); px=max(px*.5,1e-4); vec2 dx=dFdx(q)*.25,dy=dFdy(q)*.25; vec3 c=vec3(0);float A=0.; if(side>.5||one==1){ float cv; vec3 s=shade(q,cv,side>.5?px*2.:px*1.4); o=vec4(s*cv,cv)*alpha; return; }
     for(int i=0;i<4;i++){ vec2 j=vec2((i&1)==0?-1.:1.,i<2?-1.:1.); float cv; vec3 s=shade(q+dx*j.x*1.+dy*j.y*1.,cv,px); c+=s*cv; A+=cv; } o=vec4(c,A)*.25*alpha; }`;
   let gl, pr, tex, U = {}, ready = false, cv;
   const unpack = async () => {
@@ -55,10 +56,21 @@ const CHROME = (() => {
     const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o };
     pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
     const n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(pr, i).name; U[a] = gl.getUniformLocation(pr, a) }
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); const V = [], C = 8;                                  // only cells that hold metal are drawn; walls only need the cells along the outline
+    for (const k in META) {
+      const m = META[k], gain = k === 'Z' ? LK : 1, put = [[], []];
+      for (let y = 0; y < m.h; y += C) for (let x = 0; x < m.w; x += C) {
+        let lo = 99, hi = -99; for (let j = -1; j <= C; j++) for (let i = -1; i <= C; i++) { const v = f[(m.y + Math.min(m.h - 1, Math.max(0, y + j))) * t.width + Math.min(m.w - 1, Math.max(0, x + i))]; if (v < lo) lo = v; if (v > hi) hi = v }
+        if (hi < -1.2) continue; const a = x / m.w, b = y / m.h, c = Math.min(1, (x + C) / m.w), d = Math.min(1, (y + C) / m.h), q = [a, b, c, b, a, d, a, d, c, b, c, d];
+        put[0].push(...q); if (lo * gain < 5) put[1].push(...q);
+      }
+      m.at = put.map(q => { const r = [V.length / 2, q.length / 2]; for (const v of q) V.push(v); return r });
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, t.width, t.height, 0, gl.RED, gl.FLOAT, f); for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); ready = true;
   };
+  const fine = { on: false, x: 0, y: 0, z: 0 };     // set by the film renderer, which averages many jittered passes a frame
   const load = unpack().then(init).catch(e => console.warn('chrome off:', e));
   /* parts: [{s:'O'|'D'|'Z', x, y, m, sx, sy, r, pivot:[px,py]}] with x,y in the canvas's current units.
      o: {pivot:[x,y] tilt centre, tilt:[x,y], depth, turn, dark, warm, lamp:[x,y,radius,power] (dark: only the lamp lights the metal), lift (even glow), soft (broad front light, for small sizes), expo, alpha} */
@@ -67,18 +79,18 @@ const CHROME = (() => {
     if (!ready) return false;
     if (cv.width < W || cv.height < H) { cv.width = Math.max(cv.width, W); cv.height = Math.max(cv.height, H) }
     gl.viewport(0, cv.height - H, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform4f(U.view, M.e / W, M.f / H, 1, 0); const g = o.pivot || [0, 0], t = o.tilt || [0, 0];
+    gl.uniform4f(U.view, (M.e + fine.x) / W, (M.f + fine.y) / H, 1, 0); gl.uniform1i(U.one, fine.on ? 1 : 0); const g = o.pivot || [0, 0], t = o.tilt || [0, 0];
     gl.uniform2f(U.tilt, ...t); gl.uniform3f(U.grp, g[0], g[1], 0); gl.uniform2f(U.eye, ...(o.eye || g)); gl.uniform1f(U.turn, o.turn || 0); gl.uniform1f(U.dark, o.dark || 0); gl.uniform1f(U.warm, o.warm || 0); gl.uniform1f(U.expo, o.expo ?? 1); gl.uniform1f(U.alpha, 1); gl.uniform1f(U.lift, o.lift || 0); gl.uniform1f(U.soft, o.soft || 0); gl.uniform4f(U.lamp, ...(o.lamp || [250, 268, 100, 1]));
     gl.uniform2f(U.res, k / W, k / H);
     const one = (p, z, side) => {
       const m = META[p.s], Zs = p.s === 'Z', b = Zs ? [m.box[0] * LK + LX, m.box[1] * LK + LY, m.box[2] * LK + LX, m.box[3] * LK + LY] : m.box;
       gl.uniform4f(U.box, ...b); gl.uniform4f(U.rect, 0, m.y, m.w, m.h); gl.uniform1f(U.gain, Zs ? LK : 1); gl.uniform2f(U.piv, ...(p.pivot || [250, 268])); gl.uniform4f(U.ps, p.m * (p.sx ?? 1), p.m * (p.sy ?? 1), p.r || 0, 0); gl.uniform4f(U.xf, p.x, p.y, 0, 0); gl.uniform1f(U.z, z); gl.uniform1f(U.side, side);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.drawArrays(gl.TRIANGLES, ...m.at[side]);
     };
-    const dep = o.depth || 0, N = dep ? Math.min(20, Math.max(5, Math.ceil(dep * k * (Math.abs(t[0]) + Math.abs(t[1])) * 1.2))) : 0;
-    for (let i = 0; i < N; i++) for (const p of parts) one(p, -dep + dep * i / N, 1);
+    const dep = o.depth || 0, N = dep ? Math.min(fine.on ? 10 : 20, Math.max(5, Math.ceil(dep * k * (Math.abs(t[0]) + Math.abs(t[1])) * 1.2))) : 0;
+    for (let i = 0; i < N; i++) for (const p of parts) one(p, -dep + dep * (i + fine.z) / N, 1);
     for (const p of parts) one(p, 0, 0);
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= o.alpha ?? 1; c.drawImage(cv, 0, 0, W, H, 0, 0, W, H); c.restore(); return true;
   };
-  return { load, draw, get ready() { return ready } };
+  return { load, draw, fine, get ready() { return ready } };
 })();

@@ -1,7 +1,7 @@
 """Bakes storyboard/chrome-data.js: signed distance fields of the O, one dash and ZEN, from the website logo PNGs.
 Outlines are pulled out of the antialiased edge at sub-pixel precision and smoothed along their length (hard on
 long curves, barely at corners), because a mirror surface shows every wobble.
-Usage: python tools_sdf.py icon.png ozen-title-logo.png storyboard/chrome-data.js   (needs numpy, scipy, pillow, scikit-image)"""
+Usage: python tools_sdf.py icon.png ozen-title-logo.png storyboard/chrome-data.js [storyboard/logo.js]   (needs numpy, scipy, pillow, scikit-image)"""
 import sys, gzip, base64, numpy as np
 from PIL import Image
 from scipy import ndimage as N
@@ -21,7 +21,11 @@ def outlines(a, big, small, r0):
         q = g(1.8); d1 = np.gradient(q, STEP, axis=0); d2 = np.gradient(d1, STEP, axis=0); k = np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / np.hypot(*d1.T) ** 3
         cor = k * r0 > 1; n = len(p)                                  # smoothing grows with the distance from the nearest corner
         dist = N.distance_transform_edt(np.tile(~cor, 3))[n:2 * n] * STEP if cor.any() else np.full(n, 1e3)
-        sg = N.gaussian_filter1d(np.clip(dist / 2.2, small, big), 1.5 / STEP, mode='wrap'); lv = np.geomspace(small, big, 9); st = np.stack([g(v) for v in lv]); u = np.interp(np.log(sg), np.log(lv), np.arange(9)); i = np.minimum(u.astype(int), 7); w = (u - i)[:, None]; j = np.arange(n)
+        if cor.any():                                                 # wide corners take more smoothing than tight tips
+            near = N.distance_transform_edt(np.tile(~cor, 3), return_distances=False, return_indices=True)[0][n:2 * n] % n
+            tight = 1 / N.maximum_filter1d(k, int(9 / STEP), mode='wrap')[near]; floor = np.clip(.3 * tight, small, 2.6)
+        else: floor = small
+        sg = N.gaussian_filter1d(np.clip(dist / 2.0, floor, big), 2.5 / STEP, mode='wrap'); lv = np.geomspace(small, big, 9); st = np.stack([g(v) for v in lv]); u = np.interp(np.log(sg), np.log(lv), np.arange(9)); i = np.minimum(u.astype(int), 7); w = (u - i)[:, None]; j = np.arange(n)
         out.append(resample(st[i, j] * (1 - w) + st[i + 1, j] * w, STEP))
     return out
 def field(cs, box, s):
@@ -30,7 +34,9 @@ def field(cs, box, s):
     d, i = cKDTree(P).query(Q, workers=-1); v = Q - P[i]; t = (v * T[i]).sum(1); d = np.sqrt(np.maximum(d * d - t * t, 0)) if False else d
     return (d * np.sign(T[i][:, 0] * v[:, 1] - T[i][:, 1] * v[:, 0])).reshape(h, w)
 ic, lo = alpha(sys.argv[1]), alpha(sys.argv[2]); parts = {}
-O = ic.copy(); O[:110] = 0; box = (52, 109, 448, 429); parts['O'] = (field(outlines(O, 7., .8, 34), box, 3), box, 3)
+O = ic.copy(); O[:110] = 0; box = (52, 109, 448, 429); co = outlines(O, 7., .8, 34); parts['O'] = (field(co, box, 3), box, 3)
+if len(sys.argv) > 4:                                                # optional: also write the cleaned outline of the O into logo.js
+    import re; d = ''.join('M' + 'L'.join('%.2f %.2f' % tuple(p) for p in c[::14]) + 'Z' for c in co); t = open(sys.argv[4]).read(); t, n = re.subn(r'O:"[^"]*"', lambda m: 'O:"' + d + '"', t, count=1); assert n == 1; open(sys.argv[4], 'w').write(t)
 V = np.array([[230.5, 85.2], [294.4, 85.2], [272.2, 101.2], [208.4, 101.2]]); box = (194.5, 72.2, 308.5, 114.2)     # the dash as exact geometry
 yy, xx = np.mgrid[0:252, 0:684]; px, py = box[0] + (xx + .5) / 6, box[1] + (yy + .5) / 6; dd = np.full(px.shape, 1e9); inside = np.ones(px.shape, bool); hp = np.full(px.shape, 1e9)
 for i in range(4):
