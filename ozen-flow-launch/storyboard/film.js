@@ -250,7 +250,7 @@ function draw(c, w, h, t) {
   }
   if (n === 2) {                                    // closer: the star, and the light turning warm
     const u = (t - 7.5) / 3;
-    macro(c, (P ? 3.4 : 4.6) * (1 + .12 * u), 250, P ? 290 : 285, mix(150, 275, u), mix(310, 235, u), 100, E.out(prog(t, 7.5, .7)) * (1 - prog(t, 10.15, .35)), clamp(u * 1.6), [.22, -.3 + .42 * u], .3 - .7 * u); scrim(c, x0, VW, P ? 60 : -10);
+    macro(c, (P ? 3.4 : 4.6) * (1 + .12 * u), 250, P ? 290 : 285, mix(150, 275, u), mix(310, 235, u), 100, E.out(prog(t, 7.46, .7)) * (1 - prog(t, 10.15, .35)), clamp(u * 1.6), [.22, -.3 + .42 * u], .3 - .7 * u); scrim(c, x0, VW, P ? 60 : -10);
     type(c, P ? 'So we made\nsomething that does.' : 'So we made something that does.', 0, P ? 215 : TY, P ? 74 : big, '#fff', t, 7.9);
   }
   if (n === 3) { pair = [0, 1].map(i => slit(i, .03)); pair.forEach(p => p.a = .22 + .3 * prog(t, 11.1, .9)) }   // the held breath
