@@ -18,6 +18,10 @@ A photographer gets the shot, then spends days chasing payment over DMs. Outtake
 - **Want the latest film?** Use the Lottie edition. Start with [`OUTTAKES.md`](outtakes-launch-lottie/OUTTAKES.md), which lists all 13 scenes.
 - **Want the original build?** The Remotion edition has a 7-beat breakdown and an easy way to edit copy and dates in one file. See its [README](outtakes-launch-video/README.md).
 
+## Ozen Flow launch film (storyboard)
+
+[`ozen-flow-launch`](ozen-flow-launch/STORYBOARD.md) holds the storyboard and a playable animatic for the Ozen Flow launch film: 41 s, 16:9 and 9:16.
+
 ## Other branches
 
 The W5 Recovery Club website that used to live on `main` is saved on the [`website`](../../tree/website) branch.

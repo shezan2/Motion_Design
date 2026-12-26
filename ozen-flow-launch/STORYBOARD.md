@@ -1,0 +1,34 @@
+# Ozen Flow launch film: storyboard
+
+A product-reveal film for Ozen Flow, Ozen Digital's motion design studio. 41 s, 11 shots, 16:9 and 9:16 from one timeline.
+
+**Idea:** everything looks good now, and almost nothing moves you. A huge, unidentifiable object is lit in the dark. It turns out to be the Ö in the ÖZEN logo.
+
+Open `storyboard/index.html` to play the animatic. `storyboard/film.js` draws every frame with `draw(ctx, width, height, seconds)`.
+
+| # | Time (s) | Shot | On screen (characters, minimum seconds at 17 characters a second) | Voice | Sound |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0–3.5 | Two slits of light open in black | Everything looks good now. (26, 1.5) | Everything looks good now. | Held low note, slow pulse |
+| 2 | 3.5–7.5 | One light runs along an enormous curved edge | Almost nothing moves you. (25, 1.5) | Almost nothing moves you. | Pulse tightens |
+| 3 | 7.5–10.5 | The star at the core, blue light turning to sunrise | So we made something that does. (31, 1.8) | So we made something that does. | Heartbeat, unresolved chord |
+| 4 | 10.5–12 | Two hairlines, everything stops | None | None | Silence |
+| 5 | 12–16.5 | Flash, the Ö, dashes land, ÖZEN Flow | Introducing ÖZEN Flow (21, 1.2) | Introducing Ozen Flow. | Full chord, two-note sound logo |
+| 6 | 16.5–19.5 | Grey product screen fades in all at once | Your product. (13, 1) | This is your product. | One dull tick |
+| 7 | 19.5–24 | Same screen, built part by part; the dashes become the button and the chart line | Your product, in Flow. (22, 1.3) | This is your product, in Flow. | Rising scale, one note a part |
+| 8 | 24–29.5 | Four pieces of work, full frame, then a wall | Four labels, once the wall settles | Launch films. Product videos. Ads. Logos that live. | Four climbing hits |
+| 9 | 29.5–33 | Three movements drawn as light trails | Every move, on purpose. (23, 1.4) | Every move, on purpose. | Thins to single notes |
+| 10 | 33–36.5 | The question, a dash as the cursor | What do you want people to feel? (32, 1.9) | What do you want people to feel? | Near silence |
+| 11 | 36.5–41 | End card, then the dashes narrow back to slits and loop | Bring your brand to life. ozendigital.co (40, 2.4) | Ozen Flow. Bring your brand to life. | Chord and sound logo |
+
+## Release
+
+1. Three days before: a 12 s teaser, shots 1 to 4, with the launch date and no name.
+2. Launch day: 16:9 on the Ozen Flow page and LinkedIn, 9:16 as the Reel.
+3. The two weeks after: "Two dashes", one feeling per post.
+
+## Before the final build
+
+- Use the original logo from Figma. `storyboard/logo.js` is a trace of the website PNGs.
+- The sunrise gradient is matched by eye to earlier Ozen frames. Check it against the Branding Package.
+- The product screen is a made-up sample, and the sound is a rough browser synth.
+- An AI voice needs Instagram's AI label.
