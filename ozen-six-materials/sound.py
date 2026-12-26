@@ -19,4 +19,4 @@ boom(C[4] + h, 1.05, 104, 34, 1.3, .7, .35); grit(C[4] + h, .9, .16, 500, 5000, 
 t = T(2.2); ir = np.stack([filt(rng.standard_normal(len(t)), 260, 8000) * np.exp(-t * 3.6) for _ in 'lr'], 1); ir[:int(.01 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum(0))
 x = dry + np.stack([fftconvolve(wet[:, c], ir[:, c])[:len(wet)] for c in (0, 1)], 1); n, p = int(L * SR), int(PRE * SR); y = np.zeros((n, 2)); k = np.arange(len(x)); np.add.at(y, (k - p) % n, x)
 def limit(x, ceil): z = np.vstack([x, x, x]); pk = maximum_filter1d(abs(z).max(1), int(.006 * SR)); g = np.minimum(1, ceil / np.maximum(pk, 1e-9)); g = np.minimum(gaussian_filter1d(g, .004 * SR), g); return (z * g[:, None])[len(x):2 * len(x)]
-y = limit(np.tanh(y * float(os.environ.get('GAIN', 1.6))), .84); wavfile.write(sys.argv[1], SR, y.astype('f4')); print('peak %.2f' % abs(y).max(), 'seam jump %.4f' % abs(y[0] - y[-1]).max())
+y = limit(np.tanh(y * float(os.environ.get('GAIN', 1.6))), .68); wavfile.write(sys.argv[1], SR, y.astype('f4')); print('peak %.2f' % abs(y).max(), 'seam jump %.4f' % abs(y[0] - y[-1]).max())
