@@ -91,7 +91,7 @@ def build(name, k=0., **o):                              # k: 0..1 through the s
     for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.worlds, bpy.data.curves, bpy.data.lights, bpy.data.hair_curves): [col.remove(x) for x in list(col)]
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 6, 2, 4, 2; expo = 1.; sw = (k - .5)
     if name in ('chrome', 'gold'):
-        g = name == 'gold'; logo = blade(metal((1., .60, .27, 1) if g else (.90, .91, .925, 1), .05 if g else .018, .16 if g else .055)); wall(plain((.020, .0065, .0018, 1) if g else hexc('#2748C0', .62), .42 if g else .6, .12 if g else .25))
+        g = name == 'gold'; logo = blade(metal((1., .60, .27, 1) if g else (.90, .91, .925, 1), .022 if g else .018, .065 if g else .055)); wall(plain((.020, .0065, .0018, 1) if g else hexc('#2748C0', .62), .42 if g else .6, .12 if g else .25))
         a, b, c = ((1, .86, .68), (1, .60, .32), (1, .90, .78)) if g else (WHITE, ICE, (1., .72, .42))
         place(P('top', .10, .35), 78 + 34 * sw, 50, 1000, 330, 820, a, 5.5 if g else 5.); place(P('left', .14), 178 + 30 * sw, 56, 1000, 150, 560, b, 3.6, 14); place(P('low', .4), -95 + 30 * sw, 62, 1000, 150, 620, c, 2.6 if g else 2.2); place(P('right', .3, .4), -20 + 40 * sw, 58, 1000, 90, 560, a, 5., -8); place(P('sky', .5), 90, 20, 1500, 500, 260, a, .15 if g else .3)
         if not g: place(P('front', .45, .3), 118 + 60 * sw, 24, 1000, 520, 300, ICE, 1.5); place(P('low2', .4), -140, 48, 1000, 170, 480, (.35, .5, 1.), 2.4)
