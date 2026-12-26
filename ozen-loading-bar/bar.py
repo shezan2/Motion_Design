@@ -37,8 +37,8 @@ ax = np.random.default_rng(4); SPL = [(ax.uniform(-185, 185), ax.uniform(0, 2 * 
 def smax(a, b, k): h = np.clip(.5 + .5 * (a - b) / k, 0, 1); return b * (1 - h) + a * h + k * h * (1 - h)
 def smin(a, b, k): return -smax(-a, -b, k)
 def grid(x0, x1, y1, z1, st): return [np.arange(p, q + st, st, 'f4') for p, q in ((x0, x1), (-y1, y1), (-z1, z1))]
-def surf(f, ax_, st, mat):
-    f = N.gaussian_filter(f, .6); v, t, n, _ = marching_cubes(f, 0., gradient_direction='ascent'); v = v * st + [a_[0] for a_ in ax_]
+def surf(f, ax_, st, mat, soft=.6):
+    f = N.gaussian_filter(f, soft); v, t, n, _ = marching_cubes(f, 0., gradient_direction='ascent'); v = v * st + [a_[0] for a_ in ax_]
     fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]); n = n if (fn * n[t].sum(1)).sum() > 0 else -n
     vol = (np.einsum('ij,ij->i', fn, v[t].mean(1))).sum()                                                              # outward faces enclose positive volume
     if vol < 0: t = t[:, ::-1]; n = -n
@@ -54,10 +54,10 @@ def fluid(X, Y, Q, fr, st):                                              # bar o
     sway = 7 * A * np.sin(Y * .06 + t * w * 23) + 5 * A * np.sin(Q * .07 - t * w * 17) + .9 * np.sin(Y * .05 + t * w * 9)
     nose = xf - X + sway - rho2 / (2 * 84) * (1 + .7 * v)
     return smin(rad - d, nose, 9. if xf < XR - 12 else 1.)
-PU, GX, GY, GS = S.PU, S.GX, S.GY, S.GS
+PU, GX, GY, GS = N.spline_filter(N.gaussian_filter(S.PU, 1.), 3), S.GX, S.GY, S.GS
 def ofield(X, Y, Q, wob, tt):
     dx = wob * 2.4 * np.sin(Y * .05 + tt * 11); dy = wob * 2.4 * np.sin(X * .055 - tt * 9); dz = wob * 2.6 * np.sin(np.hypot(X, Y) * .08 - tt * 13)
-    u = N.map_coordinates(PU, [(250 - Y + dy - GY) / GS, (X + 250 + dx - GX) / GS], order=1, mode='nearest') * 1.05; g = u - (Q + dz) ** 2; return g / np.sqrt(4 * np.abs(u) + 4 * (Q + dz) ** 2 + 60)
+    u = N.map_coordinates(PU, [(250 - Y + dy - GY) / GS, (X + 250 + dx - GX) / GS], order=3, prefilter=False, mode='nearest') * 1.05; g = u - (Q + dz) ** 2; return g / np.sqrt(4 * np.abs(u) + 4 * (Q + dz) ** 2 + 60)
 # payoff clock: a fast hit, a slow hang, then the snap. The rewind plays the same clock backwards.
 def burst(f):                                                            # -> how far the explosion has travelled (0..1 hang, up to 3 gone), how much of the logo has formed, its wobble
     if S5 <= f < S6 + 4:
@@ -74,6 +74,8 @@ def liquid(fr, mat, st, win=None):
         for i, (x, rr) in enumerate(xs):                                 # beads: flattened, shivering as the front gets close
             c = math.exp(-max(0, x - xf - 10) / 45); bx = x + c * 5 + math.sin(t * 2 * math.pi * 3 + i * 2) * .5 * c; me = bpy.data.meshes.new('bead'); import bmesh; bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=32, radius=1); [setattr(q, 'smooth', True) for q in bm.faces]; bm.to_mesh(me); bm.free(); me.materials.append(mat); q = link('bead', me); q.parent = o; sx = 1 + .12 * c * math.sin(t * 2 * math.pi * 5 + i); q.scale = (rr * sx * 1.06, rr * .86 / sx, rr * 1.06); q.location = (bx, -math.sqrt(max(0, RI ** 2)) + rr * .86 + .3, 0)
         return o
+    if lg >= 1:                                                          # the finished logo: a finer mesh, because its rim catches thin highlights
+        st = st * .62; a_ = grid(-208, 208, 196, 34, st); X, Y = np.meshgrid(a_[0], a_[1], indexing='ij'); f = np.stack([ofield(X, Y, np.full_like(X, z), w, fr / FPS) for z in a_[2]], 2).astype('f4'); return surf(f, a_, st, mat, 1.3)
     a_ = grid(-240, 240, 212, 104, st); X, Y, Q = np.meshgrid(*a_, indexing='ij'); t = fr / FPS; e = min(b, 1.25) * (1 - ss(.35, 1, lg)); Y2 = Y - e * (26 * np.sin(X * .021 + .6) + 13 * np.sin(X * .049 + 2.1)); Q2 = Q - e * 18 * np.sin(X * .031 + 1.); d = np.sqrt((X - np.clip(X, XL + RO, XR - RO)) ** 2 + Y2 * Y2 + Q2 * Q2)
     bar = RL * (1 - .42 * min(1, e)) - d + e * (12 * np.sin(X * .044 + 1) * np.sin(np.arctan2(Q2, Y2) * 2 + X * .03) + 8 * np.sin(X * .083 + Y * .05) + 4 * np.sin(Q * .09 - X * .06 + 2))
     if fr >= S6: xb = FX[fr % TOTAL]; bar = smin(bar, xb - X - (Y * Y + Q * Q) / 168, 9.)
@@ -107,9 +109,12 @@ def shards(mat, b, fr, vb):                                               # the 
         for s in range(k):
             Q = q[own == s]
             if len(Q) < 12: continue
-            u, inv = np.unique(Q, return_inverse=True); Q = inv.reshape(-1, 4); m = len(u); A, B = Vo[u], Vi[u]; e = np.vstack([Q[:, [0, 1]], Q[:, [1, 2]], Q[:, [2, 3]], Q[:, [3, 0]]]); _, i, cn = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); rim = e[i[cn == 1]]; cc = A.mean(0)
-            a0, a1, b0, b1 = A[rim[:, 0]], A[rim[:, 1]], B[rim[:, 0]], B[rim[:, 1]]; R4 = np.stack([a0, a1, b1, b0], 1).reshape(-1, 3); nn = np.cross(a1 - a0, b0 - a0); nn /= np.maximum(np.linalg.norm(nn, axis=1), 1e-9)[:, None]; sg = np.sign(((a0 + a1) / 2 - cc)[:, None] @ nn[:, :, None])[:, 0]; nn *= np.where(sg == 0, 1, sg); base = 2 * m + np.arange(len(rim))[:, None] * 4; Qs = base + np.arange(4)
-            V = np.vstack([A, B, R4]) - cc; nr = np.vstack([No[u], -No[u], np.repeat(nn, 4, 0)]); F = orient(V, np.vstack([tri(Q), tri(Q) + m, tri(Qs)]), nr); out = np.array([cc[0] * .012, cc[1], cc[2]]) / RO; vel = out * rg.uniform(60, 150) + np.array([cc[0] * .28, 0, rg.uniform(10, 70)]) + rg.normal(0, 16, 3); _sh.append((V, F, nr, cc, vel, rg.uniform(-1, 1, 3) * 2.1))
+            u, inv = np.unique(Q, return_inverse=True); Q = inv.reshape(-1, 4); m = len(u); A, B = Vo[u], Vi[u]; e = np.vstack([Q[:, [0, 1]], Q[:, [1, 2]], Q[:, [2, 3]], Q[:, [3, 0]]]); _, i, cn = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); rim = e[i[cn == 1]]; A, B = A.copy(), B.copy()
+            for _ in range(14):                                          # ease the stair-steps of the mesh into a clean break
+                for P_, rad in ((A, RO), (B, RI)): ac = np.zeros_like(P_); ct = np.zeros(m); [(np.add.at(ac, rim[:, a_], P_[rim[:, 1 - a_]]), np.add.at(ct, rim[:, a_], 1)) for a_ in (0, 1)]; h = ct == 2; P_[h] = P_[h] * .5 + ac[h] / 2 * .5; ax_ = np.clip(P_[:, 0], XL + RO, XR - RO); q_ = P_ - np.stack([ax_, 0 * ax_, 0 * ax_], 1); P_[:] = P_ - q_ + q_ / np.linalg.norm(q_, axis=1)[:, None] * rad
+            cc = A.mean(0)
+            a0, a1, b0, b1 = A[rim[:, 0]], A[rim[:, 1]], B[rim[:, 0]], B[rim[:, 1]]; R4 = np.stack([a0, a1, b1, b0], 1).reshape(-1, 3); nn = np.cross(a1 - a0, b0 - a0); nn /= np.maximum(np.linalg.norm(nn, axis=1), 1e-9)[:, None]; sg = np.sign(((a0 + a1) / 2 - cc)[:, None] @ nn[:, :, None])[:, 0]; nn *= np.where(sg == 0, 1, sg); ac = np.zeros((m, 3)); [np.add.at(ac, rim[:, a_], nn) for a_ in (0, 1)]; ac /= np.maximum(np.linalg.norm(ac, axis=1), 1e-9)[:, None]; n4 = np.stack([ac[rim[:, 0]], ac[rim[:, 1]], ac[rim[:, 1]], ac[rim[:, 0]]], 1).reshape(-1, 3); base = 2 * m + np.arange(len(rim))[:, None] * 4; Qs = base + np.arange(4)
+            V = np.vstack([A, B, R4]) - cc; nr = np.vstack([No[u], -No[u], n4]); F = orient(V, np.vstack([tri(Q), tri(Q) + m, tri(Qs)]), nr); out = np.array([cc[0] * .012, cc[1], cc[2]]) / RO; vel = out * rg.uniform(60, 150) + np.array([cc[0] * .28, 0, rg.uniform(10, 70)]) + rg.normal(0, 16, 3); _sh.append((V, F, nr, cc, vel, rg.uniform(-1, 1, 3) * 2.1))
     res = []
     for V, F, nr, cc, vel, spin in _sh:
         o = link('shard', mesh('shard', V, F, nr, mat)); o.rotation_mode = 'XYZ'
@@ -142,7 +147,7 @@ def lights(f):
     place(P('top', .1, .35), 84 + 40 * sw, 50, 1000, 330, 820, WHITE, 5.); place(P('left', .14), 180 + 24 * sw, 56, 1000, 150, 560, ICE, 3.8, 14); place(P('low', .4), -92 + 30 * sw, 62, 1000, 150, 620, (1., .72, .42), 2.4); place(P('right', .3, .4), -20 + 40 * sw, 58, 1000, 90, 560, WHITE, 5., -8); place(P('dusk', .5), -90, 26, 1000, 900, 420, (1., .62, .30), .02 + .62 * m); place(P('blue', .5), 90, 24, 1000, 1000, 420, (.22, .36, 1.), .02 + .75 * m); S.world(1.2 - .1 * m, (.8, .85, 1.)); return 1., -420, 0
 def build(f, q=1.):                                                        # q: mesh fineness, 1 = final
     for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.worlds, bpy.data.cameras): [col.remove(x) for x in list(col)]
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 14, 2, 6, 12; ch, gl = chrome(), glass(); b, lg, _ = burst(f); b1 = burst(f + 1)[0]; macro = S2 <= f < S4; R, p, D, W, py = rig(f)
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 14, 2, 6, 12; cy.sample_clamp_direct = cy.sample_clamp_indirect = 2.2; ch, gl = chrome(), glass(); b, lg, _ = burst(f); b1 = burst(f + 1)[0]; macro = S2 <= f < S4; R, p, D, W, py = rig(f)
     win = (FX[f] - 175, FX[f] + 45) if S2 <= f < S3 else ((XR - 290, XR) if S3 <= f < S4 else None); obs = [liquid(f, ch, (1.0 if macro else 1.15 if b <= 0 and lg <= 0 else 1.75) / q, win)]
     if b <= 0 and lg <= 0 and not S5 + 1 < f < S6: obs += tube(gl)
     elif b < 5: obs += shards(gl, b, f, b1)
@@ -152,3 +157,6 @@ def build(f, q=1.):                                                        # q: 
     for k in (0, 1):
         R, p, D, W, py = rig(f + k if (f + k) % TOTAL not in (S2, S3, S4, S5) or k == 0 else f); M = R @ Matrix.Diagonal((U, U, U, 1)) @ Matrix.Translation([-c for c in p]); l, qn, s = M.decompose(); e0.location, e0.rotation_quaternion, e0.scale = l, qn, s; [e0.keyframe_insert(c, frame=k) for c in ('location', 'rotation_quaternion', 'scale')]
     sc.frame_set(0); r.use_motion_blur = bool(macro or 0 < b < 5); r.motion_blur_shutter = .5; r.motion_blur_position = 'START'; return e
+def box(f):                                                               # rows that need full detail; the empty glow outside them is rendered small
+    f = f % TOTAL
+    return (330, 1130) if f < S2 or f >= S6 + 27 else None if f < S3 else (110, 1180) if f < S4 else (360, 1130) if f < S5 else (300, 1230) if 275 <= f < S6 - 6 else None

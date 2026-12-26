@@ -4,4 +4,4 @@ ap = argparse.ArgumentParser(); A = ap.add_argument; A('out'); A('--frames', def
 for f in ([int(x) for x in a.list.split(',')] if a.list else range(*map(int, a.frames.split(':')), a.step)):
     p = f'{a.out}/{f:04d}.png'
     if os.path.exists(p): continue
-    t = time.time(); e = B.build(f, a.fine); u = time.time(); S.shoot(p, e, a.samples, a.pct); print('FRAME', f, 'pct %.1f x %.0f' % (B.PCT[f], B.FX[f]), 'build %.1f render %.1f' % (u - t, time.time() - u), flush=True)
+    t = time.time(); e = B.build(f, a.fine); u = time.time(); S.shoot(p, e, a.samples, a.pct, B.box(f)); print('FRAME', f, 'pct %.1f x %.0f' % (B.PCT[f], B.FX[f]), 'build %.1f render %.1f' % (u - t, time.time() - u), flush=True)

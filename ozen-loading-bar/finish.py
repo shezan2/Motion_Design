@@ -19,8 +19,8 @@ def frame(f):
         for a in (174, 197): nud += 13 * math.sin(math.pi * r(f, a, 6)) * (1 if a == 174 else 1.5)                   # the number strains with the metal
         over(v, 'n99' if f >= S4 else 'n99d' if n == 99 else f'n{n}', NY - nud, s=1 + .10 * math.exp(-(f - S4) / 3) if f >= S4 else 1.)
     elif f < S6: over(v, 'n100', NY, 1 - r(f, 243, 5), 1 + .22 * math.exp(-(f - S5) / 3.)); over(v, 'worth', 1200 + 30 * math.exp(-max(0, f - 256) / 2.5), r(f, 256, 4) * (1 - r(f, 311, 5)))
-    else: over(v, f'n{n}' if n != 99 else 'n99d', NY, r(f, S6, 4))
-    over(v, 'any', 1226 + 16 * math.exp(-max(0, f - 178) / 3), r(f, 178, 6) * (1 - r(f, 220, 4)) if f < S5 else 0); return v
+    else: over(v, f'n{n}' if n != 99 else 'n99d', NY, r(f, 323, 4))
+    over(v, 'any', 1232 + 16 * math.exp(-max(0, f - 178) / 3), r(f, 178, 6) * (1 - r(f, 220, 4)) if f < S5 else 0); return v
 if sheet:
     w = 300; n = 6; I = Image.new('RGB', (w * n, 533 * -(-len(ids) // n)))
     for k, i in enumerate(ids): I.paste(Image.fromarray((np.clip(frame(i), 0, 1) * 255).astype('u1')).resize((w, 533), Image.LANCZOS), (k % n * w, k // n * 533))
