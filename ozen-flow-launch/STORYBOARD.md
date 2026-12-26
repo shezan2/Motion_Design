@@ -16,7 +16,7 @@ Open `storyboard/index.html` to play the animatic. `storyboard/film.js` draws ev
 | 6 | 16.5–19.5 | Grey product screen fades in all at once | Your product. (13, 1) | This is your product. | One dull tick |
 | 7 | 19.5–24 | Same screen, built part by part; the dashes become the button and the chart line | Your product, in Flow. (22, 1.3) | This is your product, in Flow. | Rising scale, one note a part |
 | 8 | 24–29.5 | Four pieces of work, full frame, then a wall | Four labels, once the wall settles | Launch films. Product videos. Ads. Logos that live. | Four climbing hits |
-| 9 | 29.5–33 | Three movements drawn as light trails | Every move, on purpose. (23, 1.4) | Every move, on purpose. | Thins to single notes |
+| 9 | 29.5–33 | Three words, each moving the way it means; sets up the question | Calm. / Bold. / Alive. (one at a time, 1 s or more each) | Calm. Bold. Alive. | Soft swell, heavy hit, bouncing run |
 | 10 | 33–36.5 | The question, a dash as the cursor | What do you want people to feel? (32, 1.9) | What do you want people to feel? | Near silence |
 | 11 | 36.5–41 | End card, then the dashes narrow back to slits and loop | Bring your brand to life. ozendigital.co (40, 2.4) | Ozen Flow. Bring your brand to life. | Chord and sound logo |
 

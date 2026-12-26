@@ -131,6 +131,10 @@ function type(c, s, x, y, size, col, t, at, o = {}) {   // words rise in one by 
   });
   c.globalAlpha = base;
 }
+function word(c, s, size, col, how) {               // one big word, placed letter by letter; how(i) gives {a, y, r, sy}
+  c.font = `500 ${size}px Geist, system-ui, sans-serif`; c.letterSpacing = `${-.035 * size}px`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = col; const W = c.measureText(s).width;
+  [...s].forEach((l, i) => { const m = how(i), x = c.measureText(s.slice(0, i)).width - W / 2, w = c.measureText(l).width; c.save(); c.globalAlpha = m.a; c.translate(x + w / 2, m.y); c.rotate(m.r || 0); c.scale(1, m.sy || 1); c.fillText(l, -w / 2, 0); c.restore() });
+}
 const widthOf = (c, s, size) => { c.font = `500 ${size}px Geist, system-ui, sans-serif`; c.letterSpacing = `${-.045 * size}px`; return c.measureText(s).width };
 
 // the sample product screen; how(i) gives element i its {a, dy, g(row)}
@@ -209,7 +213,7 @@ const slit = (i, sy) => ({ ...START[i], sx: 1, sy, a: 1 });
 function draw(c, w, h, t) {
   const P = h > w, k = P ? w / 1000 : w / 1600, n = sceneAt(t), VW = w / k, VH = h / k, x0 = -VW / 2, y0 = -VH / 2 + (P ? 110 : 0);
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.beginPath(); c.rect(0, 0, w, h); c.clip();
-  const bg = [BLACK, BLACK, BLACK, BLACK, BLACK, CREAM, 'sky', BLACK, BLACK, 'sky', BLACK][n];
+  const bg = [BLACK, BLACK, BLACK, BLACK, BLACK, CREAM, 'sky', BLACK, t < 30.9 ? 'sky' : t < 31.9 ? COBALT : 'night', 'sky', BLACK][n];
   if (bg[0] === '#') { c.fillStyle = bg; c.fillRect(0, 0, w, h) } else wash(c, bg, 0, 0, w, h, t);
   c.translate(w / 2, h / 2); c.scale(k, k); if (P) c.translate(0, -110);
   const TY = P ? 270 : 262, big = P ? 74 : 84;
@@ -253,14 +257,10 @@ function draw(c, w, h, t) {
     if (i && t > at && t < at + .62) { c.fillStyle = BLACK; c.fillRect(x0, y0, VW, VH) }
     tile(c, i, t, x, y, W, H, at, [x0, y0, VW, VH]); if (i === 3 && t > at + 1.0 || t > 28.7) type(c, s, x + 4, y + H + 42, P ? 38 : 36, '#fff', t, 28.75 + i * .06, { left: true });
   });
-  if (n === 8) {                                    // three performances as light trails, sampled from act()
-    const cx = P ? 335 : 500, z = P ? .56 : 1;
-    [[3.3, 5.65, 9, 1.25], [5.98, 6.42, 14, .5], [9.75, 12.1, 64, .88]].forEach(([a, b, N, s], j) => {
-      const e = E.io(prog(t, 29.6 + j * .3, 1.3)); c.save(); c.translate((j - 1) * cx, -70); c.scale(s * z, s * z);
-      for (let q = 0; q <= N * e; q++) { const u = mix(a, b, q / N), al = j === 2 ? .03 + .3 * (q / N) ** 3 : .1 + .75 * (q / N) ** 2; [0, 1].forEach(i => dash(c, act(i, u, P), j === 1 ? '#6E93F2' : j === 2 ? '#DDAE62' : PALE, al)) }
-      c.restore();
-    });
-    type(c, P ? 'Every move,\non purpose.' : 'Every move, on purpose.', 0, P ? 190 : 225, big, '#fff', t, 30.5);
+  if (n === 8) {                                    // three words, each moving the way it means
+    if (t < 30.9) word(c, 'Calm.', P ? 290 : 380, '#fff', (i, N) => { const e = E.io(prog(t, 29.5 + i * .1, .95)); return { a: e, y: (1 - e) * 60 - 10 * prog(t, 29.5, 1.4) } });
+    else if (t < 31.9) { const e = E.out(prog(t, 30.9, .28)), z = mix(2.6, 1, e) + .02 * prog(t, 31.1, .8); c.save(); c.scale(z, z); word(c, 'Bold.', P ? 370 : 560, '#fff', () => ({ a: 1, y: 0 })); c.restore() }
+    else word(c, 'Alive.', P ? 300 : 400, '#fff', i => { const u = t - 31.9 - i * .06, k = E.spring(clamp(u / .75)); return { a: u > 0 ? 1 : 0, y: (1 - k) * 330, r: (1 - k) * (i % 2 ? .5 : -.5), sy: 1 + .25 * (1 - k) } });
   }
   if (n === 9) {                                    // act clock = t - 3.5
     const u = t - 3.5, z = P ? 100 : 124, l = ['What do you want', 'people to feel?']; type(c, l.join('\n'), 0, -60, z, '#fff', u, 29.6);
@@ -312,7 +312,7 @@ const CUES = [[.02, 73.4, 6, .5, 1.2], [.02, 110, 6, .22, 2], [3.5, 73.4, 5, .55
   [12.55, LO, 1.6, .8], [12.55, 0, .3, .5], [12.82, HI, 2.4, .8], [12.82, 0, .3, .5], [14.85, 293.7, 1.6, .25, .2],
   [16.8, 220, .12, .25], [19.78, 0, .6, 1], [19.78, 73.4, 3, .5, .02], ...Array.from({ length: 11 }, (_, i) => [19.92 + i * .06, LO * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][i] / 12), .3, .15]), [21.4, HI, .9, .4],
   ...[0, 1, 2, 3].flatMap(i => [[24 + i * 1.22, 0, .5, .8], [24 + i * 1.22, [146.8, 174.6, 196, 220][i], 1.2, .4, .01]]),
-  [29.6, LO, .5, .18], [29.9, 0, .4, .4], [30.2, HI, .8, .18], [30.5, 73.4, 2.4, .5, .1], [34, HI, .06, .15], [35, HI, .06, .15], [36, HI, .06, .15],
+  [29.5, 220, 1.5, .4, .5], [29.5, 329.6, 1.5, .25, .7], [30.9, 0, 1, 1.3], [30.9, 73.4, 1, .8, .01], [30.9, 146.8, .9, .5, .01], ...[0, 1, 2, 3, 4, 5].map(i => [31.95 + i * .07, LO * 2 ** ([0, 4, 7, 12, 16, 19][i] / 12), .5, .28]), [34, HI, .06, .15], [35, HI, .06, .15], [36, HI, .06, .15],
   [36.5, 73.4, 3.6, .6, .02], [36.5, 146.8, 3.6, .4, .05], [36.5, 293.7, 3.6, .3, .1], [36.5, LO, 1.4, .5], [36.77, HI, 2.6, .5]];
 let ac;
 function ping([, f, len, v, at = .006]) {
