@@ -1,0 +1,6 @@
+// node labels.js OUTDIR -> the captions as transparent PNGs in the brand type (Geist Medium)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const font = fs.readFileSync(path.join(__dirname, '../outtakes-launch-video/public/fonts/geist.woff2')).toString('base64');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 300 } }); await p.setContent(`<style>@font-face{font-family:G;font-weight:100 900;src:url(data:font/woff2;base64,${font})}body{margin:0;height:300px;display:grid;place-items:center;text-align:center;font:500 98px/1 G;letter-spacing:-.05em;-webkit-font-smoothing:antialiased}</style><div id=t></div>`);
+  if (!await p.evaluate(async () => (await document.fonts.load('500 98px G'), document.fonts.check('500 98px G')))) throw Error('font');
+  for (const [n, h, c] of [['hook', 'If we made<br>typing dots.', '#141414'], ['wait', 'Typing for<br>11 minutes.', '#fff'], ['comes', 'Here it comes.', '#fff']]) { await p.evaluate(([h, c]) => { t.style.color = c; t.innerHTML = h }, [h, c]); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }) } await b.close() })();

@@ -39,9 +39,21 @@ def light(mood):
     if mood == 'day': place(P('top', .2, .35), 100, 48, 1000, 380, 420, WHITE, 8.5); place(P('left', .2), 184, 66, 1000, 120, 520, WHITE, 4., 8); place(P('right', .3), -6, 62, 1000, 90, 460, WARM, 4.); S.world(.62, (1., .94, .84)); return 1.05
     if mood == 'heat': place(P('top', .15, .35), 118, 60, 1000, 220, 360, (1., .78, .5), 12.); place(P('left', .2), 188, 72, 1000, 70, 520, (1., .5, .22), 7., 8); place(P('right', .3), -8, 66, 1000, 60, 460, WHITE, 6.); S.world(.22, (1., .7, .5)); return 1.
     if mood == 'spot': place(P('front', .3), 90, 40, 1000, 260, 90, (1., .80, .55), 3.); place(P('rim', .2), 186, 70, 1000, 60, 420, (1., .5, .22), 9.); place(P('rim2', .2), -6, 70, 1000, 60, 420, (.4, .55, 1.), 7.); S.world(.05); beam(); return 1.1
+def clear():
+    for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.worlds, bpy.data.cameras, bpy.data.curves, bpy.data.lights): [col.remove(x) for x in list(col) if not x.name.startswith('keep')]
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 8, 3, 5, 2; cy.sample_clamp_direct = cy.sample_clamp_indirect = 2.6
+def rig(D, W, tilt, yaw, aim, py):                                       # everything that is not a light turns under a fixed camera
+    for o in list(sc.objects):
+        if o.type != 'MESH' or o.name.split('.')[0] in ('top', 'left', 'right', 'rim', 'rim2', 'sun', 'sky', 'front'): continue
+        o['rig'] = 1
+    rg = bpy.data.objects.new('rig', None); sc.collection.objects.link(rg); rg.matrix_world = Matrix.Rotation(math.radians(tilt), 4, 'X') @ Matrix.Rotation(math.radians(yaw), 4, 'Y') @ Matrix.Diagonal((U, U, U, 1)) @ Matrix.Translation([-a for a in aim])
+    for o in list(sc.objects):
+        if o.get('rig'): o.parent = rg
+    c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; c.location = (0, 0, D * U); c.data.sensor_fit = 'HORIZONTAL'; c.data.sensor_width = 36; c.data.lens = D * 36 / W; c.data.shift_y = -(960 - py) / 1080; c.data.clip_start = .05; c.data.clip_end = 1000
+def bigk(font, m):                                                       # the reply: a chipped stone k with the logo cut into its stem
+    o = letter('k', font, 430, m, 52); tx = bpy.data.textures.new('chip', 'CLOUDS'); tx.noise_scale = 34; tx.noise_depth = 4; rm = o.modifiers.new('r', 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = 2.2; md = o.modifiers.new('chip', 'DISPLACE'); md.texture = tx; md.strength = 6.; md.mid_level = .5; bpy.context.view_layer.update(); carve(o, *STEM, 49, 7., 57.); return o
 def stage(i, font):                                                      # -> exposure
-    for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.worlds, bpy.data.cameras, bpy.data.curves, bpy.data.lights): [col.remove(x) for x in list(col)]
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 8, 3, 5, 2; cy.sample_clamp_direct = cy.sample_clamp_indirect = 2.6; D, W, py, tilt, yaw, aim = 1100, 480, 760, 9, 0, (0, 0, 0); X = (-82, 0, 82)
+    clear(); D, W, py, tilt, yaw, aim = 1100, 480, 760, 9, 0, (0, 0, 0); X = (-82, 0, 82)
     if i == 1: cyc(CREAM); bubble(COB).location = (0, 22, -34); [ball(x, y, 26, 27, b) for x, y, b in zip(X, (60, 28, 8), (0, 0, 0))]; e = light('day'); yaw = -5; W = 410; aim = (4, 34, 0)
     if i == 2: cyc(CREAM); [ball(x, FL + 27, z, 27) for x, z in ((-128, 40), (-8, -10), (112, 70))]; e = light('day') * .66; W = 400; aim = (0, -40, 0)
     if i == 3: cyc(HEAT, .4); bubble(COB).location = (0, 22, -34); [ball(x, y, 30, 27, b) for x, y, b in zip(X, (4, 58, 22), (0, 0, 0))]; e = light('heat'); D, W, tilt, yaw, aim, py = 520, 240, 6, 34, (34, 34, 20), 700
@@ -50,16 +62,10 @@ def stage(i, font):                                                      # -> ex
     if i == 6: cyc(HEAT, .4); ball(0, 44, 0, 124); e = light('heat'); tilt = 5; aim = (0, 20, 0); place(P('front', .4), 70, 30, 1000, 420, 200, (.35, .5, 1.), .8)
     if i == 7: cyc(NIGHT, .5); e = light('spot'); o = letter('k', font, 420, stone()); o.location = (-o['mid'] * .46, 470, 10); o.scale = (.46, .46, .62); tilt = 34; aim = (0, -60, 10); D = 1500
     if i in (8, 9):
-        m = stone(); cyc(HEAT if i == 8 else CREAM, .7); o = letter('k', font, 430, m, 52); up = 0 if i == 8 else 330; o.location = (-o['mid'], FL - o['low'] - 6 + up, 0); o.rotation_euler = (0, 0, math.radians(-3 if i == 8 else 0)); tx = bpy.data.textures.new('chip', 'CLOUDS'); tx.noise_scale = 34; tx.noise_depth = 4; rm = o.modifiers.new('r', 'REMESH'); rm.mode = 'VOXEL'; rm.voxel_size = 2.2; md = o.modifiers.new('chip', 'DISPLACE'); md.texture = tx; md.strength = 6.; md.mid_level = .5; bpy.context.view_layer.update(); carve(o, *STEM, 49, 7., 57.)
+        m = stone(); cyc(HEAT if i == 8 else CREAM, .7); o = bigk(font, m); up = 0 if i == 8 else 330; o.location = (-o['mid'], FL - o['low'] - 6 + up, 0); o.rotation_euler = (0, 0, math.radians(-3 if i == 8 else 0))
         if i == 8: rubble(m, 130, 185, air=.7); place(P('sun', .05), 132, 58, 1500, 60, 60, (1., .84, .64), 950.); place(P('sky', .5), 60, 40, 1500, 900, 900, (1., .62, .38), .5); S.world(.12, (1., .75, .6)); e = 1.; aim = (0, 38, 0); yaw = -14; tilt = 5; D = 640; W = 425
         else: bubble(COB, .84, .92).location = (0, 6, 60); [ball(x * .8, y, 112, 20) for x, y in zip(X, (-8, -8, -8))]; e = light('day')
-    for o in list(sc.objects):
-        if o.type != 'MESH' or o.name.split('.')[0] in ('top', 'left', 'right', 'rim', 'rim2', 'sun', 'sky', 'front'): continue
-        o['rig'] = 1
-    rg = bpy.data.objects.new('rig', None); sc.collection.objects.link(rg); rg.matrix_world = Matrix.Rotation(math.radians(tilt), 4, 'X') @ Matrix.Rotation(math.radians(yaw), 4, 'Y') @ Matrix.Diagonal((U, U, U, 1)) @ Matrix.Translation([-a for a in aim])
-    for o in list(sc.objects):
-        if o.get('rig'): o.parent = rg
-    c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; c.location = (0, 0, D * U); c.data.sensor_fit = 'HORIZONTAL'; c.data.sensor_width = 36; c.data.lens = D * 36 / W; c.data.shift_y = -(960 - py) / 1080; c.data.clip_start = .05; c.data.clip_end = 1000
+    rig(D, W, tilt, yaw, aim, py)
     sc.frame_set(0); r.use_motion_blur = i == 5; r.motion_blur_shutter = .6; r.motion_blur_position = 'CENTER'; return e
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); A = ap.add_argument; A('out'); A('font'); A('--list', default='1,2,3,4,5,6,7,8,9'); A('--pct', type=int, default=50); A('--samples', type=int, default=24); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
