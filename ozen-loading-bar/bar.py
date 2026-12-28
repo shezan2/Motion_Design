@@ -123,7 +123,14 @@ def shards(mat, b, fr, vb):                                               # the 
     return res
 def chrome():
     t = NT('chrome'); t.set(Metallic=1., Base_Color=(.93, .935, .945, 1), Roughness=.012); return t.m
+SKIN, BG = os.environ.get('LOOK') == 'spectra', os.environ.get('BG', 'black')   # LOOK=spectra: a heat-map skin on a plain black or white set
+CYCLE = ['#04040F', '#0B2BD6', '#12A8F0', '#2BE3B0', '#8CEB2E', '#F5E14A', '#F59A1F', '#F2443A', '#E04BD8', '#5A1FC0']
+def skin(f):                                                               # colour follows which way the surface faces, and slides through the spectrum over time
+    t = NT('skin'); L = t.nt.links.new; vt = t.n('VectorTransform', Vector=t.n('NewGeometry').outputs['Normal']); vt.vector_type, vt.convert_from, vt.convert_to = 'NORMAL', 'WORLD', 'CAMERA'; sx = t.n('SeparateXYZ', Vector=vt.outputs[0]); z = t.n('Math', operation='ABSOLUTE'); L(sx.outputs[2], z.inputs[0])
+    n1 = t.n('TexNoise', Vector=t.obj(), Scale=.011, Detail=.6, Roughness=.4, Distortion=.4).outputs[0]; ph = t.add(t.add(t.mul(z.outputs[0], -.62), t.add(t.mul(sx.outputs[1], .20), t.mul(sx.outputs[0], .13))), t.add(t.mul(n1, .75), 2. * f / TOTAL + .30)); fr = t.n('Math', operation='FRACT'); L(ph, fr.inputs[0]); k = len(CYCLE)
+    em = t.n('Emission', Color=t.ramp(fr.outputs[0], *[(i / k, hexc(CYCLE[i % k])) for i in range(k + 1)], mode='EASE'), Strength=1.25); gl = t.n('BsdfGlossy', Color=(1, 1, 1, 1), Roughness=.25); mx = t.n('MixShader'); mx.inputs[0].default_value = .025; L(em.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], t.out.inputs[0]); return t.m
 def walls(z, dark=0.):                                                     # the glowing gradient gives the glass something to bend; dark = one pool of blue behind the last percent
+    if SKIN: t = NT('plain'); em = t.n('Emission', Color=hexc('#030306' if BG == 'black' else '#F6F6F4'), Strength=1. if BG == 'black' else 1.7); t.nt.links.new(em.outputs[0], t.out.inputs[0]); S.wall(t.m, z); return
     if not dark: S.wall(S.sunrise(), z); return
     t = NT('pool'); L = t.nt.links.new; sx = t.n('SeparateXYZ', Vector=t.obj()); dx, dy = t.add(sx.outputs[0], -30.), t.add(sx.outputs[1], 10.); g = t.n('Math', operation='EXPONENT'); L(t.mul(t.add(t.mul(dx, dx), t.mul(dy, dy)), -1 / 260. ** 2), g.inputs[0])
     em = t.n('Emission', Color=t.ramp(g.outputs[0], (0., hexc('#04050C')), (.45, hexc('#0B1546')), (.8, hexc('#2140B8')), (1., hexc('#5A74E6')), mode='EASE'), Strength=.9); L(em.outputs[0], t.out.inputs[0]); S.wall(t.m, z)
@@ -147,7 +154,7 @@ def lights(f):
     place(P('top', .1, .35), 84 + 40 * sw, 50, 1000, 330, 820, WHITE, 5.); place(P('left', .14), 180 + 24 * sw, 56, 1000, 150, 560, ICE, 3.8, 14); place(P('low', .4), -92 + 30 * sw, 62, 1000, 150, 620, (1., .72, .42), 2.4); place(P('right', .3, .4), -20 + 40 * sw, 58, 1000, 90, 560, WHITE, 5., -8); place(P('dusk', .5), -90, 26, 1000, 900, 420, (1., .62, .30), .02 + .62 * m); place(P('blue', .5), 90, 24, 1000, 1000, 420, (.22, .36, 1.), .02 + .75 * m); S.world(1.2 - .1 * m, (.8, .85, 1.)); return 1., -420, 0
 def build(f, q=1.):                                                        # q: mesh fineness, 1 = final
     for col in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.worlds, bpy.data.cameras): [col.remove(x) for x in list(col)]
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 14, 2, 6, 12; cy.sample_clamp_direct = cy.sample_clamp_indirect = 2.2; ch, gl = chrome(), glass(); b, lg, _ = burst(f); b1 = burst(f + 1)[0]; macro = S2 <= f < S4; R, p, D, W, py = rig(f)
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 14, 2, 6, 12; cy.sample_clamp_direct = cy.sample_clamp_indirect = 2.2; ch, gl = skin(f) if SKIN else chrome(), glass(); b, lg, _ = burst(f); b1 = burst(f + 1)[0]; macro = S2 <= f < S4; R, p, D, W, py = rig(f)
     win = (FX[f] - 175, FX[f] + 45) if S2 <= f < S3 else ((XR - 290, XR) if S3 <= f < S4 else None); obs = [liquid(f, ch, (1.0 if macro else 1.15 if b <= 0 and lg <= 0 else 1.75) / q, win)]
     if b <= 0 and lg <= 0 and not S5 + 1 < f < S6: obs += tube(gl)
     elif b < 5: obs += shards(gl, b, f, b1)

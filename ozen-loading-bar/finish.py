@@ -2,10 +2,10 @@
 import sys, os, math, subprocess, numpy as np
 from PIL import Image
 os.environ.setdefault('SHAPES', ''); fr, lb, wav, out = sys.argv[1:5]; sheet = out.endswith('.png'); H = 1920 if len(sys.argv) < 6 or sheet else int(sys.argv[5]); ids = [int(x) for x in sys.argv[5].split(',')] if sheet else range(360); H = 960 if sheet else H; W = H * 9 // 16; K = H / 1920
-S2, S3, S4, S5, S6 = 66, 111, 150, 225, 318; NUM = np.load(os.path.join(lb, 'num.npy')); C = {}
+S2, S3, S4, S5, S6 = 66, 111, 150, 225, 318; INK = {'white': (1., 1., 1.), 'dark': (.067, .075, .11)}.get(os.environ.get('INK')); NUM = np.load(os.path.join(lb, 'num.npy')); C = {}
 def lab(n, s=1.):
     k = (n, round(s, 3))
-    if k not in C: im = Image.open(f'{lb}/{n}.png').convert('RGBA').resize((round(W * s), round(300 * K * s)), Image.LANCZOS); C[k] = np.asarray(im, 'f4') / 255
+    if k not in C: im = Image.open(f'{lb}/{n}.png').convert('RGBA').resize((round(W * s), round(300 * K * s)), Image.LANCZOS); C[k] = np.asarray(im, 'f4').copy() / 255; INK and C[k].__setitem__((..., slice(0, 3)), INK)
     return C[k]
 def over(v, n, cy, a=1., s=1., dx=0.):                                   # centred on cy (full-size pixels)
     if a <= 0: return
