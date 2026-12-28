@@ -21,6 +21,7 @@ whoosh(at(M.GO - .02), .56, 180, 6400, .85, .86, (0, 0), .2)
 # 2. splash, then the site rises
 whoosh(at(M.CUT[1] + .02), .22, 3000, 700, .3, .8, (0, 0), .1); boom(at(M.SPLASH), 1.25, 120, 38, .9, .3, .3); water(at(M.SPLASH), 1.5, 1.7, 220, 6200, 3.6); water(at(M.SPLASH + .16), 1.2, .7, 700, 9000, 3.); drips(at(M.SPLASH + .35), 1.0, 16, .5)
 whoosh(at(M.RISE - .04), .55, 200, 2600, .4, .5, (0, 0), .3); water(at(M.RISE + .06), 1.1, .9, 300, 4200, 3.2); [clink(at(M.RISE + .42 + d), f, g, p, .8, .55) for d, f, g, p in ((0, 1047, .8, -.2), (.05, 1568, .55, .25))]; drips(at(M.RISE + .55), 1.5, 14, .45)
+whoosh(at(M.NUDGE - .02), .4, 400, 2600, .3, .4, (-.5, .5), .25); water(at(M.NUDGE + .04), .8, .6, 300, 4600, 4.); clink(at(M.NUDGE + .05), 1319, .7, .2, .8, .6)
 # 3. key, lock, door
 whoosh(at(M.CUT[2] - .02), .3, 700, 3600, .35, .6, (-.7, -.2), .15); clink(at(M.CUT[2] + .24), 1320, .5, -.3)
 for dt, f, g in ((0, 900, 1.5), (.05, 1500, 1.2), (.12, 620, 1.7)): tick(at(M.TURN + dt), g, f, -.2, .3)
@@ -29,6 +30,7 @@ whoosh(at(M.DOOR), .5, 240, 1900, .45, .55, (.6, .1), .25); [tick(at(7.72 + .045
 # 4. kick
 whoosh(at(M.KICK - .30), .32, 500, 5200, .7, .9, (.8, 0), .1); leather(at(M.KICK), 2.1); boom(at(M.KICK), .9, 150, 52, .5, .5, .25); glass(at(M.KICK + .01), .45)
 shutter(at(M.KICK + .10), 1.1, 1., .3); [whoosh(at(M.KICK + .08 + d), .4, 900, 5600, .32, .6, p, .15) for d, p in ((.04, (0, -.9)), (.1, (0, .9)), (.16, (0, 0)))]; leather(at(M.KICK + .42), .8, .35); leather(at(M.KICK + .66), .4, .35)
+whoosh(at(M.FLIP - .02), .26, 900, 4200, .3, .5, (.5, .3), .15); shutter(at(M.FLIP + .11), 1.2, 1.15, .4)
 # 5. shutters, each one sharper, then a burst of them
 for i, a in enumerate(M.SNAP): shutter(at(a), 1.5 + .25 * i, 1 + .22 * i, (0, -.35, .35)[i]); boom(at(a), .55, 110, 45, .4, .2, .3); t = T(.5); put(fade(np.sin(2 * np.pi * np.cumsum(5200 + 6000 * t) / SR) * np.exp(-t * 7) * .045, .02, .1), at(a + .05), .6, 0, .3)
 for i, a in enumerate(M.MORE): shutter(at(a), .95, 1.1 + .12 * i, (-.7, .7, -.5, .5, 0)[i])

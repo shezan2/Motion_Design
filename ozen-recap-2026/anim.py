@@ -34,7 +34,7 @@ def scroll(objs, px, H):                                                 # move 
 WL = -94.
 def height(x, z, t):
     h = 1.1 * np.sin(x * .021 + t * 1.7) * np.sin(z * .017 - t * 1.3) + .6 * np.sin(x * .05 - z * .034 + t * 2.3)
-    for t0, a, w in ((SPLASH, 15., 38.), (RISE + .12, 7., 26.), (SPLASH + .34, 5., 30.)):
+    for t0, a, w in ((SPLASH, 15., 38.), (RISE + .12, 7., 26.), (SPLASH + .34, 5., 30.), (NUDGE, 6., 26.)):
         u = t - t0
         if u > 0: q = np.hypot(x, z * 1.05); f = 430 * u; h = h + a * np.sin((q - f) / w * 2.2) * np.exp(-((q - f) / (60 + 120 * u)) ** 2) * math.exp(-1.35 * u) * min(1, u * 12) - (a * 1.6 * np.exp(-(q / 70) ** 2) * math.sin(u * 13) * math.exp(-3.2 * u))
     return h
@@ -84,14 +84,17 @@ def build(f):                                                            # -> ex
         def bob(x): v = x - SPLASH; return 0 if v < 0 else -34 * math.exp(-3.4 * v) * math.sin(11 * v) + 2.4 * math.sin(2.2 * v) * min(1, v)
         def fb(x):
             v = x - SPLASH; tilt = -68 - (14 * math.exp(-2.6 * v) * math.sin(9 * v) if v > 0 else 0); return (0, -52 + (bob(x) if v >= 0 else 2300 * -v * (1 - .25 * v)), 0), ((tilt, 0, 14 + 5 * math.sin(max(0, v) * 1.3)) if v >= 0 else (-68 + 150 * v, 0, 14 + 60 * v)), 1.08
-        move(kept('buoy2', lambda: R.buoy(104, 30)), t, fb); spray(t, SPLASH, 120, 1., 90); spray(t, RISE + .14, 60, .62, 50)
-        if t > RISE: move(kept('p_resq', lambda: R.phone('resq.png', 330)), t, lambda x: ((0, 40 - 350 * (1 - sp(x - RISE, 11, 6.5)) + bob(x) * .35, 0), (-4 + 9 * math.exp(-3 * max(0, x - RISE)), -16 + 46 * (1 - sp(x - RISE, 8, 5)), 3), 1.))
+        by = kept('buoy2', lambda: R.buoy(104, 30))
+        for o in by:                                                     # it turns on its own axis, floating
+            for k in (-1, 0, 1): o.rotation_euler.z = math.pi * sp(t + k / 30 - NUDGE, 6, 5); o.keyframe_insert('rotation_euler', frame=k)
+        move(by, t, fb); spray(t, SPLASH, 120, 1., 90); spray(t, RISE + .14, 60, .62, 50)
+        if t > RISE: move(kept('p_resq', lambda: R.phone('resq.png', 330)), t, lambda x: ((0, 34 - 350 * (1 - sp(x - RISE, 8, 8.5)) + bob(x) * .35, 0), (-4 + 9 * math.exp(-3 * max(0, x - RISE)), -16 + 46 * (1 - sp(x - RISE, 8, 5)), 3), 1.))
         place(P('top', .15, .35), 118 + 10 * u, 60, 1000, 220, 360, (1., .80, .5), 11.); place(P('left', .2), 188, 40, 1000, 60, 520, (1., .62, .25), 9., 8); place(P('right', .3), -8, 50, 1000, 60, 460, (.45, .6, 1.), 8.); S.world(.20, (.6, .7, 1.)); e = 1.
     if n == 3:
         D.cyc(R.CREAM, .5); cam = [900, push(470, .06), 7, 0, (-6, 36, 0), 950]; o = kept('p_cp', lambda: R.phone('cptall.png', 318)); scroll(o, 560 * SCR(t), 1404)
         for q in o: q.location.x -= 80
         move(o, t, lambda x: ((132, 46, -30), (0, 104 - 124 * sp(x - DOOR, 8.5, 5.), 3 * sp(x - DOOR, 8, 6)), 1.))
-        kx = lambda x: sp(x - CUT[2], 12, 9); move(key(), t, lambda x: ((-108 - 330 * (1 - kx(x)), 62 + 2 * math.sin(x * 2.4), 60), (6, 28 + 180 * sp(x - TURN, 15, 9), 14 - 50 * (1 - kx(x))), 1.04)); R.day(); place(P('front', .4), 150, 34, 1000, 420, 520, (1., .86, .62), 1.5); e = 1.
+        kx = lambda x: sp(x - CUT[2], 12, 9); move(key(), t, lambda x: ((-108 - 330 * (1 - kx(x)), 62 + 2 * math.sin(x * 2.4), 60), (6, 28 + 180 * sp(x - TURN, 15, 9), 14 - 50 * (1 - kx(x))), 1.04)); R.day(); place(P('front', .4), 4, 54, 1000, 520, 700, (1., .88, .66), 2.6); e = 1.
     if n == 4:
         D.cyc(R.PALE, .5); w = t - KICK; cam = [900, push(470, .05), 6, 0, (6 + 5 * math.exp(-9 * max(0, w)) * math.sin(60 * w) * (w > 0), 32, 0), 950]
         rk = lambda x: math.exp(-4.2 * (x - KICK)) * math.sin(13 * (x - KICK)) if x > KICK else 0
@@ -103,15 +106,17 @@ def build(f):                                                            # -> ex
             if v < a: k = v / a; return (-42 + 130 * k, 20 - 72 * k + 4 * 62 * k * (1 - k), 30 + 40 * k), (25 + 300 * (k - 1), 10, 30 - 240 * (1 - k)), 1.2
             k = min(1, (v - a) / b); return (88, -52 + 4 * 13 * k * (1 - k), 70), (25 + 46 * (1 - math.exp(-3 * (v - a))), 10, 30), 1.2
         move(ball(), t, fb)
-        for i, (c, w_, h_, t0, l1, q1, l2) in enumerate((('hoop', 90, 137, 0., (112, 118, 0), (4, -22, 7), None), ('blur', 130, 98, .07, (-150, 60, 560), (30, 60, -40), 1), ('back', 86, 129, .13, (190, -70, 640), (-40, -50, 60), 1), ('boots', 128, 85, .19, (40, 330, 420), (70, 20, 30), 1))):
+        for i, (c, w_, h_, t0, l1, q1, l2) in enumerate((('hoop', 90, 137, 0., (112, 118, 0), (4, -22, 7), None), ('blur', 130, 98, .07, (-150, 60, 560), (30, 60, -40), 1), ('back', 86, 129, .13, (190, -70, 640), (-40, -50, 60), 1), ('boots', 128, 85, .19, (30, -330, 420), (70, 20, 30), 1))):
             t1 = KICK + .04 + t0
             if t <= t1 or (l2 and t > t1 + .62): continue
             def fc(x, t1=t1, l1=l1, q1=q1, l2=l2): g = max(0, x - t1); a = sp(g, 9, 7) if not l2 else (g / .55) ** 1.15; return lerp((-62, 60, -20), l1, a), lerp((0, 20, -4 - 120 * (not l2)), q1, a), min(1., .25 + 4 * g) if l2 else .25 + .75 * a
+            if i == 0 and t >= FLIP:                                     # the photo turns over and becomes the next one
+                fl = lambda x: 180 * sp(x - FLIP, 11, 8); half = fl(t) > 90; c = 'back' if half else c; w_, h_ = (91, 136) if half else (w_, h_); fc = lambda x, l1=l1, q1=q1, half=half: (l1, (q1[0], q1[1] + fl(x) - 180 * half, q1[2]), 1.)
             move(shot_card(c, w_, h_), t, fc)
         R.day(.6); e = 1.
     if n == 5:
         D.cyc(hexc('#0B0D0C'), .35); w = [t - a for a in SNAP + MORE if a <= t]; v = min(w) if w else 9.; big = t < MORE[0]; cam = [900, 470 - 8 * math.exp(-10 * v) + 26 * ss((t - MORE[0]) / .7), 5, 0, (0, 10, 0), 950]
-        L = [('rugby', 230, 153, (0, 88, 0), (0, 0, -3)), ('boots', 190, 127, (-84, -72, 50), (0, 14, 5)), ('hoop', 118, 180, (112, -66, 66), (0, -14, -6))]; B = [('back', 86, 129, (-186, 60, -50), (0, 18, 7)), ('blur', 130, 98, (188, 104, -60), (0, -16, 5)), ('boots', 120, 80, (-150, 190, -90), (0, 10, -8)), ('hoop', 80, 122, (158, 212, -110), (0, -8, -5)), ('rugby', 130, 87, (10, -196, 40), (0, 4, 3))]
+        L = [('rugby', 230, 153, (0, 88, 0), (0, 0, -3)), ('boots', 190, 127, (-84, -72, 50), (0, 14, 5)), ('hoop', 118, 180, (112, -66, 66), (0, -14, -6))]; B = [('back', 86, 129, (-188, 40, -50), (0, 18, 7)), ('blur', 130, 98, (190, 40, -60), (0, -16, 5)), ('boots', 120, 80, (-156, 146, -90), (0, 10, -8)), ('hoop', 80, 122, (166, 168, -110), (0, -8, -5)), ('rugby', 130, 87, (10, -196, 40), (0, 4, 3))]
         for (c, w_, h_, p, q), a in list(zip(L, SNAP)) + list(zip(B, MORE)):
             if t >= a: move(shot_card(c, w_, h_), t, lambda x, a=a, p=p, q=q: ((p[0], p[1] + 2 * math.sin(x * 1.8 + p[0]), p[2] + 260 * (1 - sp(x - a + .034, 16, 13))), (q[0], q[1], q[2] + 16 * (1 - sp(x - a + .034, 14, 10))), 1.))
         fl = math.exp(-13 * v); place(P('flash', .02), 80, 28, 900, 120, 90, WHITE, 14. + 260. * fl); place(P('g1', .2), 186, 30, 1000, 70, 520, hexc('#8CFF7A')[:3], 14.); place(P('g2', .2), -6, 30, 1000, 70, 520, hexc('#8CFF7A')[:3], 10.); S.world(.10 + .5 * fl); e = 1 + .55 * fl
@@ -128,7 +133,7 @@ def build(f):                                                            # -> ex
         for i, k in enumerate(ORDER):
             p, q, s = ORB[k]
             def fn(x, p=p, q=q, s=s, i=i):
-                if x < HIT: g = cl((x - CUT[6] - .02 * i) / (HIT - CUT[6] - .02 * i)); a = 1 - g ** 1.7; return (p[0] * 1.9 * a, p[1] * 2.3 * a, p[2] * a + 40), tuple(c + 420 * (1 - g) for c in q), s * (1.5 - .9 * g ** 3)
+                if x < HIT: g = cl((x - CUT[6] - .02 * i) / (HIT - CUT[6] - .02 * i)); a = 1 - g ** 1.7; return (p[0] * 1.25 * a, p[1] * 1.5 * a, p[2] * a + 40), tuple(c + 420 * (1 - g) for c in q), s * (1.5 - .9 * g ** 3)
                 a = sp(x - HIT, 7.5, 6.); return (p[0] * a, p[1] * a + 3 * math.sin(x * 2 + i * 1.6), 40 * (1 - a) + p[2] * a), tuple(c + 300 * math.exp(-3.2 * (x - HIT)) + 7 * math.sin(x * 1.1 + i) for c in q), s * min(1, .5 + a)
             move(OBJ[k](), t, fn)
         if t >= HIT: move(kept('logo', lambda: [S.puff(chrome(), 1.15, None, (), 1.6)]), t, lambda x: ((0, 6, 0), (0, -14 + 24 * ss((x - HIT - .5) / 2) - 200 * math.exp(-6.5 * max(0, x - HIT)), 0), .78 * sp(x - HIT + .035, 15, 10)))
@@ -143,7 +148,9 @@ def build(f):                                                            # -> ex
             a = sp(x - ICON, 12, 8); g = cl((x - RUSH) / (END - 1 / 30 - RUSH)); l, q, s = (150, 26 + 3 * math.sin(x * 2.4), 60), (0, -26 + 200 * (1 - a), 10), a
             if g > 0: to, face = toward(cam, 862 * g ** 1.25); m = ss(g / .7); l = tuple(c * (1 - m) + d - o * (1 - m) for c, d, o in zip(l, to, (12, 44, 0))); q = lerp(q, face, m)
             return l, q, s
-        if t > ICON: move(kept('icon', lambda: [slab(84, 84, 20, 22, 6, mat('blue', hexc('#2A3BF0'), .2, 0, 1.))]), t, fi)
+        if t > ICON:                                                     # as it fills the lens it settles into the flat blue of the first shot
+            ic = kept('icon', lambda: [slab(84, 84, 20, 22, 6, mat('blue', hexc('#2A3BF0'), .2, 0, 1.))]); b_ = ic[0].data.materials[0].node_tree.nodes['Principled BSDF'].inputs; k = ss((t - RUSH - .12) / .28)
+            b_['Base Color'].default_value = tuple(c * (1 - k) for c in hexc('#2A3BF0')[:3]) + (1,); b_['Coat Weight'].default_value = 1 - k; b_['Specular IOR Level'].default_value = .5 * (1 - k); b_['Emission Color'].default_value = hexc('#2A48DC'); b_['Emission Strength'].default_value = k; move(ic, t, fi)
         R.day(.62); e = 1.
     D.rig(cam[0], *cam[1:]); sc.frame_set(0); r.motion_blur_shutter = .5; r.motion_blur_position = 'CENTER'; return e
 def shot_card(f, w, h): return kept(f'card_{f}{w}', lambda: R.card(f + '.png', w, h))
