@@ -44,7 +44,7 @@ def clear():
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 8, 3, 5, 2; cy.sample_clamp_direct = cy.sample_clamp_indirect = 2.6
 def rig(D, W, tilt, yaw, aim, py):                                       # everything that is not a light turns under a fixed camera
     for o in list(sc.objects):
-        if o.type != 'MESH' or o.name.split('.')[0] in ('top', 'left', 'right', 'rim', 'rim2', 'sun', 'sky', 'front'): continue
+        if o.type != 'MESH' or o.parent or o.name.split('.')[0] in ('top', 'left', 'right', 'rim', 'rim2', 'sun', 'sky', 'front', 'flash', 'g1', 'g2'): continue
         o['rig'] = 1
     rg = bpy.data.objects.new('rig', None); sc.collection.objects.link(rg); rg.matrix_world = Matrix.Rotation(math.radians(tilt), 4, 'X') @ Matrix.Rotation(math.radians(yaw), 4, 'Y') @ Matrix.Diagonal((U, U, U, 1)) @ Matrix.Translation([-a for a in aim])
     for o in list(sc.objects):
