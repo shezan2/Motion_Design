@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>2026 recap storyboard</title>
+<meta name="claude:search" content="Storyboard for a 24 second vertical 2026 recap video. Eight rendered 3D frames cover ResQFinancing, CP Homes, Outtakes and intelli8, a chrome logo thank you, and a hint at a new app in 2027. Each frame has its timing, movement and sound, followed by a suggested caption and open decisions. Also: year in review, shot list, client showcase Reel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9edf1,#0b0e16);--ink:light-dark(#10131c,#eef1f7);--soft:light-dark(#4d5566,#a9b1c4);--line:light-dark(#c6cdd8,#252b3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,5vw,64px) max(5vw,16px)}section>*,header>*{max-width:1240px;margin-inline:auto}
+header{padding-bottom:0}
+h1{font-size:clamp(40px,7.4vw,92px);line-height:.98;letter-spacing:-.055em;font-weight:500;margin-block:0 18px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin-block:0 18px}
+h3{font-size:20px;letter-spacing:-.02em;font-weight:600;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 10px;max-width:62ch}header p{font-size:18px;margin-inline:auto;max-width:1240px}header p span{display:block;max-width:60ch}
+ol{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(14px,2vw,26px)}
+li img{width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;display:block;margin-bottom:14px}
+.time{font-size:14px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:2px}.snd{color:var(--soft);font-size:15px;margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.post{background:#1e3fd0;color:#fff}blockquote{margin:0;font-size:clamp(17px,1.8vw,20px);line-height:1.45}blockquote p{margin-bottom:14px}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 16px}
+@media(max-width:900px){ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.two{grid-template-columns:minmax(0,1fr)}li p{font-size:15px}}
+</style></head><body>
+<header><h1>Our first four months</h1><p><span>A 24-second vertical recap. Every project becomes one object, in a world built from its own colours. They all come back together around the logo to say thank you, then a receipt prints with news.</span></p><p><span>Sound effects only, no music and no voice.</span></p></header>
+<section><ol id="boards"></ol></section>
+<section class="post"><div class="two"><div><h2>Caption</h2><blockquote><p>Four months of web design and motion design in Singapore. This is what we made.</p><p>ResQFinancing: website<br>CP Homes, for Caleb Peh: website<br>Outtakes: our own platform for sports photographers<br>intelli8: motion design and explainers</p><p>Thank you to everyone who trusted a brand new studio.</p><p>Send this to someone with something to launch in 2027.</p><p>#webdesignsingapore #motiondesign</p></blockquote></div>
+<div><h2>How to post it</h2><dl><dt>When</dt><dd>Thursday 31 December, around 10pm. The 2026 loading bar goes first.</dd><dt>Collaborators</dt><dd>Invite ResQFinancing, Caleb Peh and intelli8, so it reaches their followers too.</dd><dt>Number to watch</dt><dd>Reach from people who don’t follow you yet, since collaborators should lift it.</dd><dt>AI label</dt><dd>Not expected: it is a 3D render of real work, with no AI voice or AI images.</dd></dl></div></div></section>
+<section><h2>Still to settle</h2><div class="two"><dl><dt>How much the app hint says</dt><dd>It says a new app is coming in 2027 and that we made it. The name is blacked out. The blue icon, receipt paper and yellow highlighter are from the app’s own look, so it clicks later.</dd></dl><dl><dt>Outtakes photos</dt><dd>These three are stand-ins from the public site. The final film will use photos that clearly show adults.</dd><dt>78 photographers</dt><dd>That’s the number on the Outtakes homepage today. It gets checked again before the final render.</dd></dl></div></section>
+<script>{
+const B=[
+[2.4,'Four objects drop in','A lifebuoy, a key, a football and a scale land one by one. Nothing says yet what they stand for.','Four different landings: rubber, metal, leather, glass.'],
+[3.4,'ResQFinancing','The lifebuoy hits dark water and their site rises through the ring. “Your Financial Lifeline”, taken literally.','A splash, then a soft gold chime.'],
+[3.2,'CP Homes','The gold key turns, and the site swings open beside it like a front door.','A lock click, then a hinge.'],
+[2.8,'Outtakes','The ball knocks into the phone and photos fly out of the screen.','A kick, then a camera shutter.'],
+[2.4,'The photographers','A flash fires. Each shot lands on its own shutter click.','Three shutters, each one sharper.'],
+[3.6,'intelli8','The scale wakes up and the film we made for it plays above, reflected in the glass.','A power-on tone, then a low hum.'],
+[2.8,'Thank you','Everything flies back together, and the chrome logo forms in the middle.','A rush of air, then one deep metal hit.'],
+[3.4,'One more thing','A printer whirrs and a receipt feeds out. The name is blacked out. It tears off, and the film restarts.','Printer chatter, then a rip.']];
+const f=x=>x.toFixed(1);let t=0;
+document.getElementById('boards').innerHTML=B.map((b,i)=>{const a=t;t+=b[0];return`<li><img src="${i+1}.jpg" width="648" height="1152" alt="Shot ${i+1}: ${b[1]}"><div class="time">${f(a)}–${f(t)} s</div><h3>${b[1]}</h3><p>${b[2]}</p><p class="snd">Sound: ${b[3]}</p></li>`}).join('');
+}</script></body></html>
