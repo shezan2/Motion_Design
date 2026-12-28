@@ -6,6 +6,16 @@ from skimage.measure import marching_cubes
 U, DIST, C0 = .01, 1500, (250, -250); DX = (0, 120.4)            # logo units to metres, camera distance, logo centre, the two dashes
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; r = sc.render; r.engine = 'CYCLES'; cy = sc.cycles
 cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.sample_clamp_indirect = 6; cy.blur_glossy = .3; cy.caustics_refractive = False; cy.caustics_reflective = False
+if os.environ.get('GPU'):                                                  # GPU=1: render on an NVIDIA card (Colab); stops with a clear message if there is none
+    _p = bpy.context.preferences.addons['cycles'].preferences
+    for _k in ('OPTIX', 'CUDA'):
+        try: _p.compute_device_type = _k; _p.refresh_devices()
+        except Exception: continue
+        _d = [d for d in _p.devices if d.type == _k]
+        if _d: break
+    else: raise SystemExit('NO GPU: in Colab choose Runtime > Change runtime type > T4 GPU, then run again')
+    for d in _p.devices: d.use = d.type == _k
+    cy.device = 'GPU'; cy.denoising_use_gpu = True; print('GPU', _k, _d[0].name, flush=True)
 r.use_persistent_data = False; sc.view_settings.view_transform = 'Raw'; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '16'; r.image_settings.color_mode = 'RGB'; r.resolution_x, r.resolution_y = 1080, 1920
 def hexc(h, k=1.): return tuple(((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 * k if int(h[i:i + 2], 16) > 10 else int(h[i:i + 2], 16) / 255 / 12.92 * k for i in (1, 3, 5)) + (1,)
 COB, CREAM, AMB, INK = map(hexc, ('#2748C0', '#F5F4F1', '#E0A24A', '#050609'))
