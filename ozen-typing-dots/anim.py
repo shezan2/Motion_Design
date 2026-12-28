@@ -73,9 +73,10 @@ def build(f, font):                                                      # -> ex
         if t >= M.POP: bub(t, lambda q: ((0, 22 - 40 * (1 - spring(q - M.POP, 24, 11)), -34), (max(.01, spring(q - M.POP, 24, 11)),) * 3, Z))
         if t >= M.POP + .08: balls(t, lambda q, i: ((X[i], M.calm(q, i)[0], 26), M.calm(q, i)[1], max(.001, spring(q - M.POP - .06 - .05 * i, 24, 12))))
     D.rig(*cam); sc.frame_set(0); r.motion_blur_shutter = .55; r.motion_blur_position = 'CENTER'; return e
+BOX = {1: (180, 1300), 2: (120, 1300), 3: (0, 1440), 4: (380, 1280), 5: (120, 1300), 6: (0, 1300), 7: (420, 1340), 8: None, 9: (0, 1300)}   # rows rendered at full detail; the rest is a plain gradient
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); A = ap.add_argument; A('out'); A('font'); A('--frames', default='0:360'); A('--list'); A('--pct', type=int, default=100); A('--samples', type=int, default=20); A('--step', type=int, default=1); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     for f in ([int(x) for x in a.list.split(',')] if a.list else range(*map(int, a.frames.split(':')), a.step)):
         p = f'{a.out}/{f:04d}.png'
         if os.path.exists(p): continue
-        q = time.time(); e = build(f, a.font); w = time.time(); S.shoot(p, e, a.samples, a.pct); print('FRAME', f, 'build %.1f render %.1f' % (w - q, time.time() - w), flush=True)
+        q = time.time(); e = build(f, a.font); w = time.time(); S.shoot(p, e, a.samples, a.pct, (150, 1480) if 264 <= f < 304 else BOX[M.shot(f)]); print('FRAME', f, 'build %.1f render %.1f' % (w - q, time.time() - w), flush=True)
