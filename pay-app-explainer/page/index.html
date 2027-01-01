@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Pay app explainer</title>
+<meta name="claude:search" content="A short vertical explainer film about checking construction billing forms with AI, with a searchable plain-English glossary underneath. Watch the film, jump to a chapter, or look up any billing, AI, sales or startup term from the execution brief. White page with cobalt blue. Also known as: jargon buster, glossary, video explainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1224);--ink:light-dark(#111827,#eef3fb);--mute:light-dark(#4b5563,#a8b5cb);--hair:light-dark(#d5dce6,#26344f);--blue:light-dark(#0f52ba,#8db6ff);--band:light-dark(#0f52ba,#0d2f6e);--mark:light-dark(#dce8fb,#1a3566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Google Sans Flex",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header{background:var(--band);color:#fff}header .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+video{width:100%;aspect-ratio:9/16;display:block;background:#000}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}header p{margin:0 0 24px;max-width:46ch;font-size:17px}
+#ch{display:grid;border-top:1px solid #ffffff55}#ch button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:16px;min-height:48px;align-items:center;border-bottom:1px solid #ffffff55;font-weight:500;font-size:17px}#ch button:hover{background:#ffffff1a}#ch button span{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--blue)!important;outline-offset:2px}header :focus-visible{outline-color:#fff!important}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}h3{font-size:22px;margin:44px 0 4px;letter-spacing:-.01em}
+#q{width:100%;max-width:520px;height:52px;padding:0 16px;font:inherit;font-size:17px;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:0}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}dl div{padding:16px 0;border-top:1px solid var(--hair)}dt{font-weight:700;color:var(--blue);font-size:18px}dd{margin:2px 0 0;max-width:60ch}
+#none{color:var(--mute)}[hidden]{display:none!important}
+@media(max-width:720px){header .in,dl{grid-template-columns:minmax(0,1fr)}video{max-width:380px;margin:auto}}
+</style></head><body>
+<header><div class="in"><video id="v" controls playsinline preload="metadata" poster="cover.jpg" src="pay-app-explainer.mp4"></video>
+<div><h1>How an AI can stop a building bill from bouncing</h1><p>A four-minute film for anyone who has never seen a construction bill. It explains each term as it comes up. Every other term in the brief is in the glossary below.</p><div id="ch"></div></div></div></header>
+<main class="in"><h2>Every term, in plain English</h2><label for="q">Search the glossary</label><br><input id="q" type="search" placeholder="Try “retainage” or “LoRA”" autocomplete="off"><p id="none" role="status" hidden>No term matches that. Try a shorter word.</p><div id="g"></div></main>
+<script>{
+const CH=/*CH*/[["How subs get paid", 0], ["Follow one line", 38.68], ["More ways to get rejected", 81.96], ["The AI apprentice", 122], ["Under the hood", 159.77], ["The 52-day plan", 196.15]];
+const G=[
+["Who’s who on a building job",[
+["Owner","The person or company paying for the building. Money flows from them to the GC, then to the subs."],
+["General contractor (GC)","The company that runs the whole building job and hires everyone else."],
+["Subcontractor (sub)","A specialist company the GC hires. Also called a specialty trade subcontractor. These are the customers."],
+["HVAC","Heating, ventilation and air conditioning. One of the specialist trades, also called mechanical."],
+["Glazing","Fitting glass: windows, glass walls and shopfronts."],
+["Project manager (PM)","The person running the job on site. Each month they say how much of each line is done."],
+["Controller","The person who runs a company’s accounts. They prepare and check the monthly bill, so they are the main buyer and user."]]],
+["The monthly bill",[
+["Pay app","Short for payment application: the sub’s monthly request to be paid. Also called progress billing."],
+["AIA","The American Institute of Architects. It publishes the standard forms most U.S. building jobs use."],
+["G702","The one-page summary of a pay app: the totals, what is held back and what is due now."],
+["G703","The detail behind the G702. One row per piece of work, with columns C to I for price, progress and money held."],
+["Schedule of values (SOV)","The job’s full price list, split into lines. Every pay app is measured against it."],
+["Line item","One row of the schedule of values, such as “03 Wiring, $100,000”."],
+["Rough-in","The first stage of wiring or plumbing, done inside the walls before they are closed up."],
+["Percent complete","How much of a line is finished: total so far divided by its price. It can never pass 100%."],
+["Stored materials","Parts that are bought and delivered but not installed yet. You can bill for them if you attach the supplier’s invoice."],
+["Roll-forward","Carrying last month’s totals into this month’s form. Last month’s “before” plus “this period” becomes this month’s “before”."],
+["Balance to finish","The price of a line minus everything billed so far. What is still to come."],
+["Change order (CO)","An agreed change to the job after the price was set, usually extra work. It only counts once it is signed."],
+["Negative billing","Billing a lower total than last month, as if work had been undone. Usually a typing mistake."],
+["Draw","One payment taken from the job’s total. “This draw” means this month’s payment."],
+["Billing packet","The pay app plus everything that must go with it: invoices, change orders and waivers."],
+["Billing cutoff","The day of the month a GC stops accepting bills. Miss it and you wait another month."]]],
+["Money held back, and legal claims",[
+["Retainage","A slice of each payment the GC keeps until the job is finished, often 5% or 10%. Called retention in Singapore and the UK."],
+["Step-down","When the retainage rate drops partway through, such as from 10% to 5% once work is half done. The contract says exactly how it applies."],
+["Lien","A legal claim on a building by someone who worked on it and wasn’t paid. It makes the building hard to sell."],
+["Lien waiver","A signed form that gives up that claim, in exchange for payment."],
+["Conditional waiver","Gives up the claim only once the payment actually arrives. Goes with this month’s bill."],
+["Unconditional waiver","Gives up the claim for good, right away. Used for a payment already received, so usually last month’s."],
+["Notarized","Signed in front of an official witness (a notary), who stamps it to prove the signature is real."],
+["Compliance","Having every document the rules ask for. One missing paper can stop the payment."],
+["SOP Act","Singapore’s Building and Construction Industry Security of Payment Act. It gives builders and subs a right to claim payment as work progresses, and a fast way to settle disputes."],
+["Progress claim","Singapore’s name for a pay app."]]],
+["The websites bills go into",[
+["Payment portal","A website where a GC makes its subs upload bills. Each GC picks its own, so a sub may have to use several."],
+["Oracle Textura, GCPay, Payapps","Three construction payment portals. They take in the finished bill. The messy preparation before that is the gap this product fills."],
+["Procore","Widely used software for running construction jobs, which also handles billing."],
+["Upstream","Earlier in the process. Here, all the work a sub does before uploading the bill."]]],
+["The product",[
+["Loom","An app for recording your screen while you talk. Here, a five-minute Loom teaches the AI how one GC wants its bills."],
+["GC rulebook","One GC’s rules, written out by the AI from that video as a checklist you can edit."],
+["Backtest","Running the tool on old bills where the right answer is already known, to see how accurate it is."],
+["Blind","The tool isn’t shown the right answers during the backtest."],
+["Baseline","The score before any improvement. Later scores are compared with it."],
+["Field-level accuracy","The share of individual boxes on the form it got right, not the share of whole forms."],
+["Flag","Marking something as a possible mistake, with the reason, so a person can look."],
+["Source citation","A pointer to where a figure came from, such as the page of a document or the minute of a video."],
+["Synthetic packets","Realistic made-up bills for the demo, so no customer’s data is needed."],
+["Audit","A careful check of records for mistakes. A pre-audit happens before the bill is sent."],
+["Autopilot","Letting the tool work with less human checking, once it has proved it is accurate."]]],
+["The AI and the code",[
+["LLM","Large language model: the kind of AI behind chatbots, which reads and writes text."],
+["Python","A common programming language. Here it does all the arithmetic."],
+["Deterministic","Same input, same answer, every time. Ordinary code is. An AI model may not be."],
+["Hallucination","When an AI states something false as if it were true, such as a wrong sum."],
+["Gemini, Qwen, Gemma, Llama, Mistral","Names of AI models. Gemini is Google’s and is used over the internet. The others come in versions anyone can download."],
+["Open-weight model","An AI model anyone can download and run on their own computers."],
+["7B, 14B","The size of a model, in billions of parameters (the numbers it learned in training). Smaller is cheaper and faster, and usually less capable."],
+["Frontier model","One of the most capable AI models available. It costs more, so it is saved for hard jobs."],
+["Multimodal","Able to handle images, audio or video as well as text."],
+["Router","The part that decides which model gets each page."],
+["Confidence score","How sure the AI is about what it read, from 0 to 1. Below 0.90, the page goes to a bigger model or a person."],
+["Fallback","What happens when the first choice isn’t good enough."],
+["Extraction","Pulling specific facts out of a messy document, such as a name, a date or an amount."],
+["JSON","A simple text format that programs use to pass labelled facts to each other."],
+["Fine-tuning","Training an existing model a bit more on your own examples, so it gets better at one job."],
+["LoRA","Short for low-rank adaptation. A small add-on that tunes a model to one customer, without retraining the whole thing."],
+["Labeled data","Examples with the right answer attached. Every correction a person makes creates one."],
+["Reward data","Examples that say whether an answer was good or bad, used to train a model."],
+["Distill","Teaching a small model to do what a bigger one does."],
+["Flywheel","A loop that feeds itself: more use brings more corrections, which make it better, which brings more use."]]],
+["The technical set-up",[
+["API","A way for one program to use another. “Integrating the Procore API” means connecting directly to Procore."],
+["Endpoint, base_url","The web address a program sends its API requests to. Change it and you switch AI provider."],
+["Serverless","Renting computing by the request, with no machine to look after."],
+["VPC","Virtual private cloud: a walled-off section of a cloud provider, used to keep data separate."],
+["Fireworks, Together, Groq","Companies that run open-weight models for you and charge by use."],
+["vLLM, Ollama","Free programs for running AI models on your own machines."],
+["GPU, CUDA","A GPU is the chip AI models run on. CUDA is NVIDIA’s software for using it. Setting it up can eat days."],
+["React","A popular toolkit for building what you see and click in a web app."],
+["Stack","The set of tools and languages a product is built with."],
+["Repo","Short for repository: the folder where a project’s code and its history live."],
+["User auth","Logging in, and who is allowed to see what."],
+["Webhook","An automatic message one program sends another when something happens."],
+["Stripe","A service for taking card payments online."],
+["Diff","A side-by-side view of what changed between two versions."],
+["V1","Version one: the first, smallest thing worth showing to customers."]]],
+["Finding customers",[
+["GTM (go-to-market)","The plan for reaching customers and selling to them."],
+["ICP","Ideal customer profile: the exact kind of company to sell to first."],
+["Cold outreach","Contacting people who don’t know you. Also called outbound."],
+["Warming an email domain","Slowly building up how much you send from a new address, so mail doesn’t land in spam."],
+["Hook","The first thing that makes someone stop and read. Here, the free backtest."],
+["Mutual NDA","Non-disclosure agreement: both sides promise to keep what they share private."],
+["Redacted","With private details blacked out."],
+["Paid pilot","A small, paid trial before a full contract."],
+["LOI","Letter of intent: a signed note saying a customer plans to buy. Usually not a binding contract."],
+["Gross margin","The share of each dollar of sales left after the direct cost of delivering the service."],
+["Testimonial","A customer’s own words saying it worked."]]],
+["Startup and Y Combinator words",[
+["Y Combinator (YC)","A well-known startup investor. It takes groups of startups (batches) through a three-month programme and buys a small share of each."],
+["RFS","Request for startups: YC’s published list of ideas it wants to fund."],
+["Own Your Intelligence","One of those ideas: companies should own AI models trained on their own work, instead of only renting someone else’s."],
+["Alumni roast","Asking past YC founders to criticise your application bluntly before you send it."],
+["Traction","Proof that people want it: users, paying customers, growth."],
+["Kill gate","A date and a target set in advance. Miss the target and you stop."],
+["Pivot","Switching to a different idea. The backup here is customs paperwork."],
+["Moat","An advantage that is hard for others to copy."],
+["Vertical","One industry you focus on, such as construction."],
+["Niche score","The brief’s own rating of how good this idea is for a 52-day sprint. It is a judgement, not a measurement."],
+["Sprint","A short burst of work with a fixed end date."],
+["HIPAA","The U.S. law protecting patients’ medical records. It doesn’t apply here, which saves a lot of work."],
+["ADA","Most often the Americans with Disabilities Act, the U.S. law on disability rights. The brief’s phrase “ADA medical vaults” isn’t a standard term, so it’s worth checking what was meant."],
+["Halal","Allowed under Islamic law. The brief uses it for business that earns from real work and avoids things like interest."]]]];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+$("g").innerHTML=G.map(([h,t])=>`<section><h3>${esc(h)}</h3><dl>${t.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>`).join("");
+$("ch").innerHTML=CH.map(([n,t])=>`<button data-t="${t}">${esc(n)}<span>${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}</span></button>`).join("");
+$("ch").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=$("v");v.currentTime=+b.dataset.t+.3;v.play().catch(()=>{});v.scrollIntoView({block:"nearest"})};
+$("q").oninput=()=>{const q=$("q").value.trim().toLowerCase();let n=0;document.querySelectorAll("#g section").forEach(s=>{let k=0;s.querySelectorAll("dl div").forEach(d=>{const on=d.textContent.toLowerCase().includes(q);d.hidden=!on;k+=on});s.hidden=!k;n+=k});$("none").hidden=!!n};
+}</script></body></html>
