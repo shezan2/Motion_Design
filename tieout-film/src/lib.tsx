@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 import { AbsoluteFill, Easing, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import film from "./film.json";
 
@@ -18,10 +18,14 @@ if (typeof document !== "undefined") {
   ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(h); });
 }
 
-// ---- time and easing. Everything is written in absolute film seconds.
-export const useT = () => useCurrentFrame() / useVideoConfig().fps;
-export const S = film.scenes;
-export const V = film.vo;
+// ---- time and easing. The film is cut in blocks (film.json). Each block keeps its own clock in
+// seconds, and "at" places that clock on the film, so a block can move without retiming what is in it.
+const B = film.blocks;
+const Clock = createContext(0);
+export const Block: React.FC<{ id: keyof typeof B; children: React.ReactNode }> = ({ id, children }) => <Clock.Provider value={B[id].at}>{children}</Clock.Provider>;
+export const useT = () => useCurrentFrame() / useVideoConfig().fps - useContext(Clock);
+export const S = { ...B.open.scenes, ...B.hook.scenes, ...B.body.scenes, ...B.close.scenes };
+export const V = { ...B.open.vo, ...B.hook.vo, ...B.body.vo, ...B.close.vo };
 type E = (t: number) => number;
 export const land = Easing.bezier(0.16, 1, 0.3, 1); // arrivals: fast start, long settle
 export const leave = Easing.bezier(0.7, 0, 0.84, 0); // exits

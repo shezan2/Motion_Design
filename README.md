@@ -2,7 +2,7 @@
 
 | Project | What it is |
 | --- | --- |
-| [`tieout-film`](tieout-film/) | 90-second explainer and pitch film for a construction pay-app checker (Remotion, 16:9) |
+| [`tieout-film`](tieout-film/) | 1:48 explainer and pitch film for a construction pay-app checker (Remotion, 16:9) |
 | [`outtakes-launch-lottie`](outtakes-launch-lottie/), [`outtakes-launch-video`](outtakes-launch-video/) | Launch films for Outtakes, described below |
 
 # Outtakes launch films

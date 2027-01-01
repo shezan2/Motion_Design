@@ -3,9 +3,17 @@
   "say": "Tie-out",
   "tagline": ["Get the bill right.", "Get paid."],
   "fps": 60,
-  "duration": 90.6,
+  "duration": 107.7,
   "contractor": "Halden Builders",
   "sub": "Kestrel Electric",
-  "scenes": { "hook": 0, "freeze": 11.7, "trades": 18.0, "rekey": 22.8, "reveal": 33.0, "rulebook": 37.2, "read": 43.2, "math": 49.2, "review": 54.0, "backtest": 60.0, "engine": 70.2, "market": 78.6, "close": 85.2 },
-  "vo": { "h1": 0.6, "h2": 2.1, "h3": 6.1, "f1": 13.2, "f2": 14.7, "f3": 16.2, "p1": 18.4, "p2": 22.9, "p3": 30.3, "r1": 33.6, "s1": 37.4, "s2": 43.5, "s3": 49.2, "s4": 54.6, "t1": 60.4, "t2": 65.0, "e1": 70.6, "m1": 78.8, "c1": 86.2, "c2": 87.2 }
+  "blocks": {
+    "open": { "at": 0, "scenes": { "size": 0, "gap": 7.2 }, "vo": { "o1": 0.35, "o2": 7.6, "o3": 13.9 } },
+    "hook": { "at": 19.5, "scenes": { "hook": 0, "hookEnd": 11.7 }, "vo": { "h1": 0.6, "h2": 2.1, "h3": 6.1 } },
+    "body": {
+      "at": 18.0,
+      "scenes": { "freeze": 13.2, "trades": 18.0, "rekey": 22.8, "reveal": 33.0, "rulebook": 37.2, "read": 43.2, "math": 49.2, "review": 54.0, "backtest": 60.0, "engine": 70.2, "wedge": 75.6, "wedgeEnd": 84.6 },
+      "vo": { "f1": 14.2, "f3": 16.0, "p1": 18.4, "p2": 22.9, "p3": 30.3, "r1": 33.6, "s1": 37.4, "s2": 43.5, "s3": 49.2, "s4": 54.6, "t1": 60.4, "t2": 65.0, "e1": 70.6, "w1": 75.9, "w2": 78.1, "w3": 83.1 }
+    },
+    "close": { "at": 17.4, "scenes": { "close": 85.2 }, "vo": { "c1": 86.2, "c2": 87.2 } }
+  }
 }

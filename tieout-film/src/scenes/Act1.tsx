@@ -5,54 +5,55 @@ import { blend, box, C, Camera, CellWipe, hash, keys, land, leave, lin, mix, MON
 
 const CX = BADCELL.x + 95, CY = BADCELL.y + 32;
 
-// 0:00 One wrong cell. We open inside it, pull back to the packet, and watch the packet bounce.
+// 0:19 One wrong cell. We open inside it, pull back to the packet, and watch the packet bounce.
 export const Hook: React.FC = () => {
   const t = useT();
-  if (t >= S.freeze) return null;
+  if (t >= S.hookEnd) return null;
   const red = p(t, V.h1 + 0.62, 0.18), strike = p(t, V.h2 + 2.0, 0.4, travel), fix = p(t, V.h2 + 2.4, 0.5);
   const hit = V.h3 + 1.3; // "bounces"
   const go = keys(t, [[6.45, 0], [hit, 1180, leave], [hit + 0.85, 0, land]]);
   const stamp = p(t, hit + 0.02, 0.16, leave);
   const jolt = t > hit ? Math.exp(-(t - hit) * 9) * Math.sin((t - hit) * 60) * 10 : 0;
   return (
-    <AbsoluteFill style={{ background: blend(C.paper, C.wash, p(t, 5.8, 1, soft)) }}>
+    <CellWipe t0={S.hook - 0.12} d={0.5} from={[949, 490, 22, 100]} bg={blend(C.paper, C.wash, p(t, 5.8, 1, soft))}>
       <Camera id="hook" path={[
         { t: 0, x: CX - 6, y: CY + 4, s: 7.3, rz: -1.5 }, { t: 5.75, x: CX + 2, y: CY - 7, s: 5.9, rz: 0, e: lin },
         { t: 6.95, x: 915, y: 500, s: 0.93, rx: 16, ry: -12 }, { t: 8.5, x: 915, y: 500, s: 0.97, rx: 14, ry: -9, e: lin },
-        { t: 9.6, x: 1704, y: 930, s: 4.1, e: travel }, { t: S.freeze, x: 1704, y: 930, s: 5, e: lin },
+        { t: 9.6, x: 1704, y: 930, s: 4.1, e: travel }, { t: S.hookEnd, x: 1704, y: 930, s: 5, e: lin },
       ]}>
         <div style={{ transform: `translate(${go}px, ${jolt}px) rotate(${go * 0.006}deg)` }}>
           <Sheet rowTint={t > 5.4 ? "#FFF6F6" : undefined}
             badStyle={{ background: red > 0 ? blend(C.paper, C.redWash, red) : undefined, boxShadow: `inset 0 0 0 ${red * 3}px ${C.red}`, color: blend(C.ink, C.red, red) }}
             bad={<span style={{ position: "relative" }}>6,500.00<span style={{ position: "absolute", left: -4, right: -4, top: "50%", height: 2.4, background: C.red, transform: `scaleX(${strike})`, transformOrigin: "0 0" }} /></span>}>
-            {fix > 0 && t < 6.2 && <div style={{ opacity: 1 - p(t, 5.85, 0.25, leave), ...box(CX - 79, CY - 72, 158, 34), textAlign: "right", fontFamily: MONO, fontWeight: 640, fontSize: 22, lineHeight: "34px", color: C.tealText, background: C.tealWash, clipPath: `inset(0 ${(1 - fix) * 100}% 0 0)`, paddingRight: 10, boxSizing: "border-box" }}>3,250.00</div>}
+            {fix > 0 && t < 6.2 && <div style={{ opacity: 1 - p(t, 5.85, 0.25, leave), ...box(CX - 79, CY - 84, 158, 42), textAlign: "right", fontFamily: MONO, fontWeight: 640, fontSize: 22, lineHeight: "42px", color: C.tealText, background: C.tealWash, clipPath: `inset(0 ${(1 - fix) * 100}% 0 0)`, paddingRight: 10, boxSizing: "border-box" }}>3,250.00</div>}
             {t >= hit && <div style={{ ...box(470, 330, 900, 250), boxSizing: "border-box", border: `16px solid ${C.red}`, color: C.red, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 800, fontSize: 168, letterSpacing: "-0.02em", background: "rgba(255,255,255,.86)", transform: `rotate(-7deg) scale(${mix(1.9, 1, stamp)})`, opacity: stamp * (1 - p(t, 9.2, 0.3)) }}>Returned</div>}
           </Sheet>
         </div>
       </Camera>
-    </AbsoluteFill>
+    </CellWipe>
   );
 };
 
-// 0:11.7 The film itself freezes: hard cut to ice, nothing moves, only the days count.
-const DAY = { x: 150, y: 560, w: 54 };
-export const dayOn = (t: number, i: number) => t >= (i < 30 ? mix(12.75, 14.1, i / 29) : mix(14.45, 15.5, (i - 30) / 29));
-const payday = (i: number) => (i + 1) % 14 === 0;
+// The film itself freezes: hard cut to ice, nothing moves, only the days count.
+const DAY = { x: 150, y: 520, w: 54 };
+const dayOn = (t: number, i: number) => i < 30 && t >= mix(14.15, 15.35, i / 29);
+const payday = (i: number) => i === 13 || i === 27;
 export const Freeze: React.FC = () => {
   const t = useT();
   if (t < S.freeze || t >= S.trades) return null;
-  const k = p(t, 12.45, 0.7, travel), n = Array.from({ length: 60 }, (_, i) => i).filter((i) => dayOn(t, i)).length;
+  const k = p(t, 13.75, 0.6, travel), n = Array.from({ length: 30 }, (_, i) => i).filter((i) => dayOn(t, i)).length;
   const frost = p(t, S.freeze, 0.5), sz = mix(190, 210, k), pay = V.f3;
   return (
     <AbsoluteFill style={{ background: C.ice }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0) 42%, #fff 112%)", opacity: frost }} />
-      <div style={{ position: "absolute", left: mix(960 - 627, 150, k), top: mix(540 - 95, 120, k), fontFamily: MONO, fontWeight: 620, fontSize: sz, lineHeight: 1, letterSpacing: `${mix(0, -0.05, k)}em`, color: C.iceInk, whiteSpace: "nowrap" }}>$150,000.00</div>
-      {n > 0 && <div style={{ ...box(150, 372, 1400, 110), fontFamily: SANS, fontWeight: 620, fontSize: 96, lineHeight: 1.06, letterSpacing: "-0.032em", color: C.ink }}>Frozen for <span style={{ fontVariantNumeric: "tabular-nums" }}>{n}</span> {n === 1 ? "day" : "days"}</div>}
+      <div style={{ position: "absolute", left: mix(960 - 627, 150, k), top: mix(540 - 95, 90, k), fontFamily: MONO, fontWeight: 620, fontSize: sz, lineHeight: 1, letterSpacing: `${mix(0, -0.05, k)}em`, color: C.iceInk, whiteSpace: "nowrap" }}>$150,000.00</div>
+      {n > 0 && <div style={{ ...box(150, 340, 1500, 110), fontFamily: SANS, fontWeight: 620, fontSize: 96, lineHeight: 1.06, letterSpacing: "-0.032em", color: C.ink }}>Frozen for another <span style={{ fontVariantNumeric: "tabular-nums" }}>{n}</span> {n === 1 ? "day" : "days"}</div>}
       {Array.from({ length: 60 }, (_, i) => {
-        const on = dayOn(t, i), pk = payday(i) ? p(t, pay + Math.floor(i / 14) * 0.09, 0.4, pop) : 0;
-        return <div key={i} style={{ ...box(DAY.x + (i % 30) * DAY.w, DAY.y + Math.floor(i / 30) * DAY.w, DAY.w, DAY.w), boxSizing: "border-box", border: `1.5px solid ${C.iceInk}`, marginLeft: -0.75, background: pk > 0 ? C.red : on ? C.iceInk : "rgba(255,255,255,.55)", transform: `scale(${1 + pk * 0.22})`, zIndex: pk > 0 ? 2 : 0, opacity: p(t, 12.55 + (i % 30) * 0.008, 0.2) }} />;
+        const on = dayOn(t, i), pk = payday(i) ? p(t, pay + Math.floor(i / 14) * 0.12, 0.4, pop) : 0;
+        return <div key={i} style={{ ...box(DAY.x + (i % 30) * DAY.w, DAY.y + Math.floor(i / 30) * DAY.w, DAY.w, DAY.w), boxSizing: "border-box", border: `1.5px solid ${C.iceInk}`, marginLeft: -0.75, background: pk > 0 ? C.red : on ? C.iceInk : "rgba(255,255,255,.55)", transform: `scale(${1 + pk * 0.22})`, zIndex: pk > 0 ? 2 : 0, opacity: p(t, 13.85 + (i % 30) * 0.006, 0.2) }} />;
       })}
-      <Words text="Payroll doesn't wait." at={[pay, pay + 0.42, pay + 0.9]} x={150} y={760} size={150} hot={{ 0: C.red }} />
+      <Words text="Payroll doesn't wait." at={[pay, pay + 0.42, pay + 0.9]} x={150} y={700} size={150} hot={{ 0: C.red }} />
+      <div style={{ ...box(150, 938, 1650, 60), fontFamily: SANS, fontWeight: 520, fontSize: 38, letterSpacing: "-0.01em", color: C.ink2, opacity: p(t, 15.0, 0.4) }}>7 in 10 contractors covered crews or suppliers while waiting to be paid. <span style={{ color: C.mute, fontSize: 28 }}>Rabbet, December 2026</span></div>
     </AbsoluteFill>
   );
 };
@@ -84,7 +85,7 @@ export const Trades: React.FC = () => {
           const k = p(t, S.trades + hash(i) * 0.28, 0.72, travel), r = Math.floor(i / 10), c = i % 10;
           const seq = (5 - r) * 10 + (r % 2 ? c : 9 - c), lit = p(t, V.p1 + 1.3 + (seq / 60) * 1.35 + 0.05, 0.16);
           const w = mix(DAY.w, F.w, k);
-          return <div key={i} style={{ ...box(mix(DAY.x + (i % 30) * DAY.w, F.x + c * 80, k), mix(DAY.y + Math.floor(i / 30) * DAY.w, F.y + r * 80, k) - Math.sin(k * Math.PI) * 90 * hash(i + 9), w, w), background: lit > 0 ? blend("#3C78D2", C.mark, lit) : blend(payday(i) ? C.red : C.iceInk, "#3C78D2", k) }} />;
+          return <div key={i} style={{ ...box(mix(DAY.x + (i % 30) * DAY.w, F.x + c * 80, k), mix(DAY.y + Math.floor(i / 30) * DAY.w, F.y + r * 80, k) - Math.sin(k * Math.PI) * 90 * hash(i + 9), w, w), background: lit > 0 ? blend("#3C78D2", C.mark, lit) : blend(payday(i) ? C.red : i < 30 ? C.iceInk : "#EEF4FA", "#3C78D2", k) }} />;
         })}
       </div>
       <Words text="They wire,/pipe and/roof every/building." at={[V.p1 + 1.0, V.p1 + 1.28, V.p1 + 1.92, V.p1 + 2.4, V.p1 + 2.74, V.p1 + 3.18, V.p1 + 3.5]} out={S.rekey - 0.05} x={120} y={290} size={142} color="#fff" />

@@ -224,47 +224,45 @@ export const Backtest: React.FC = () => {
   );
 };
 
-// 1:10 Every fix becomes training data for a model the customer keeps.
+// Every fix becomes training data for a model the customer keeps.
 const FIX = ["6,500 → 3,250", "No notary → hold", "CO 4 → remove", "Prior 54,000 → 45,000", "Over 100% → cap", "Wrong payee → fix", "10% → 5%", "Invoice → matched"];
 export const Engine: React.FC = () => {
-  const t = useT(), M = { x: 1000, y: 470, d: 62 }, E0 = 70.75, own = p(t, V.e1 + 3.1, 0.6, travel), con = (i: number) => p(t, V.e1 + 5.3 + i * 0.28, 0.55);
-  const landed = FIX.map((_, i) => E0 + i * 0.5 + 0.62);
+  const t = useT(), M = { x: 1150, y: 330, d: 82 }, mid = M.x + M.d * 3, E0 = 70.65, GAP = 0.42, own = p(t, V.e1 + 2.75, 0.6, travel);
+  const landed = FIX.map((_, i) => E0 + i * GAP + 0.55);
   return (
-    <CellWipe t0={S.engine} from={[1112, 858, 708, 104]} bg={C.deep} end={S.market + 0.75}>
-      <Words text="Every fix/trains a/small model/you own." at={[70.6, 70.82, 72.0, 72.42, 72.6, 73.0, 73.8, 74.08]} out={74.45} x={110} y={270} size={136} color="#fff" hot={{ 6: C.mark, 7: C.mark }} />
-      <Words text="So it learns/your contractors/and your rules." at={[74.6, 74.9, 75.1, 76.15, 76.3, 77.1, 77.28, 77.55]} x={110} y={350} size={102} color="#fff" />
-      {FIX.map((f, i) => { const k = p(t, E0 + i * 0.5, 0.62, leave); return k <= 0 || k >= 1 ? null : chip(mix(1186 - 200, 1186 - 60, k), mix(-90, 560, k), mix(400, 120, k), mix(74, 30, k), mix(33, 10, k), C.mark, C.ink, f, { transform: `rotate(${(i % 2 ? 4 : -4) * (1 - k)}deg)` }); })}
+    <CellWipe t0={S.engine} from={[1112, 858, 708, 104]} bg={C.deep} end={S.wedge + 0.75}>
+      <Words text="Every fix/trains a/small model/you own." at={[70.6, 70.82, 71.8, 72.16, 72.28, 72.64, 73.46, 73.8]} x={110} y={236} size={148} color="#fff" hot={{ 6: C.mark, 7: C.mark }} />
+      {FIX.map((f, i) => { const k = p(t, E0 + i * GAP, 0.55, leave); return k <= 0 || k >= 1 ? null : chip(mix(mid - 230, mid - 60, k), mix(-90, 480, k), mix(460, 120, k), mix(84, 30, k), mix(36, 10, k), C.mark, C.ink, f, { transform: `rotate(${(i % 2 ? 4 : -4) * (1 - k)}deg)` }); })}
       {Array.from({ length: 36 }, (_, i) => {
         const o = Math.floor(hash(i * 3 + 1) * 8), hit = landed[(i + o) % 8], k = p(t, hit, 0.35), deg = Math.sin(t * 2.4 + hash(i) * 6.3) * 0.5 + 0.5;
         return <div key={i} style={{ ...box(M.x + (i % 6) * M.d, M.y + Math.floor(i / 6) * M.d, M.d, M.d), boxSizing: "border-box", border: `2px solid ${C.deep}`, background: blend("#1E4FA3", blend("#5EC7BB", "#9BE8DE", deg), k), transform: `scale(${1 + Math.sin(Math.PI * Math.min(1, Math.max(0, (t - hit) / 0.3))) * 0.14})` }} />;
       })}
       <svg width="1920" height="1080" style={{ position: "absolute" }} fill="none">
-        <rect x={M.x - 16} y={M.y - 16} width={404} height={404} stroke="#fff" strokeWidth="7" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - own} />
-        {[0, 1, 2].map((i) => <path key={i} d={`M 1404 656 H 1452 V ${510 + i * 146} H 1500`} stroke="#9CC2F5" strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - con(i)} opacity={con(i) > 0 ? 1 : 0} />)}
+        <rect x={M.x - 18} y={M.y - 18} width={528} height={528} stroke="#fff" strokeWidth="8" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - own} />
       </svg>
-      {own > 0 && <div style={{ ...box(M.x - 19, M.y + 398, 411, 70), background: "#fff", color: C.deep, fontFamily: SANS, fontWeight: 660, fontSize: 33, display: "flex", alignItems: "center", justifyContent: "center", clipPath: `inset(0 ${(1 - own) * 100}% 0 0)` }}>Your data, your model</div>}
-      {[film.contractor, "Northgate", "Pell & Ross"].map((c, i) => <div key={c} style={{ ...box(1500, 460 + i * 146, 320, 100), background: "#fff", color: C.ink, fontFamily: SANS, fontWeight: 620, fontSize: 32, display: "flex", alignItems: "center", paddingLeft: 26, boxSizing: "border-box", clipPath: `inset(0 ${(1 - p(t, V.e1 + 5.6 + i * 0.28, 0.4)) * 100}% 0 0)` }}>{c}</div>)}
+      {own > 0 && <div style={{ ...box(M.x - 22, M.y + 524, 536, 86), background: "#fff", color: C.deep, fontFamily: SANS, fontWeight: 660, fontSize: 42, letterSpacing: "-0.02em", display: "flex", alignItems: "center", justifyContent: "center", clipPath: `inset(0 ${(1 - own) * 100}% 0 0)` }}>Your data, your model</div>}
     </CellWipe>
   );
 };
 
-// 1:18 The size of it: a skyline where every window is a packet.
-const BL: [number, number][] = [[4, 7], [3, 11], [5, 6], [4, 13], [3, 9], [6, 12], [3, 15], [5, 8], [4, 14], [3, 10], [5, 7]];
-export const Market: React.FC = () => {
-  const t = useT(), D = 32, G = 22; let x = 44; const wins: { x: number; y: number; b: number; r: number; i: number }[] = [], outl: { x: number; w: number; h: number; b: number }[] = [];
-  BL.forEach(([c, r], b) => { const w = c * D + 14; outl.push({ x, w, h: r * D + 46, b }); for (let i = 0; i < c * r; i++) wins.push({ x: x + 12 + (i % c) * D, y: 1010 - 36 - (Math.floor(i / c) + 1) * D + 6, b, r: Math.floor(i / c), i: wins.length }); x += w + 24; });
-  const hero = wins.filter((w) => w.b === 6)[3 * 9 + 1], up = (b: number, r: number) => p(t, 79.0 + Math.abs(b - 5) * 0.07 + r * 0.045, 0.5);
-  const order = wins.length, lit = Math.max(0, (t - 82.1) * 60), z = p(t, 84.35, 1.05, travel);
+// The wedge: one cell of the billing job filled first, the rest of it named as what comes next.
+const JOB: [string, number][] = [["Build the draft", V.w3 + 0.1], ["Check the packet", V.w1 + 0.35], ["Chase lien waivers", V.w2 + 0.82], ["Track change orders", V.w2 + 2.1], ["File to every portal", V.w2 + 3.78], ["Follow the payment", V.w3 + 0.35]];
+const JW = 560, JH = 310, JX = 120, JY = 330;
+export const Wedge: React.FC = () => {
+  const t = useT(), w = V.w1, x = V.w2;
   return (
-    <CellWipe t0={S.market} from={[1500, 460, 320, 100]} bg={C.cobalt} end={S.close + 0.6}>
-      <AbsoluteFill style={{ transform: `translate(${(960 - hero.x - G / 2) * z}px, ${(540 - hero.y - G / 2) * z}px) scale(${Math.exp(z * 3.2)})`, transformOrigin: `${hero.x + G / 2}px ${hero.y + G / 2}px` }}>
-        {outl.map((o) => { const k = p(t, 78.9 + Math.abs(o.b - 5) * 0.07, 1.1); return <div key={o.b} style={{ ...box(o.x, 1010 - o.h * k, o.w, o.h * k), background: "#1B60CB" }} />; })}
-        {wins.map((w) => { const k = up(w.b, w.r), hit = Math.floor(hash(w.i + 5) * order * 1.5), on = lit > hit || w === hero && t > 83.3; return <div key={w.i} style={{ ...box(w.x, w.y, G, G), background: w === hero && t > 83.3 ? "#fff" : on ? C.mark : "#4C88E0", transform: `scale(${k})` }} />; })}
-        <div style={{ ...box(0, 1010, 1920, 5), background: "#fff" }} />
-      </AbsoluteFill>
-      <Words text="America builds/$2.2 trillion a year." at={[78.8, 79.24, 79.66, 80.4, 81.3, 81.48]} out={81.85} x={110} y={90} size={168} color="#fff" />
-      <Words text="It gets paid for,/one packet at a time." at={[82.0, 82.26, 82.56, 82.96, 83.24, 83.55, 83.85, 84.0, 84.12]} out={84.5} x={110} y={90} size={150} color="#fff" />
-      <div style={{ ...box(64, 1030, 1500, 34), fontFamily: SANS, fontSize: 22, color: "#CFE0F8", opacity: p(t, 79.8, 0.4) * (1 - p(t, 81.9, 0.3)) }}>U.S. Census Bureau, total construction spending, annual rate, August 2026</div>
+    <CellWipe t0={S.wedge} from={[1132, 312, 528, 528]} bg={C.paper} end={S.wedgeEnd + 0.6}>
+      <Words text="Checking the packet is where we start." at={[w, w + 0.32, w + 0.48, w + 0.92, w + 1.08, w + 1.32, w + 1.52]} out={x - 0.2} x={120} y={120} size={104} />
+      <Words text="Next, the rest of the paperwork." at={[x, x + 0.34, x + 0.44, x + 0.54, x + 0.62, x + 0.7]} out={V.w3 - 0.28} x={120} y={120} size={104} />
+      <Words text="The whole billing job." at={[V.w3, V.w3 + 0.08, V.w3 + 0.36, V.w3 + 0.84]} x={120} y={120} size={104} />
+      {JOB.map(([s, t0], i) => {
+        const e = p(t, 75.95 + i * 0.05, 0.5), k = p(t, t0, 0.42, travel), first = i === 1, bg = first ? C.teal : C.cobalt;
+        return <div key={s} style={{ ...box(JX + (i % 3) * JW, JY + Math.floor(i / 3) * JH, JW, JH), boxSizing: "border-box", boxShadow: `inset 0 0 0 1.5px ${C.hair}`, opacity: e, zIndex: first ? 2 : 1, overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 1.5, background: bg, transform: `scaleX(${k})`, transformOrigin: "0 0" }} />
+          <div style={{ position: "absolute", left: 38, bottom: 34, fontFamily: SANS, fontWeight: 660, fontSize: 50, letterSpacing: "-0.025em", color: k > 0.45 ? "#fff" : C.mute }}>{s}</div>
+          <div style={{ position: "absolute", left: 38, top: 34, height: 44 }}>{first ? <CheckMark size={58} k={p(t, t0 + 0.3, 0.35)} w={3.2} /> : k > 0.45 && <span style={{ fontFamily: SANS, fontWeight: 560, fontSize: 32, color: "#CFE0F8" }}>Next</span>}</div>
+        </div>;
+      })}
     </CellWipe>
   );
 };
@@ -273,13 +271,13 @@ export const Market: React.FC = () => {
 export const Close: React.FC = () => {
   const t = useT(), w = V.c1 - 0.1, CX = BADCELL.x + 95, CY = BADCELL.y + 32;
   return (
-    <CellWipe t0={S.close - 0.08} d={0.45} from={[866, 446, 188, 188]} bg={C.paper}>
+    <CellWipe t0={S.close - 0.08} d={0.45} from={[680, 330, 560, 310]} bg={C.paper}>
       {t < w + 0.6 && <Camera id="end" path={[{ t: 84.7, x: CX - 6, y: CY + 4, s: 6.3, rz: -1.5 }, { t: 86.6, x: CX - 6, y: CY, s: 7.2, e: lin }]}>
         <Sheet bad="3,250.00" badStyle={{ background: C.tealWash, color: C.tealText, fontWeight: 640, boxShadow: `inset 0 0 0 3px ${C.teal}` }} />
       </Camera>}
       <CellWipe t0={w - 0.05} d={0.5} from={[300, 340, 1330, 400]} bg={C.paper}>
         <div style={{ position: "absolute", left: 150, top: 150 }}><Wordmark t0={w + 0.05} size={170} quick /></div>
-        <Words text={film.tagline.join("/")} at={[87.2, 87.34, 87.5, 87.76, 88.14, 88.4]} x={140} y={510} size={232} hot={{ 4: C.tealText, 5: C.tealText }} />
+        <Words text={film.tagline.join("/")} at={[87.2, 87.34, 87.5, 87.76, 88.14, 88.4]} x={142} y={520} size={208} hot={{ 4: C.tealText, 5: C.tealText }} />
       </CellWipe>
     </CellWipe>
   );

@@ -1,34 +1,46 @@
 # Tieout: explainer and pitch film
 
-A 90-second film for the construction pay-app checker, made for the **demo video** slot of a YC application and for cold outreach. 1920×1080, 60 fps, built in [Remotion](https://www.remotion.dev/).
+A 1:48 film for the construction pay-app checker, made for the **demo video** slot of a YC application and for cold outreach. 1920×1080, 60 fps, built in [Remotion](https://www.remotion.dev/).
 
 "Tieout" is a **working name**. Change it once in `src/film.json`, and the voice line in `src/vo.json`.
 
 ## The idea
 
-The film follows one wrong cell. It opens inside `$6,500.00`, which should be `$3,250.00`, and ends inside the same cell, corrected. Every scene change goes through a cell, and when the payment freezes, the picture and music stop too.
+Start with the size of the problem, say what we can't fix, then follow the one thing we can: a single wrong cell. `$6,500.00` should be `$3,250.00`, and the film ends inside the same cell, corrected. Most scene changes go through a cell, and when the payment freezes, the picture and music stop too.
 
 | Time | Scene | What it says |
 | --- | --- | --- |
-| 0:00 | Hook | One wrong retainage figure, the packet is returned, $150,000 stops |
-| 0:12 | Freeze | 60 days pass. Payroll doesn't wait |
-| 0:18 | Who | The people who wire, pipe and roof every building |
-| 0:23 | Why it happens | Excel by hand, retyped per contractor, unwritten rules |
-| 0:33 | Reveal | Tieout checks the packet before it goes out |
-| 0:37 | Step 1 | A five-minute recording becomes a rulebook |
-| 0:43 | Step 2 | AI reads the documents, plain code does the math |
-| 0:54 | Step 3 | The flag, the reason, the source, one click |
-| 1:00 | Proof | Backtest on past pay apps, you set the pass mark |
-| 1:10 | Why it compounds | Fixes train a small model the customer owns |
-| 1:19 | Market | $2.2 trillion a year, one packet at a time |
-| 1:25 | Close | The same cell, now right |
+| 0:00 | Size | Slow payments cost American construction an estimated $437 billion a year |
+| 0:07 | The gap | The owner pays in 25 days, the subcontractor waits 57 |
+| 0:14 | Our slice | We can't make anyone pay faster, but we can fix the paperwork |
+| 0:19 | One cell | One wrong retainage figure, the packet is returned, $150,000 freezes |
+| 0:31 | Freeze | Another month of waiting. Payroll doesn't wait |
+| 0:36 | Who | The people who wire, pipe and roof every building |
+| 0:41 | Why it happens | Excel by hand, retyped per contractor, unwritten rules |
+| 0:51 | Reveal | Tieout checks the packet before it goes out |
+| 0:55 | Step 1 | A five-minute recording becomes a rulebook |
+| 1:01 | Step 2 | AI reads the documents, plain code does the math |
+| 1:12 | Step 3 | The flag, the reason, the source, one click |
+| 1:18 | Proof | Backtest on past pay apps, you set the pass mark |
+| 1:28 | Why it compounds | Fixes train a small model the customer owns |
+| 1:34 | The wedge | Checking the packet is where we start. Next, the whole billing job |
+| 1:43 | Close | The same cell, now right |
 
-## What is real and what is an example
+## Sources on screen
+
+| Figure | Source | Know this before an interview |
+| --- | --- | --- |
+| $437 billion a year | [Rabbet, December 2026](https://www.prnewswire.com/news-releases/slow-payments-cost-us-construction-an-estimated-437-billion-a-year-rabbet-report-finds-302953812.html) | An estimate. 123 contractors put the added cost at 19.9%, and Rabbet multiplied that by $2.2T of spending. The dark windows in the opening are that 19.9% |
+| 25 and 57 days | [Built payment ledger, August 2026](https://getbuilt.com/blog/subcontractor-payment-delays/) | Averages. The medians are 17 and 50. Built sells payment software |
+| 7 in 10 contractors | [Rabbet, December 2026](https://rabbet.com/reports/2026-construction-payments-report) | Covered crews, subcontractors or suppliers in the last 12 months while waiting to be paid |
+
+These were checked through search results, not by opening the reports. Open each link once before submitting.
+
+## What is an example
 
 - **The math is real.** `src/data.ts` computes every figure on the pay app, and the build fails if it stops tying out.
-- **Example data:** Kestrel Electric, Halden Builders, Northgate, Pell & Ross, and the backtest scores are invented. Product scenes carry a "Concept interface, example data" label. Keep it until real captures replace them.
-- **$2.2 trillion** is U.S. Census Bureau total construction spending, annual rate, August 2026. Check for a newer release before submitting.
-- **30 to 60 days** and **$150,000** come from the execution brief. Replace them with a pilot customer's numbers when you have them.
+- **Example data:** the $150,000 payment, Kestrel Electric, Halden Builders and the backtest scores are invented. Product scenes carry a "Concept interface, example data" label. Keep it until real captures replace them.
+- **"Another month"** assumes monthly billing cycles. Replace it with a pilot customer's real delay when you have one.
 
 ## Commands
 
