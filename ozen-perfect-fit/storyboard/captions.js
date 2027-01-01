@@ -1,0 +1,7 @@
+// node captions.js STILLS OUT -> storyboard frames with their on-screen words
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [, , src, out] = process.argv; fs.mkdirSync(out, { recursive: true });
+const font = fs.readFileSync(path.join(__dirname, '../../outtakes-launch-video/public/fonts/geist.woff2')).toString('base64'), W = '#fff', K = '#14161c';
+const T = { 1: ['Wait for the click.', '', W], 2: ['', '', W], 3: ['', '', W], 4: ['', '', W], 5: ['', 'Bring your brand to life.', W], 6: ['', '', W] };
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: .6 });
+  for (const i in T) { const [t, s, c] = T[i]; await p.setContent(`<style>@font-face{font-family:G;font-weight:100 900;src:url(data:font/woff2;base64,${font})}body{margin:0;width:1080px;height:1920px;background:url(data:image/png;base64,${fs.readFileSync(`${src}/${i}.png`).toString('base64')}) 0 0/100% 100%}div{position:absolute;top:${i == 5 ? 900 : 290}px;width:100%;text-align:center;font:500 104px/1 G;letter-spacing:-.05em;color:${c}}p{font-size:62px;letter-spacing:-.03em;margin:18px 0 0;opacity:.95}</style><div>${t}${s ? `<p>${s}</p>` : ''}</div>`); await p.evaluate(() => document.fonts.load('500 98px G')); await p.screenshot({ path: `${out}/${i}.jpg`, type: 'jpeg', quality: 88 }) }
+  await b.close() })();
