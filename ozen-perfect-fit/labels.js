@@ -1,0 +1,6 @@
+// node labels.js OUTDIR -> the words as transparent PNGs in the brand type (Geist Medium)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+const font = fs.readFileSync(path.join(__dirname, '../outtakes-launch-video/public/fonts/geist.woff2')).toString('base64');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 180 } }); await p.setContent(`<style>@font-face{font-family:G;font-weight:100 900;src:url(data:font/woff2;base64,${font})}body{margin:0;text-align:center;font-family:G;font-weight:500;color:#fff;-webkit-font-smoothing:antialiased}</style><div id=t></div>`);
+  if (!await p.evaluate(async () => (await document.fonts.load('500 98px G'), document.fonts.check('500 98px G')))) throw Error('font');
+  for (const [n, s, css] of [['wait', 'Wait for the click.', 'font-size:104px;letter-spacing:-.05em'], ['line', 'Bring your brand to life.', 'font-size:62px;letter-spacing:-.03em']]) { await p.evaluate(([s, c]) => { t.style.cssText = 'padding-top:20px;line-height:1.2;' + c; t.textContent = s }, [s, css]); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }) } await b.close() })();
