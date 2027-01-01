@@ -252,9 +252,9 @@ export const Wedge: React.FC = () => {
   const t = useT(), w = V.w1, x = V.w2;
   return (
     <CellWipe t0={S.wedge} from={[1132, 312, 528, 528]} bg={C.paper} end={S.wedgeEnd + 0.6}>
-      <Words text="Checking the packet is where we start." at={[w, w + 0.32, w + 0.48, w + 0.92, w + 1.08, w + 1.32, w + 1.52]} out={x - 0.2} x={120} y={120} size={104} />
-      <Words text="Next, the rest of the paperwork." at={[x, x + 0.34, x + 0.44, x + 0.54, x + 0.62, x + 0.7]} out={V.w3 - 0.28} x={120} y={120} size={104} />
-      <Words text="The whole billing job." at={[V.w3, V.w3 + 0.08, V.w3 + 0.36, V.w3 + 0.84]} x={120} y={120} size={104} />
+      <Words text="Checking the packet is where we start." at={[w, w + 0.32, w + 0.48, w + 0.92, w + 1.08, w + 1.32, w + 1.52]} out={x - 0.2} x={120} y={128} size={94} />
+      <Words text="Next, the rest of the paperwork." at={[x, x + 0.34, x + 0.44, x + 0.54, x + 0.62, x + 0.7]} out={V.w3 - 0.28} x={120} y={128} size={94} />
+      <Words text="The whole billing job." at={[V.w3, V.w3 + 0.08, V.w3 + 0.36, V.w3 + 0.84]} x={120} y={128} size={94} />
       {JOB.map(([s, t0], i) => {
         const e = p(t, 75.95 + i * 0.05, 0.5), k = p(t, t0, 0.42, travel), first = i === 1, bg = first ? C.teal : C.cobalt;
         return <div key={s} style={{ ...box(JX + (i % 3) * JW, JY + Math.floor(i / 3) * JH, JW, JH), boxSizing: "border-box", boxShadow: `inset 0 0 0 1.5px ${C.hair}`, opacity: e, zIndex: first ? 2 : 1, overflow: "hidden" }}>
