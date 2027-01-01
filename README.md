@@ -1,3 +1,10 @@
+# Motion design
+
+| Project | What it is |
+| --- | --- |
+| [`tieout-film`](tieout-film/) | 90-second explainer and pitch film for a construction pay-app checker (Remotion, 16:9) |
+| [`outtakes-launch-lottie`](outtakes-launch-lottie/), [`outtakes-launch-video`](outtakes-launch-video/) | Launch films for Outtakes, described below |
+
 # Outtakes launch films
 
 Motion-design launch films for **[Outtakes](https://outtakes.sg)**, a platform that helps sports photographers get found, booked and paid. The films have one job: get photographers to sign up for free and set up a profile before the platform goes live on **20 Nov 2026, 5PM SGT**.
