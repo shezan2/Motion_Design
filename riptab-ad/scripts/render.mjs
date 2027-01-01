@@ -1,0 +1,14 @@
+// node scripts/render.mjs out.mp4 [fps] [a-b,c-d seconds to redraw, rest reused] | --stills t1,t2,... outdir
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import {spawn} from 'child_process';
+const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');
+const root=path.resolve(import.meta.dirname,'..'),mt={'.js':'text/javascript','.html':'text/html','.json':'application/json','.webp':'image/webp','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);
+const url=`http://127.0.0.1:${srv.address().port}/src/index.html`;
+const page=async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.error('PAGE',e.message));p.on('console',m=>m.type()=='error'&&console.error(m.text()));await p.goto(url);await p.waitForFunction('window.ready',null,{timeout:60000});return{b,p}};
+const shot=async(p,t)=>{await p.evaluate(t=>renderAt(t),t);return p.screenshot({type:'jpeg',quality:96})};
+if(process.argv[2]=='--stills'){const ts=process.argv[3].split(',').map(Number),d=process.argv[4];fs.mkdirSync(d,{recursive:true});const{b,p}=await page();for(const t of ts){const s=Date.now();fs.writeFileSync(`${d}/${t.toFixed(2).padStart(5,'0')}.jpg`,await shot(p,t));if(t==ts[1])console.log('ms/frame',Date.now()-s)}await b.close()}
+else{const out=process.argv[2],fps=+(process.argv[3]||30),W=4,T=JSON.parse(fs.readFileSync(root+'/src/timeline.json')).duration,N=Math.round(T*fps),d=root+'/frames',R=process.argv[4]?process.argv[4].split(',').map(x=>x.split('-').map(Number)):null;if(!R)fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});const Q=[...Array(N).keys()].filter(i=>!R||R.some(([a,b])=>i/fps>=a&&i/fps<b)||!fs.existsSync(`${d}/${String(i).padStart(5,'0')}.jpg`));for(const f of fs.readdirSync(d))if(parseInt(f)>=N)fs.rmSync(d+'/'+f);let n=0;const s=Date.now();
+ await Promise.all(Array.from({length:W},async()=>{const{b,p}=await page();while(n<Q.length){const i=Q[n++];fs.writeFileSync(`${d}/${String(i).padStart(5,'0')}.jpg`,await shot(p,i/fps))}await b.close()}));
+ console.log(Q.length,'of',N,'frames',(Date.now()-s)/1000,'s');
+ await new Promise(ok=>spawn('ffmpeg',['-v','error','-y','-framerate',fps,'-i',d+'/%05d.jpg','-c:v','libx264','-crf','15','-preset','slow','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',out],{stdio:'inherit'}).on('exit',ok))}
+srv.close();process.exit(0);

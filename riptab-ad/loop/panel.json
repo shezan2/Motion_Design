@@ -1,0 +1,9 @@
+{
+ "note": "Five simulated viewers (AI agents playing a persona), new ones each round, blind to earlier cuts and scores. They saw four frames per second plus a written description of the sound. They are not real people.",
+ "fields": "watched seconds, swiped, like, send",
+ "v1": {"length": 15.5, "Priya": [15.5, false, true, true], "Marcus (muted)": [1.7, true, false, false], "Tyler": [7.8, true, false, false], "Elena (muted)": [14.7, true, true, true], "Kenji": [15.5, false, true, false]},
+ "v2": {"length": 15.6, "Priya": [15.6, false, true, true], "Marcus (muted)": [4.8, true, false, false], "Tyler": [15.6, false, true, true], "Elena (muted)": [13.9, true, false, false], "Kenji": [15.6, false, true, false]},
+ "v3": {"length": 15.2, "Priya": [15.2, false, true, true], "Marcus (muted)": [8.7, true, false, false], "Tyler": [15.2, false, true, true], "Elena (muted)": [14.5, true, true, true], "Kenji": [15.2, false, true, true]},
+ "v4": {"length": 15.2, "Priya": [15.2, false, true, true], "Marcus (muted)": [7.9, true, false, false], "Tyler": [15.2, false, true, true], "Elena (muted)": [14.5, true, false, false], "Kenji": [15.2, false, true, true]},
+ "v5": {"length": 15.2, "Priya": [15.2, false, true, true], "Marcus (muted)": [7.9, true, false, false], "Tyler": [15.2, false, true, true], "Elena (muted)": [15.2, false, true, true], "Kenji": [15.2, false, true, true]}
+}

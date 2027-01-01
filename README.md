@@ -18,6 +18,10 @@ A photographer gets the shot, then spends days chasing payment over DMs. Outtake
 - **Want the latest film?** Use the Lottie edition. Start with [`OUTTAKES.md`](outtakes-launch-lottie/OUTTAKES.md), which lists all 13 scenes.
 - **Want the original build?** The Remotion edition has a 7-beat breakdown and an easy way to edit copy and dates in one file. See its [README](outtakes-launch-video/README.md).
 
+## Also in this repo
+
+[`riptab-ad`](riptab-ad/) is a separate project: a 15-second vertical ad for [RipTab](https://riptab.expo.app), built with three.js.
+
 ## Other branches
 
 The W5 Recovery Club website that used to live on `main` is saved on the [`website`](../../tree/website) branch.

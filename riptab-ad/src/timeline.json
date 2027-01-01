@@ -1,0 +1,28 @@
+{
+  "duration": 15.2,
+  "fps": 30,
+  "bpm": 120,
+  "vo": {
+    "files": {
+      "1": "audio/vo_take1.mp3",
+      "2": "audio/vo_take2.mp3",
+      "3": "audio/vo_take3.mp3"
+    },
+    "phrases": [
+      { "id": "intro", "take": 3, "in": 0.15, "out": 1.225, "at": 0.0, "tempo": 1.25, "text": "This is Jun." },
+      { "id": "forgot", "take": 3, "in": 1.415, "out": 2.79, "at": 0.9, "tempo": 1.22, "text": "He forgot his wallet." },
+      { "id": "again", "take": 3, "in": 3.235, "out": 3.84, "at": 2.06, "tempo": 1.12, "text": "Again." },
+      { "id": "airbnb", "take": 1, "in": 2.38, "out": 3.16, "at": 2.62, "tempo": 1.22, "text": "Airbnb?" },
+      { "id": "mei", "take": 1, "in": 3.55, "out": 4.19, "at": 3.22, "tempo": 1.2, "text": "Mei paid." },
+      { "id": "lunch", "take": 1, "in": 4.48, "out": 5.02, "at": 3.76, "tempo": 1.2, "text": "Lunch?" },
+      { "id": "sam", "take": 1, "in": 5.25, "out": 5.94, "at": 4.18, "tempo": 1.2, "text": "Sam paid." },
+      { "id": "bill", "take": 1, "in": 6.26, "out": 6.72, "at": 4.8, "tempo": 1.1, "text": "The bill?" },
+      { "id": "bathroom", "take": 1, "in": 7.27, "out": 8.5, "at": 5.42, "tempo": 1.14, "text": "Jun's in the bathroom." },
+      { "id": "maths", "take": 2, "in": 3.29, "out": 5.085, "at": 6.56, "tempo": 1.18, "text": "So RipTab does the maths," },
+      { "id": "prints", "take": 2, "in": 5.32, "out": 6.485, "at": 8.06, "tempo": 1.12, "text": "and prints the receipt." },
+      { "id": "paid", "take": 1, "in": 14.04, "out": 15.64, "at": 9.2, "tempo": 1.24, "text": "Paid fifty-eight." },
+      { "id": "enjoyed", "take": 1, "in": 16.04, "out": 18.24, "at": 10.52, "tempo": 1.2, "text": "Enjoyed one ninety-three." },
+      { "id": "send", "take": 1, "in": 18.77, "out": 20.67, "at": 13.12, "tempo": 1.12, "text": "Send this to your Jun." }
+    ]
+  }
+}
