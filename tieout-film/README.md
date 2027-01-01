@@ -34,6 +34,12 @@ Start with the size of the problem, say what we can't fix, then follow the one t
 | 25 and 57 days | [Built payment ledger, August 2026](https://getbuilt.com/blog/subcontractor-payment-delays/) | Averages. The medians are 17 and 50. Built sells payment software |
 | 7 in 10 contractors | [Rabbet, December 2026](https://rabbet.com/reports/2026-construction-payments-report) | Covered crews, subcontractors or suppliers in the last 12 months while waiting to be paid |
 
+Not on screen, but useful in an interview:
+
+- Same Rabbet report: 8% of contractors keep their most trusted cost record in a system everyone on the project shares, 77% of general contractors send a pencil copy before the formal pay application, and 44% keep working on change orders before the budget is updated.
+- Singapore: [Coface's 2026 survey](https://www.fccsingapore.com/news/n/news/coface-apac-payment-survey-2026-twice-as-many-singapore-firms-report-worsening-payment-delays-as-compared-to-improvements.html) puts the average payment *delay* in construction at 85 days, against 66.3 overall. That is not the total time to get paid.
+- No source found for $299B (2025) or $280B (2024). Don't quote the trend until there is one.
+
 These were checked through search results, not by opening the reports. Open each link once before submitting.
 
 ## What is an example
