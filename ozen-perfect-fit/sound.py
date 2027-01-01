@@ -21,6 +21,7 @@ clunk(M.CLICK, 2.3, 510, .95); metal(at(M.CLICK), 196, .55, 1.6, 0, .6, .5); shi
 for i, (a, f) in enumerate(zip(M.DASH, (1180, 1480))): whoosh(at(a - .22), .24, 900, 4200, .28, .9, (0, -.2 + .4 * i), .1); clunk(a, 1.0, f, .25, -.2 + .4 * i)
 whoosh(at(M.CUT[3] + .02), M.SLAM - M.CUT[3], 180, 3600, .75, .95, (.3, .1), .15)
 clunk(M.SLAM, 2.5, 300, 1.15); metal(at(M.SLAM), 131, .9, 2.2, .1, .7, .5); shimmer(at(M.SLAM + .03), .55, .7, 2000, 6800, (-.4, .7), .5)
+tick(at(M.DIM), .8, 620, 0, .35); t = T(.5); put(fade(np.sin(2 * np.pi * np.cumsum(150 * np.exp(-t * 3.2) + 36) / SR) * np.exp(-t * 6) * .4, .004, .1), at(M.DIM), .9, 0, .3)   # the lights go down
 tick(at(M.GLOW), 1.0, 900, .3, .4); whoosh(at(M.GLOW - .28), 1.1, 160, 1500, .5, .45, (-.4, .4), .35); t = T(2.0)
 for f, a in ((110, .5), (165, .3), (220, .35), (330, .18), (440, .10)): put(fade(np.sin(2 * np.pi * f * t + f) * a * np.clip(t / .18, 0, 1) * np.exp(-t * 1.5) * .22, .02, .4), at(M.GLOW), 1.15, .0, .5)
 metal(at(M.GLOW + .42), 880, .22, 2., .45, .5, .6); tick(at(M.LINE), .55, 2300, 0, .3)

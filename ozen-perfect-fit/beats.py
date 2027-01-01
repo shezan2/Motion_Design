@@ -2,7 +2,7 @@
 import math, numpy as np
 from scipy.interpolate import PchipInterpolator as PC
 FPS, TOTAL, END = 30, 300, 10.; CUT = [0., 1.6, 3.87, 5.2, 6.6, 8.6]
-CLICK, DASH, SLAM, GLOW, LINE, LIFT = 4.0, (4.57, 4.80), 5.97, 6.95, 7.45, 8.66
+CLICK, DASH, SLAM, GLOW, LINE, LIFT = 4.0, (4.57, 4.80), 5.97, 6.95, 7.45, 8.66; DIM = 6.38
 cl = lambda x, a=0., b=1.: min(b, max(a, x)); ss = lambda x: (lambda k: k * k * (3 - 2 * k))(cl(x)); mix = lambda a, b, k: a + (b - a) * k
 shot = lambda f: max(i for i, c in enumerate(CUT) if f / FPS >= c - 1e-6) + 1
 _o = PC([-1, 0, 1.10, 1.6, 2.4, 3.2, 3.80, 3.93, CLICK, LIFT, 8.90, 9.45, 10, 11], [150, 150, 148, 116, 48, 20, 6, 4.2, 0, 0, 12, 112, 150, 150])

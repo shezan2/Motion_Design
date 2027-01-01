@@ -41,7 +41,7 @@ def build(f):
     u = t - CLICK; seam(G['seam']['O'], 1.2 * (1 - (1 - cl(u / .85)) ** 1.7) + .05, (40 * (1 - ss((u - .45) / .45)) + 40 * math.exp(-12 * u)) if 0 <= u < .9 else 0.); [seam(G['seam'][k], .3, 60 * math.exp(-7 * (t - h)) if 0 <= t - h < .5 else 0.) for k, h in zip(('D0', 'D1'), DASH)]
     u = t - SLAM; seam(G['seamZ'], 360 + 1500 * cl(u / .5), (46 * (1 - ss((u - .25) / .3)) + 30 * math.exp(-12 * u)) if 0 <= u < .6 else 0.)
     head = mix(1400, 2420, cl((t - GLOW) / .42)) if sunny else 1300; G['sweep']['From Min'].default_value, G['sweep']['From Max'].default_value = head - 90, head
-    k = {1: .42, 2: .40, 3: .55, 4: .5, 5: .35 + .65 * rise, 6: .42}[n]; w = math.sin(2 * math.pi * t / 10); L = G['L']; v = (t - CUT[n - 1]) if n in (2, 3, 4, 5) else 0
+    k = {1: .42, 2: .40, 3: .55, 4: .5, 5: .35 + .65 * rise, 6: .42}[n] * (1 - .93 * ss((t - DIM) / .2) * (n == 4)); w = math.sin(2 * math.pi * t / 10); L = G['L']; v = (t - CUT[n - 1]) if n in (2, 3, 4, 5) else 0
     place(L['top'], 96 + 10 * w, 50 if n != 5 else 74, 3000, *((1300, 1000) if n != 5 else (2600, 700)), WHITE, 5. * k); place(L['left'], 182 - 16 * v * (n == 3) - 9 * v * (n in (2, 5)), 62, 3000, 420, 1800, ICE, 5. * k, 8); place(L['right'], -8 + 14 * v * (n in (3, 4, 5)), 58, 3000, 420, 1600, WARM, 5. * k); place(L['front'], 92, 20, 3000, 2600, 800, (.34, .48, 1.), 1.1 * k if n != 5 else 0.); place(L['low'], -90, 34, 3000, 2600, 900, (1., .66, .32), 1.5 * k)
     [bpy.data.worlds.remove(x) for x in list(bpy.data.worlds)]; S.world(.22 * k, (.7, .8, 1.))
     for o in [o for o in sc.objects if o.name.startswith('motes')]: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
