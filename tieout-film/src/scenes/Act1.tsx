@@ -88,7 +88,7 @@ export const Trades: React.FC = () => {
           return <div key={i} style={{ ...box(mix(DAY.x + (i % 30) * DAY.w, F.x + c * 80, k), mix(DAY.y + Math.floor(i / 30) * DAY.w, F.y + r * 80, k) - Math.sin(k * Math.PI) * 90 * hash(i + 9), w, w), background: lit > 0 ? blend("#3C78D2", C.mark, lit) : blend(payday(i) ? C.red : i < 30 ? C.iceInk : "#EEF4FA", "#3C78D2", k) }} />;
         })}
       </div>
-      <Words text="They wire,/pipe and/roof every/building." at={[V.p1 + 1.0, V.p1 + 1.28, V.p1 + 1.92, V.p1 + 2.4, V.p1 + 2.74, V.p1 + 3.18, V.p1 + 3.5]} out={S.rekey - 0.05} x={120} y={290} size={142} color="#fff" />
+      <Words text="They wire,/pipe and/roof every/building." at={[V.p1 + 1.0, V.p1 + 1.28, V.p1 + 1.92, V.p1 + 2.4, V.p1 + 2.74, V.p1 + 3.18, V.p1 + 3.5]} out={S.rekey - 0.05} x={120} y={170} size={142} color="#fff" />
     </AbsoluteFill>
   );
 };
